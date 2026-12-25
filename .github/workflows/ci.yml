@@ -50,6 +50,9 @@ jobs:
       - name: Run TypeScript compiler
         run: npx tsc --noEmit
 
+      - name: Run registry tests
+        run: npm test
+
   build:
     name: Build Check
     runs-on: ubuntu-latest

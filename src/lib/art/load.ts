@@ -88,3 +88,31 @@ export const getCursor = (id: string) =>
   getCursors().find((cursor) => cursor.id === id);
 export const getPack = (id: string) =>
   getPacks().find((pack) => pack.id === id);
+
+/** Drawings that only appear in the museum. */
+export const getExhibits = once((): Art[] => {
+  const folder = path.join(ROOT, "museum");
+  return fs
+    .readdirSync(folder)
+    .filter(isArt)
+    .map((file) =>
+      read(path.join(folder, file), `museum-${file.replace(/\.\w+$/, "")}`)
+    );
+});
+
+/** Any drawing by its address: `penguin`, `arcade~hand` or `museum~alto`. */
+export function findArt(address: string): Art | undefined {
+  const [first, second] = address.split("~");
+  if (!second) return getCursor(first);
+  if (first === "museum")
+    return getExhibits().find(({ id }) => id === `museum-${second}`);
+  return getPack(first)?.roles[second as Role];
+}
+
+export const allArt = () => [
+  ...getCursors().map(({ id }) => id),
+  ...getPacks().flatMap((pack) =>
+    Object.keys(pack.roles).map((role) => `${pack.id}~${role}`)
+  ),
+  ...getExhibits().map(({ id }) => id.replace("museum-", "museum~")),
+];

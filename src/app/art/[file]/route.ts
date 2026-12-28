@@ -1,6 +1,5 @@
-import { getCursor, getCursors, getPack, getPacks } from "@/lib/art/load";
+import { allArt, findArt } from "@/lib/art/load";
 import { innerMarkup, stylesheet, svgFile } from "@/lib/art/render";
-import type { Role } from "@/lib/art/roles";
 
 /**
  * Drawings as files, all built ahead of time:
@@ -14,13 +13,7 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const ids = [
-    ...getCursors().map((cursor) => cursor.id),
-    ...getPacks().flatMap((pack) =>
-      Object.keys(pack.roles).map((role) => `${pack.id}~${role}`)
-    ),
-  ];
-  return ids.flatMap((id) =>
+  return allArt().flatMap((id) =>
     ["svg", "live.svg", "json", "art.json"].map((type) => ({
       file: `${id}.${type}`,
     }))
@@ -33,13 +26,13 @@ export async function GET(
 ) {
   const file = decodeURIComponent((await params).file);
   const [id, ...type] = file.split(".");
-  const [pack, role] = id.split("~");
-  const art = role ? getPack(pack)?.roles[role as Role] : getCursor(id);
+  const art = findArt(id);
   if (!art) return new Response("Not found", { status: 404 });
 
   if (type.join(".") === "json")
     return Response.json({
-      id: art.id,
+      // The address it was asked for, which has a ~ where the id has a dash.
+      id,
       name: art.meta.name ?? art.id,
       box: art.box,
       hotspot: art.hotspot,

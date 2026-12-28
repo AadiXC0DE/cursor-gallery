@@ -5,9 +5,7 @@
     "kind": "library",
     "author": "Tim Holman",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Twelve retro effects (fairy dust, emoji rain, ghost trail, clock) as a script tag or npm import. Decorative trails, so use them sparingly.",
     "verified": "2026-12-29"
   },
@@ -17,9 +15,7 @@
     "kind": "library",
     "author": "Cuberto",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Smooth follower cursor with text, icon, image and video states, plus sticking and skewing. Requires GSAP as a dependency.",
     "verified": "2026-12-29"
   },
@@ -29,9 +25,7 @@
     "kind": "library",
     "author": "Stephen Scaff",
     "license": "ISC",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Dot-and-ring cursor component for React with styles per clickable target. Last npm release was October 2023.",
     "verified": "2026-12-29"
   },
@@ -41,9 +35,7 @@
     "kind": "library",
     "author": "Motion",
     "license": "Proprietary",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "React component for custom and follow cursors, with magnetic snapping to links and buttons. Paid: only available to Motion+ members.",
     "verified": "2026-12-29"
   },
@@ -53,9 +45,7 @@
     "kind": "library",
     "author": "ibelick",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Copy-in React and Tailwind cursor that can cover the page or attach to one parent element. The kit is still labelled beta.",
     "verified": "2026-12-29"
   },
@@ -65,9 +55,7 @@
     "kind": "library",
     "author": "Magic UI",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Spring-based React arrow that rotates with movement direction. Installs through the shadcn CLI and is disabled on touch devices.",
     "verified": "2026-12-29"
   },
@@ -77,9 +65,7 @@
     "kind": "library",
     "author": "Naymur Rahman",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Gallery of React and Next.js cursor effects with live demos and source to copy. The site says open source, but the repo has no licence file.",
     "verified": "2026-12-29"
   },
@@ -89,9 +75,7 @@
     "kind": "library",
     "author": "Steve Ruiz",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Interpolation that makes remote cursors move smoothly from sparse position updates. Used in tldraw; last pushed January 2022.",
     "verified": "2026-12-29"
   },
@@ -101,9 +85,7 @@
     "kind": "library",
     "author": "PartyKit",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Adds live visitor cursors and cursor chat to any site with one script tag. You must deploy your own PartyKit backend; last pushed March 2024.",
     "verified": "2026-12-29"
   },
@@ -113,9 +95,7 @@
     "kind": "library",
     "author": "Spencer Chang",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Shared, persistent HTML elements with an option to show everyone's cursors. MIT covers packages/ only; the site and artwork are CC BY-NC-ND 4.0.",
     "verified": "2026-12-29"
   },
@@ -125,9 +105,7 @@
     "kind": "library",
     "author": "Jordan Eldredge",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Parses Windows .ani files and turns the frames into a CSS cursor animation. Built for Winamp skins in Webamp and published on npm.",
     "verified": "2026-12-29"
   },
@@ -137,9 +115,7 @@
     "kind": "effect",
     "author": "Pavel Dobryakov",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Full-screen fluid that the pointer stirs, with plain WebGL source to study. Graphics heavy, so test it on weaker machines before using it.",
     "verified": "2026-12-29"
   },
@@ -149,9 +125,7 @@
     "kind": "effect",
     "author": "David Haz",
     "license": "MIT + Commons Clause",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Fluid ink trail that bursts on click, packaged as a React component. Free to use in products, but the Commons Clause restricts reselling it.",
     "verified": "2026-12-29"
   },
@@ -161,9 +135,7 @@
     "kind": "effect",
     "author": "adryd",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "One small script that puts the classic Neko cat on a page and has it chase the cursor. It checks prefers-reduced-motion.",
     "verified": "2026-12-29"
   },
@@ -173,9 +145,7 @@
     "kind": "effect",
     "author": "Codrops",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Custom cursors with distortion animations made from SVG filters. Demo code rather than a package; last pushed March 2021.",
     "verified": "2026-12-29"
   },
@@ -185,9 +155,7 @@
     "kind": "effect",
     "author": "Stefan Kaltenegger",
     "license": "Custom (Codrops terms)",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Tutorial code for noisy custom cursors built with Paper.js. README terms allow use in projects but not resale, though package.json says MIT.",
     "verified": "2026-12-29"
   },
@@ -197,9 +165,7 @@
     "kind": "effect",
     "author": "OFrame",
     "license": "Unlicense",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Minimal example that stores cursor velocity in a flowmap to warp an image. A good base for liquid hover effects if you can write shaders.",
     "verified": "2026-12-29"
   },
@@ -209,9 +175,7 @@
     "kind": "effect",
     "author": "Manoela Ilic, Codrops",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Image animations that respond to mouse or touch movement, in GSAP and three.js versions. Demo code that needs a local server.",
     "verified": "2026-12-29"
   },
@@ -221,9 +185,7 @@
     "kind": "effect",
     "author": "Codrops",
     "license": "MIT",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Buttons with a magnetic pull toward the cursor and hover animations. Compact reference for the technique; last pushed February 2021.",
     "verified": "2026-12-29"
   },
@@ -233,9 +195,7 @@
     "kind": "effect",
     "author": "wesleyyach",
     "license": "GPL-3.0",
-    "platforms": [
-      "linux"
-    ],
+    "platforms": ["linux"],
     "note": "Desktop-wide ribbon behind the cursor that reacts to speed, with settings inside KDE. Only works on KDE Plasma 6 with KWin on Wayland.",
     "verified": "2026-12-29"
   },
@@ -245,10 +205,7 @@
     "kind": "theme",
     "author": "Abdulkaiz Khatri",
     "license": "GPL-3.0",
-    "platforms": [
-      "windows",
-      "linux"
-    ],
+    "platforms": ["windows", "linux"],
     "note": "Compact material-style set in several colours, with right-hand variants. Use GitHub releases: the bibata.live domain is no longer the project site.",
     "verified": "2026-12-29"
   },
@@ -258,9 +215,7 @@
     "kind": "theme",
     "author": "Michiel de Boer (Posy)",
     "license": "CC-BY-NC-4.0",
-    "platforms": [
-      "windows"
-    ],
+    "platforms": ["windows"],
     "note": "The original download page for Posy's set, with several variants and an Illustrator source file. Non-commercial use only.",
     "verified": "2026-12-29"
   },
@@ -270,9 +225,7 @@
     "kind": "theme",
     "author": "Morxemplum, after Michiel de Boer",
     "license": "CC-BY-NC-4.0",
-    "platforms": [
-      "linux"
-    ],
+    "platforms": ["linux"],
     "note": "SVG rebuild of Posy's set for hyprcursor and Plasma, so it stays sharp on high-DPI screens. Non-commercial licence.",
     "verified": "2026-12-29"
   },
@@ -282,9 +235,7 @@
     "kind": "theme",
     "author": "Philipp Schaffrath",
     "license": "CC-BY-SA-4.0",
-    "platforms": [
-      "linux"
-    ],
+    "platforms": ["linux"],
     "note": "Light and dark set with left-handed versions of each. Packaged for Arch, Ubuntu and NixOS; the release has no Windows build.",
     "verified": "2026-12-29"
   },
@@ -294,10 +245,7 @@
     "kind": "theme",
     "author": "Keefer Rourke",
     "license": "LGPL-3.0-or-later",
-    "platforms": [
-      "windows",
-      "linux"
-    ],
+    "platforms": ["windows", "linux"],
     "note": "macOS-inspired arrows based on KDE Breeze, with light, dark and high-DPI builds. Last pushed June 2022.",
     "verified": "2026-12-29"
   },
@@ -307,9 +255,7 @@
     "kind": "theme",
     "author": "Catppuccin",
     "license": "GPL-2.0",
-    "platforms": [
-      "linux"
-    ],
+    "platforms": ["linux"],
     "note": "Volantes-based arrows in the four Catppuccin flavours and many accent colours. Ready-made zips for GTK, Plasma and Hyprland.",
     "verified": "2026-12-29"
   },
@@ -319,10 +265,7 @@
     "kind": "theme",
     "author": "Rosé Pine",
     "license": "GPL-3.0",
-    "platforms": [
-      "windows",
-      "linux"
-    ],
+    "platforms": ["windows", "linux"],
     "note": "BreezeX recoloured in the Rosé Pine and Dawn palettes, with Linux and Windows downloads. Latest release is from January 2024.",
     "verified": "2026-12-29"
   },
@@ -332,11 +275,7 @@
     "kind": "theme",
     "author": "Guillaume Boehm",
     "license": "GPL-3.0",
-    "platforms": [
-      "windows",
-      "macos",
-      "linux"
-    ],
+    "platforms": ["windows", "macos", "linux"],
     "note": "Nord palette set with left-handed versions and downloads for all three desktops. The GitHub repo is only a mirror of this one.",
     "verified": "2026-12-29"
   },
@@ -346,9 +285,7 @@
     "kind": "theme",
     "author": "mdomlop",
     "license": "GPL-3.0",
-    "platforms": [
-      "linux"
-    ],
+    "platforms": ["linux"],
     "note": "Old-school cursors inspired by Windows 3.x and OS X, in black or white. Build it with make or install it from the AUR.",
     "verified": "2026-12-29"
   },
@@ -358,9 +295,7 @@
     "kind": "theme",
     "author": "Severin Meyer",
     "license": "CC0-1.0",
-    "platforms": [
-      "linux"
-    ],
+    "platforms": ["linux"],
     "note": "Plain white or black set for left and right hands, dedicated to the public domain, so it is safe to modify or ship. Unchanged since February 2022.",
     "verified": "2026-12-29"
   },
@@ -370,9 +305,7 @@
     "kind": "theme",
     "author": "Nikita Prokopov",
     "license": "MIT",
-    "platforms": [
-      "macos"
-    ],
+    "platforms": ["macos"],
     "note": "Large, bold, symmetrical pointers for macOS. Applied with Mousecape or the included launch agent, which needs Xcode command line tools.",
     "verified": "2026-12-29"
   },
@@ -382,9 +315,7 @@
     "kind": "theme",
     "author": "jepriCreations",
     "license": "CC-BY-NC-ND-3.0",
-    "platforms": [
-      "windows"
-    ],
+    "platforms": ["windows"],
     "note": "Installable set for Windows 10 and 11. The free pack is 32px only, with larger sizes and more colours sold separately; no derivatives allowed.",
     "verified": "2026-12-29"
   },
@@ -394,10 +325,7 @@
     "kind": "tool",
     "author": "quantum5",
     "license": "GPL-3.0",
-    "platforms": [
-      "windows",
-      "linux"
-    ],
+    "platforms": ["windows", "linux"],
     "note": "Command-line converter from .cur and .ani to Xcursor, and back with x2wincur. Keeps hotspots and frame delays, and needs Python.",
     "verified": "2026-12-29"
   },
@@ -407,11 +335,7 @@
     "kind": "tool",
     "author": "Abdulkaiz Khatri",
     "license": "MIT",
-    "platforms": [
-      "windows",
-      "macos",
-      "linux"
-    ],
+    "platforms": ["windows", "macos", "linux"],
     "note": "Python library and CLI that builds Windows and Linux cursor themes from a config file. Suited to repeatable theme builds.",
     "verified": "2026-12-29"
   },
@@ -421,11 +345,7 @@
     "kind": "tool",
     "author": "Isaac Robinson",
     "license": "GPL-3.0",
-    "platforms": [
-      "windows",
-      "macos",
-      "linux"
-    ],
+    "platforms": ["windows", "macos", "linux"],
     "note": "Desktop app that builds cursor themes for all three systems from SVG, PNG, .cur or .ani. No commits since March 2022.",
     "verified": "2026-12-29"
   },
@@ -435,9 +355,7 @@
     "kind": "tool",
     "author": "Génesis Toxical",
     "license": "MIT",
-    "platforms": [
-      "windows"
-    ],
+    "platforms": ["windows"],
     "note": "Small editor for Windows cursors with PNG import, hotspot picker and real-size preview. The README warns it may not open on Windows 10.",
     "verified": "2026-12-29"
   },
@@ -447,9 +365,7 @@
     "kind": "tool",
     "author": "G.D.G. Software",
     "license": "Proprietary",
-    "platforms": [
-      "windows"
-    ],
+    "platforms": ["windows"],
     "note": "Freeware editor for animated .ani cursors with frame editing, GIF import and a portable edition. Free for commercial use too.",
     "verified": "2026-12-29"
   },
@@ -459,9 +375,7 @@
     "kind": "tool",
     "author": "RealWorld Graphics",
     "license": "Proprietary",
-    "platforms": [
-      "windows"
-    ],
+    "platforms": ["windows"],
     "note": "Static and animated cursor editor with layers and image conversion. Free for commercial and private use; the stable version is from May 2023.",
     "verified": "2026-12-29"
   },
@@ -471,10 +385,7 @@
     "kind": "tool",
     "author": "Xoron GmbH",
     "license": "Proprietary",
-    "platforms": [
-      "web",
-      "windows"
-    ],
+    "platforms": ["web", "windows"],
     "note": "Browser pixel editor that sets a hotspot and exports a .cur file for CSS or Windows. User uploads can include fan art, so check before reuse.",
     "verified": "2026-12-29"
   },
@@ -484,10 +395,7 @@
     "kind": "tool",
     "author": "ezgif.com",
     "license": "Not stated",
-    "platforms": [
-      "web",
-      "windows"
-    ],
+    "platforms": ["web", "windows"],
     "note": "Converts GIF, APNG or WebP to an animated Windows cursor online. Files are uploaded to the server, then deleted automatically.",
     "verified": "2026-12-29"
   },
@@ -497,10 +405,7 @@
     "kind": "tool",
     "author": "Eagle10021",
     "license": "MIT",
-    "platforms": [
-      "web",
-      "linux"
-    ],
+    "platforms": ["web", "linux"],
     "note": "Turns a Windows cursor pack into a Linux theme in the browser, or writes an install script. Check the pack's own licence before sharing.",
     "verified": "2026-12-29"
   },
@@ -510,9 +415,7 @@
     "kind": "tool",
     "author": "yuzujr",
     "license": "MIT",
-    "platforms": [
-      "linux"
-    ],
+    "platforms": ["linux"],
     "note": "Converts Windows themes and macOS .cape files to Xcursor, with a manifest for changing roles and sizes. Ships as a Linux AppImage.",
     "verified": "2026-12-29"
   },
@@ -522,9 +425,7 @@
     "kind": "tool",
     "author": "Hyprland",
     "license": "BSD-3-Clause",
-    "platforms": [
-      "linux"
-    ],
+    "platforms": ["linux"],
     "note": "Library and command-line tool for the hyprcursor theme format, which takes PNG or SVG shapes. Mainly useful on Hyprland.",
     "verified": "2026-12-29"
   },
@@ -534,9 +435,7 @@
     "kind": "tool",
     "author": "Alex Zielenski",
     "license": "Custom (non-commercial)",
-    "platforms": [
-      "macos"
-    ],
+    "platforms": ["macos"],
     "note": "The original macOS cursor manager and home of the .cape format. Relies on private Apple APIs, and its last release is from June 2020.",
     "verified": "2026-12-29"
   },
@@ -546,9 +445,7 @@
     "kind": "tool",
     "author": "sdmj76, after Alex Zielenski",
     "license": "Custom (dual-section)",
-    "platforms": [
-      "macos"
-    ],
+    "platforms": ["macos"],
     "note": "Active Mousecape rewrite for macOS 14 and later that imports .cur and .ani. Not signed by Apple, and some example files use game characters.",
     "verified": "2026-12-29"
   },
@@ -558,9 +455,7 @@
     "kind": "tool",
     "author": "Microsoft",
     "license": "MIT",
-    "platforms": [
-      "windows"
-    ],
+    "platforms": ["windows"],
     "note": "Find My Mouse, highlighter, crosshairs and cursor wrap for Windows. Helps people see the pointer; it is not a theme editor.",
     "verified": "2026-12-29"
   },
@@ -570,9 +465,7 @@
     "kind": "read",
     "author": "MDN contributors",
     "license": "Creative Commons (version not stated on page)",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Reference for every keyword, url() fallbacks and hotspots. Notes the 128px limit in Firefox and Chromium and recommends 32px images.",
     "verified": "2026-12-29"
   },
@@ -582,9 +475,7 @@
     "kind": "read",
     "author": "W3C CSS Working Group",
     "license": "W3C permissive document licence",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "The specification text for the cursor property, including hotspot and fallback rules. This is the editor's draft, so details can change.",
     "verified": "2026-12-29"
   },
@@ -594,9 +485,7 @@
     "kind": "read",
     "author": "Google",
     "license": "CC-BY-4.0",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Short course module on cursor keywords, pointer media queries and touch. A good first read before replacing the default cursor.",
     "verified": "2026-12-29"
   },
@@ -606,9 +495,7 @@
     "kind": "read",
     "author": "Eric Bailey",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "The main accessibility argument against custom cursors: they override size and contrast changes people rely on. Read it before you ship one.",
     "verified": "2026-12-29"
   },
@@ -618,9 +505,7 @@
     "kind": "read",
     "author": "Declan Chidlow",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "JavaScript cursor tutorial covering states, text and animation, with a section on fallbacks and touchscreens. Published April 2025.",
     "verified": "2026-12-29"
   },
@@ -630,10 +515,7 @@
     "kind": "read",
     "author": "Mozilla Bugzilla",
     "license": "Not stated",
-    "platforms": [
-      "web",
-      "windows"
-    ],
+    "platforms": ["web", "windows"],
     "note": "Open report that CSS cursors in Firefox ignore the Windows pointer size setting. Concrete evidence for the accessibility concern.",
     "verified": "2026-12-29"
   },
@@ -643,9 +525,7 @@
     "kind": "read",
     "author": "Mozilla Bugzilla",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Report of a scam site drawing its cursor outside the page (CVE-2019-11695). Fixed in Firefox 67, and a clear case for size limits.",
     "verified": "2026-12-29"
   },
@@ -655,9 +535,7 @@
     "kind": "read",
     "author": "Chromium",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Explains why cursors over 32px are removed when they overlap browser UI, from Chrome 75. Useful when a large cursor vanishes near an edge.",
     "verified": "2026-12-29"
   },
@@ -667,9 +545,7 @@
     "kind": "read",
     "author": "Microsoft",
     "license": "Proprietary",
-    "platforms": [
-      "windows"
-    ],
+    "platforms": ["windows"],
     "note": "Official Win32 overview of hot spots, cursor sizes, creation and window class cursors. Written for native app developers.",
     "verified": "2026-12-29"
   },
@@ -679,9 +555,7 @@
     "kind": "read",
     "author": "G.D.G. Software",
     "license": "Proprietary",
-    "platforms": [
-      "windows"
-    ],
+    "platforms": ["windows"],
     "note": "Covers the RIFF structure, header fields and frame timing in jiffies (1/60 second). The format section quotes an old developer post.",
     "verified": "2026-12-29"
   },
@@ -691,9 +565,7 @@
     "kind": "read",
     "author": "Freedesktop.org",
     "license": "Not stated",
-    "platforms": [
-      "linux"
-    ],
+    "platforms": ["linux"],
     "note": "Draft list of standard cursor names and when to use them, for Linux theme authors. Dates from 2003 and is still marked as a draft.",
     "verified": "2026-12-29"
   },
@@ -703,9 +575,7 @@
     "kind": "read",
     "author": "ArchWiki contributors",
     "license": "GFDL-1.3-or-later",
-    "platforms": [
-      "linux"
-    ],
+    "platforms": ["linux"],
     "note": "Practical guide to installing and setting cursor themes across GTK, Plasma, GNOME and Sway, with troubleshooting.",
     "verified": "2026-12-29"
   },
@@ -715,12 +585,7 @@
     "kind": "read",
     "author": "Marcin Wichary",
     "license": "Proprietary",
-    "platforms": [
-      "web",
-      "windows",
-      "macos",
-      "linux"
-    ],
+    "platforms": ["web", "windows", "macos", "linux"],
     "note": "Why the arrow is tilted, quoting Alan Kay on the 16x16 one-bit cursor at Xerox PARC and comparing Engelbart's upright original.",
     "verified": "2026-12-29"
   },
@@ -730,12 +595,7 @@
     "kind": "read",
     "author": "Doug Engelbart Institute",
     "license": "Proprietary",
-    "platforms": [
-      "web",
-      "windows",
-      "macos",
-      "linux"
-    ],
+    "platforms": ["web", "windows", "macos", "linux"],
     "note": "How Engelbart's team invented the mouse and what they compared it with. Covers the device more than the on-screen pointer.",
     "verified": "2026-12-29"
   },
@@ -745,12 +605,7 @@
     "kind": "read",
     "author": "Matthew Panzarino",
     "license": "Not stated",
-    "platforms": [
-      "web",
-      "windows",
-      "macos",
-      "linux"
-    ],
+    "platforms": ["web", "windows", "macos", "linux"],
     "note": "Interview with Craig Federighi on the circular iPad pointer and how it adapts to controls. Good context for magnetic cursors on the web.",
     "verified": "2026-12-29"
   },
@@ -760,9 +615,7 @@
     "kind": "read",
     "author": "Liveblocks",
     "license": "Proprietary",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Compares CSS transitions, springs and splines for remote cursors, with demos and React snippets. Written by a company selling this service.",
     "verified": "2026-12-29"
   },
@@ -772,10 +625,7 @@
     "kind": "read",
     "author": "Derek Wong, Roblox",
     "license": "Proprietary",
-    "platforms": [
-      "windows",
-      "macos"
-    ],
+    "platforms": ["windows", "macos"],
     "note": "A visual designer explains the Roblox pointer redesign, including contrast, corner radii and how game cursors differ from system ones.",
     "verified": "2026-12-29"
   },
@@ -785,9 +635,7 @@
     "kind": "inspiration",
     "author": "Cuberto",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Agency site with its own cursor element that takes on an icon over project links. The studio also publishes the Mouse Follower library.",
     "verified": "2026-12-29"
   },
@@ -797,9 +645,7 @@
     "kind": "inspiration",
     "author": "Jack Wild",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Plain text portfolio where the cursor is a bomb and each click blasts the content apart. The bomb is hidden on small screens.",
     "verified": "2026-12-29"
   },
@@ -809,9 +655,7 @@
     "kind": "inspiration",
     "author": "Other Office",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Studio site with a second cursor that mirrors yours through the centre of the window. A small idea done with very little code.",
     "verified": "2026-12-29"
   },
@@ -821,9 +665,7 @@
     "kind": "inspiration",
     "author": "AKU",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Tallinn design studio with its own images for the default, link, text and audio cursors. Uses the native CSS property, not a follower.",
     "verified": "2026-12-29"
   },
@@ -833,9 +675,7 @@
     "kind": "inspiration",
     "author": "Poolsuite",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Internet radio site that lets visitors switch between pointer styles. A good model for making a custom cursor a choice.",
     "verified": "2026-12-29"
   },
@@ -845,9 +685,7 @@
     "kind": "inspiration",
     "author": "Jankenpopp and Zombectro",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Parody desktop in the browser with its own .cur pointer across the interface. This link is the older v1, where the cursor was confirmed.",
     "verified": "2026-12-29"
   },
@@ -857,9 +695,7 @@
     "kind": "inspiration",
     "author": "Studio Moniker",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Crowd-sourced music video that records your pointer and adds it to everyone else's. Needs a mouse to make sense.",
     "verified": "2026-12-29"
   },
@@ -869,9 +705,7 @@
     "kind": "inspiration",
     "author": "Studio Moniker and VPRO",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Browser game that comments on every mouse movement and click. A sharp look at tracking; the cursor image itself is not the point.",
     "verified": "2026-12-29"
   },
@@ -881,9 +715,7 @@
     "kind": "inspiration",
     "author": "Not stated",
     "license": "Not stated",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Shared dance floor where every visitor is a cursor you can spin, scale and swap by keyboard. Best with a second person present.",
     "verified": "2026-12-29"
   },
@@ -893,9 +725,7 @@
     "kind": "inspiration",
     "author": "Matt Webb",
     "license": "Proprietary",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "Blog that shows other readers' cursors blurred, as if behind frosted glass. The post explains why; you may be alone when you visit.",
     "verified": "2026-12-29"
   },
@@ -905,9 +735,7 @@
     "kind": "inspiration",
     "author": "Char Stiles, MIT Media Lab",
     "license": "CC-BY-4.0",
-    "platforms": [
-      "web"
-    ],
+    "platforms": ["web"],
     "note": "p5.js experiments that treat familiar Mac cursors as drawing tools, such as a grabbing hand that scratches. A write-up, not a library.",
     "verified": "2026-12-29"
   }

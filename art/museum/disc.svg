@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-name="The spinning disc" data-hotspot="16 16">
+  <circle cx="16" cy="16" r="13.4" fill="#111111"/>
+  <g data-loop="rotate: 0 360" data-dur="1.3" data-ease="linear">
+    <path d="M16 16 L28.20 16.00 A12.2 12.2 0 0 1 24.63 24.63 Z" fill="#ff5436"/>
+    <path d="M16 16 L24.63 24.63 A12.2 12.2 0 0 1 16.00 28.20 Z" fill="#ff9a2e"/>
+    <path d="M16 16 L16.00 28.20 A12.2 12.2 0 0 1 7.37 24.63 Z" fill="#f6d23a"/>
+    <path d="M16 16 L7.37 24.63 A12.2 12.2 0 0 1 3.80 16.00 Z" fill="#5cc85a"/>
+    <path d="M16 16 L3.80 16.00 A12.2 12.2 0 0 1 7.37 7.37 Z" fill="#35b6d6"/>
+    <path d="M16 16 L7.37 7.37 A12.2 12.2 0 0 1 16.00 3.80 Z" fill="#3f63e8"/>
+    <path d="M16 16 L16.00 3.80 A12.2 12.2 0 0 1 24.63 7.37 Z" fill="#8a4fd6"/>
+    <path d="M16 16 L24.63 7.37 A12.2 12.2 0 0 1 28.20 16.00 Z" fill="#e0489e"/>
+  </g>
+  <path d="M7 12.5 A10 10 0 0 1 20 6.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="16" cy="16" r="3.4" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+</svg>

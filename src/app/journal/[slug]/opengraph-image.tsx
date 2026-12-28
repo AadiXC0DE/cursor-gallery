@@ -1,5 +1,4 @@
-import { getCursor, getPack } from "@/lib/art/load";
-import type { Role } from "@/lib/art/roles";
+import { findArt } from "@/lib/art/load";
 import { getPosts } from "@/lib/journal";
 import { OG_SIZE, ogImage } from "@/lib/og";
 
@@ -18,9 +17,6 @@ export default async function Image({
     title: post.title,
     line: `${post.minutes} minute read`,
     ground: post.ground,
-    art: post.cover.flatMap((id) => {
-      const [pack, role] = id.split("~");
-      return (role ? getPack(pack)?.roles[role as Role] : getCursor(id)) ?? [];
-    }),
+    art: post.cover.flatMap((id) => findArt(id) ?? []),
   });
 }

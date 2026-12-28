@@ -34,19 +34,19 @@ On the root: `name`, `about` (one plain sentence, no full stop, under 80 charact
 
 Put these on any element. Values are lists of numbers; the browser moves through them.
 
-| Attribute              | What it does                                                                                                |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `data-loop`            | Runs forever. `x`, `y`, `rotate`, `scale`, `scaleX`, `scaleY`, `opacity`, `strokeDashoffset`, separated by `;` |
-| `data-dur`             | Seconds for one loop (default 2)                                                                            |
-| `data-ease`            | `linear`, `easeIn`, `easeOut`, `easeInOut` (default) or `step`; one value, or one per segment               |
-| `data-times`           | When each value lands, 0 to 1. Same count as the values                                                     |
-| `data-delay`           | Seconds before it starts                                                                                    |
-| `data-rest`            | The pose for stills and reduced motion, if the first frame is a bad one                                     |
-| `data-loop-hover`      | A different loop while the pointer is over a link or button                                                 |
-| `data-dur-hover`       | A different speed while hovering                                                                            |
-| `data-hover`           | A pose to spring to while hovering, for elements that don't loop. `"scale: 1.2; rotate: 8"`                 |
-| `data-press`           | A pose to spring to while the button is held                                                                |
-| `data-origin`          | What it turns around, in view box units. Defaults to the centre                                             |
+| Attribute         | What it does                                                                                                   |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| `data-loop`       | Runs forever. `x`, `y`, `rotate`, `scale`, `scaleX`, `scaleY`, `opacity`, `strokeDashoffset`, separated by `;` |
+| `data-dur`        | Seconds for one loop (default 2)                                                                               |
+| `data-ease`       | `linear`, `easeIn`, `easeOut`, `easeInOut` (default) or `step`; one value, or one per segment                  |
+| `data-times`      | When each value lands, 0 to 1. Same count as the values                                                        |
+| `data-delay`      | Seconds before it starts                                                                                       |
+| `data-rest`       | The pose for stills and reduced motion, if the first frame is a bad one                                        |
+| `data-loop-hover` | A different loop while the pointer is over a link or button                                                    |
+| `data-dur-hover`  | A different speed while hovering                                                                               |
+| `data-hover`      | A pose to spring to while hovering, for elements that don't loop. `"scale: 1.2; rotate: 8"`                    |
+| `data-press`      | A pose to spring to while the button is held                                                                   |
+| `data-origin`     | What it turns around, in view box units. Defaults to the centre                                                |
 
 Rules that keep every output working:
 

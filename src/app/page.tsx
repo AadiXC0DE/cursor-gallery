@@ -77,7 +77,7 @@ export default function Home() {
             clickable to see what it does.
           </p>
         </div>
-        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8">
+        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 max-sm:[&>:nth-last-child(-n+2)]:hidden">
           {tilesFor(WALL).map((cursor) => (
             <Tile key={cursor.id} cursor={cursor} />
           ))}

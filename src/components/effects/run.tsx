@@ -67,9 +67,9 @@ export function RunEffect({
     };
 
     const start = async () => {
-      const module = await import(`@/registry/effects/${id}`);
+      const effect = await import(`@/registry/effects/${id}`);
       if (!current || !visible || stop) return;
-      stop = module[fn]({ ...JSON.parse(key), target });
+      stop = effect[fn]({ ...JSON.parse(key), target });
       if (wander) frame = requestAnimationFrame(drift);
     };
     const observer = new IntersectionObserver(([entry]) => {

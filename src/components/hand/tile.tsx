@@ -42,7 +42,7 @@ export function Tile({
       <picture>
         {/* Nothing to hover on a phone, so let them move on their own. */}
         <source media="(hover: none)" srcSet={`/art/${cursor.id}.live.svg`} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {}
         <img
           ref={image}
           src={`/art/${cursor.id}.svg`}

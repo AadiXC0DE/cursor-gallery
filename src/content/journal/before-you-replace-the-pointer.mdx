@@ -1,0 +1,60 @@
+export const meta = {
+  title: "Before you replace the pointer",
+  summary:
+    "Custom cursors take something away from the people who rely on theirs. Here is what breaks, and how to use one without being rude.",
+  date: "2026-12-29",
+  order: 3,
+  cover: ["eye", "gallery~help"],
+  ground: "lilac",
+};
+
+We make custom cursors, so we should be straight about this: for some people they make a website unusable.
+
+Eric Bailey wrote the best version of the argument in 2021, under the title [Don't use custom CSS mouse cursors](https://ericwbailey.website/published/dont-use-custom-css-mouse-cursors/). If you only read one thing about cursors, read that and skip this. What follows is what we took from it, and what we do about it.
+
+## What you are overriding
+
+Windows, macOS and most Linux desktops let you make the pointer bigger, or recolour it, or give it a heavy outline. People do that because they lose it otherwise. When your page swaps in its own image, that choice is gone. Someone who set their pointer to three times its size gets your tasteful 12 pixel dot.
+
+You can't detect it, either. No media query and no API tells a page how big someone's pointer is. There is an [open Firefox bug](https://bugzilla.mozilla.org/show_bug.cgi?id=1609827) from January 2020 reporting that CSS cursors ignore the Windows pointer size. The same report says macOS scales them correctly. It is still open.
+
+A drawn cursor, the kind that is an element following the mouse, is worse off than a CSS one. No operating system knows it is a pointer, so nothing scales it, on any platform.
+
+## What a script can break on top
+
+- **Lag.** If the page is busy, an element that follows the mouse falls behind. The system pointer never does.
+- **Meaning.** The I-beam, the hand and the resize arrows tell people what will happen. A single dot for everything takes that away.
+
+## How to use one anyway
+
+There are good reasons to. A portfolio, a game, a launch page or a kids' museum isn't a tax form. So:
+
+1. **Scope it.** Put it on the hero, not on `body`. People get the moment, then get their pointer back.
+2. **Keep it off work.** Forms, checkouts, tables, editors, anything someone does every day.
+3. **Add, don't replace.** A trail or a field that reacts around the real pointer has most of the charm and almost none of the cost. Most of our [effects](/effects) work this way.
+4. **Keep the states.** If you replace the arrow, replace the hand and the I-beam too. That is why our packs have seventeen drawings instead of one.
+5. **Offer a way out.** A small "normal pointer" button is enough. This site has one at the bottom left as soon as you put anything on.
+
+And respect the settings you can read:
+
+```css
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .hero {
+    cursor:
+      url("/wand.png") 4 3,
+      auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-trail {
+    display: none;
+  }
+}
+```
+
+The first block means a real mouse, and nobody who has asked Windows for their own colours. The second is for people who get dizzy, and a trail is exactly the kind of thing that does it.
+
+## What ours do
+
+Every cursor you copy from here does nothing on touch screens, and holds still under reduced motion. Effects don't start at all under reduced motion. Packs step aside in forced colours mode. None of them can solve the size problem, because no page can. That part is up to where you put it.

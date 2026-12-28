@@ -1,0 +1,59 @@
+export const meta = {
+  title: "Why the pointer leans",
+  summary:
+    "The arrow on your screen tilts because of a 16 pixel square in the 1970s. Nobody has managed to straighten it since.",
+  date: "2026-12-29",
+  order: 1,
+  cover: ["gallery~up", "gallery~arrow"],
+  ground: "marigold",
+};
+
+Look at your pointer. Its left edge is dead straight and its right edge runs off at 45 degrees, so the whole thing leans to the left. If you were drawing an arrow from scratch you would not draw that. You would draw one that points straight up.
+
+The first one did.
+
+## An arrow that points up
+
+When Douglas Engelbart demonstrated his system in 1968, in the talk now called the Mother of All Demos, the pointer on screen was a small upright arrow. It was the obvious shape. His team at the Stanford Research Institute had built their first mouse in the autumn of 1964, a wooden shell with one button, to test against light pens, joysticks and a device worked with your knee. Early on, Engelbart called the thing that moved on the screen a "bug".
+
+<Drawings
+  art="gallery~up gallery~arrow"
+  ground="marigold"
+  labels="1968, 1970s onwards"
+  caption="Our own drawings of the two ideas. Same pack, same line weight, and only one of them became every computer."
+/>
+
+## The sixteen pixel problem
+
+At Xerox PARC in the 1970s, the Alto drew its cursor in a square of 16 by 16 pixels, each one either on or off. No greys, so no smoothing. Try to draw an upright arrow in that space and both sides of the head are staircases. They wobble. Worse, a sharp tip is one pixel wide, so a centred tail has to be one, three or five pixels wide to line up with it, and the one you want is two.
+
+In 2020, James Hill-Khurana emailed Alan Kay to ask where the tilted arrow came from. Kay said he had drawn it himself:
+
+> In a 16x16 grid of one-bit pixels this gives you a nice arrowhead if you have one side of the arrow vertical and the other angled.
+
+One edge is perfectly straight because it is a column of pixels. The other is a perfect diagonal because it steps one across for each one down. Those are the only two clean lines a grid that size can make, and the leaning arrow is built out of both.
+
+<Drawings
+  art="onebit~arrow onebit~up"
+  ground="bone"
+  labels="Two clean edges, Two jagged ones"
+  caption="The same problem in our One Bit pack. The upright arrow needs far more fudging to look half as sharp."
+/>
+
+## Then it stuck
+
+Apple's Lisa took the leaning arrow in 1983 and the Macintosh in 1984. Windows 1.0 followed in 1985 with the colours swapped: white with a black outline where the Mac had black with white. That difference has survived for forty years, on screens that could draw any shape they like.
+
+The lean is handy in another way. The point that clicks ends up at the top left, which is also the corner where a bitmap starts, so an arrow with no hotspot set at all still clicks in about the right place. Try that with an upright one and every click lands off to the side.
+
+## The one serious attempt to change it
+
+In 2020 Apple gave the iPad a pointer and made it a circle. It turned into a bar over text and melted into buttons as you reached them. It is the biggest rethink the pointer has had.
+
+Five years later iPadOS went back to an arrow that leans to the left.
+
+## What to take from it
+
+If you are drawing a pointer, you are not stuck with 16 pixels, but you do inherit what people expect after fifty years of them: the tip is at the top left, and it is exact. Change everything else you like. In our [pointer packs](/packs) the arrow is a sword, a balloon and a crayon scribble, and each one still puts its tip within a few pixels of the same corner.
+
+Marcin Wichary's [The curse of the cursor](https://unsung.aresluna.org/the-curse-of-the-cursor/) is where the Kay quote comes from, and it has the original screens. The [Doug Engelbart Institute](https://www.dougengelbart.org/content/view/162/) keeps the record of the mouse itself, with photos of the wooden one.

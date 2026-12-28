@@ -6,6 +6,7 @@ import sharp from "sharp";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { WALL } from "@/lib/featured";
+import { getPosts } from "@/lib/journal";
 import { GROUNDS } from "./grounds";
 import { htmlSource } from "./html";
 import { getCursors, getPacks } from "./load";
@@ -61,9 +62,19 @@ describe("the collection", () => {
     }
   );
 
-  it("only features cursors that exist", () => {
-    const ids = cursors.map(({ id }) => id);
+  it("only points at drawings that exist", () => {
+    const ids = [
+      ...cursors.map(({ id }) => id),
+      ...packs.flatMap(({ id, roles }) =>
+        Object.keys(roles).map((role) => `${id}~${role}`)
+      ),
+    ];
     expect(WALL.filter((id) => !ids.includes(id))).toEqual([]);
+    for (const post of getPosts())
+      expect(
+        post.cover.filter((id) => !ids.includes(id)),
+        post.slug
+      ).toEqual([]);
   });
 });
 

@@ -1,132 +1,42 @@
-# Contributing to Cursor Gallery
+# Contributing
 
-Thanks for your interest in contributing to **Cursor Gallery**!
-You can help by adding new cursor styles, fixing bugs, improving performance, or updating documentation.
+The most useful thing you can send is a drawing. You don't need to write any code for it.
 
-All contributions are welcome.
+## Send a cursor
 
----
+1. Fork and clone, then `npm install`.
+2. Add one file to `art/cursors/`. The file name becomes its address, so `art/cursors/toaster.svg` ends up at `/cursors/toaster`. The format is in [docs/drawing.md](docs/drawing.md).
+3. Look at it at real size, on white and on black:
 
-## Getting Started
+   ```bash
+   npm run sheet -- cursors toaster --out toaster.png
+   npm run sheet -- frames toaster --hover --out hover.png
+   ```
 
-1. Fork the repository
-2. Clone your fork
-3. Create a new branch:
+4. Run `npm run dev` and pick it up at <http://localhost:3000/cursors>.
+5. Open a pull request with the sheet in it.
 
-```bash
-git checkout -b my-feature
-```
+It has to be your own drawing. No logos, no characters from games or films, nothing traced or generated from someone else's art.
 
-4. Make your changes
-5. Test locally
-6. Commit and open a Pull Request to `main`
+## Send a pack
 
----
+Same idea, with a folder in `art/packs/` and one drawing for each of the seventeen roles. It is a lot of work, so open an issue with your arrow, hand and busy pointer first and we can talk about the direction.
 
-## Adding a New Cursor
+## Send an effect
 
-### 1. Create the component
+One TypeScript file in `src/registry/effects/`. See [docs/effects.md](docs/effects.md).
 
-Add a file in `src/registry/cursors/`, for example `my-cursor.tsx`. The file name becomes the cursor id, and the CLI serves this file as-is, so keep it self-contained: `react` and `framer-motion` are the only imports it can rely on.
+## Add a link
 
-The default export receives the pointer position and two flags:
+Edit `src/content/resources.json`. Open the page yourself, say what it is good for and what the catch is, and set `verified` to today.
 
-- `x`, `y`: the pointer position in viewport pixels
-- `isHovering`: true while the pointer is over a link, button or form control. Give it a response that suits the cursor.
-- `isStatic`: true in gallery cards. Render a single good-looking frozen pose and skip loops. Treat `useReducedMotion()` the same way.
-
-```tsx
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-
-export default function MyCursor({
-  x,
-  y,
-  isHovering,
-  isStatic,
-}: {
-  x: number;
-  y: number;
-  isHovering?: boolean;
-  isStatic?: boolean;
-}) {
-  const reducedMotion = useReducedMotion();
-  const frozen = isStatic || reducedMotion;
-  return (
-    <motion.div
-      className="fixed top-0 left-0 pointer-events-none z-50"
-      style={{ x, y, translateX: "-50%", translateY: "-50%" }}
-    >
-      <motion.div
-        className="w-4 h-4 rounded-full bg-sky-400"
-        animate={{ scale: !frozen && isHovering ? 1.6 : 1 }}
-      />
-    </motion.div>
-  );
-}
-```
-
-Keep the cursor centered on the pointer and roughly 40px or smaller, and check it on both light and dark backgrounds.
-
-### 2. Register it
-
-Open `src/registry/cursors/index.ts`, import the component, and add an entry to `CURSORS`:
-
-```ts
-{
-  id: "my-cursor", // must match the file name
-  name: "My Cursor",
-  description: "One short line about what it does",
-  tags: ["animated", "playful"],
-  component: MyCursor,
-  code: { react: `// My cursor`, vanilla: `// Pending` },
-},
-```
-
-The site and the CLI read the real source from the file, so `code` only holds placeholders.
-
-### 3. Test it
-
-```bash
-npm run dev
-```
-
-- Hover its card on http://localhost:3000/cursors and check the live cursor, its hover state, and the frozen card preview.
-- Check the CLI install from a scratch shadcn project: `npx shadcn@latest add http://localhost:3000/registry/my-cursor`, then mount it with `<CustomCursor cursor={MyCursor} />` as shown in the README.
-
----
-
-## Code Style
-
-- We use **ESLint** and **Prettier**
-- Before committing, run the same checks CI does:
+## Before you open a pull request
 
 ```bash
 npm run lint
 npm run format
-npx tsc --noEmit
+npm run typecheck
 npm test
-npm run build
 ```
 
----
-
-## Pull Request Guidelines
-
-- One feature or fix per PR
-- Describe what you changed and why
-- Make sure:
-  - Build works
-  - Lint passes
-  - App runs locally
-
----
-
-## Notes
-
-- No direct pushes to `main`
-- All changes must go through Pull Requests
-- Be respectful and constructive in reviews
-
-Happy hacking! 🚀
+The tests read every drawing and check that it follows the format, renders, and compiles to a working component. One thing per pull request, please.

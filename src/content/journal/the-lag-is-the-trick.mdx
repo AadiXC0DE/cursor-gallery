@@ -1,0 +1,89 @@
+export const meta = {
+  title: "The lag is the trick",
+  summary:
+    "Trails, ribbons and rings all come from one idea: close part of the gap, then do it again. Plus the bug that makes most of them wrong on a fast screen.",
+  date: "2026-12-29",
+  order: 9,
+  cover: ["dragonfly", "koi"],
+  ground: "ink",
+};
+
+Draw a dot exactly where the pointer is and it looks stuck on. Draw it slightly behind, still catching up, and it looks alive. Nearly every cursor effect is some version of that delay.
+
+## Close part of the gap
+
+Here is the usual way to write it. Each frame, move a tenth of the way from where you are to where the pointer is:
+
+```ts
+x += (pointer.x - x) * 0.1;
+y += (pointer.y - y) * 0.1;
+```
+
+Fast at first, then slower as it arrives. No easing curve and no duration, and it copes with a target that keeps moving, which a fixed animation can't.
+
+Now give each point the one in front of it as its target instead of the pointer. The first follows the mouse, the second follows the first, and so on down the line. That is a trail:
+
+```ts
+let target = pointer;
+for (const point of points) {
+  point.x += (target.x - point.x) * 0.4;
+  point.y += (target.y - point.y) * 0.4;
+  target = point;
+}
+```
+
+<EffectFigure
+  id="silk"
+  caption="Three chains like that one, drawn as ribbons instead of dots."
+/>
+
+## The bug in nearly all of them
+
+"A tenth of the way each frame" depends on how many frames there are. At 60 a second it feels right. On a 144Hz screen it runs more than twice as often, so the same code is more than twice as quick and the lag you tuned so carefully is gone.
+
+You can't fix it by multiplying by the time step, because the steps compound. What you want is the share of the gap to close in this much time:
+
+```ts
+const ease = (perSecond: number, dt: number) => 1 - Math.exp(-perSecond * dt);
+
+x += (pointer.x - x) * ease(6, dt);
+```
+
+Bigger numbers follow more closely. 6 is lazy, 20 is keen, and 60 is hard to tell from glued on. It gives the same motion at any frame rate, and it can never overshoot however long a frame takes.
+
+## When you do want overshoot
+
+Closing the gap always arrives softly. For something that swings past and comes back you need speed as well as position, which makes it a spring:
+
+```ts
+speed += ((target - x) * stiffness - speed * damping) * dt;
+x += speed * dt;
+```
+
+Stiffness is how hard it pulls. Damping is how quickly it gives up wobbling. Try 180 and 12 for something loose, or 400 and 40 for a snap with no wobble at all.
+
+This one can blow up if `dt` gets large, and it will the first time someone switches tabs and comes back. Cap it:
+
+```ts
+const dt = Math.min((time - last) / 1000, 1 / 20);
+```
+
+<EffectFigure
+  id="needles"
+  caption="Every needle here is one spring, turning to face the pointer."
+/>
+
+## Know when to stop
+
+A loop that runs forever keeps a laptop warm for nothing. Once the pointer is still and everything has caught up, stop asking for frames, and start again on the next move. Every effect here has a check like this at the end:
+
+```ts
+const settled = Math.hypot(pointer.x - x, pointer.y - y) < 0.5;
+if (!settled) requestAnimationFrame(tick);
+```
+
+## Less than you think
+
+It is tempting to turn everything up. The versions that stay nice after the first ten seconds are usually short, quick to settle, and leave the real pointer where it is. The effect is what trails behind. The pointer still has a job to do.
+
+All of [ours](/effects) come with sliders, so you can find your own idea of too much.

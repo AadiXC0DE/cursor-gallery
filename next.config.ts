@@ -16,4 +16,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default createMDX({})(nextConfig);
+export default createMDX({
+  // Named rather than imported, so Turbopack can load it.
+  options: { remarkPlugins: ["remark-gfm"] },
+})(nextConfig);

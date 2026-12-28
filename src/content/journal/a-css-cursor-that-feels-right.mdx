@@ -1,0 +1,74 @@
+export const meta = {
+  title: "A CSS cursor that feels right",
+  summary:
+    "Using an image as a cursor takes one line. Getting it to click where it looks like it clicks takes two numbers most people leave out.",
+  date: "2026-12-29",
+  order: 2,
+  cover: ["pencil", "pixel-sword"],
+  ground: "sky",
+};
+
+Here is the whole feature:
+
+```css
+.canvas {
+  cursor:
+    url("/pencil.png") 3 2,
+    crosshair;
+}
+```
+
+An image, two numbers and a fallback. When a custom cursor feels wrong, one of those three is usually the reason.
+
+## The two numbers
+
+They are the hotspot: the pixel in your image that does the clicking, counted from the top left. Leave them out and the browser uses 0, 0, unless the file is a `.cur` with its own.
+
+That is fine for an arrow whose tip sits in the corner. For anything else it is a small, constant lie. If your image is a circle and the hotspot is the corner of its box, people click a button and hit the thing next to it. They won't work out why. They will just think your site is a bit off.
+
+<Drawings
+  art="pencil pixel-sword magnifier"
+  ground="sky"
+  labels="Tip, Tip, Centre of the lens"
+  caption="Where people think it clicks is where it has to click."
+/>
+
+To check, put a target a few pixels wide on the page and try to hit it. The [studio](/studio) has one built in, on light and on dark, and lets you drag the hotspot on a grid.
+
+The numbers are in image pixels, and the browser clamps them to the image, so a hotspot can't sit outside the drawing.
+
+## The fallback
+
+The keyword at the end is required. Without it the whole declaration is invalid and nothing changes at all, which is a confusing way to find out. Choose the one that means the same thing as your image: `crosshair` for a brush, `grab` for a hand, `auto` when you aren't sure.
+
+## The size
+
+Stay at 32 by 32. The specification sets no limit, but browsers do:
+
+- Firefox and Chromium ignore images over 128 by 128.
+- Chrome removes any cursor over 32 pixels while part of it would hang outside the page. Scam sites used giant cursors to draw a fake pointer over the browser's own buttons, so this one isn't going away. In practice a 48 pixel cursor flickers back to the normal arrow near every edge of the window.
+
+## Sharp on dense screens
+
+A 32 pixel PNG looks soft on a laptop with a 2x screen. Give the browser both:
+
+```css
+.canvas {
+  cursor:
+    url("/pencil.png") 3 2,
+    crosshair;
+  cursor:
+    image-set(url("/pencil.png") 1x, url("/pencil@2x.png") 2x) 3 2,
+    crosshair;
+}
+```
+
+The second image is 64 by 64 and the numbers don't change, because they are counted at 1x. The first line is there for browsers that don't understand the second.
+
+SVG works too, as long as the file has a `width` and `height`. Safari has [drawn it blurry](https://bugs.webkit.org/show_bug.cgi?id=254197) on dense screens, so for cursors, PNG is still the safe choice.
+
+## What it can't do
+
+It can't move. The specification allows animated images, but browsers show a still. It can't react to what is underneath without you writing a rule for each case. And it won't follow someone's pointer size setting everywhere, which matters more than it sounds. That is [an article of its own](/journal/before-you-replace-the-pointer).
+
+If you want movement, hide the pointer and move an element in its place. If you want a matched set for every state, use a [pack](/packs): the hotspots, both densities and the fallbacks are already in the file.

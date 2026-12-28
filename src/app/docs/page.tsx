@@ -150,12 +150,15 @@ import { silk } from "@/components/cursor/effects/silk";
             Apple, so read its notes first.
           </p>
           <p>
-            <strong className="text-foreground">Linux.</strong> Convert the
-            files to an Xcursor theme with{" "}
+            <strong className="text-foreground">Linux.</strong>{" "}
             <Link href="https://github.com/quantum5/win2xcur" className="link">
               win2xcur
-            </Link>
-            , then choose it in your desktop’s appearance settings.
+            </Link>{" "}
+            turns a downloaded pack into an Xcursor theme with one command. The{" "}
+            <Link href="/journal/put-one-on-your-computer" className="link">
+              full guide
+            </Link>{" "}
+            has it.
           </p>
         </Section>
 
@@ -201,7 +204,10 @@ import { silk } from "@/components/cursor/effects/silk";
             page, one section of a longer page. Leave them off forms, checkouts
             and tools people use all day, and if you can, offer a way to turn
             them off. There is{" "}
-            <Link href="/journal" className="link">
+            <Link
+              href="/journal/before-you-replace-the-pointer"
+              className="link"
+            >
               more about this in the journal
             </Link>
             .

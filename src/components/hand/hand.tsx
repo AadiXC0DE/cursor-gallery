@@ -88,7 +88,7 @@ export function Hand() {
       if (!element.hidden || !pointer.current.seen) return;
       element.hidden = false;
       document.documentElement.classList.add("has-hand");
-      if (tile) tile.dataset.held = "";
+      tile?.setAttribute("data-held", "");
     };
     const hide = () => {
       element.hidden = true;
@@ -121,7 +121,7 @@ export function Hand() {
       window.removeEventListener("pointerdown", down);
       window.removeEventListener("pointerup", up);
       document.documentElement.removeEventListener("pointerleave", hide);
-      if (tile) delete tile.dataset.held;
+      tile?.removeAttribute("data-held");
       hide();
     };
   }, [ready, tile]);

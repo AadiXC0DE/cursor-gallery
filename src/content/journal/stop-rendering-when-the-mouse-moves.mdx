@@ -1,0 +1,110 @@
+export const meta = {
+  title: "Stop rendering when the mouse moves",
+  summary:
+    "Our first cursor host re-rendered React on every frame. Moving one element by hand made it ten times lighter. Here are both, measured.",
+  date: "2026-12-29",
+  order: 5,
+  cover: ["penguin", "pixel-rocket"],
+  ground: "coral",
+};
+
+Version 1 of this site had a component that followed your mouse. It looked like the component most people would write:
+
+```tsx
+const [point, setPoint] = useState({ x: 0, y: 0 });
+
+useEffect(() => {
+  const onMove = (event: PointerEvent) =>
+    setPoint({ x: event.clientX, y: event.clientY });
+  window.addEventListener("pointermove", onMove);
+  return () => window.removeEventListener("pointermove", onMove);
+}, []);
+
+return <Penguin x={point.x} y={point.y} />;
+```
+
+It works. It also asks React to re-render a drawing with about thirty shapes in it, over and over while the mouse moves, to change two numbers. (Ours waited for the next frame first, which helps, but it is the same work.)
+
+## Move the box, not the tree
+
+The drawing doesn't care where it is. So put it in a box, render it once, and move the box:
+
+```tsx
+const box = useRef<HTMLDivElement>(null);
+
+useEffect(() => {
+  const onMove = (event: PointerEvent) => {
+    box.current!.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+  };
+  window.addEventListener("pointermove", onMove, { passive: true });
+  return () => window.removeEventListener("pointermove", onMove);
+}, []);
+
+return (
+  <div
+    ref={box}
+    style={{ position: "fixed", left: 0, top: 0, pointerEvents: "none" }}
+  >
+    <Penguin />
+  </div>
+);
+```
+
+React is still in charge of what the cursor is. It just isn't told where.
+
+## Let CSS do the reacting
+
+A cursor also has to know when it is over a link. That was a prop, `isHovering`, which meant another render through the whole drawing. Now it is an attribute on the box:
+
+```tsx
+box.current!.toggleAttribute(
+  "data-over",
+  event.target instanceof Element && !!event.target.closest("a, button")
+);
+```
+
+The drawing has the rest in its own CSS:
+
+```css
+.wing {
+  animation: flap 1.2s ease-in-out infinite;
+}
+[data-over] .wing {
+  animation-duration: 0.35s;
+}
+```
+
+The penguin flaps harder over a button and no JavaScript runs to make it happen. The animation library went too, since keyframes were all it had been used for.
+
+<Drawings
+  art="penguin pixel-rocket jellyfish"
+  ground="coral"
+  caption="Every cursor in the gallery is one inline SVG and a few keyframes."
+/>
+
+## The numbers
+
+Same penguin on a bare test page, with the production build of React 19. We moved the mouse 600 times in Chrome with the CPU slowed down four times, and did it three times over.
+
+|                              | Before        | After           |
+| ---------------------------- | ------------- | --------------- |
+| Script per move              | 1.6 to 3.3 ms | 0.18 to 0.27 ms |
+| Whole main thread per move   | 3.6 to 6.9 ms | 2.1 to 3.5 ms   |
+| Added to the bundle, gzipped | 40.3 KB       | 1.9 KB          |
+
+Script is what we controlled, and it fell to about a tenth. The rest is the browser working out styles and hit testing, which happens however you write it. A frame on a 120Hz screen is 8.3 ms, so on a slow laptop the old version could spend most of one on the pointer.
+
+## When you do need the position
+
+Some things need more than a box that moves: a ribbon, a trail, anything that remembers where the pointer has been. Keep those out of React as well. Our [effects](/effects) are plain functions that own a canvas:
+
+```tsx
+useEffect(() => silk({ width: 20 }), []);
+```
+
+Call it to start. It returns the function that stops it, which is exactly what an effect wants back. And when the pointer has been still long enough for the ribbon to settle, it stops asking for frames, so a page nobody is touching does no work at all.
+
+<EffectFigure
+  id="silk"
+  caption="Silk. Move over it, then stop: a moment later the loop goes to sleep."
+/>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { RunEffect } from "@/components/effects/run";
-import { DARK_GROUNDS } from "@/lib/art/grounds";
+import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { cn } from "@/lib/utils";
 import type { EffectMeta } from "@/registry/effects";
 
@@ -25,7 +25,11 @@ export function EffectCard({
           DARK_GROUNDS.includes(effect.ground) ? "text-white" : "text-black"
         )}
       >
-        <div className="absolute inset-x-5 bottom-5 flex flex-col gap-1.5">
+        {/* A plate in the ground's own colour keeps busy fields off the words. */}
+        <div
+          className="absolute bottom-0 left-0 z-10 flex max-w-[24rem] flex-col gap-1.5 p-5"
+          style={{ background: GROUNDS[effect.ground] }}
+        >
           <span className="display text-3xl md:text-4xl">{effect.name}</span>
           <span className="max-w-sm text-sm leading-snug opacity-80">
             {effect.about}

@@ -30,7 +30,7 @@ export function PackShowcase({ packs }: { packs: PackSummary[] }) {
                 }
                 className={cn(
                   "display block w-full py-1.5 text-left text-2xl whitespace-nowrap transition-colors lg:text-[2rem]",
-                  item.id === id ? "text-foreground" : "text-foreground/35"
+                  item.id === id ? "text-foreground" : "text-foreground/60"
                 )}
               >
                 {item.name}

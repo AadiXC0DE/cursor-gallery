@@ -15,7 +15,7 @@ export interface Pointer {
   down: boolean;
   /** False before the first move and after the pointer leaves. */
   inside: boolean;
-  /** The link, button or field under the pointer, if any. */
+  /** The link, button or field under the pointer, if any, within the target. */
   over: Element | null;
 }
 
@@ -34,6 +34,8 @@ export interface StageOptions {
   target?: HTMLElement;
   /** Hide the system cursor over the target. */
   hideCursor?: boolean;
+  /** Draw above everything in the target. For effects that are the pointer. */
+  front?: boolean;
   /** Run even when the visitor asked for less motion. Only for still effects. */
   ignoreReducedMotion?: boolean;
   /** Called once, before the first frame, and again after every resize. */
@@ -56,7 +58,7 @@ export function createStage(options: StageOptions): () => void {
 
   const layer = document.createElement("div");
   layer.setAttribute("aria-hidden", "true");
-  layer.style.cssText = `position:${target ? "absolute" : "fixed"};inset:0;overflow:hidden;pointer-events:none;z-index:${target ? 1 : 2147483646}`;
+  layer.style.cssText = `position:${target ? "absolute" : "fixed"};inset:0;overflow:hidden;pointer-events:none;z-index:${target ? (options.front ? 20 : 1) : 2147483646}`;
   const canvas = document.createElement("canvas");
   canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
   layer.append(canvas);
@@ -125,8 +127,10 @@ export function createStage(options: StageOptions): () => void {
       pointer.y = nextY;
       pointer.inside = true;
     }
-    pointer.over =
+    const found =
       event.target instanceof Element ? event.target.closest(CLICKABLE) : null;
+    // A link around the whole target is not something to react to.
+    pointer.over = found !== host && host.contains(found) ? found : null;
     wake();
   };
   const move = (event: PointerEvent) => {
@@ -193,3 +197,40 @@ export function context2d({ canvas, dpr }: Stage) {
 /** Frame-rate independent smoothing: the share of the gap to close in `dt`. */
 export const ease = (perSecond: number, dt: number) =>
   1 - Math.exp(-perSecond * dt);
+
+/** A number on a spring. Solved exactly, so any `dt` is safe. */
+export function spring(start = 0) {
+  return {
+    at: start,
+    speed: 0,
+    /** `pull` is how fast it goes, `bounce` (0 to 1) how much it overshoots. */
+    to(goal: number, pull: number, bounce: number, dt: number) {
+      const off = this.at - goal;
+      const drag = pull * (1 - bounce);
+      const fade = Math.exp(-drag * dt);
+      const beat = Math.sqrt(pull * pull - drag * drag);
+      const cos = Math.cos(beat * dt);
+      const sin = beat ? Math.sin(beat * dt) / beat : dt;
+      const { speed } = this;
+      this.at = goal + fade * (off * cos + (speed + drag * off) * sin);
+      this.speed =
+        fade * (speed * cos - (drag * speed + pull * pull * off) * sin);
+      return this.at;
+    },
+  };
+}
+
+/** Where an element is inside the stage, and how round its corners are. */
+export function boxOf({ layer }: Stage, element: Element) {
+  const from = layer.getBoundingClientRect();
+  const { left, top, width, height } = element.getBoundingClientRect();
+  const corner = getComputedStyle(element).borderTopLeftRadius;
+  const radius = parseFloat(corner) * (corner.endsWith("%") ? width / 100 : 1);
+  return {
+    x: left - from.left,
+    y: top - from.top,
+    width,
+    height,
+    radius: Math.min(radius || 0, width / 2, height / 2),
+  };
+}

@@ -22,6 +22,8 @@ const noto = Noto_Sans({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  // Only code uses it, and code is never the first thing on a page.
+  preload: false,
 });
 
 const title = "Cursor Gallery: animated cursors, pointer packs and effects";

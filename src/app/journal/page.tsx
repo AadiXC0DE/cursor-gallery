@@ -22,7 +22,7 @@ export default function JournalPage() {
       </PageTitle>
       <div className="shell grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
         {getPosts().map((post) => (
-          <PostCard key={post.slug} post={post} />
+          <PostCard key={post.slug} post={post} heading="h2" />
         ))}
       </div>
     </>

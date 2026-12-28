@@ -107,7 +107,7 @@ export function Hero({ cursors, packs }: { cursors: number; packs: number }) {
               { label: "LICENSE", value: "MIT" },
             ].map((stat, i) => (
               <div key={i} className="text-center group cursor-default">
-                <p className="text-[10px] font-black tracking-[0.2em] text-muted-foreground/80 group-hover:text-muted-foreground transition-colors mb-1">
+                <p className="text-[10px] font-black tracking-[0.2em] text-muted-foreground group-hover:text-muted-foreground transition-colors mb-1">
                   {stat.label}
                 </p>
                 <p className="text-lg font-black text-foreground/60 group-hover:text-foreground transition-colors tracking-tighter italic uppercase">

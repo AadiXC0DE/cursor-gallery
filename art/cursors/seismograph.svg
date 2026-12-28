@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Seismograph" data-about="Pen arm tracing tremors on a turning paper drum" data-tags="tech" data-ground="mint" data-added="2026-10-11">
+  <defs>
+    <linearGradient id="drum" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cbd5e1"/>
+      <stop offset="0.3" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#92400e"/>
+      <stop offset="1" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="arm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f5f9"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+    <clipPath id="paper">
+      <rect x="5" y="11" width="20" height="13"/>
+    </clipPath>
+  </defs>
+  <g data-loop="x: 0 0.15 -0.15 0.1 0" data-loop-hover="x: 0 -0.9 0.9 -0.7 0" data-dur="0.6" data-dur-hover="0.3">
+    <rect x="2" y="25.2" width="30" height="4.6" rx="1.6" fill="url(#base)" stroke="#292524" stroke-width="0.6"/>
+    <path d="M3.6 26.3 H30.4" stroke="#fde68a" stroke-width="0.5" stroke-linecap="round" opacity="0.4"/>
+    <rect x="3.6" y="15" width="1.6" height="10.4" rx="0.6" fill="#475569"/>
+    <rect x="24.8" y="15" width="1.6" height="10.4" rx="0.6" fill="#475569"/>
+    <rect x="5" y="11" width="20" height="13" rx="2" fill="url(#drum)" stroke="#64748b" stroke-width="0.6"/>
+    <g clip-path="url(#paper)">
+      <path d="M5 13.6 H25 M5 16 H25 M5 19.2 H25 M5 21.6 H25" stroke="#93c5fd" stroke-width="0.3" opacity="0.5"/>
+      <path d="M5 17.6 L8 17.6 L8.6 16.9 L9.2 18.2 L9.8 17.6 L12 17.6 L12.6 14.2 L13.3 21.4 L14 13 L14.7 20.8 L15.4 15.6 L16.1 18.8 L16.8 17 L17.5 17.6 L25 17.6 L25 17.6 L28 17.6 L28.6 16.9 L29.2 18.2 L29.8 17.6 L32 17.6 L32.6 14.2 L33.3 21.4 L34 13 L34.7 20.8 L35.4 15.6 L36.1 18.8 L36.8 17 L37.5 17.6 L45 17.6" stroke="#ef4444" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" data-loop="x: 0 -20" data-dur="3" data-dur-hover="1.2" data-ease="linear"/>
+    </g>
+    <ellipse cx="5" cy="17.5" rx="1.5" ry="6.5" fill="url(#cap)"/>
+    <ellipse cx="25" cy="17.5" rx="1.5" ry="6.5" fill="url(#cap)"/>
+    <rect x="28.6" y="4.6" width="1.8" height="21" rx="0.8" fill="url(#cap)"/>
+    <g data-loop="rotate: 0 1.6 -1.6 1.1 0" data-loop-hover="rotate: 0 5 -5 4 0" data-dur="0.5" data-dur-hover="0.25" data-origin="29.5 6.4">
+      <line x1="29.5" y1="6.4" x2="18.2" y2="16.6" stroke="url(#arm)" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="23.4" cy="11.7" r="1.5" fill="#475569" stroke="#1e293b" stroke-width="0.4"/>
+      <path d="M18.9 15.5 L17.2 17.7 L19.6 16.6 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.4" stroke-linejoin="round"/>
+    </g>
+    <circle cx="29.5" cy="6.4" r="1.2" fill="#e2e8f0" stroke="#334155" stroke-width="0.4"/>
+  </g>
+</svg>

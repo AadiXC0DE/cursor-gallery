@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Moon Phase" data-about="Cratered silver moon cycling through its phases" data-tags="space calm" data-ground="cobalt" data-added="2026-10-11">
+  <defs>
+    <radialGradient id="moon" cx="38%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#e2e8f0"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </radialGradient>
+    <radialGradient id="crater" cx="40%" cy="35%" r="60%">
+      <stop offset="0" stop-color="#94a3b8" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#cbd5e1" stop-opacity="0.2"/>
+    </radialGradient>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.45"/>
+      <stop offset="0.72" stop-color="#bae6fd" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#bae6fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#0f172a" stop-opacity="0.92"/>
+      <stop offset="0.86" stop-color="#0f172a" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#0f172a" stop-opacity="0.3"/>
+    </radialGradient>
+    <clipPath id="moonClip">
+      <circle cx="17" cy="17" r="11"/>
+    </clipPath>
+  </defs>
+  <path d="M4.5 4.3 Q4.5 6.5 6.7 6.5 Q4.5 6.5 4.5 8.7 Q4.5 6.5 2.3 6.5 Q4.5 6.5 4.5 4.3 Z" fill="#fde68a" data-loop="opacity: 0.2 1 0.2; scale: 0.7 1 0.7" data-dur="2.2" data-rest="opacity: 1; scale: 1" data-origin="4.5 6.5"/>
+  <path d="M29.5 25.4 Q29.5 27 31.1 27 Q29.5 27 29.5 28.6 Q29.5 27 27.9 27 Q29.5 27 29.5 25.4 Z" fill="#fde68a" data-loop="opacity: 0.2 1 0.2; scale: 0.7 1 0.7" data-dur="2.6" data-delay="1.1" data-rest="opacity: 1; scale: 1" data-origin="29.5 27"/>
+  <path d="M30 4.8 Q30 6 31.2 6 Q30 6 30 7.2 Q30 6 28.8 6 Q30 6 30 4.8 Z" fill="#fde68a" data-loop="opacity: 0.2 1 0.2; scale: 0.7 1 0.7" data-dur="3" data-delay="0.5" data-rest="opacity: 1; scale: 1" data-origin="30 6"/>
+  <g data-hover="scale: 1.08">
+    <circle cx="17" cy="17" r="15" fill="url(#aura)"/>
+    <circle cx="17" cy="17" r="11" fill="url(#moon)"/>
+    <g clip-path="url(#moonClip)">
+      <ellipse cx="15.5" cy="18" rx="3.6" ry="2.3" fill="#94a3b8" opacity="0.25"/>
+      <circle cx="12.5" cy="13.5" r="2.4" fill="url(#crater)"/>
+      <circle cx="20.5" cy="21.5" r="3" fill="url(#crater)"/>
+      <circle cx="21.5" cy="11" r="1.4" fill="url(#crater)"/>
+      <circle cx="13" cy="22" r="1.2" fill="url(#crater)"/>
+      <circle cx="24.6" cy="16.6" r="1" fill="url(#crater)"/>
+      <circle cx="17" cy="17" r="11.4" fill="url(#shade)" data-loop="x: -23 23" data-dur="9" data-dur-hover="3.5" data-ease="linear" data-rest="x: 9"/>
+    </g>
+    <circle cx="17" cy="17" r="11" stroke="#f8fafc" stroke-width="0.6" opacity="0.5"/>
+  </g>
+</svg>

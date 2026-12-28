@@ -1,98 +1,101 @@
 "use client";
 
-import {
-  useEffect,
-  useState,
-  useSyncExternalStore,
-  type ComponentType,
-} from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 
-type CursorComponent = ComponentType<{
+type CursorProps = {
+  size?: number;
   x: number;
   y: number;
   isHovering?: boolean;
-}>;
-
-type PointerState = { x: number; y: number; isHovering: boolean };
+};
 
 // Anything that would normally show the pointing hand.
-const INTERACTIVE =
-  'a, button, input, select, textarea, label, [role="button"], .cursor-pointer';
+const CLICKABLE =
+  'a, button, input, select, textarea, label, summary, [role="button"], .cursor-pointer';
 
 // Touch screens and pens keep their native behavior.
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
-const subscribe = (onChange: () => void) => {
-  const query = window.matchMedia(FINE_POINTER);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-};
-
 /**
- * Follows the pointer and renders `cursor` in place of the system cursor.
+ * Follows the pointer and shows `cursor` in place of the system one.
  * Mount it once, inside <body> of your root layout.
+ *
+ * Moving the mouse never re-renders React: the wrapper is moved directly, and
+ * `data-over` / `data-down` attributes on it drive the hover and press states.
  */
-export function CustomCursor({ cursor: Cursor }: { cursor: CursorComponent }) {
-  const finePointer = useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(FINE_POINTER).matches,
-    () => false
-  );
-  const [pointer, setPointer] = useState<PointerState | null>(null);
+export function CustomCursor({
+  cursor: Cursor,
+  size = 34,
+  track = false,
+}: {
+  cursor: ComponentType<CursorProps>;
+  /** Width and height in pixels. */
+  size?: number;
+  /** For cursors that need live coordinates, such as trails. */
+  track?: boolean;
+}) {
+  const wrapper = useRef<HTMLDivElement>(null);
+  const [point, setPoint] = useState({ x: 0, y: 0 });
+  const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
-    if (!finePointer) return;
+    const element = wrapper.current;
+    const query = window.matchMedia(FINE_POINTER);
+    if (!element) return;
 
-    // Hide the system cursor everywhere, including over links and buttons.
+    // Hides the system cursor, but only once ours has somewhere to be.
     const style = document.createElement("style");
     style.textContent = "html, html * { cursor: none !important; }";
 
-    let latest: PointerState = { x: 0, y: 0, isHovering: false };
-    let frame = 0;
-
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      if (!style.isConnected) document.head.appendChild(style);
-      latest = {
-        x: event.clientX,
-        y: event.clientY,
-        isHovering:
-          event.target instanceof Element &&
-          event.target.closest(INTERACTIVE) !== null,
-      };
-      // At most one render per frame, however fast the mouse reports.
-      if (!frame) {
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          setPointer(latest);
-        });
-      }
-    };
-    const onLeave = () => setPointer(null);
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
-      cancelAnimationFrame(frame);
+    const hide = () => {
+      element.hidden = true;
       style.remove();
     };
-  }, [finePointer]);
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch" || !query.matches) return hide();
+      if (element.hidden) {
+        element.hidden = false;
+        document.head.appendChild(style);
+      }
+      if (track) setPoint({ x: event.clientX, y: event.clientY });
+      else
+        element.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+      const over =
+        event.target instanceof Element &&
+        event.target.closest(CLICKABLE) !== null;
+      element.toggleAttribute("data-over", over);
+      setIsHovering(over);
+    };
+    const onDown = () => element.setAttribute("data-down", "");
+    const onUp = () => element.removeAttribute("data-down");
 
-  if (!finePointer || !pointer) return null;
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointerup", onUp);
+    document.documentElement.addEventListener("pointerleave", hide);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      document.documentElement.removeEventListener("pointerleave", hide);
+      style.remove();
+    };
+  }, [track]);
 
   return (
     <div
+      ref={wrapper}
       aria-hidden="true"
+      hidden
       style={{
         position: "fixed",
-        inset: 0,
-        pointerEvents: "none",
+        left: 0,
+        top: 0,
         zIndex: 2147483647,
+        pointerEvents: "none",
       }}
     >
-      <Cursor x={pointer.x} y={pointer.y} isHovering={pointer.isHovering} />
+      <Cursor x={point.x} y={point.y} size={size} isHovering={isHovering} />
     </div>
   );
 }

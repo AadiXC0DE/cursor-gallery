@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Origami Crane" data-about="Folded paper crane flapping, wings all the way down on hover" data-tags="calm creative" data-ground="bone" data-added="2026-10-11">
+  <defs>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fecdd3"/>
+    </linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fda4af"/>
+      <stop offset="1" stop-color="#e11d48"/>
+    </linearGradient>
+  </defs>
+  <g data-loop="y: 0 -1.6 0; rotate: 0 -3 0" data-dur="1.4" data-dur-hover="0.6" data-origin="17 20">
+    <g data-loop="scaleY: 1 0.35 1" data-loop-hover="scaleY: 1 -0.5 1" data-dur="1.4" data-dur-hover="0.6" data-origin="17 18">
+      <path d="M14.6 18 L8.6 4.4 L16.6 15.6 Z" fill="url(#light)" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+      <path d="M16.6 15.6 L8.6 4.4 L19 17.4 Z" fill="#fda4af" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+    </g>
+    <path d="M13 19 L3.4 12 L11.4 20.6 Z" fill="#fecdd3" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+    <path d="M13 19 L3.4 12 L8.2 19.4 Z" fill="#fda4af" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+    <path d="M11 20 L17 16.4 L23 20 Z" fill="#fecdd3" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+    <path d="M11 20 L23 20 L17 23.6 Z" fill="url(#deep)" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+    <path d="M21 19 L29.4 8.6 L23.6 20.4 Z" fill="#fda4af" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+    <path d="M21 19 L29.4 8.6 L22 19.6 Z" fill="#ffe4e6" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+    <path d="M29.4 8.6 L32.2 9.6 L28.8 10.6 Z" fill="#f43f5e" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+    <g data-loop="scaleY: 1 0.35 1" data-loop-hover="scaleY: 1 -0.5 1" data-dur="1.4" data-dur-hover="0.6" data-origin="17 18">
+      <path d="M16 18.4 L24.8 4 L18.4 17 Z" fill="url(#light)" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+      <path d="M18.4 17 L24.8 4 L20.6 18.2 Z" fill="url(#deep)" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

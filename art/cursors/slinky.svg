@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Slinky" data-about="Rainbow coil stretching and springing back" data-tags="playful mechanical" data-ground="bone" data-added="2026-10-11">
+  <defs>
+    <linearGradient id="c0" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#991b1b"/>
+      <stop offset="0.3" stop-color="#ef4444"/>
+      <stop offset="0.5" stop-color="#fca5a5"/>
+      <stop offset="0.7" stop-color="#ef4444"/>
+      <stop offset="1" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9a3412"/>
+      <stop offset="0.3" stop-color="#f97316"/>
+      <stop offset="0.5" stop-color="#fdba74"/>
+      <stop offset="0.7" stop-color="#f97316"/>
+      <stop offset="1" stop-color="#9a3412"/>
+    </linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#92400e"/>
+      <stop offset="0.3" stop-color="#f59e0b"/>
+      <stop offset="0.5" stop-color="#fde68a"/>
+      <stop offset="0.7" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="c3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#854d0e"/>
+      <stop offset="0.3" stop-color="#eab308"/>
+      <stop offset="0.5" stop-color="#fef08a"/>
+      <stop offset="0.7" stop-color="#eab308"/>
+      <stop offset="1" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="c4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3f6212"/>
+      <stop offset="0.3" stop-color="#84cc16"/>
+      <stop offset="0.5" stop-color="#bef264"/>
+      <stop offset="0.7" stop-color="#84cc16"/>
+      <stop offset="1" stop-color="#3f6212"/>
+    </linearGradient>
+    <linearGradient id="c5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#166534"/>
+      <stop offset="0.3" stop-color="#22c55e"/>
+      <stop offset="0.5" stop-color="#86efac"/>
+      <stop offset="0.7" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#166534"/>
+    </linearGradient>
+    <linearGradient id="c6" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#155e75"/>
+      <stop offset="0.3" stop-color="#06b6d4"/>
+      <stop offset="0.5" stop-color="#67e8f9"/>
+      <stop offset="0.7" stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#155e75"/>
+    </linearGradient>
+    <linearGradient id="c7" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="0.3" stop-color="#3b82f6"/>
+      <stop offset="0.5" stop-color="#93c5fd"/>
+      <stop offset="0.7" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="c8" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4c1d95"/>
+      <stop offset="0.3" stop-color="#8b5cf6"/>
+      <stop offset="0.5" stop-color="#c4b5fd"/>
+      <stop offset="0.7" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#4c1d95"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="17" cy="6.5" rx="9" ry="2.6" stroke="url(#c0)" stroke-width="1.5"/>
+  <ellipse cx="17" cy="8.2" rx="9" ry="2.6" stroke="url(#c1)" stroke-width="1.5" data-loop="y: 0 1.05 0" data-loop-hover="y: 0 1.45 0" data-dur="1.6" data-dur-hover="1" data-delay="0.03"/>
+  <ellipse cx="17" cy="9.9" rx="9" ry="2.6" stroke="url(#c2)" stroke-width="1.5" data-loop="y: 0 2.1 0" data-loop-hover="y: 0 2.9 0" data-dur="1.6" data-dur-hover="1" data-delay="0.06"/>
+  <ellipse cx="17" cy="11.6" rx="9" ry="2.6" stroke="url(#c3)" stroke-width="1.5" data-loop="y: 0 3.15 0" data-loop-hover="y: 0 4.35 0" data-dur="1.6" data-dur-hover="1" data-delay="0.09"/>
+  <ellipse cx="17" cy="13.3" rx="9" ry="2.6" stroke="url(#c4)" stroke-width="1.5" data-loop="y: 0 4.2 0" data-loop-hover="y: 0 5.8 0" data-dur="1.6" data-dur-hover="1" data-delay="0.12"/>
+  <ellipse cx="17" cy="15" rx="9" ry="2.6" stroke="url(#c5)" stroke-width="1.5" data-loop="y: 0 5.25 0" data-loop-hover="y: 0 7.25 0" data-dur="1.6" data-dur-hover="1" data-delay="0.15"/>
+  <ellipse cx="17" cy="16.7" rx="9" ry="2.6" stroke="url(#c6)" stroke-width="1.5" data-loop="y: 0 6.3 0" data-loop-hover="y: 0 8.7 0" data-dur="1.6" data-dur-hover="1" data-delay="0.18"/>
+  <ellipse cx="17" cy="18.4" rx="9" ry="2.6" stroke="url(#c7)" stroke-width="1.5" data-loop="y: 0 7.35 0" data-loop-hover="y: 0 10.15 0" data-dur="1.6" data-dur-hover="1" data-delay="0.21"/>
+  <ellipse cx="17" cy="20.1" rx="9" ry="2.6" stroke="url(#c8)" stroke-width="1.5" data-loop="y: 0 8.4 0" data-loop-hover="y: 0 11.6 0" data-dur="1.6" data-dur-hover="1" data-delay="0.24"/>
+</svg>

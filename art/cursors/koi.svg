@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Koi" data-about="Kohaku koi gliding through pond ripples with a flicking tail" data-tags="nature water" data-ground="sky" data-added="2026-10-11">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#fff7ed"/>
+      <stop offset="1" stop-color="#fed7aa"/>
+    </linearGradient>
+    <linearGradient id="patch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fb923c" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffedd5" stop-opacity="0.95"/>
+    </linearGradient>
+    <clipPath id="koiBody">
+      <path d="M7.6 17 C10 12.6 15.6 11.4 21 12 C25.4 12.6 28.8 14.6 29.4 17 C28.8 19.4 25.4 21.4 21 22 C15.6 22.6 10 21.4 7.6 17 Z"/>
+    </clipPath>
+  </defs>
+  <circle cx="17" cy="17" r="13" stroke="#7dd3fc" stroke-width="0.6" data-loop="scale: 0.55 1.05; opacity: 0.6 0" data-dur="2.6" data-ease="easeOut" data-rest="scale: 0.85; opacity: 0.22"/>
+  <circle cx="17" cy="17" r="13" stroke="#7dd3fc" stroke-width="0.6" data-loop="scale: 0.55 1.05; opacity: 0.6 0" data-dur="2.6" data-ease="easeOut" data-delay="1.3" data-rest="scale: 0.55; opacity: 0"/>
+  <g data-loop="rotate: -6 6 -6" data-dur="2.2" data-dur-hover="1.1">
+    <path d="M21.4 13 C20.4 9.6 17.6 8.4 15.8 9 C17.4 10.4 18.4 12 18.8 13.4 Z" fill="url(#fin)" stroke="#ea580c" stroke-width="0.5" stroke-linejoin="round" data-loop="rotate: 0 -14 0" data-dur="1.1" data-dur-hover="0.5" data-origin="20.5 13.2"/>
+    <path d="M21.4 21 C20.4 24.4 17.6 25.6 15.8 25 C17.4 23.6 18.4 22 18.8 20.6 Z" fill="url(#fin)" stroke="#ea580c" stroke-width="0.5" stroke-linejoin="round" data-loop="rotate: 0 14 0" data-dur="1.1" data-dur-hover="0.5" data-origin="20.5 20.8"/>
+    <g data-loop="rotate: -16 16 -16" data-loop-hover="rotate: -28 28 -28" data-dur="1.1" data-dur-hover="0.45" data-origin="8 17">
+      <path d="M8.6 17 C6.6 14.2 4.2 11.8 1.8 11.4 C3 14 3.2 15.6 3 17 C3.2 18.4 3 20 1.8 22.6 C4.2 22.2 6.6 19.8 8.6 17 Z" fill="url(#fin)" stroke="#ea580c" stroke-width="0.6" stroke-linejoin="round"/>
+      <path d="M7 16.4 L3.2 13.4 M7 17.6 L3.2 20.6 M7 17 L2.8 17" stroke="#f97316" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+    </g>
+    <path d="M7.6 17 C10 12.6 15.6 11.4 21 12 C25.4 12.6 28.8 14.6 29.4 17 C28.8 19.4 25.4 21.4 21 22 C15.6 22.6 10 21.4 7.6 17 Z" fill="url(#body)" stroke="#ea580c" stroke-width="0.7"/>
+    <g clip-path="url(#koiBody)">
+      <ellipse cx="25.4" cy="16.4" rx="3.4" ry="2.7" fill="url(#patch)"/>
+      <path d="M12.8 13.4 C15 12.2 18.6 12.6 19.6 14.6 C20.4 16.4 18.4 17.6 16.4 17.2 C14.6 16.8 13.6 18.8 11.8 18.2 C10.4 17.6 11 14.4 12.8 13.4 Z" fill="url(#patch)"/>
+      <ellipse cx="14.8" cy="20.8" rx="2.4" ry="1.4" fill="url(#patch)"/>
+      <circle cx="19" cy="19.4" r="0.9" fill="#1f2937" opacity="0.85"/>
+    </g>
+    <path d="M11 15.2 C15 13.4 21 13.2 25.6 14.6" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
+    <circle cx="27" cy="15.4" r="0.8" fill="#1f2937"/>
+    <circle cx="27" cy="18.6" r="0.8" fill="#1f2937"/>
+    <circle cx="27.25" cy="15.15" r="0.28" fill="#ffffff"/>
+    <circle cx="27.25" cy="18.35" r="0.28" fill="#ffffff"/>
+  </g>
+</svg>

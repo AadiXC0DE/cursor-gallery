@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Yoyo" data-about="Spinning yoyo that drops and climbs its string" data-tags="playful" data-ground="marigold" data-added="2026-10-11">
+  <defs>
+    <radialGradient id="disc" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#bae6fd"/>
+      <stop offset="0.45" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </radialGradient>
+    <radialGradient id="face" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </radialGradient>
+    <clipPath id="string">
+      <rect x="-10" y="3.4" width="54" height="60"/>
+    </clipPath>
+  </defs>
+  <circle cx="17" cy="2.4" r="1.3" stroke="#b45309" stroke-width="0.9"/>
+  <g clip-path="url(#string)">
+    <g data-loop="y: -4 6 -4" data-loop-hover="y: -4 9 -4" data-dur="1.6" data-dur-hover="0.9" data-ease="easeIn easeOut" data-times="0 0.5 1" data-rest="y: 1">
+      <line x1="17" y1="-16" x2="17" y2="17" stroke="#d97706" stroke-width="0.8"/>
+      <g data-loop="rotate: 0 360" data-dur="0.8" data-dur-hover="0.4" data-ease="linear">
+        <circle cx="17" cy="17" r="8" fill="url(#disc)" stroke="#1e3a8a" stroke-width="0.7"/>
+        <circle cx="17" cy="17" r="6.2" stroke="#1e3a8a" stroke-width="0.6" opacity="0.35"/>
+        <circle cx="17" cy="17" r="4.4" fill="url(#face)"/>
+        <path d="M17 13.2 C19.8 13.6 20.6 16.4 19 18.2 C17.6 19.6 15.4 19 15.2 17.2" stroke="#f59e0b" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M17 20.8 C14.2 20.4 13.4 17.6 15 15.8" stroke="#fb7185" stroke-width="1.1" stroke-linecap="round"/>
+        <circle cx="17" cy="17" r="1.1" fill="#334155"/>
+      </g>
+      <path d="M11.4 12.6 A7 7 0 0 1 15.4 9.6" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+      <circle cx="21.6" cy="11.8" r="0.7" fill="#ffffff" opacity="0.6"/>
+    </g>
+  </g>
+</svg>

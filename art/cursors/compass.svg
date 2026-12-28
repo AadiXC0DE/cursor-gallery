@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Compass" data-about="Brass compass needle settling on north, spinning when you hover" data-tags="travel precision" data-ground="grass" data-added="2026-10-11">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.4" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#78350f"/>
+    </linearGradient>
+    <radialGradient id="face" cx="45%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#fffbeb"/>
+      <stop offset="1" stop-color="#fde68a"/>
+    </radialGradient>
+    <linearGradient id="north" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f87171"/>
+      <stop offset="1" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="south" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="17" cy="3.4" r="1.7" stroke="url(#brass)" stroke-width="1.1"/>
+  <circle cx="17" cy="17" r="12.4" fill="url(#brass)" stroke="#78350f" stroke-width="0.6"/>
+  <circle cx="17" cy="17" r="10.2" fill="url(#face)" stroke="#92400e" stroke-width="0.5"/>
+  <path d="M26 17 L24.4 17 M24.79 21.5 L23.93 21 M21.5 24.79 L21 23.93 M17 26 L17 24.4 M12.5 24.79 L13 23.93 M9.21 21.5 L10.07 21 M8 17 L9.6 17 M9.21 12.5 L10.07 13 M12.5 9.21 L13 10.07 M17 8 L17 9.6 M21.5 9.21 L21 10.07 M24.79 12.5 L23.93 13" stroke="#78350f" stroke-width="0.55" stroke-linecap="round"/>
+  <path d="M17 10.4 Q17 17 23.6 17 Q17 17 17 23.6 Q17 17 10.4 17 Q17 17 17 10.4 Z" fill="#d6d3d1" opacity="0.5"/>
+  <path d="M17 7.4 L18.2 9.6 H15.8 Z" fill="#dc2626"/>
+  <g data-loop="rotate: -14 9 -5 3 -1 0 -14" data-loop-hover="rotate: 0 120 300 390 350 365 360" data-dur="4" data-dur-hover="2" data-times="0 0.15 0.3 0.45 0.6 0.75 1" data-rest="rotate: -8">
+    <path d="M17 7.6 L19 17 H15 Z" fill="url(#north)" stroke="#7f1d1d" stroke-width="0.35" stroke-linejoin="round"/>
+    <path d="M17 26.4 L19 17 H15 Z" fill="url(#south)" stroke="#475569" stroke-width="0.35" stroke-linejoin="round"/>
+  </g>
+  <circle cx="17" cy="17" r="1.4" fill="url(#brass)" stroke="#78350f" stroke-width="0.4"/>
+  <path d="M9.4 12 A9 9 0 0 1 15 7.8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+</svg>

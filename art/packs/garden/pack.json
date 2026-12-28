@@ -1,0 +1,17 @@
+{
+  "name": "Garden",
+  "about": "Cut in lino and printed in flat inks. An arrowhead leaf points, a gardening glove clicks, and a bud opens and shuts until the page is ready.",
+  "tags": [
+    "botanical",
+    "print",
+    "handmade"
+  ],
+  "ground": "blush",
+  "added": "2026-12-29",
+  "colors": {
+    "Line": "#12382a",
+    "Leaf": "#48b65f",
+    "Bloom": "#f0436b",
+    "Pollen": "#ffc93a"
+  }
+}

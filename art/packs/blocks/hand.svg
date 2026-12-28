@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="12 3">
+  <path d="M9.6 17.2 V6 A2.4 2.4 0 0 1 14.4 6 V17.2 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M14.4 17.2 V11.7 A2.1 2.1 0 0 1 18.6 11.7 V17.2 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M18.6 17.2 V12.9 A2.1 2.1 0 0 1 22.8 12.9 V17.2 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M22.8 17.2 V14.5 A2.1 2.1 0 0 1 27 14.5 V17.2 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M9.6 17.2 H27 V25.2 H9.6 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M9.6 15.6 V22.6 H2.8 A6.9 6.9 0 0 1 9.6 15.6 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M11.6 25.2 H25 V28.8 H11.6 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M9.6 17.2 V6 A2.4 2.4 0 0 1 14.4 6 V17.2 Z" fill="#e6332a" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M14.4 17.2 V11.7 A2.1 2.1 0 0 1 18.6 11.7 V17.2 Z" fill="#1d4ed8" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M18.6 17.2 V12.9 A2.1 2.1 0 0 1 22.8 12.9 V17.2 Z" fill="#17130f" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M22.8 17.2 V14.5 A2.1 2.1 0 0 1 27 14.5 V17.2 Z" fill="#1d4ed8" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M9.6 17.2 H27 V25.2 H9.6 Z" fill="#ffc21c" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M9.6 15.6 V22.6 H2.8 A6.9 6.9 0 0 1 9.6 15.6 Z" fill="#17130f" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M11.6 25.2 H25 V28.8 H11.6 Z" fill="#e6332a" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+</svg>

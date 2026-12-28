@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="16 2">
+  <path d="M16 14 V28" stroke="#12382a" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 14 V28" stroke="#48b65f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.4 24.8 C17.6 21.4 20.6 20 24 20.8 C23.2 24.2 20.2 26 16.4 24.8 Z" fill="#48b65f" stroke="#12382a" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M16.4 24.8 C17.6 21.4 20.6 20 24 20.8 C23.2 24.2 20.2 26 16.4 24.8 Z" fill="#f6ff6e" fill-opacity=".56"/>
+  <path d="M15.6 26.6 C14.4 23.2 11.4 21.8 8 22.6 C8.8 26 11.8 27.8 15.6 26.6 Z" fill="#48b65f" stroke="#12382a" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M16 2.6 C11.85 5.98 8.44 10.4 6.73 16.12 C9.66 14.04 12.83 13 16 13.52 C19.17 13 22.34 14.04 25.27 16.12 C23.56 10.4 20.15 5.98 16 2.6 Z" fill="#48b65f" stroke="#12382a" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M16 2.6 C20.15 5.98 23.56 10.4 25.27 16.12 C22.34 14.04 19.17 13 16 13.52 Z" fill="#48b65f"/>
+  <path d="M16 2.6 C20.15 5.98 23.56 10.4 25.27 16.12 C22.34 14.04 19.17 13 16 13.52 Z" fill="#f6ff6e" fill-opacity=".56"/>
+  <path d="M16 4.16 Q14.8 9.23 16 14.3 Q17.2 9.23 16 4.16 Z" fill="#12382a"/>
+  <path d="M14.29 8.06 Q11.55 9.56 9.9 12.22 Q12.65 10.72 14.29 8.06 Z M17.71 8.06 Q19.35 10.72 22.1 12.22 Q20.45 9.56 17.71 8.06 Z" fill="#12382a"/>
+</svg>

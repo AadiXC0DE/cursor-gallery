@@ -1,0 +1,17 @@
+{
+  "name": "Paper Cut",
+  "about": "Three sheets per pointer, cut freehand and stacked with a sliver of shadow in between. Fingers fold over, corners lift, a pinwheel turns while you wait.",
+  "tags": [
+    "handmade",
+    "layered",
+    "warm"
+  ],
+  "ground": "grass",
+  "added": "2026-12-29",
+  "colors": {
+    "Bottom": "#d9361f",
+    "Middle": "#ff9a1f",
+    "Top": "#fff0d0",
+    "Shadow": "#5e1219"
+  }
+}

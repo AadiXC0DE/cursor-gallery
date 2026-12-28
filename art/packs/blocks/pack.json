@@ -1,0 +1,17 @@
+{
+  "name": "Blocks",
+  "about": "Circles, squares, triangles and bars from one toy box, stacked until they point at something. A ball rolls along a seesaw while you wait.",
+  "tags": [
+    "geometric",
+    "bold",
+    "playful"
+  ],
+  "ground": "bone",
+  "added": "2026-12-29",
+  "colors": {
+    "Red": "#e6332a",
+    "Blue": "#1d4ed8",
+    "Yellow": "#ffc21c",
+    "Black": "#17130f"
+  }
+}

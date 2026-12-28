@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="4 3">
+  <path d="M9.23 14.01 C9.78 16.46 11 18.5 13.31 19.86" stroke="#12382a" stroke-width="5.38" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9.23 14.01 C9.78 16.46 11 18.5 13.31 19.86" stroke="#48b65f" stroke-width="2.17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M4.61 3.94 C3.79 8.57 3.66 13.6 4.74 18.5 C6.1 16.59 7.46 15.23 9.37 14.28 C11.54 13.33 14.26 12.92 17.53 13.06 C14.13 9.25 9.5 5.98 4.61 3.94 Z" fill="#48b65f" stroke="#12382a" stroke-width="2.8" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M4.61 3.94 C3.79 8.57 3.66 13.6 4.74 18.5 C6.1 16.59 7.46 15.23 9.37 14.28 C11.54 13.33 14.26 12.92 17.53 13.06 C14.13 9.25 9.5 5.98 4.61 3.94 Z" fill="#f6ff6e" fill-opacity=".56"/>
+  <path d="M4.61 3.94 C3.79 8.57 3.66 13.6 4.74 18.5 C6.1 16.59 7.46 15.23 9.37 14.28 Z" fill="#48b65f"/>
+  <path d="M4.88 4.62 Q6.02 10.29 9.44 14.96 Q8.29 9.29 4.88 4.62 Z" fill="#12382a"/>
+  <g transform="rotate(36 23.5 23.2)">
+  <path d="M23.5 23.2 C22.16 21.3 22.27 19.06 23.5 17.04 C24.73 19.06 24.84 21.3 23.5 23.2 Z" fill="#48b65f" stroke="#12382a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  <g transform="rotate(108 23.5 23.2)">
+  <path d="M23.5 23.2 C22.16 21.3 22.27 19.06 23.5 17.04 C24.73 19.06 24.84 21.3 23.5 23.2 Z" fill="#48b65f" stroke="#12382a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  <g transform="rotate(180 23.5 23.2)">
+  <path d="M23.5 23.2 C22.16 21.3 22.27 19.06 23.5 17.04 C24.73 19.06 24.84 21.3 23.5 23.2 Z" fill="#48b65f" stroke="#12382a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  <g transform="rotate(252 23.5 23.2)">
+  <path d="M23.5 23.2 C22.16 21.3 22.27 19.06 23.5 17.04 C24.73 19.06 24.84 21.3 23.5 23.2 Z" fill="#48b65f" stroke="#12382a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  <g transform="rotate(324 23.5 23.2)">
+  <path d="M23.5 23.2 C22.16 21.3 22.27 19.06 23.5 17.04 C24.73 19.06 24.84 21.3 23.5 23.2 Z" fill="#48b65f" stroke="#12382a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  <g data-loop="rotate: -72 0 0 72" data-dur="1.9" data-times="0 0.42 0.62 1" data-origin="23.5 23.2" data-rest="rotate: 0">
+  <g transform="rotate(0 23.5 23.2)">
+  <g data-loop="scaleX: 0.42 1 1 0.42; scaleY: 0.62 1 1 0.62" data-dur="1.9" data-times="0 0.42 0.62 1" data-origin="23.5 23.2" data-rest="scale: 1">
+  <path d="M23.5 22.64 C21.82 21.18 20.92 19.28 21.6 17.6 C22.04 16.37 22.83 16.14 23.5 16.82 C24.17 16.14 24.96 16.37 25.4 17.6 C26.08 19.28 25.18 21.18 23.5 22.64 Z" fill="#f0436b" stroke="#12382a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  </g>
+  <g transform="rotate(72 23.5 23.2)">
+  <g data-loop="scaleX: 0.42 1 1 0.42; scaleY: 0.62 1 1 0.62" data-dur="1.9" data-times="0 0.42 0.62 1" data-origin="23.5 23.2" data-rest="scale: 1">
+  <path d="M23.5 22.64 C21.82 21.18 20.92 19.28 21.6 17.6 C22.04 16.37 22.83 16.14 23.5 16.82 C24.17 16.14 24.96 16.37 25.4 17.6 C26.08 19.28 25.18 21.18 23.5 22.64 Z" fill="#f0436b" stroke="#12382a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  </g>
+  <g transform="rotate(144 23.5 23.2)">
+  <g data-loop="scaleX: 0.42 1 1 0.42; scaleY: 0.62 1 1 0.62" data-dur="1.9" data-times="0 0.42 0.62 1" data-origin="23.5 23.2" data-rest="scale: 1">
+  <path d="M23.5 22.64 C21.82 21.18 20.92 19.28 21.6 17.6 C22.04 16.37 22.83 16.14 23.5 16.82 C24.17 16.14 24.96 16.37 25.4 17.6 C26.08 19.28 25.18 21.18 23.5 22.64 Z" fill="#f0436b" stroke="#12382a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  </g>
+  <g transform="rotate(216 23.5 23.2)">
+  <g data-loop="scaleX: 0.42 1 1 0.42; scaleY: 0.62 1 1 0.62" data-dur="1.9" data-times="0 0.42 0.62 1" data-origin="23.5 23.2" data-rest="scale: 1">
+  <path d="M23.5 22.64 C21.82 21.18 20.92 19.28 21.6 17.6 C22.04 16.37 22.83 16.14 23.5 16.82 C24.17 16.14 24.96 16.37 25.4 17.6 C26.08 19.28 25.18 21.18 23.5 22.64 Z" fill="#f0436b" stroke="#12382a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  </g>
+  <g transform="rotate(288 23.5 23.2)">
+  <g data-loop="scaleX: 0.42 1 1 0.42; scaleY: 0.62 1 1 0.62" data-dur="1.9" data-times="0 0.42 0.62 1" data-origin="23.5 23.2" data-rest="scale: 1">
+  <path d="M23.5 22.64 C21.82 21.18 20.92 19.28 21.6 17.6 C22.04 16.37 22.83 16.14 23.5 16.82 C24.17 16.14 24.96 16.37 25.4 17.6 C26.08 19.28 25.18 21.18 23.5 22.64 Z" fill="#f0436b" stroke="#12382a" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  </g>
+  </g>
+  <g data-loop="scale: 0.6 1 1 0.6" data-dur="1.9" data-times="0 0.42 0.62 1" data-origin="23.5 23.2" data-rest="scale: 1">
+  <circle cx="23.5" cy="23.2" r="2.04" fill="#ffc93a" stroke="#12382a" stroke-width="1.8" paint-order="stroke"/>
+  </g>
+</svg>

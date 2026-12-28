@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="3 29">
+  <path d="M17.4 21.4 L13.28 24.53 Q12.4 25.2 11.33 25.47 L5.97 26.83 Q4.9 27.1 5.17 26.03 L6.53 20.67 Q6.8 19.6 7.58 18.82 L20.62 5.78 Q21.4 5 22.18 5.78 L26.22 9.82 Q27 10.6 26.22 11.38 L20.4 17.2 Z" fill="#17111f"/>
+  <path d="M17.4 21.4 L13.28 24.53 Q12.4 25.2 11.33 25.47 L5.97 26.83 Q4.9 27.1 5.17 26.03 L6.53 20.67 Q6.8 19.6 7.58 18.82 L20.62 5.78 Q21.4 5 22.18 5.78 L26.22 9.82 Q27 10.6 26.22 11.38 L20.4 17.2 M17.6 9.4 L22.6 14.4" stroke="#17111f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.4 21.4 L13.28 24.53 Q12.4 25.2 11.33 25.47 L5.97 26.83 Q4.9 27.1 5.17 26.03 L6.53 20.67 Q6.8 19.6 7.58 18.82 L20.62 5.78 Q21.4 5 22.18 5.78 L26.22 9.82 Q27 10.6 26.22 11.38 L20.4 17.2" stroke="#ff2f86" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.4 21.4 L13.28 24.53 Q12.4 25.2 11.33 25.47 L5.97 26.83 Q4.9 27.1 5.17 26.03 L6.53 20.67 Q6.8 19.6 7.58 18.82 L20.62 5.78 Q21.4 5 22.18 5.78 L26.22 9.82 Q27 10.6 26.22 11.38 L20.4 17.2" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5"/>
+  <path d="M17.4 21.4 L13.28 24.53 Q12.4 25.2 11.33 25.47 L5.97 26.83 Q4.9 27.1 5.17 26.03 L6.53 20.67 Q6.8 19.6 7.58 18.82 L20.62 5.78 Q21.4 5 22.18 5.78 L26.22 9.82 Q27 10.6 26.22 11.38 L20.4 17.2" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.6 9.4 L22.6 14.4" stroke="#1fd8ff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.6 9.4 L22.6 14.4" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".5"/>
+  <path d="M17.6 9.4 L22.6 14.4" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

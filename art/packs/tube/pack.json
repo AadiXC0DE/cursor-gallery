@@ -1,0 +1,17 @@
+{
+  "name": "Tube",
+  "about": "Bent glass on black clips, switched on. Each pointer is a sign with a lit core, and the busy ring stutters on one length at a time.",
+  "tags": [
+    "neon",
+    "glowing",
+    "night"
+  ],
+  "ground": "ink",
+  "added": "2026-12-29",
+  "colors": {
+    "Tube": "#ff2f86",
+    "Accent": "#1fd8ff",
+    "Core": "#ffffff",
+    "Plate": "#17111f"
+  }
+}

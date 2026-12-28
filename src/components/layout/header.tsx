@@ -92,6 +92,7 @@ export function Header() {
               <nav aria-label="Main" className="flex flex-col px-6 py-4">
                 {[
                   ...NAV,
+                  { label: "Collections", href: "/collections" },
                   { label: "Mix", href: "/mix" },
                   { label: "CSS cursors", href: "/css-cursors" },
                   { label: "Docs", href: "/docs" },

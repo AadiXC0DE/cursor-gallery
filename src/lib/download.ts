@@ -112,3 +112,25 @@ export async function packZip(
   files["README.txt"] = strToU8(README(pack.name).replace(/\n/g, "\r\n"));
   return zipSync(files, { level: 6 });
 }
+
+/** Several cursors in one zip, for choosing by hand in Mouse settings. */
+export async function cursorZip(
+  ids: string[],
+  onProgress?: (done: number) => void
+) {
+  const files: Record<string, Uint8Array> = {};
+  for (const [i, id] of ids.entries()) {
+    onProgress?.(i + 1);
+    const { type, bytes } = await windowsCursor(await fetchArt(id));
+    files[`${id}.${type}`] = bytes;
+  }
+  files["README.txt"] = strToU8(
+    `From Cursor Gallery (https://cursor-gallery.vercel.app). MIT licensed.
+
+On Windows, open Settings > Bluetooth & devices > Mouse > Additional mouse
+settings > Pointers. Choose a pointer in the list, press Browse and pick one
+of these files.
+`.replace(/\n/g, "\r\n")
+  );
+  return zipSync(files, { level: 6 });
+}

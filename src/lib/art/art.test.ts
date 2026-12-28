@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import sharp from "sharp";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { COLLECTIONS } from "@/content/collections";
 import { WALL } from "@/lib/featured";
 import { getPosts } from "@/lib/journal";
 import { GROUNDS } from "./grounds";
@@ -70,6 +71,11 @@ describe("the collection", () => {
       ),
     ];
     expect(WALL.filter((id) => !ids.includes(id))).toEqual([]);
+    for (const { id, cursors: set } of COLLECTIONS)
+      expect(
+        set.filter((name) => !ids.includes(name)),
+        id
+      ).toEqual([]);
     for (const post of getPosts())
       expect(
         post.cover.filter((id) => !ids.includes(id)),

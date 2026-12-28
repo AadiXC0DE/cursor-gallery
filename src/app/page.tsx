@@ -91,9 +91,12 @@ export default function Home() {
             <Tile key={cursor.id} cursor={cursor} />
           ))}
         </div>
-        <div className="shell pt-8">
+        <div className="shell flex flex-wrap gap-3 pt-8">
           <Link href="/cursors" className="btn">
             See all {cursors.length}
+          </Link>
+          <Link href="/collections" className="btn-line">
+            Collections
           </Link>
         </div>
       </section>

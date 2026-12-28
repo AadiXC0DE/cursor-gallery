@@ -6,12 +6,23 @@
 
 Your pointer is on screen all day and almost nobody designs it. This is a few hundred that somebody did.
 
-- **[Cursors](https://cursor-gallery.vercel.app/cursors).** Animated drawings, each with something to do when it meets a link. Hover one on the site and it comes with you.
-- **[Pointer packs](https://cursor-gallery.vercel.app/packs).** Complete sets of seventeen: arrow, link, text, busy, all the resizes. Recolour one and install it on Windows, or use it on a site with one CSS file.
-- **[Effects](https://cursor-gallery.vercel.app/effects).** Trails, fields and pointers that react. Tune them live and copy the code with your settings in it.
-- **[Studio](https://cursor-gallery.vercel.app/studio).** Make your own from a shape or an image, set the exact pixel that clicks, export PNG, SVG, CSS or `.cur`.
+**Take one**
 
-There is also a [journal](https://cursor-gallery.vercel.app/journal) about how pointers work, a live [reference for the CSS `cursor` property](https://cursor-gallery.vercel.app/css-cursors), and a hand-checked list of [everyone else's good work](https://cursor-gallery.vercel.app/resources).
+- **[Cursors](https://cursor-gallery.vercel.app/cursors).** Animated drawings, each with something to do when it meets a link. Hover one on the site and it comes with you. There are [collections](https://cursor-gallery.vercel.app/collections) if you'd rather have a set.
+- **[Pointer packs](https://cursor-gallery.vercel.app/packs).** Seventeen pointers each: arrow, link, text, busy, all the resizes. Recolour one and install it on Windows, or use it on a site with one CSS file.
+- **[Effects](https://cursor-gallery.vercel.app/effects).** Trails, fields and pointers that react. Tune them live and copy the code with your settings in it.
+
+**Make one**
+
+- **[Studio](https://cursor-gallery.vercel.app/studio).** Start from a shape or your own image, set the exact pixel that clicks, export PNG, SVG or `.cur`.
+- **[Pixel editor](https://cursor-gallery.vercel.app/studio/pixels).** Draw frame by frame and leave with an animated `.ani`.
+- **[Mix](https://cursor-gallery.vercel.app/mix).** The arrow from one pack, the hand from another, the egg that hatches while you wait from a third.
+
+**Stay a while**
+
+- **[Museum](https://cursor-gallery.vercel.app/museum).** Pointers from 1968 to now, and you can use every one.
+- **[Play](https://cursor-gallery.vercel.app/play).** Four games with no controls but your mouse. In one of them you are a dog.
+- **[Journal](https://cursor-gallery.vercel.app/journal)**, a live [reference for the CSS `cursor` property](https://cursor-gallery.vercel.app/css-cursors), and a hand-checked list of [everyone else's good work](https://cursor-gallery.vercel.app/resources).
 
 Free, MIT licensed, no runtime dependencies.
 
@@ -57,7 +68,7 @@ npx shadcn@latest add https://cursor-gallery.vercel.app/registry/effect-silk
 }
 ```
 
-**No build step?** Every cursor and effect page has an HTML tab with one snippet to paste.
+**No build step?** Every cursor and effect page has an HTML tab with one snippet to paste. There is also a bookmarklet for each cursor, to try it on any website.
 
 **Windows.** Every cursor downloads as `.ani` or `.cur`, and every pack as a zip with an `install.inf`. [The guide](https://cursor-gallery.vercel.app/journal/put-one-on-your-computer) covers macOS and Linux too.
 

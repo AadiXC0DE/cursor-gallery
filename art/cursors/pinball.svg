@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Pinball" data-about="Chrome ball bouncing between flicking flippers and a lit bumper" data-tags="playful retro" data-ground="plum" data-added="2026-10-11">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Pinball" data-about="Keeps one ball in play, with quicker flippers over links" data-tags="toys" data-ground="plum" data-added="2026-10-11">
   <defs>
     <radialGradient id="ball" cx="35%" cy="30%" r="70%">
       <stop offset="0" stop-color="#ffffff"/>

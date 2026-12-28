@@ -13,7 +13,7 @@ interface Entry extends TileCursor {
 }
 
 /** Filters that are about how a cursor works rather than what it shows. */
-const FIRST = ["pointing", "pixel"];
+const FIRST = ["pointing", "minimal", "pixel", "hands"];
 
 export function Browser({ cursors }: { cursors: Entry[] }) {
   const [query, setQuery] = useState("");

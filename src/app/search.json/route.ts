@@ -1,3 +1,4 @@
+import { COLLECTIONS } from "@/content/collections";
 import { getCursors, getPacks } from "@/lib/art/load";
 import { getPosts } from "@/lib/journal";
 import { EFFECTS } from "@/registry/effects";
@@ -5,7 +6,7 @@ import { EFFECTS } from "@/registry/effects";
 export const dynamic = "force-static";
 
 export interface SearchEntry {
-  group: "Cursors" | "Packs" | "Effects" | "Journal" | "Pages";
+  group: "Cursors" | "Collections" | "Packs" | "Effects" | "Journal" | "Pages";
   name: string;
   href: string;
   image?: string;
@@ -33,6 +34,13 @@ export function GET() {
       name: effect.name,
       href: `/effects/${effect.id}`,
       words: `${effect.about} ${effect.kind} ${effect.tags.join(" ")}`,
+    })),
+    ...COLLECTIONS.map((collection) => ({
+      group: "Collections" as const,
+      name: collection.name,
+      href: `/collections/${collection.id}`,
+      image: `/art/${collection.cursors[0]}.svg`,
+      words: `${collection.id} ${collection.about}`,
     })),
     ...getPosts().map((post) => ({
       group: "Journal" as const,

@@ -6,6 +6,7 @@ const COLUMNS = [
     title: "Take",
     links: [
       ["Cursors", "/cursors"],
+      ["Collections", "/collections"],
       ["Pointer packs", "/packs"],
       ["Effects", "/effects"],
     ],

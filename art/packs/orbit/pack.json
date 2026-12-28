@@ -1,11 +1,7 @@
 {
   "name": "Orbit",
   "about": "Flight hardware with orange stripes. Pressure gloves point and grab, thrusters resize, and a moon laps its planet while you wait.",
-  "tags": [
-    "space",
-    "technical",
-    "rounded"
-  ],
+  "tags": ["space", "technical", "rounded"],
   "ground": "cobalt",
   "added": "2026-12-29",
   "colors": {

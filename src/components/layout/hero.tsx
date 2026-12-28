@@ -41,7 +41,7 @@ export function Hero({ cursors, packs }: { cursors: number; packs: number }) {
           </div>
 
           {/* Main Headline */}
-          <div className="hero-rise">
+          <div className="hero-slide">
             <h1 className="text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter text-foreground mb-8 uppercase italic leading-[0.9]">
               Cursors That <br />
               <span className="text-primary/60">Command Attention</span>

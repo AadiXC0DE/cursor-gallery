@@ -1,11 +1,7 @@
 {
   "name": "Arcade",
   "about": "A sixteen pixel adventure kit. Point with the sword, press with the gauntlet, and wait for the potion to finish brewing.",
-  "tags": [
-    "pixel",
-    "fantasy",
-    "colourful"
-  ],
+  "tags": ["pixel", "fantasy", "colourful"],
   "ground": "plum",
   "added": "2026-12-29",
   "colors": {

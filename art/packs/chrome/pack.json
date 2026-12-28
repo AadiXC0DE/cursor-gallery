@@ -1,11 +1,7 @@
 {
   "name": "Chrome",
   "about": "Poured metal with barbs, straight off a 2001 flyer. Every curve carries a hard horizon, blue sky above and warm ground below.",
-  "tags": [
-    "metal",
-    "glossy",
-    "y2k"
-  ],
+  "tags": ["metal", "glossy", "y2k"],
   "ground": "mint",
   "added": "2026-12-29",
   "colors": {

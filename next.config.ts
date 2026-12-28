@@ -6,13 +6,37 @@ const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
   serverExternalPackages: ["esbuild", "sharp"],
   async headers() {
-    // Drawings, pack styles and registry items are meant to be hotlinked.
-    return ["/art/:path*", "/packs/:id/:file.css", "/r/:path*"].map(
-      (source) => ({
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+      // Drawings, pack styles and registry items are meant to be hotlinked.
+      ...[
+        "/art/:path*",
+        "/packs/:id/:file.css",
+        "/r/:path*",
+        "/cursors.json",
+        "/snippet/:path*",
+      ].map((source) => ({
         source,
-        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
-      })
-    );
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, stale-while-revalidate=604800",
+          },
+        ],
+      })),
+    ];
   },
 };
 

@@ -1,11 +1,7 @@
 {
   "name": "Statue",
   "about": "Broken marble, mended with gold. Carved points, cut wrists and an hourglass that turns itself over while you wait.",
-  "tags": [
-    "marble",
-    "classical",
-    "elegant"
-  ],
+  "tags": ["marble", "classical", "elegant"],
   "ground": "slate",
   "added": "2026-12-29",
   "colors": {

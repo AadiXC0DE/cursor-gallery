@@ -1,11 +1,7 @@
 {
   "name": "Whiskers",
   "about": "One ginger cat doing every job. An ear points, a claw clicks, a long body stretches to resize, and it naps through anything slow.",
-  "tags": [
-    "cat",
-    "animal",
-    "playful"
-  ],
+  "tags": ["cat", "animal", "playful"],
   "ground": "lilac",
   "added": "2026-12-29",
   "colors": {

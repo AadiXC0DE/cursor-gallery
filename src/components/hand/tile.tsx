@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import { useAwake } from "@/components/hand/use-awake";
 import { hold, letGo } from "@/lib/hand";
 import { DARK_GROUNDS, GROUNDS, type Ground } from "@/lib/art/grounds";
 import { cn } from "@/lib/utils";
@@ -23,6 +24,7 @@ export function Tile({
   className?: string;
 }) {
   const image = useRef<HTMLImageElement>(null);
+  const awake = useAwake(image);
   return (
     <Link
       href={`/cursors/${cursor.id}`}
@@ -39,21 +41,17 @@ export function Tile({
       )}
       style={{ background: GROUNDS[cursor.ground] }}
     >
-      <picture>
-        {/* Nothing to hover on a phone, so let them move on their own. */}
-        <source media="(hover: none)" srcSet={`/art/${cursor.id}.live.svg`} />
-        {}
-        <img
-          ref={image}
-          src={`/art/${cursor.id}.svg`}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          width={96}
-          height={96}
-          className="tile-art"
-        />
-      </picture>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={image}
+        src={`/art/${cursor.id}.${awake ? "live." : ""}svg`}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width={96}
+        height={96}
+        className="tile-art"
+      />
       <span
         className={cn(
           "display absolute bottom-3 left-3 right-3 text-base leading-none md:text-lg",

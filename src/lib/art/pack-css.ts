@@ -1,16 +1,9 @@
 import sharp from "sharp";
-import { ROLES, ROLE_IDS, type Role } from "./roles";
+import { fallback, packRules } from "./pack-rules";
+import { ROLES, ROLE_IDS } from "./roles";
 import { stillMarkup, svgFile } from "./render";
 import type { Pack } from "./load";
 import type { Art } from "./types";
-
-const FALLBACK: Partial<Record<Role, string>> = {
-  arrow: "default",
-  hand: "pointer",
-  pen: "crosshair",
-  up: "default",
-};
-const fallback = (role: Role) => FALLBACK[role] ?? role;
 
 /** PNG instead of SVG, which Safari draws blurry on dense screens. */
 async function png(art: Art, size: number) {
@@ -39,27 +32,10 @@ export async function packVariables(pack: Pack, size = 32) {
   return `:root {\n${lines.filter(Boolean).join("\n")}\n}\n`;
 }
 
-/** Which elements get which pointer when a pack covers a whole site. */
-const SELECTORS: [Role, string][] = [
-  ["arrow", "html"],
-  ["text", "p, h1, h2, h3, h4, h5, h6, li, blockquote, td, th, dd, dt"],
-  [
-    "text",
-    'input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, [contenteditable="true"]',
-  ],
-  [
-    "hand",
-    'a[href], a[href] *, button, button *, select, summary, label, [role="button"], input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])',
-  ],
-  ["progress", '[aria-busy="true"]'],
-  ["not-allowed", ':disabled, :disabled *, [aria-disabled="true"]'],
-];
-
 export async function packCss(pack: Pack) {
   const variables = await packVariables(pack);
-  const rules = SELECTORS.filter(([role]) => pack.roles[role]).map(
-    ([role, selector]) =>
-      `${selector} {\n  cursor: var(--${pack.id}-${role});\n}`
+  const rules = packRules((role) =>
+    pack.roles[role] ? `var(--${pack.id}-${role})` : undefined
   );
   const usage = ROLE_IDS.filter((role) => pack.roles[role])
     .map((role) => ` *   --${pack.id}-${role}`.padEnd(34) + ROLES[role].label)
@@ -75,7 +51,7 @@ ${usage}
 ${variables}
 /* Touch screens have no pointer, and forced colors means someone chose theirs. */
 @media (hover: hover) and (forced-colors: none) {
-${rules.join("\n").replace(/^/gm, "  ")}
+${rules.replace(/^/gm, "  ")}
 }
 `;
 }

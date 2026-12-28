@@ -193,6 +193,11 @@ html.has-hand * {
   }
 }
 
+/* Stay clear of pages that keep their own bar at the bottom. */
+body:has([data-bottom-bar]) .dock {
+  bottom: 5.5rem;
+}
+
 .tile-art {
   width: 52%;
   height: auto;

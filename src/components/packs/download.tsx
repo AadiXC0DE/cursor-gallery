@@ -1,16 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import type { PackSummary } from "@/components/packs/specimen";
+import type { Role } from "@/lib/art/roles";
 import { cn } from "@/lib/utils";
 
 /** Builds the Windows zip in the browser, in whatever colours are chosen. */
 export function DownloadPack({
-  pack,
+  file,
+  name,
+  art,
   colors = [],
   className,
 }: {
-  pack: PackSummary;
+  /** Name of the zip, without the extension. */
+  file: string;
+  name: string;
+  art: Partial<Record<Role, string>>;
   colors?: [string, string][];
   className?: string;
 }) {
@@ -26,10 +31,10 @@ export function DownloadPack({
         setProgress(0);
         try {
           const { packZip, save } = await import("@/lib/download");
-          const zip = await packZip(pack, colors, (done, total) =>
+          const zip = await packZip({ name, art }, colors, (done, total) =>
             setProgress(Math.round((done / total) * 100))
           );
-          save(`${pack.id}-cursors.zip`, zip, "application/zip");
+          save(`${file}.zip`, zip, "application/zip");
         } catch {
           setFailed(true);
         }

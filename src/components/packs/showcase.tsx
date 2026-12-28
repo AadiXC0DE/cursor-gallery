@@ -4,7 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { WearButton } from "@/components/hand/wear-button";
 import { DownloadPack } from "@/components/packs/download";
-import { Specimen, type PackSummary } from "@/components/packs/specimen";
+import {
+  packDownload,
+  Specimen,
+  type PackSummary,
+} from "@/components/packs/specimen";
 import { cn } from "@/lib/utils";
 
 /** Pick a pack by name and feel all of it. */
@@ -46,7 +50,7 @@ export function PackShowcase({ packs }: { packs: PackSummary[] }) {
               item={{ kind: "pack", id: pack.id, name: pack.name }}
               className="btn-line bg-transparent text-foreground hover:bg-transparent"
             />
-            <DownloadPack pack={pack} />
+            <DownloadPack {...packDownload(pack)} />
             <Link href={`/packs/${pack.id}`} className="btn-line">
               Open
             </Link>

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { loadArt, useHand, type LiveArt } from "@/lib/hand";
+import { packRules } from "@/lib/art/pack-rules";
+import { decodeMix } from "@/lib/mix";
 import { EFFECTS } from "@/registry/effects";
 
 const CLICKABLE =
@@ -154,7 +156,21 @@ export function Hand() {
       {worn?.kind === "pack" && (
         <link rel="stylesheet" href={`/packs/${worn.id}/cursors.css`} />
       )}
+      {worn?.kind === "mix" && <WornMix id={worn.id} />}
       {worn?.kind === "effect" && <WornEffect key={worn.id} id={worn.id} />}
+    </>
+  );
+}
+
+/** A mixed set borrows each pack's variables and writes its own rules. */
+function WornMix({ id }: { id: string }) {
+  const mix = decodeMix(id);
+  return (
+    <>
+      {[...new Set(Object.values(mix))].map((pack) => (
+        <link key={pack} rel="stylesheet" href={`/packs/${pack}/vars.css`} />
+      ))}
+      <style>{packRules((role) => `var(--${mix[role]}-${role})`)}</style>
     </>
   );
 }

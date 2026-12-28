@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 /** What the visitor's pointer is doing, shared by every page. */
 export type Worn = {
-  kind: "cursor" | "pack" | "effect";
+  kind: "cursor" | "pack" | "effect" | "mix";
   id: string;
   name: string;
 };

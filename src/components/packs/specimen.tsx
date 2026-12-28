@@ -13,6 +13,15 @@ export interface PackSummary {
   colors: Record<string, string>;
 }
 
+/** What the download button needs to know about a pack. */
+export const packDownload = ({ id, name, roles }: PackSummary) => ({
+  file: `${id}-cursors`,
+  name,
+  art: Object.fromEntries(
+    roles.map((role) => [role, `${id}~${role}`])
+  ) as Partial<Record<Role, string>>,
+});
+
 /**
  * Every pointer in a pack on its ground. Each cell sets the real CSS cursor,
  * so what you feel here is exactly what a site using the pack feels like.

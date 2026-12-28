@@ -2,18 +2,23 @@
 
 import { X } from "lucide-react";
 import { useHand, wear } from "@/lib/hand";
+import { decodeMix } from "@/lib/mix";
 
 /** Says what the visitor is wearing, and is always one click from normal. */
 export function Dock() {
   const { worn } = useHand();
   if (!worn) return null;
   return (
-    <div className="fixed bottom-4 left-4 z-50 flex items-stretch bg-foreground text-background shadow-2xl">
+    <div className="dock fixed bottom-4 left-4 z-50 flex items-stretch bg-foreground text-background shadow-2xl">
       <span className="flex items-center gap-3 px-4 py-2.5 text-sm">
         {worn.kind !== "effect" && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={`/art/${worn.id}${worn.kind === "pack" ? "~arrow" : ""}.svg`}
+            src={`/art/${
+              worn.kind === "mix"
+                ? `${decodeMix(worn.id).arrow}~arrow`
+                : worn.id + (worn.kind === "pack" ? "~arrow" : "")
+            }.svg`}
             alt=""
             className="size-6"
           />

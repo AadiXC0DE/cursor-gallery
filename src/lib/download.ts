@@ -89,16 +89,20 @@ an Xcursor theme.
 
 /** Every role as a Windows cursor, plus the installer and a readme. */
 export async function packZip(
-  pack: { id: string; name: string; roles: Role[] },
+  pack: {
+    name: string;
+    /** The drawing to use for each role, as in /art/<id>.svg. */
+    art: Partial<Record<Role, string>>;
+  },
   colors: [string, string][] = [],
   onProgress?: (done: number, total: number) => void
 ) {
-  const roles = ROLE_IDS.filter((role) => pack.roles.includes(role));
+  const roles = ROLE_IDS.filter((role) => pack.art[role]);
   const files: Record<string, Uint8Array> = {};
   const installed: { role: Role; file: string }[] = [];
   for (const [i, role] of roles.entries()) {
     onProgress?.(i, roles.length);
-    const art = await fetchArt(`${pack.id}~${role}`, colors);
+    const art = await fetchArt(pack.art[role]!, colors);
     const { type, bytes } = await windowsCursor(art);
     const file = `${role}.${type}`;
     files[file] = bytes;

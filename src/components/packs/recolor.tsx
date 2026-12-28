@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { DownloadPack } from "@/components/packs/download";
-import { Specimen, type PackSummary } from "@/components/packs/specimen";
+import {
+  packDownload,
+  Specimen,
+  type PackSummary,
+} from "@/components/packs/specimen";
 import type { Role } from "@/lib/art/roles";
 import { cn } from "@/lib/utils";
 
@@ -87,7 +91,7 @@ export function Recolor({
           </button>
         )}
         <DownloadPack
-          pack={pack}
+          {...packDownload(pack)}
           colors={changed ? swaps : []}
           className="ml-auto"
         />

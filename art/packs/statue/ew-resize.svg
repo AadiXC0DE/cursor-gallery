@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="16 16">
+  <path d="M30.2 16 L20.4 23.8 L21.8 18.7 L10.2 18.7 L11.6 23.8 L1.8 16 L11.6 8.2 L10.2 13.3 L21.8 13.3 L20.4 8.2 Z" fill="#f4f2ed" stroke="#2b3146" stroke-width="2.7" paint-order="stroke"/>
+  <clipPath id="c1"><path d="M22 13.3 L22 18.7 L10 18.7 L10 13.3 Z"/></clipPath>
+  <g clip-path="url(#c1)">
+    <path d="M21.8 13.3 L21.8 15.46 L10.2 15.46 L10.2 13.3 Z" fill="#ffffff"/>
+    <path d="M21.8 16.54 L21.8 18.7 L10.2 18.7 L10.2 16.54 Z" fill="#a3adc6"/>
+    <path d="M14.8 12 L17 15 L15 17 L17.2 20" stroke="#f2b32c" stroke-width="1.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <path d="M30.2 16 L20.4 23.8 L21.8 18.7 L21.8 16 Z" fill="#a3adc6"/>
+  <path d="M30.2 16 L20.4 23.8 L21 20.99 L26.14 16 Z" fill="#a3adc6"/>
+  <path d="M1.8 16 L11.6 8.2 L10.2 13.3 L10.2 16 Z" fill="#ffffff"/>
+  <path d="M1.8 16 L11.6 23.8 L10.2 18.7 L10.2 16 Z" fill="#a3adc6"/>
+  <path d="M1.8 16 L11.6 8.2 L11 11.01 L5.86 16 Z" fill="#ffffff"/>
+  <path d="M1.8 16 L11.6 23.8 L11 20.99 L5.86 16 Z" fill="#a3adc6"/>
+</svg>

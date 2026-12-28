@@ -20,7 +20,9 @@ export async function Code({
   // Generated files can be long, and colour on every token triples their size.
   const html =
     code.length < 9000
-      ? await codeToHtml(code, { lang: language, theme: "vesper" })
+      ? (await codeToHtml(code, { lang: language, theme: "vesper" }))
+          // Its comments are too faint to read.
+          .replace(/#8B8B8B94/gi, "#9A9A9A")
       : `<pre><code>${escape(code)}</code></pre>`;
   return (
     <figure className={cn("min-w-0 bg-[#101010] text-white", className)}>

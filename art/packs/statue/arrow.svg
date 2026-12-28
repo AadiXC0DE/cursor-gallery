@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="4 3">
+  <path d="M11.46 18.45 L16.15 15.04 L22.97 24.42 L20.61 24.41 L21 27.33 L17.92 27.35 Z M4.4 3.8 L15.4 9.41 L15.92 10.64 L17.18 10.33 L25.32 14.56 L17.33 16.66 L12.63 20.07 L8.17 27.02 Z" fill="#f4f2ed" stroke="#2b3146" stroke-width="2.7" paint-order="stroke"/>
+  <clipPath id="c1"><path d="M11.46 18.45 L16.15 15.04 L22.97 24.42 L20.61 24.41 L21 27.33 L17.92 27.35 Z"/></clipPath>
+  <g clip-path="url(#c1)">
+    <path d="M11.38 18.51 L13.32 17.1 L21.55 28.42 L19.61 29.83 Z" fill="#a3adc6"/>
+    <path d="M11.38 18.51 L16.23 14.98 L18.82 18.54 L13.96 22.07 Z" fill="#a3adc6"/>
+    <path d="M15.71 17.83 L22.76 27.54" stroke="#a3adc6" stroke-width="0.9"/>
+  </g>
+  <clipPath id="c2"><path d="M4.4 3.8 L15.4 9.41 L15.92 10.64 L17.18 10.33 L25.32 14.56 L17.33 16.66 L12.63 20.07 L8.17 27.02 Z"/></clipPath>
+  <g clip-path="url(#c2)">
+    <path d="M4.4 3.8 L8.17 27.02 L12.63 20.07 L14.98 18.36 Z" fill="#a3adc6" fill-opacity="0.6"/>
+    <path d="M4.4 3.8 L25.32 14.56 L21.46 15.75 L9.51 10.83 Z" fill="#ffffff"/>
+    <path d="M4.4 3.8 L8.17 27.02 L10.49 23.72 L9.51 10.83 Z" fill="#a3adc6" fill-opacity="0.6"/>
+  </g>
+  <clipPath id="c3"><path d="M11.46 18.45 L16.15 15.04 L22.97 24.42 L20.61 24.41 L21 27.33 L17.92 27.35 Z"/></clipPath>
+  <g clip-path="url(#c3)">
+    <path d="M15.04 25.24 L16.64 22.35 L18.87 22.7 L20.57 19.25" stroke="#f2b32c" stroke-width="1.9" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+</svg>

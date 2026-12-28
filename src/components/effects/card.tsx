@@ -31,9 +31,7 @@ export function EffectCard({
           style={{ background: GROUNDS[effect.ground] }}
         >
           <span className="display text-3xl md:text-4xl">{effect.name}</span>
-          <span className="max-w-sm text-sm leading-snug opacity-80">
-            {effect.about}
-          </span>
+          <span className="max-w-sm text-sm leading-snug">{effect.about}</span>
         </div>
       </RunEffect>
     </Link>

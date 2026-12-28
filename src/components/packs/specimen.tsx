@@ -3,6 +3,7 @@
 import { DARK_GROUNDS, GROUNDS, type Ground } from "@/lib/art/grounds";
 import { ROLES, type Role } from "@/lib/art/roles";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
 
 export interface PackSummary {
   id: string;
@@ -36,8 +37,11 @@ export function Specimen({
   sources?: Partial<Record<Role, { image: string; cursor: string }>>;
   className?: string;
 }) {
+  // The cursors themselves are 45 KB, so wait until a mouse turns up.
+  const [near, setNear] = useState(false);
   return (
     <div
+      onPointerEnter={() => setNear(true)}
       className={cn(
         "grid grid-cols-4 sm:grid-cols-5",
         DARK_GROUNDS.includes(pack.ground) ? "text-white" : "text-black",
@@ -48,7 +52,7 @@ export function Specimen({
         cursor: `var(--${pack.id}-arrow)`,
       }}
     >
-      <link rel="stylesheet" href={`/packs/${pack.id}/vars.css`} />
+      {near && <link rel="stylesheet" href={`/packs/${pack.id}/vars.css`} />}
       {pack.roles.map((role) => (
         <div
           key={role}

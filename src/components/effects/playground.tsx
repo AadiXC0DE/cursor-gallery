@@ -107,9 +107,9 @@ export function Playground({
                   aria-pressed={ground === name}
                   onClick={() => setGround(name)}
                   className={cn(
-                    "size-6 transition-transform",
+                    "size-7",
                     ground === name &&
-                      "relative scale-125 ring-2 ring-foreground"
+                      "relative z-10 ring-[3px] ring-foreground"
                   )}
                   style={{ background: GROUNDS[name] }}
                 />

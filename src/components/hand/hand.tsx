@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { loadArt, useHand, type LiveArt } from "@/lib/hand";
 import { packRules } from "@/lib/art/pack-rules";
 import { decodeMix } from "@/lib/mix";
-import { EFFECTS } from "@/registry/effects";
 
 const CLICKABLE =
   "a, button, input, select, textarea, label, summary, [role=button]";
@@ -177,13 +176,17 @@ function WornMix({ id }: { id: string }) {
 
 function WornEffect({ id }: { id: string }) {
   useEffect(() => {
-    const meta = EFFECTS.find((effect) => effect.id === id);
-    if (!meta) return;
     let stop: (() => void) | undefined;
     let current = true;
-    import(`@/registry/effects/${id}`).then((module) => {
-      if (current) stop = module[meta.fn]();
-    });
+    import(`@/registry/effects/${id}`)
+      .then((module) => {
+        // Each file exports one function, and its name doesn't matter here.
+        const start = Object.values(module).find(
+          (value) => typeof value === "function"
+        ) as (() => () => void) | undefined;
+        if (current) stop = start?.();
+      })
+      .catch(() => {});
     return () => {
       current = false;
       stop?.();

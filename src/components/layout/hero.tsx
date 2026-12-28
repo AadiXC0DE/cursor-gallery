@@ -1,7 +1,4 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { GitHubMark } from "@/components/brand-marks";
@@ -15,12 +12,7 @@ export function Hero({ cursors, packs }: { cursors: number; packs: number }) {
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
           {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col items-center gap-4 mb-8"
-          >
+          <div className="hero-rise-small flex flex-col items-center gap-4 mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">
                 Fully Compatible with Shadcn CLI
@@ -29,22 +21,11 @@ export function Hero({ cursors, packs }: { cursors: number; packs: number }) {
 
             {/* Fresh drop pill */}
             <Link href="/packs" className="group">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.35 }}
-                className="relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-border/70 bg-muted/40 px-4 py-1.5 transition-colors group-hover:border-primary/40 group-hover:bg-primary/5"
+              <div
+                className="hero-zoom relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-border/70 bg-muted/40 px-4 py-1.5 transition-colors group-hover:border-primary/40 group-hover:bg-primary/5"
+                style={{ animationDelay: "0.35s" }}
               >
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/15 to-transparent"
-                  animate={{ x: ["-100%", "200%"] }}
-                  transition={{
-                    duration: 2.6,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    repeatDelay: 1.4,
-                  }}
-                />
+                <div className="hero-shine absolute inset-0 bg-gradient-to-r from-transparent via-primary/15 to-transparent" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/art/arcade-coin.svg"
@@ -55,28 +36,22 @@ export function Hero({ cursors, packs }: { cursors: number; packs: number }) {
                   {packs} Pointer Packs Just Dropped
                 </span>
                 <ArrowRight className="relative w-3 h-3 text-primary transition-transform group-hover:translate-x-0.5" />
-              </motion.div>
+              </div>
             </Link>
-          </motion.div>
+          </div>
 
           {/* Main Headline */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <div className="hero-rise">
             <h1 className="text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter text-foreground mb-8 uppercase italic leading-[0.9]">
               Cursors That <br />
               <span className="text-primary/60">Command Attention</span>
             </h1>
-          </motion.div>
+          </div>
 
           {/* Subheadline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto font-medium leading-relaxed"
+          <p
+            className="hero-rise text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto font-medium leading-relaxed"
+            style={{ animationDelay: "0.1s" }}
           >
             {cursors} animated cursors, {packs} full pointer packs and a shelf
             of effects for React, plain HTML and{" "}
@@ -88,14 +63,12 @@ export function Hero({ cursors, packs }: { cursors: number; packs: number }) {
             </Link>
             . Your pointer is on screen all day, so give it something to do.{" "}
             <span className="text-foreground">Copy, paste, and ship.</span>
-          </motion.p>
+          </p>
 
           {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-6"
+          <div
+            className="hero-rise flex flex-col sm:flex-row items-center justify-center gap-6"
+            style={{ animationDelay: "0.2s" }}
           >
             <Link href="/cursors">
               <Button
@@ -120,14 +93,12 @@ export function Hero({ cursors, packs }: { cursors: number; packs: number }) {
                 Star on GitHub
               </Button>
             </Link>
-          </motion.div>
+          </div>
 
           {/* Trust badges / stats */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="mt-24 pt-12 border-t border-border flex flex-wrap justify-center items-center gap-12"
+          <div
+            className="hero-fade mt-24 pt-12 border-t border-border flex flex-wrap justify-center items-center gap-12"
+            style={{ animationDelay: "0.5s" }}
           >
             {[
               { label: "CURSORS", value: `${cursors}` },
@@ -136,7 +107,7 @@ export function Hero({ cursors, packs }: { cursors: number; packs: number }) {
               { label: "LICENSE", value: "MIT" },
             ].map((stat, i) => (
               <div key={i} className="text-center group cursor-default">
-                <p className="text-[10px] font-black tracking-[0.2em] text-muted-foreground/50 group-hover:text-muted-foreground transition-colors mb-1">
+                <p className="text-[10px] font-black tracking-[0.2em] text-muted-foreground/80 group-hover:text-muted-foreground transition-colors mb-1">
                   {stat.label}
                 </p>
                 <p className="text-lg font-black text-foreground/60 group-hover:text-foreground transition-colors tracking-tighter italic uppercase">
@@ -144,7 +115,7 @@ export function Hero({ cursors, packs }: { cursors: number; packs: number }) {
                 </p>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -6,7 +6,6 @@ import { Breadcrumbs, JsonLd } from "@/components/seo/json-ld";
 import { SnippetPicker } from "@/components/site/snippet-picker";
 import { PLATFORMS } from "@/content/platforms";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
-import { SITE } from "@/lib/site";
 import { tilesFor } from "@/lib/summary";
 import { cn } from "@/lib/utils";
 
@@ -36,12 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     (text, next) => ((text + next).length > 165 ? text : text + next),
     ""
   );
-  const url = `/use/${platform.id}`;
   return {
     title,
     description: description.trim() || platform.answer.slice(0, 160),
-    alternates: { canonical: url },
-    openGraph: { title, url, siteName: SITE.name },
+    alternates: { canonical: `/use/${platform.id}` },
   };
 }
 

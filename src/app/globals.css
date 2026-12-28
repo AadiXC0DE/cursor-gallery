@@ -193,6 +193,49 @@ html.has-hand * {
   }
 }
 
+/*
+ * The hero's entrance. It starts a hair above invisible, because browsers
+ * don't count fully transparent text as painted and would call the page slow.
+ */
+@keyframes hero-in {
+  from {
+    opacity: 0.01;
+    transform: var(--from, none);
+  }
+}
+.hero-rise,
+.hero-rise-small,
+.hero-zoom,
+.hero-fade {
+  animation: hero-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-rise {
+  --from: translateY(20px);
+}
+.hero-rise-small {
+  --from: translateY(10px);
+  animation-duration: 0.6s;
+}
+.hero-zoom {
+  --from: scale(0.9);
+  animation-duration: 0.5s;
+}
+.hero-fade {
+  animation-duration: 1s;
+}
+@keyframes hero-shine {
+  from {
+    transform: translateX(-100%);
+  }
+  65%,
+  to {
+    transform: translateX(200%);
+  }
+}
+.hero-shine {
+  animation: hero-shine 4s ease-in-out infinite;
+}
+
 @keyframes pop {
   from {
     transform: scale(0.4);
@@ -229,6 +272,9 @@ body:has([data-bottom-bar]) .dock {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  [class*="hero-"] {
+    animation: none;
   }
   .tile-art {
     transition: none;

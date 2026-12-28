@@ -1,0 +1,17 @@
+{
+  "name": "Bones",
+  "about": "A cheerful skeleton lending you its spare parts. Knuckles point, a spine asks the questions, and the skull chatters while you wait.",
+  "tags": [
+    "skeleton",
+    "playful",
+    "spooky"
+  ],
+  "ground": "tomato",
+  "added": "2026-12-29",
+  "colors": {
+    "Bone": "#fff3dc",
+    "Shade": "#e8b48b",
+    "Cheeks": "#ff8fa0",
+    "Line": "#3a1730"
+  }
+}

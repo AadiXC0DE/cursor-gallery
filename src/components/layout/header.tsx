@@ -1,32 +1,17 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu } from "lucide-react";
-import { GitHubMark, XMark } from "@/components/brand-marks";
+import { GitHubMark } from "@/components/brand-marks";
 import { Search } from "@/components/site/search";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { NAV } from "@/lib/nav";
 import { SITE } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
-export const NAV = [
-  { label: "Cursors", href: "/cursors" },
-  { label: "Packs", href: "/packs" },
-  { label: "Effects", href: "/effects" },
-  { label: "Studio", href: "/studio" },
-  { label: "Play", href: "/play" },
-  { label: "Museum", href: "/museum" },
-  { label: "Journal", href: "/journal" },
-  { label: "Resources", href: "/resources" },
-];
+const MobileMenu = dynamic(() => import("./mobile-menu"), { ssr: false });
 
 const iconButton =
   "inline-flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground";
@@ -34,6 +19,7 @@ const iconButton =
 export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [used, setUsed] = useState(false);
 
   return (
     <header className="fixed top-0 z-40 w-full border-b border-border bg-background">
@@ -75,51 +61,19 @@ export function Header() {
         <div className="flex items-center gap-1 xl:hidden">
           <Search className={iconButton} />
           <ThemeToggle className={iconButton} />
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger className={iconButton}>
-              <Menu className="size-5" aria-hidden="true" />
-              <span className="sr-only">Open menu</span>
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="w-[300px] gap-0 border-l border-border bg-background p-0"
-            >
-              <SheetHeader className="h-16 justify-center border-b border-border px-6 text-left">
-                <SheetTitle className="text-lg font-black uppercase italic tracking-tighter">
-                  Cursor Gallery
-                </SheetTitle>
-              </SheetHeader>
-              <nav aria-label="Main" className="flex flex-col px-6 py-4">
-                {[
-                  ...NAV,
-                  { label: "Collections", href: "/collections" },
-                  { label: "Mix", href: "/mix" },
-                  { label: "CSS cursors", href: "/css-cursors" },
-                  { label: "Docs", href: "/docs" },
-                ].map(({ label, href }) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "display py-2.5 text-2xl",
-                      path.startsWith(href) && "text-muted-foreground"
-                    )}
-                  >
-                    {label}
-                  </Link>
-                ))}
-              </nav>
-              <div className="mt-auto flex gap-6 px-6 py-6 text-sm text-muted-foreground">
-                <Link href={SITE.repo} className="flex items-center gap-2">
-                  <GitHubMark className="size-4" /> GitHub
-                </Link>
-                <Link href={SITE.x} className="flex items-center gap-2">
-                  <XMark className="size-3.5" /> X
-                </Link>
-              </div>
-            </SheetContent>
-          </Sheet>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            className={iconButton}
+            onClick={() => {
+              setUsed(true);
+              setOpen(true);
+            }}
+          >
+            <Menu className="size-5" aria-hidden="true" />
+            <span className="sr-only">Open menu</span>
+          </button>
+          {used && <MobileMenu open={open} setOpen={setOpen} path={path} />}
         </div>
       </div>
     </header>

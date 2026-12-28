@@ -8,6 +8,24 @@ const SIZE = 46;
 /** How close the dog gets before a duckling runs. */
 const FEAR = 150;
 
+/** Grass here and there, as shares of the field. */
+const TUFTS = [
+  [6, 82],
+  [14, 30],
+  [23, 64],
+  [31, 14],
+  [38, 88],
+  [46, 38],
+  [55, 74],
+  [63, 20],
+  [70, 90],
+  [77, 44],
+  [86, 12],
+  [93, 70],
+  [4, 52],
+  [96, 34],
+];
+
 interface Duck {
   x: number;
   y: number;
@@ -169,6 +187,23 @@ function Meadow({ round: { field, setStatus, finish } }: { round: Round }) {
 
   return (
     <div className="absolute inset-0">
+      {TUFTS.map(([x, y]) => (
+        <svg
+          key={`${x}-${y}`}
+          viewBox="0 0 24 16"
+          className="absolute w-7"
+          style={{ left: `${x}%`, top: `${y}%` }}
+          aria-hidden="true"
+        >
+          <path
+            d="M4 15 C4 9 3 6 1 4 M11 15 C11 8 11 4 12 1 M18 15 C18 9 20 6 23 5"
+            fill="none"
+            stroke="#155c36"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+        </svg>
+      ))}
       {pond && (
         <svg
           className="absolute overflow-visible"

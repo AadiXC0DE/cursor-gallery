@@ -30,9 +30,9 @@ const MOST = 700;
 export function sparks({
   target,
   colors = ["#fff6d8", "#ffb81f", "#ff5436", "#8f2a17"],
-  amount = 26,
+  amount = 42,
   gravity = 1500,
-  size = 3,
+  size = 4.5,
 }: SparksOptions = {}) {
   const live: Spark[] = [];
   let owed = 0;
@@ -133,7 +133,7 @@ export function sparks({
         const speed = Math.hypot(spark.vx, spark.vy) || 1;
         const ux = spark.vx / speed;
         const uy = spark.vy / speed;
-        const long = Math.min(4 + speed * 0.034, 46);
+        const long = Math.min(6 + speed * 0.05, 64);
         const half = (spark.size / 2) * (1 - heat * 0.5);
         // A blunt head with a tail that comes to a point.
         path.moveTo(spark.x - uy * half, spark.y + ux * half);

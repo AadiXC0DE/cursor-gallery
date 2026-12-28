@@ -193,6 +193,18 @@ html.has-hand * {
   }
 }
 
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+  }
+}
+
+/* The game draws its own pointer, among many. */
+.nothing-to-point-with,
+.nothing-to-point-with * {
+  cursor: none !important;
+}
+
 /* Stay clear of pages that keep their own bar at the bottom. */
 body:has([data-bottom-bar]) .dock {
   bottom: 5.5rem;

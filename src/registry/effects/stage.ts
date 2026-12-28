@@ -89,7 +89,8 @@ export function createStage(options: StageOptions): () => void {
 
   const tick = (time: number) => {
     // A background tab can pause for minutes; never simulate that in one step.
-    const dt = Math.min((time - last) / 1000 || 1 / 60, 1 / 20);
+    // The first frame after a sleep has nothing to measure from.
+    const dt = last ? Math.min((time - last) / 1000 || 1 / 60, 1 / 20) : 1 / 60;
     last = time;
     pointer.dx = nextX - pointer.x;
     pointer.dy = nextY - pointer.y;
@@ -100,7 +101,7 @@ export function createStage(options: StageOptions): () => void {
   };
   const wake = () => {
     if (running) return;
-    last = performance.now();
+    last = 0;
     running = requestAnimationFrame(tick);
   };
 

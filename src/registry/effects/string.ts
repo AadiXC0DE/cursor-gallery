@@ -16,8 +16,8 @@ const LINKS = 22;
 /** A plumb bob on a string. Hold to reel it in. */
 export function string({
   target,
-  length = 190,
-  weight = 40,
+  length = 210,
+  weight = 54,
   color = "#ff5436",
   line = "#18181b",
 }: StringOptions = {}) {
@@ -115,7 +115,7 @@ export function string({
           (knots[i].y + knots[i + 1].y) / 2
         );
       context.lineTo(end.x, end.y);
-      context.lineWidth = 3;
+      context.lineWidth = 3.5;
       context.lineCap = context.lineJoin = "round";
       context.strokeStyle = line;
       context.stroke();

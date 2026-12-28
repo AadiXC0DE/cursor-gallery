@@ -6,7 +6,11 @@ export type Worn = {
   id: string;
   name: string;
 };
-export type Held = { id: string; element: HTMLElement };
+export type Held = {
+  id: string;
+  /** The drawing it was lifted from. Null puts it straight in the hand. */
+  element: HTMLElement | null;
+};
 
 interface HandState {
   /** Picked up from a tile for as long as the pointer stays on it. */
@@ -27,7 +31,9 @@ const update = (next: Partial<HandState>) => {
 };
 
 export const hold = (held: Held) => update({ held });
-export const letGo = () => state.held && update({ held: null });
+export const letGo = () => {
+  if (state.held) update({ held: null });
+};
 
 export function wear(worn: Worn | null) {
   update({ worn });

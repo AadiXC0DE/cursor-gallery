@@ -10,16 +10,51 @@ export interface SilkOptions {
   length?: number;
 }
 
-/** Ribbons that trail the pointer with a little weight of their own. */
+/** Ribbons that weave behind the pointer and swing wide on turns. */
 export function silk({
   target,
   colors = ["#ff5436", "#ffb81f", "#2a4bff"],
-  width = 14,
-  length = 26,
+  width = 24,
+  length = 34,
 }: SilkOptions = {}) {
   type Point = { x: number; y: number };
-  let ribbons: Point[][] = [];
+  type Ribbon = { points: Point[]; vx: number; vy: number };
+  let ribbons: Ribbon[] = [];
   let shown = 0;
+  let travelled = 0;
+  let speed = 0;
+  // Unit vector across the direction of travel.
+  let acrossX = 0;
+  let acrossY = 0;
+
+  /** Short round strokes, so the ribbon stays whole even when it doubles back. */
+  const trace = (context: CanvasRenderingContext2D, points: Point[]) => {
+    const last = points.length - 1;
+    let { x, y } = points[0];
+    let fromX = x;
+    let fromY = y;
+    for (let i = 1; i < last; i++) {
+      const turn = points[i];
+      const toX = (turn.x + points[i + 1].x) / 2;
+      const toY = (turn.y + points[i + 1].y) / 2;
+      const pieces = Math.ceil(Math.hypot(toX - fromX, toY - fromY) / 3) || 1;
+      for (let n = 1; n <= pieces; n++) {
+        const t = n / pieces;
+        // Swells quickly behind the pointer, then draws out to a point.
+        const along = (i - 1 + t) / (last - 1);
+        const swell = Math.sin(Math.PI * along ** 0.55);
+        context.lineWidth = Math.max(width * shown * swell, 0.1);
+        context.beginPath();
+        context.moveTo(x, y);
+        x = (1 - t) ** 2 * fromX + 2 * t * (1 - t) * turn.x + t * t * toX;
+        y = (1 - t) ** 2 * fromY + 2 * t * (1 - t) * turn.y + t * t * toY;
+        context.lineTo(x, y);
+        context.stroke();
+      }
+      fromX = toX;
+      fromY = toY;
+    }
+  };
 
   return createStage({
     target,
@@ -29,59 +64,72 @@ export function silk({
       context.clearRect(0, 0, stage.width, stage.height);
       if (!ribbons.length) {
         if (!pointer.inside) return false;
-        ribbons = colors.map(() =>
-          Array.from({ length }, () => ({ x: pointer.x, y: pointer.y }))
-        );
+        const { x, y } = pointer;
+        ribbons = colors.map(() => ({
+          points: Array.from({ length }, () => ({ x, y })),
+          vx: 0,
+          vy: 0,
+        }));
       }
 
+      const moved = Math.hypot(pointer.dx, pointer.dy);
       shown += ((pointer.inside ? 1 : 0) - shown) * ease(6, dt);
-      let spread = 0;
+      speed += (moved / dt - speed) * ease(8, dt);
+      travelled += moved;
+      if (moved > 0.1) {
+        const turn = ease(12, dt);
+        acrossX += (-pointer.dy / moved - acrossX) * turn;
+        acrossY += (pointer.dx / moved - acrossY) * turn;
+      }
 
-      ribbons.forEach((points, layer) => {
-        // Each ribbon is a touch lazier than the one in front of it.
-        const pull = 46 - layer * 9;
-        points[0].x += (pointer.x - points[0].x) * ease(pull, dt);
-        points[0].y += (pointer.y - points[0].y) * ease(pull, dt);
+      const steps = Math.ceil(dt * 240);
+      const step = dt / steps;
+      let restless = 0;
+      ribbons.forEach((ribbon, layer) => {
+        const { points } = ribbon;
+        // The front ribbon is quick and tidy, the back one loose and late.
+        const slack = layer / Math.max(ribbons.length - 1, 1);
+        const pull = 27 - slack * 15;
+        const drag = 2 * pull * (0.7 - slack * 0.32);
+        // Even phases make the ribbons braid over each other.
+        const phase = (layer / ribbons.length) * Math.PI * 2;
+        const weave =
+          Math.sin(travelled / 95 + phase) *
+          width *
+          1.15 *
+          (speed / (speed + 220));
+        const aimX = pointer.x + acrossX * weave;
+        const aimY = pointer.y + acrossY * weave;
+
+        const head = points[0];
+        for (let n = 0; n < steps; n++) {
+          ribbon.vx += ((aimX - head.x) * pull ** 2 - ribbon.vx * drag) * step;
+          ribbon.vy += ((aimY - head.y) * pull ** 2 - ribbon.vy * drag) * step;
+          head.x += ribbon.vx * step;
+          head.y += ribbon.vy * step;
+        }
         for (let i = 1; i < points.length; i++) {
-          const lag = ease(pull * (1 - i / (points.length * 1.6)), dt);
+          const lag = ease((44 - slack * 12) * (1 - (i / length) * 0.4), dt);
           points[i].x += (points[i - 1].x - points[i].x) * lag;
           points[i].y += (points[i - 1].y - points[i].y) * lag;
         }
         const tail = points[points.length - 1];
-        spread = Math.max(
-          spread,
-          Math.hypot(tail.x - points[0].x, tail.y - points[0].y)
+        restless = Math.max(
+          restless,
+          Math.hypot(tail.x - pointer.x, tail.y - pointer.y),
+          Math.hypot(ribbon.vx, ribbon.vy) / 10
         );
       });
 
-      for (let layer = ribbons.length - 1; layer >= 0; layer--) {
-        const points = ribbons[layer];
-        const left: Point[] = [];
-        const right: Point[] = [];
-        points.forEach((point, i) => {
-          const before = points[Math.max(i - 1, 0)];
-          const after = points[Math.min(i + 1, points.length - 1)];
-          const nx = before.y - after.y;
-          const ny = after.x - before.x;
-          const size = Math.hypot(nx, ny) || 1;
-          const t = i / (points.length - 1);
-          const half = (width / 2) * Math.sin(Math.PI * Math.sqrt(t)) * shown;
-          left.push({
-            x: point.x + (nx / size) * half,
-            y: point.y + (ny / size) * half,
-          });
-          right.unshift({
-            x: point.x - (nx / size) * half,
-            y: point.y - (ny / size) * half,
-          });
-        });
-        context.beginPath();
-        [...left, ...right].forEach(({ x, y }) => context.lineTo(x, y));
-        context.closePath();
-        context.fillStyle = colors[layer];
-        context.fill();
+      if (restless < 0.5) {
+        if (!pointer.inside) ribbons = [];
+        return false;
       }
-      return pointer.inside || spread > 0.5 ? undefined : false;
+      context.lineCap = "round";
+      for (let layer = ribbons.length - 1; layer >= 0; layer--) {
+        context.strokeStyle = colors[layer];
+        trace(context, ribbons[layer].points);
+      }
     },
   });
 }

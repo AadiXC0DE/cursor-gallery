@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Menu } from "lucide-react";
+import { GitHubMark, XMark } from "@/components/brand-marks";
+import { Search } from "@/components/site/search";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import {
   Sheet,
   SheetContent,
@@ -11,171 +14,109 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { GitHubMark, XMark } from "@/components/brand-marks";
-import { CURSORS } from "@/registry/cursors";
+import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-const NAV = [
-  { label: "Gallery", href: "/#gallery" },
-  { label: "Install", href: "/#install" },
-  { label: "Sponsor", href: "/sponsor" },
-];
-
-const LINKS = [
-  {
-    label: "GitHub",
-    href: "https://github.com/AadiXC0DE/cursor-gallery",
-    Mark: GitHubMark,
-  },
-  { label: "X", href: "https://x.com/AadiChowdhury7", Mark: XMark },
+export const NAV = [
+  { label: "Cursors", href: "/cursors" },
+  { label: "Packs", href: "/packs" },
+  { label: "Effects", href: "/effects" },
+  { label: "Studio", href: "/studio" },
+  { label: "Journal", href: "/journal" },
+  { label: "Resources", href: "/resources" },
 ];
 
 const iconButton =
-  "inline-flex items-center justify-center w-9 h-9 text-muted-foreground hover:text-foreground transition-colors";
-
-function Logo() {
-  return (
-    <Link
-      href="/"
-      className="font-black text-lg tracking-tighter uppercase italic flex items-center gap-2 text-foreground"
-    >
-      <span className="w-2.5 h-2.5 bg-foreground rounded-full" />
-      Cursor Gallery
-    </Link>
-  );
-}
-
-function ThemeToggle({ onToggle }: { onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      className={`${iconButton} relative`}
-      onClick={onToggle}
-    >
-      <Sun className="h-[1.1rem] w-[1.1rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute h-[1.1rem] w-[1.1rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-      <span className="sr-only">Toggle theme</span>
-    </button>
-  );
-}
+  "inline-flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground";
 
 export function Header() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setMounted(true), 0);
-    return () => clearTimeout(timer);
-  }, []);
-
-  const toggleTheme = () =>
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 w-full z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Logo />
+    <header className="fixed top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md">
+      <div className="container mx-auto flex h-16 items-center justify-between gap-6 px-4">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2 text-lg font-black uppercase italic tracking-tighter"
+        >
+          <span className="size-2.5 rounded-full bg-foreground" />
+          Cursor Gallery
+        </Link>
 
-        {mounted && (
-          <>
-            <div className="hidden md:flex items-center gap-6">
-              <nav className="flex gap-7 text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-                {NAV.map((item) => (
+        <div className="hidden items-center gap-5 lg:flex">
+          <nav
+            aria-label="Main"
+            className="flex gap-6 text-[11px] font-black uppercase tracking-[0.16em] text-muted-foreground"
+          >
+            {NAV.map(({ label, href }) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={path.startsWith(href) ? "page" : undefined}
+                className="py-2 transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-1 border-l border-border pl-5">
+            <Search className={iconButton} />
+            <Link href={SITE.repo} target="_blank" className={iconButton}>
+              <GitHubMark className="size-4" />
+              <span className="sr-only">GitHub</span>
+            </Link>
+            <ThemeToggle className={iconButton} />
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1 lg:hidden">
+          <Search className={iconButton} />
+          <ThemeToggle className={iconButton} />
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger className={iconButton}>
+              <Menu className="size-5" aria-hidden="true" />
+              <span className="sr-only">Open menu</span>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              className="w-[300px] gap-0 border-l border-border bg-background p-0"
+            >
+              <SheetHeader className="h-16 justify-center border-b border-border px-6 text-left">
+                <SheetTitle className="text-lg font-black uppercase italic tracking-tighter">
+                  Cursor Gallery
+                </SheetTitle>
+              </SheetHeader>
+              <nav aria-label="Main" className="flex flex-col px-6 py-4">
+                {[
+                  ...NAV,
+                  { label: "CSS cursors", href: "/css-cursors" },
+                  { label: "Docs", href: "/docs" },
+                ].map(({ label, href }) => (
                   <Link
-                    key={item.label}
-                    href={item.href}
-                    className="hover:text-foreground transition-colors"
+                    key={href}
+                    href={href}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "display py-3 text-3xl",
+                      path.startsWith(href) && "text-muted-foreground"
+                    )}
                   >
-                    {item.label}
+                    {label}
                   </Link>
                 ))}
               </nav>
-
-              <div className="flex items-center gap-1 pl-6 border-l border-border">
-                {LINKS.map(({ label, href, Mark }) => (
-                  <Link
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    className={iconButton}
-                  >
-                    <Mark className="w-4 h-4" />
-                    <span className="sr-only">{label}</span>
-                  </Link>
-                ))}
-                <ThemeToggle onToggle={toggleTheme} />
-                <Link
-                  href="/cursors"
-                  className="ml-3 inline-flex items-center h-9 px-5 bg-foreground text-background text-[10px] font-black uppercase tracking-[0.2em] hover:bg-foreground/90 transition-colors"
-                >
-                  All {CURSORS.length}
+              <div className="mt-auto flex gap-6 px-6 py-6 text-sm text-muted-foreground">
+                <Link href={SITE.repo} className="flex items-center gap-2">
+                  <GitHubMark className="size-4" /> GitHub
+                </Link>
+                <Link href={SITE.x} className="flex items-center gap-2">
+                  <XMark className="size-3.5" /> X
                 </Link>
               </div>
-            </div>
-
-            <div className="flex md:hidden items-center gap-1">
-              <ThemeToggle onToggle={toggleTheme} />
-              <Sheet>
-                <SheetTrigger asChild>
-                  <button type="button" className={iconButton}>
-                    <Menu className="w-5 h-5" />
-                    <span className="sr-only">Open menu</span>
-                  </button>
-                </SheetTrigger>
-                <SheetContent
-                  side="right"
-                  className="p-0 border-l border-border bg-background w-[300px]"
-                >
-                  <div className="flex flex-col h-full">
-                    <SheetHeader className="h-16 px-6 border-b border-border justify-center text-left">
-                      <SheetTitle className="font-black text-lg tracking-tighter uppercase italic">
-                        Cursor Gallery
-                      </SheetTitle>
-                    </SheetHeader>
-
-                    <nav className="flex flex-col px-6 py-6">
-                      {[
-                        ...NAV,
-                        { label: `All ${CURSORS.length}`, href: "/cursors" },
-                      ].map((item, i) => (
-                        <Link
-                          key={item.label}
-                          href={item.href}
-                          className="flex items-baseline justify-between py-3 border-b border-border font-black text-2xl uppercase italic tracking-tighter text-foreground"
-                        >
-                          {item.label}
-                          <span className="font-mono text-[10px] not-italic text-muted-foreground">
-                            0{i + 1}
-                          </span>
-                        </Link>
-                      ))}
-                    </nav>
-
-                    <div className="mt-auto px-6 py-6 border-t border-border flex flex-col gap-3 text-sm">
-                      {LINKS.map(({ label, href, Mark }) => (
-                        <Link
-                          key={label}
-                          href={href}
-                          target="_blank"
-                          className="flex items-center gap-3 text-muted-foreground hover:text-foreground"
-                        >
-                          <Mark className="w-4 h-4" />
-                          {label}
-                        </Link>
-                      ))}
-                      <Link
-                        href="https://www.buymeacoffee.com/AadiChowdhury7"
-                        target="_blank"
-                        className="text-muted-foreground hover:text-foreground"
-                      >
-                        Buy me a coffee
-                      </Link>
-                    </div>
-                  </div>
-                </SheetContent>
-              </Sheet>
-            </div>
-          </>
-        )}
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );

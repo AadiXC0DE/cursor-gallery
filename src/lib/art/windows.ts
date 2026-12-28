@@ -31,9 +31,8 @@ function dib({ size, data }: Bitmap) {
       out[to + 3] = data[from + 3];
       // The 1-bit mask is a fallback for old GDI paths that ignore alpha.
       if (data[from + 3] < 128)
-        out[
-          HEADER + size * size * 4 + row * maskStride + (x >> 3)
-        ] |= 0x80 >> (x & 7);
+        out[HEADER + size * size * 4 + row * maskStride + (x >> 3)] |=
+          0x80 >> (x & 7);
     }
   }
   return out;
@@ -101,7 +100,10 @@ export function ani(steps: Bitmap[][], fps: number) {
       chunk("anih", header),
       chunk(
         "LIST",
-        concat([ascii("fram"), ...steps.map((step) => chunk("icon", cur(step)))])
+        concat([
+          ascii("fram"),
+          ...steps.map((step) => chunk("icon", cur(step))),
+        ])
       ),
     ])
   );

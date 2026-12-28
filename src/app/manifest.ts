@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Cursor Gallery",
+    name: SITE.name,
     short_name: "Cursors",
-    description:
-      "Animated cursors for React and Next.js, installable with the shadcn CLI.",
+    description: "Animated cursors, pointer packs and cursor effects.",
     start_url: "/",
-    display: "standalone",
+    display: "browser",
     background_color: "#0a0a0a",
     theme_color: "#0a0a0a",
     icons: [

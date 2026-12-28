@@ -1,104 +1,73 @@
 import Link from "next/link";
-import { CURSORS } from "@/registry/cursors";
+import { SITE } from "@/lib/site";
 
 const COLUMNS = [
   {
-    title: "Library",
+    title: "Take",
     links: [
-      { label: `All ${CURSORS.length} cursors`, href: "/cursors" },
-      { label: "Favorites", href: "/#gallery" },
-      { label: "Install", href: "/#install" },
-      { label: "Details", href: "/#features" },
+      ["Cursors", "/cursors"],
+      ["Pointer packs", "/packs"],
+      ["Effects", "/effects"],
+      ["Studio", "/studio"],
     ],
   },
   {
-    title: "Elsewhere",
+    title: "Learn",
     links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/AadiXC0DE/cursor-gallery",
-        external: true,
-      },
-      { label: "X", href: "https://x.com/AadiChowdhury7", external: true },
-      {
-        label: "Request a cursor",
-        href: "https://x.com/AadiChowdhury7",
-        external: true,
-      },
+      ["Journal", "/journal"],
+      ["CSS cursors", "/css-cursors"],
+      ["Docs", "/docs"],
+      ["Resources", "/resources"],
     ],
   },
   {
-    title: "Support",
+    title: "Project",
     links: [
-      { label: "Sponsor", href: "/sponsor" },
-      {
-        label: "Buy me a coffee",
-        href: "https://www.buymeacoffee.com/AadiChowdhury7",
-        external: true,
-      },
-      {
-        label: "MIT License",
-        href: "https://github.com/AadiXC0DE/cursor-gallery/blob/main/LICENSE",
-        external: true,
-      },
+      ["GitHub", SITE.repo],
+      ["Draw one", `${SITE.repo}/blob/main/docs/drawing.md`],
+      ["Releases", `${SITE.repo}/releases`],
+      ["Sponsor", "/sponsor"],
     ],
   },
-];
+] as const;
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="container mx-auto px-4 max-w-7xl py-16 md:py-24 grid grid-cols-1 gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-5 flex flex-col gap-4 max-w-sm">
-          <Link
-            href="/"
-            className="font-black text-2xl tracking-tighter uppercase italic text-foreground flex items-center gap-2"
-          >
-            <span className="w-2 h-2 bg-foreground rounded-full" />
-            Cursor Gallery
-          </Link>
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            {CURSORS.length} animated cursors for React. Hover them, take the
-            ones you like, change whatever you want. Free and open source.
+    <footer className="mt-24 border-t border-border md:mt-36">
+      <div className="shell grid gap-12 py-16 md:grid-cols-[1.4fr_2fr] md:py-20">
+        <div className="flex flex-col gap-4">
+          <p className="display text-4xl md:text-5xl">
+            Go on,
+            <br />
+            point at something
+          </p>
+          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+            Drawn and maintained by{" "}
+            <Link href={SITE.authorUrl} className="link text-foreground">
+              {SITE.author}
+            </Link>
+            . Everything here is free under the MIT license.
           </p>
         </div>
-
-        <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-10">
-          {COLUMNS.map((column) => (
-            <div key={column.title} className="flex flex-col gap-4">
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
-                {column.title}
-              </p>
-              <ul className="flex flex-col gap-2.5 text-sm">
-                {column.links.map((link) => (
-                  <li key={link.label}>
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          {COLUMNS.map(({ title, links }) => (
+            <nav key={title} aria-label={title}>
+              <p className="mb-4 text-sm font-bold">{title}</p>
+              <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground">
+                {links.map(([label, href]) => (
+                  <li key={href}>
                     <Link
-                      href={link.href}
-                      target={"external" in link ? "_blank" : undefined}
-                      className="text-muted-foreground hover:text-foreground transition-colors"
+                      href={href}
+                      className="transition-colors hover:text-foreground"
                     >
-                      {link.label}
+                      {label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
-      </div>
-      <div className="container mx-auto px-4 max-w-7xl py-8 border-t border-border flex flex-col sm:flex-row justify-between gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground/60">
-        <p>
-          © 2026 Cursor Gallery. Built by{" "}
-          <a
-            href="https://x.com/AadiChowdhury7"
-            target="_blank"
-            className="text-muted-foreground hover:text-foreground underline underline-offset-4 decoration-border transition-colors"
-          >
-            @AadiChowdhury7
-          </a>
-          .
-        </p>
-        <p>Point responsibly.</p>
       </div>
     </footer>
   );

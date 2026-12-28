@@ -157,9 +157,7 @@ export function stillMarkup(
         attrs["stroke-dashoffset"] = String(round(strokeDashoffset));
     }
     const list = Object.entries(attrs)
-      .map(
-        ([name, value]) => ` ${name}="${escape(scoped(art, name, value))}"`
-      )
+      .map(([name, value]) => ` ${name}="${escape(scoped(art, name, value))}"`)
       .join("");
     return `<${node.tag}${list}>${node.children.map(freeze).join("")}</${node.tag}>`;
   };
@@ -203,7 +201,7 @@ export function frames(
       const duration = durations[loops.indexOf(motion)];
       const turns = Math.max(1, Math.round(cycle / duration));
       const offset = motion.loop.delay / duration;
-      const progress = (((frame / count) * turns - offset) % 1 + 1) % 1;
+      const progress = ((((frame / count) * turns - offset) % 1) + 1) % 1;
       return poseAt(motion, progress, hover);
     })
   );

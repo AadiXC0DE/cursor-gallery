@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @plugin "tailwindcss-animate";
+@source not "../registry/legacy";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -76,6 +77,8 @@
 }
 
 @theme inline {
+  --font-sans: "Segoe UI", var(--font-noto), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -117,10 +120,9 @@
   --radius-4xl: calc(var(--radius) + 16px);
 }
 
-/* While a custom cursor is active, hide the system one everywhere */
-html.custom-cursor,
-html.custom-cursor body,
-html.custom-cursor * {
+/* Something from the gallery is standing in for the system pointer. */
+html.has-hand,
+html.has-hand * {
   cursor: none !important;
 }
 
@@ -128,57 +130,90 @@ html.custom-cursor * {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/10;
-    font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
-  }
-
-  /* Performance optimizations */
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
-
-  /* Force GPU acceleration for transforms */
-  [class*="motion-"] {
-    transform: translateZ(0);
-    backface-visibility: hidden;
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  ::selection {
+    background: #ff5436;
+    color: #000;
+  }
+  :focus-visible {
+    outline: 3px solid #2a4bff;
+    outline-offset: 3px;
+  }
+  .dark :focus-visible {
+    outline-color: #9bd6ff;
   }
 }
 
-/* Landing page cursor strip: each track holds its row twice and slides half */
-@keyframes cursor-strip {
-  from {
-    transform: translateX(0);
+@layer components {
+  /* The hero's voice, for every other title on the site. */
+  .display {
+    font-weight: 900;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -0.05em;
+    line-height: 0.92;
+    text-wrap: balance;
   }
-  to {
-    transform: translateX(-50%);
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4;
+  }
+  .btn {
+    @apply inline-flex h-12 shrink-0 items-center justify-center gap-3 bg-foreground px-7 text-xs font-black uppercase tracking-[0.14em] whitespace-nowrap text-background transition-colors hover:bg-foreground/85;
+  }
+  .btn-line {
+    @apply inline-flex h-12 shrink-0 items-center justify-center gap-3 border-2 border-foreground/25 px-7 text-xs font-black uppercase tracking-[0.14em] whitespace-nowrap transition-colors hover:border-foreground;
+  }
+  /* Buttons that sit on a ground take its ink instead of the theme's. */
+  .btn-ink {
+    @apply inline-flex h-12 shrink-0 items-center justify-center gap-3 bg-black px-7 text-xs font-black uppercase tracking-[0.14em] whitespace-nowrap text-white transition-colors hover:bg-black/80;
+  }
+  .btn-paper {
+    @apply inline-flex h-12 shrink-0 items-center justify-center gap-3 bg-white px-7 text-xs font-black uppercase tracking-[0.14em] whitespace-nowrap text-black transition-colors hover:bg-white/85;
+  }
+  .swatch {
+    @apply size-11 cursor-pointer appearance-none border-2 border-foreground/25 bg-transparent p-0;
+  }
+  .swatch::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  .swatch::-webkit-color-swatch {
+    border: 0;
+  }
+  .swatch::-moz-color-swatch {
+    border: 0;
+  }
+  .link {
+    @apply underline decoration-foreground/30 decoration-2 underline-offset-4 transition-colors hover:decoration-foreground;
   }
 }
 
-.cursor-strip-track {
-  animation: cursor-strip 70s linear infinite;
+.tile-art {
+  width: 52%;
+  height: auto;
+  margin-bottom: 8%;
+  transition:
+    opacity 0.15s,
+    transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
-
-.cursor-strip-track[data-reverse="true"] {
-  animation-direction: reverse;
+.tile > picture {
+  display: contents;
 }
-
-.cursor-strip:hover .cursor-strip-track {
-  animation-play-state: paused;
+/* Its drawing is in your hand, so only the dent is left behind. */
+.tile-art[data-held] {
+  opacity: 0.14;
+  transform: scale(0.94);
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .cursor-strip-track {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
-}
-
-/* Hide scrollbar but keep functionality */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+  .tile-art {
+    transition: none;
+  }
 }

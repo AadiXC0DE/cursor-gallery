@@ -86,4 +86,5 @@ export const getPacks = once((): Pack[] => {
 
 export const getCursor = (id: string) =>
   getCursors().find((cursor) => cursor.id === id);
-export const getPack = (id: string) => getPacks().find((pack) => pack.id === id);
+export const getPack = (id: string) =>
+  getPacks().find((pack) => pack.id === id);

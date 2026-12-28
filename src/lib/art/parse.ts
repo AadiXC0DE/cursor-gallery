@@ -173,7 +173,9 @@ export function parseSprite(id: string, source: string): Art {
       return { hover, rows: hover ? rows.slice(1) : rows };
     });
   const box = Math.max(
-    ...frames.map(({ rows }) => Math.max(rows.length, ...rows.map((r) => r.length)))
+    ...frames.map(({ rows }) =>
+      Math.max(rows.length, ...rows.map((r) => r.length))
+    )
   );
 
   const draw = (rows: string[]): ArtNode[] => {
@@ -187,7 +189,8 @@ export function parseSprite(id: string, source: string): Art {
         if (key !== "." && key !== " ") {
           if (!palette[key])
             throw new Error(`${id}: "${key}" is not in the palette`);
-          paths[key] = `${paths[key] ?? ""}M${x} ${y}h${end - x}v1h-${end - x}z`;
+          paths[key] =
+            `${paths[key] ?? ""}M${x} ${y}h${end - x}v1h-${end - x}z`;
         }
         x = end;
       }

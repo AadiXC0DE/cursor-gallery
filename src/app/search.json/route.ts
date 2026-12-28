@@ -1,0 +1,57 @@
+import { getCursors, getPacks } from "@/lib/art/load";
+import { getPosts } from "@/lib/journal";
+import { EFFECTS } from "@/registry/effects";
+
+export const dynamic = "force-static";
+
+export interface SearchEntry {
+  group: "Cursors" | "Packs" | "Effects" | "Journal" | "Pages";
+  name: string;
+  href: string;
+  image?: string;
+  words: string;
+}
+
+export function GET() {
+  const entries: SearchEntry[] = [
+    ...getCursors().map((cursor) => ({
+      group: "Cursors" as const,
+      name: cursor.name,
+      href: `/cursors/${cursor.id}`,
+      image: `/art/${cursor.id}.svg`,
+      words: `${cursor.about} ${cursor.tags.join(" ")}`,
+    })),
+    ...getPacks().map((pack) => ({
+      group: "Packs" as const,
+      name: pack.name,
+      href: `/packs/${pack.id}`,
+      image: `/art/${pack.id}~arrow.svg`,
+      words: `${pack.about} ${pack.tags.join(" ")} pointer pack windows`,
+    })),
+    ...EFFECTS.map((effect) => ({
+      group: "Effects" as const,
+      name: effect.name,
+      href: `/effects/${effect.id}`,
+      words: `${effect.about} ${effect.kind} ${effect.tags.join(" ")}`,
+    })),
+    ...getPosts().map((post) => ({
+      group: "Journal" as const,
+      name: post.title,
+      href: `/journal/${post.slug}`,
+      words: post.summary,
+    })),
+    ...[
+      ["Studio", "/studio", "make your own custom editor cur svg upload"],
+      ["CSS cursors", "/css-cursors", "keywords reference property values"],
+      ["Resources", "/resources", "links libraries tools themes"],
+      ["Docs", "/docs", "install react html windows shadcn api"],
+      ["Sponsor", "/sponsor", "support donate coffee"],
+    ].map(([name, href, words]) => ({
+      group: "Pages" as const,
+      name,
+      href,
+      words,
+    })),
+  ];
+  return Response.json(entries);
+}

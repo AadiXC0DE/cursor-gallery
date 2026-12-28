@@ -1,8 +1,19 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
+  pageExtensions: ["ts", "tsx", "mdx"],
+  serverExternalPackages: ["esbuild", "sharp"],
+  async headers() {
+    // Drawings, pack styles and registry items are meant to be hotlinked.
+    return ["/art/:path*", "/packs/:id/:file.css", "/r/:path*"].map(
+      (source) => ({
+        source,
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      })
+    );
+  },
 };
 
-export default nextConfig;
+export default createMDX({})(nextConfig);

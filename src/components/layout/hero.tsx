@@ -4,11 +4,9 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { CURSORS } from "@/registry/cursors";
-import { CursorPreview } from "@/components/gallery/cursor-preview";
 import { GitHubMark } from "@/components/brand-marks";
 
-export function Hero() {
+export function Hero({ cursors, packs }: { cursors: number; packs: number }) {
   return (
     <section className="relative pt-32 pb-20 md:pt-40 md:pb-40 overflow-hidden bg-background">
       {/* Background elements */}
@@ -30,7 +28,7 @@ export function Hero() {
             </div>
 
             {/* Fresh drop pill */}
-            <Link href="/cursors" className="group">
+            <Link href="/packs" className="group">
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -47,13 +45,14 @@ export function Hero() {
                     repeatDelay: 1.4,
                   }}
                 />
-                <CursorPreview
-                  id="arcade-coin"
-                  scale={0.42}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/art/arcade-coin.svg"
+                  alt=""
                   className="relative w-3.5 h-3.5"
                 />
                 <span className="relative text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground transition-colors group-hover:text-foreground">
-                  50 New Cursors Just Dropped
+                  {packs} Pointer Packs Just Dropped
                 </span>
                 <ArrowRight className="relative w-3 h-3 text-primary transition-transform group-hover:translate-x-0.5" />
               </motion.div>
@@ -79,16 +78,15 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto font-medium leading-relaxed"
           >
-            {CURSORS.length} animated cursors for React, built with{" "}
+            {cursors} animated cursors, {packs} full pointer packs and a shelf
+            of effects for React, plain HTML and{" "}
             <Link
-              href="https://motion.dev"
-              target="_blank"
+              href="/packs"
               className="text-foreground hover:text-primary underline decoration-primary/30 underline-offset-4 transition-colors"
             >
-              Motion
-            </Link>{" "}
-            and installed with the shadcn CLI. Your pointer is on screen all
-            day, so give it something to do.{" "}
+              your actual desktop
+            </Link>
+            . Your pointer is on screen all day, so give it something to do.{" "}
             <span className="text-foreground">Copy, paste, and ship.</span>
           </motion.p>
 
@@ -132,9 +130,9 @@ export function Hero() {
             className="mt-24 pt-12 border-t border-border flex flex-wrap justify-center items-center gap-12"
           >
             {[
-              { label: "CURSORS", value: `${CURSORS.length}` },
-              { label: "ENGINE", value: "MOTION" },
-              { label: "LIBRARY", value: "SHADCN" },
+              { label: "CURSORS", value: `${cursors}` },
+              { label: "PACKS", value: `${packs}` },
+              { label: "DEPENDENCIES", value: "ZERO" },
               { label: "LICENSE", value: "MIT" },
             ].map((stat, i) => (
               <div key={i} className="text-center group cursor-default">

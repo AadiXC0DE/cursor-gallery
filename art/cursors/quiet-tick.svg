@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Tick"
+  data-about="Writes itself out in one stroke whenever there is something to click"
+  data-tags="minimal"
+  data-ground="ink"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <g data-press="scale: 0.84">
+    <path d="M6 18 L13.6 25.6 L28 9" stroke="#12a35a" stroke-width="5.4" opacity="0.3"/>
+    <path d="M6 18 L13.6 25.6 L28 9" stroke="#12a35a" stroke-width="5.4" stroke-dasharray="33 50" data-loop="strokeDashoffset: 0 0" data-loop-hover="strokeDashoffset: 33 22.3 0 0" data-times="0 0.12 0.3 1" data-ease="easeIn easeOut linear" data-dur="2.4" data-dur-hover="2"/>
+  </g>
+</svg>

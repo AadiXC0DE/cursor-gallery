@@ -1,15 +1,17 @@
-import { NextRequest, NextResponse } from "next/server";
-import { REGISTRY_HEADERS, resolveRegistry } from "@/lib/registry";
+import { allRegistryNames, resolveRegistry } from "@/lib/registry";
+
+// Short install addresses, kept from version 1: /registry/<name>
+export const dynamic = "force-static";
+export const dynamicParams = false;
+export const generateStaticParams = () =>
+  allRegistryNames().map((slug) => ({ slug }));
 
 export async function GET(
-  request: NextRequest,
+  _: Request,
   { params }: { params: Promise<{ slug: string }> }
 ) {
-  const { slug } = await params;
-  const item = resolveRegistry(slug, new URL(request.url).origin, "/registry");
-
-  if (!item) {
-    return NextResponse.json({ error: "Cursor not found" }, { status: 404 });
-  }
-  return NextResponse.json(item, { headers: REGISTRY_HEADERS });
+  const item = await resolveRegistry((await params).slug, "/registry");
+  return item
+    ? Response.json(item)
+    : Response.json({ error: "Not found" }, { status: 404 });
 }

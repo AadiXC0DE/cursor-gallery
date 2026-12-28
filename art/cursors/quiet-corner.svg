@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Right Angle"
+  data-about="A bare corner that grows a stem and becomes an arrow over links"
+  data-tags="minimal pointing"
+  data-ground="cobalt"
+  data-hotspot="4 4"
+  data-added="2026-12-29">
+  <g data-press="scale: 0.86" data-origin="4 4">
+    <g transform="translate(6.5 6.5) rotate(-45) scale(1 0.1)">
+      <path d="M-4.4 0 H4.4 V33.6 H-4.4 Z" fill="#ffffff" data-hover="scaleY: 10" data-press="scaleY: 7" data-origin="0 0"/>
+    </g>
+    <path d="M2.4 2.4 H30 V11.2 H11.2 V30 H2.4 Z" fill="#ffffff"/>
+    <g transform="translate(6.5 6.5) rotate(-45) scale(1 0.1)">
+      <path d="M-2.8 0 H2.8 V32 H-2.8 Z" fill="#131316" data-hover="scaleY: 10" data-press="scaleY: 7" data-origin="0 0"/>
+    </g>
+    <path d="M4 4 H28.4 V9.6 H9.6 V28.4 H4 Z" fill="#131316"/>
+  </g>
+</svg>

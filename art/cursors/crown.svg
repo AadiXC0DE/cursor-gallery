@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Crown" data-about="Gleams quietly, then its pearls hop in a wave over links" data-tags="magic" data-ground="grass" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0a8"/>
+      <stop offset="0.45" stop-color="#ffc52e"/>
+      <stop offset="1" stop-color="#c27406"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe07a"/>
+      <stop offset="0.5" stop-color="#f3a61c"/>
+      <stop offset="1" stop-color="#a85a08"/>
+    </linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#ffe3ee"/>
+      <stop offset="1" stop-color="#d58bb0"/>
+    </radialGradient>
+    <clipPath id="crownClip">
+      <path d="M5.2 26 L3.2 11 L9 16.6 L10.2 8.4 L14 15 L17 5.4 L20 15 L23.8 8.4 L25 16.6 L30.8 11 L28.8 26 Q17 29.4 5.2 26 Z"/>
+    </clipPath>
+  </defs>
+  <g data-loop="y: 0 0" data-loop-hover="y: 0 -0.8 0" data-dur="2" data-dur-hover="0.45">
+    <path d="M5.2 26 L3.2 11 L9 16.6 L10.2 8.4 L14 15 L17 5.4 L20 15 L23.8 8.4 L25 16.6 L30.8 11 L28.8 26 Q17 29.4 5.2 26 Z" fill="url(#gold)"/>
+    <g clip-path="url(#crownClip)">
+      <path d="M10.2 8.4 L14 15 L17 5.4 V30 H9 V16.6 Z M23.8 8.4 L25 16.6 L30.8 11 L28.8 30 H22 Z" fill="#b86a06" opacity="0.18"/>
+      <g data-loop="x: -14 -14 38" data-times="0 0.55 1" data-dur="3" data-dur-hover="1" data-rest="x: -14">
+        <path d="M4 0 H9 L1 32 H-4 Z" fill="url(#glint)"/>
+      </g>
+    </g>
+    <path d="M5.2 26 L3.2 11 L9 16.6 L10.2 8.4 L14 15 L17 5.4 L20 15 L23.8 8.4 L25 16.6 L30.8 11 L28.8 26 Q17 29.4 5.2 26 Z" stroke="#5b2c06" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M5 23 Q17 26.6 29 23 L28.6 29.4 Q17 33 5.4 29.4 Z" fill="url(#band)" stroke="#5b2c06" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M6.4 24.8 Q17 28 27.6 24.8" stroke="#fff6cf" stroke-width="0.8" stroke-linecap="round" opacity="0.9"/>
+    <path d="M17 26.3 L19.3 28.6 L17 30.9 L14.7 28.6 Z" fill="#f43f5e" stroke="#5b2c06" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M15.96 28.37 L17 27.34" stroke="#ffe4e9" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M10.6 26.3 L12.3 28 L10.6 29.7 L8.9 28 Z" fill="#3b82f6" stroke="#5b2c06" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M9.83 27.83 L10.6 27.07" stroke="#dbeafe" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M23.4 26.3 L25.1 28 L23.4 29.7 L21.7 28 Z" fill="#3b82f6" stroke="#5b2c06" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M22.63 27.83 L23.4 27.07" stroke="#dbeafe" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M17 17 L19.4 19.4 L17 21.8 L14.6 19.4 Z" fill="#10b981" stroke="#5b2c06" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M15.92 19.16 L17 18.08" stroke="#d1fae5" stroke-width="0.7" stroke-linecap="round"/>
+  </g>
+  <circle cx="3.2" cy="10.2" r="2.1" fill="url(#pearl)" stroke="#5b2c06" stroke-width="0.8" data-loop="y: 0 0 0 0" data-loop-hover="y: 0 -3.8 0 0" data-times="0 0.22 0.45 1" data-ease="easeOut easeIn linear" data-dur="1" data-delay="-1"/>
+  <circle cx="10.2" cy="7.4" r="2.1" fill="url(#pearl)" stroke="#5b2c06" stroke-width="0.8" data-loop="y: 0 0 0 0" data-loop-hover="y: 0 -3.8 0 0" data-times="0 0.22 0.45 1" data-ease="easeOut easeIn linear" data-dur="1" data-delay="-0.89"/>
+  <circle cx="17" cy="4.4" r="2.1" fill="url(#pearl)" stroke="#5b2c06" stroke-width="0.8" data-loop="y: 0 0 0 0" data-loop-hover="y: 0 -3.8 0 0" data-times="0 0.22 0.45 1" data-ease="easeOut easeIn linear" data-dur="1" data-delay="-0.78"/>
+  <circle cx="23.8" cy="7.4" r="2.1" fill="url(#pearl)" stroke="#5b2c06" stroke-width="0.8" data-loop="y: 0 0 0 0" data-loop-hover="y: 0 -3.8 0 0" data-times="0 0.22 0.45 1" data-ease="easeOut easeIn linear" data-dur="1" data-delay="-0.67"/>
+  <circle cx="30.8" cy="10.2" r="2.1" fill="url(#pearl)" stroke="#5b2c06" stroke-width="0.8" data-loop="y: 0 0 0 0" data-loop-hover="y: 0 -3.8 0 0" data-times="0 0.22 0.45 1" data-ease="easeOut easeIn linear" data-dur="1" data-delay="-0.56"/>
+</svg>

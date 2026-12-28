@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="4 3">
+  <path d="M4.3 3.6 L4.3 16.46 L13.39 12.69 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M7.2 15.26 L10.49 13.89 L11.5 16.33 L8.21 17.7 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="10.51" cy="18.6" r="2.18" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M18.36 13.8 A5.64 5.64 0 1 1 24 19.44 L24 15.87 A2.07 2.07 0 1 0 21.93 13.8 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M22.12 15.87 H25.88 V21.88 H22.12 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="24" cy="25.27" r="2.35" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M4.3 3.6 L4.3 16.46 L13.39 12.69 Z" fill="#e6332a" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M7.2 15.26 L10.49 13.89 L11.5 16.33 L8.21 17.7 Z" fill="#1d4ed8" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <circle cx="10.51" cy="18.6" r="2.18" fill="#ffc21c" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M18.36 13.8 A5.64 5.64 0 1 1 24 19.44 L24 15.87 A2.07 2.07 0 1 0 21.93 13.8 Z" fill="#1d4ed8" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M22.12 15.87 H25.88 V21.88 H22.12 Z" fill="#e6332a" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <circle cx="24" cy="25.27" r="2.35" fill="#ffc21c" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="4 3">
+  <path d="M8.99 13.32 L12.04 11.11 L16.47 17.21 L14.94 17.2 L15.19 19.1 L13.19 19.11 Z M4.4 3.8 L11.55 7.44 L11.89 8.24 L12.71 8.05 L18 10.79 L12.8 12.16 L9.75 14.37 L6.85 18.89 Z" fill="#f4f2ed" stroke="#2b3146" stroke-width="1.76" paint-order="stroke"/>
+  <clipPath id="c1"><path d="M8.99 13.32 L12.04 11.11 L16.47 17.21 L14.94 17.2 L15.19 19.1 L13.19 19.11 Z"/></clipPath>
+  <g clip-path="url(#c1)">
+    <path d="M8.94 13.36 L10.2 12.44 L15.55 19.81 L14.28 20.72 Z" fill="#a3adc6"/>
+    <path d="M8.94 13.36 L12.09 11.07 L13.77 13.38 L10.62 15.67 Z" fill="#a3adc6"/>
+    <path d="M11.75 12.92 L16.34 19.23" stroke="#a3adc6" stroke-width="0.59"/>
+  </g>
+  <clipPath id="c2"><path d="M4.4 3.8 L11.55 7.44 L11.89 8.24 L12.71 8.05 L18 10.79 L12.8 12.16 L9.75 14.37 L6.85 18.89 Z"/></clipPath>
+  <g clip-path="url(#c2)">
+    <path d="M4.4 3.8 L6.85 18.89 L9.75 14.37 L11.28 13.27 Z" fill="#a3adc6" fill-opacity="0.6"/>
+    <path d="M4.4 3.8 L18 10.79 L15.49 11.57 L7.72 8.37 Z" fill="#ffffff"/>
+    <path d="M4.4 3.8 L6.85 18.89 L8.36 16.75 L7.72 8.37 Z" fill="#a3adc6" fill-opacity="0.6"/>
+  </g>
+  <clipPath id="c3"><path d="M8.99 13.32 L12.04 11.11 L16.47 17.21 L14.94 17.2 L15.19 19.1 L13.19 19.11 Z"/></clipPath>
+  <g clip-path="url(#c3)">
+    <path d="M11.31 17.74 L12.36 15.86 L13.81 16.09 L14.91 13.84" stroke="#f2b32c" stroke-width="1.23" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <g data-loop="rotate: 0 0 90 180; scale: 1 1 0.78 1" data-dur="1.9" data-ease="linear easeIn easeOut" data-times="0 0.7 0.85 1" data-origin="23.58 23.88">
+    <path d="M27.29 18.58 C27.29 21.5 24.22 22.08 24.22 23.88 L22.94 23.88 C22.94 22.08 19.87 21.5 19.87 18.58 Z M19.87 29.18 C19.87 26.27 22.94 25.68 22.94 23.88 L24.22 23.88 C24.22 25.68 27.29 26.27 27.29 29.18 Z M18.6 17.31 Q18.6 16.99 18.92 16.99 L28.24 16.99 Q28.56 16.99 28.56 17.31 L28.56 18.9 Q28.56 19.22 28.24 19.22 L18.92 19.22 Q18.6 19.22 18.6 18.9 Z M18.6 28.86 Q18.6 28.54 18.92 28.54 L28.24 28.54 Q28.56 28.54 28.56 28.86 L28.56 30.45 Q28.56 30.77 28.24 30.77 L18.92 30.77 Q18.6 30.77 18.6 30.45 Z" fill="#f4f2ed" stroke="#2b3146" stroke-width="2.01" paint-order="stroke"/>
+    <path d="M27.29 18.58 C27.29 21.5 24.22 22.08 24.22 23.88 L22.94 23.88 C22.94 22.08 19.87 21.5 19.87 18.58 Z M19.87 29.18 C19.87 26.27 22.94 25.68 22.94 23.88 L24.22 23.88 C24.22 25.68 27.29 26.27 27.29 29.18 Z" fill="#dfe5f3"/>
+    <clipPath id="c4"><path d="M19.87 18.58 C19.87 21.5 22.94 22.08 22.94 23.88 L24.22 23.88 C24.22 22.08 27.29 21.5 27.29 18.58 Z"/></clipPath>
+    <g clip-path="url(#c4)">
+      <g data-loop="y: 0 4.77 4.77" data-dur="1.9" data-ease="linear easeInOut" data-times="0 0.7 1">
+        <path d="M19.34 19.32 L27.82 19.32 L27.82 24.41 L19.34 24.41 Z" fill="#f2b32c"/>
+      </g>
+    </g>
+    <clipPath id="c5"><path d="M27.29 29.18 C27.29 26.27 24.22 25.68 24.22 23.88 L22.94 23.88 C22.94 25.68 19.87 26.27 19.87 29.18 Z"/></clipPath>
+    <g clip-path="url(#c5)">
+      <g data-loop="y: 3.92 0 0" data-dur="1.9" data-ease="linear easeInOut" data-times="0 0.7 1">
+        <path d="M19.34 28.44 L19.34 25.68 L23.58 24.62 L27.82 25.68 L27.82 28.44 Z" fill="#f2b32c"/>
+      </g>
+    </g>
+    <g data-loop="opacity: 1 1 0" data-dur="1.9" data-ease="linear" data-times="0 0.68 0.7">
+      <path d="M23.58 23.14 L23.58 28.44" stroke="#f2b32c" stroke-width="0.69" stroke-linecap="butt"/>
+    </g>
+    <path d="M21.25 19.96 C21.46 20.91 21.99 21.55 22.52 21.97 M25.91 27.8 C25.7 26.85 25.17 26.21 24.64 25.79" stroke="#ffffff" stroke-width="0.58" stroke-opacity="0.9"/>
+    <path d="M18.6 18.42 L28.56 18.42 L28.56 19.22 L18.6 19.22 Z" fill="#a3adc6"/>
+    <path d="M18.6 28.54 L28.56 28.54 L28.56 29.34 L18.6 29.34 Z" fill="#a3adc6"/>
+    <path d="M20.93 16.99 L20.93 18.16 M26.23 29.6 L26.23 30.77" stroke="#a3adc6" stroke-width="0.53"/>
+    <path d="M20.19 19.22 L26.97 19.22 M20.19 28.54 L26.97 28.54" stroke="#2b3146" stroke-width="0.42"/>
+  </g>
+</svg>

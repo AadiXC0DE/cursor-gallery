@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Key" data-bleed="2" data-about="An old brass key that turns in the lock when it finds a link" data-tags="tools pointing" data-ground="slate" data-hotspot="3 3" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff0b0"/>
+      <stop offset="0.4" stop-color="#f7bd3c"/>
+      <stop offset="1" stop-color="#b56d0a"/>
+    </linearGradient>
+    <linearGradient id="bowFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b0"/>
+      <stop offset="0.45" stop-color="#f7bd3c"/>
+      <stop offset="1" stop-color="#a85f08"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-45 17 17)">
+    <g data-loop="rotate: -2 2 -2" data-dur="3" data-origin="17 -2.6">
+      <g data-loop="scaleX: 1 1 1 1" data-loop-hover="scaleX: 1 -1 -1 1" data-times="0 0.35 0.65 1" data-dur="1.4">
+        <path d="M17 -2.6 L19 -0.6 V0.6 H25.6 V3.6 H23.2 V5 H25.6 V8.4 H19 V22 H15 V-0.6 Z" fill="url(#brass)" stroke="#4a2704" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M16.4 1 V20" stroke="#fffbe6" stroke-width="0.9" stroke-linecap="round" opacity="0.9"/>
+        <path d="M17 22.4 C19.4 22.4 21 23.8 21 25.6 C23.2 25 25.6 26.4 25.6 29.2 C25.6 32 23.2 33.4 21 32.8 C21 35.6 19.4 37.2 17 37.2 C14.6 37.2 13 35.6 13 32.8 C10.8 33.4 8.4 32 8.4 29.2 C8.4 26.4 10.8 25 13 25.6 C13 23.8 14.6 22.4 17 22.4 Z M17 25.6 A1.5 1.5 0 1 0 17 28.6 A1.5 1.5 0 1 0 17 25.6 Z M12.4 27.8 A1.5 1.5 0 1 0 12.4 30.8 A1.5 1.5 0 1 0 12.4 27.8 Z M21.6 27.8 A1.5 1.5 0 1 0 21.6 30.8 A1.5 1.5 0 1 0 21.6 27.8 Z M17 31 A1.5 1.5 0 1 0 17 34 A1.5 1.5 0 1 0 17 31 Z" fill="url(#bowFill)" fill-rule="evenodd" stroke="#4a2704" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M10 28.4 C10 27.4 10.8 26.8 11.8 26.8 M14.4 24.8 C14.8 24 15.6 23.7 16.4 23.7" stroke="#fffbe6" stroke-width="0.9" stroke-linecap="round"/>
+        <rect x="13.2" y="19.6" width="7.6" height="3" rx="1.2" fill="url(#brass)" stroke="#4a2704" stroke-width="0.9"/>
+        <rect x="13.8" y="10.4" width="6.4" height="2.4" rx="1" fill="url(#brass)" stroke="#4a2704" stroke-width="0.9"/>
+      </g>
+    </g>
+  </g>
+  <g opacity="0" data-hover="opacity: 1">
+    <g data-loop="scale: 0 1 0" data-dur="0.7" data-origin="14.6 3.6">
+      <g data-loop="rotate: 0 40" data-dur="0.7" data-origin="14.6 3.6">
+        <path d="M14.6 1 Q15.02 3.18 17.2 3.6 Q15.02 4.02 14.6 6.2 Q14.18 4.02 12 3.6 Q14.18 3.18 14.6 1 Z" fill="#fff3b0"/>
+      </g>
+    </g>
+    <g data-loop="scale: 0 1 0" data-dur="0.7" data-delay="-0.3" data-origin="3.8 14.6">
+      <g data-loop="rotate: 0 40" data-dur="0.7" data-delay="-0.3" data-origin="3.8 14.6">
+        <path d="M3.8 12.4 Q4.15 14.25 6 14.6 Q4.15 14.95 3.8 16.8 Q3.45 14.95 1.6 14.6 Q3.45 14.25 3.8 12.4 Z" fill="#fff3b0"/>
+      </g>
+    </g>
+  </g>
+</svg>

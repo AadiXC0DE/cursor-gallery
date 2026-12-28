@@ -1,0 +1,61 @@
+export const meta = {
+  title: "Put one on your computer",
+  summary:
+    "How to change your mouse pointer on Windows, macOS and Linux, with a pack or a single file, and how to get the old one back.",
+  date: "2026-12-29",
+  order: 4,
+  cover: ["bubblegum~arrow", "arcade~arrow", "crayon~arrow"],
+  ground: "mint",
+};
+
+Your operating system draws around fifteen different pointers, and on most desktops you can replace every one. Here is how, using a [pack](/packs) from this site. The steps work for any other set too.
+
+## Windows
+
+This is the easy one. Windows has let you swap pointers since the nineties and the settings window has barely changed.
+
+1. Open a pack, change the colours if you want to, and press "Get it for Windows".
+2. Unzip the file. Don't skip this, because Windows can't install from inside the zip.
+3. Right-click `install.inf` and choose Install. On Windows 11 it is behind "Show more options". Windows asks for permission, because the files go in the Windows folder.
+4. Open Settings, then Bluetooth & devices, Mouse, Additional mouse settings. On the Pointers tab, pick the pack under Scheme and press OK.
+
+To use a single cursor instead, stay on that Pointers tab, choose the role you want to change, press Browse and pick a `.cur` or `.ani` file. Every [cursor page](/cursors) here has one to download.
+
+**To undo it,** choose "Windows Default" under Scheme.
+
+<PackFigure
+  id="arcade"
+  caption="All of the Arcade pack. Move across it: each square uses the real thing."
+/>
+
+## macOS
+
+macOS lets you change the pointer's size and colours, under System Settings, Accessibility, Display, Pointer. It has no way to change the shape.
+
+Mousecape was the tool that did it for years, though its last release was in 2020. [Mousecape-swiftUI](https://github.com/sdmj76/Mousecape-swiftUI) is a newer rewrite for macOS 14 and up, and it can import the same `.cur` and `.ani` files you would use on Windows. It isn't signed by Apple, so macOS will warn you, and it relies on private system features that an update could break. Read its notes before you install it.
+
+## Linux
+
+Linux desktops use a format called Xcursor, with its own names for each pointer. [win2xcur](https://github.com/quantum5/win2xcur) converts a whole Windows pack in one go. It reads `install.inf` to work out which file is which, and keeps the hotspots and the frame timing:
+
+```bash
+pip install win2xcur
+
+mkdir -p ~/.local/share/icons/Arcade/cursors
+win2xcurtheme arcade-cursors/install.inf -o ~/.local/share/icons/Arcade/cursors
+```
+
+Next to that `cursors` folder, add a file called `index.theme`:
+
+```ini
+[Icon Theme]
+Name = Arcade
+```
+
+Then choose the theme in GNOME Tweaks or in Plasma's System Settings. The [ArchWiki page on cursor themes](https://wiki.archlinux.org/title/Cursor_themes) covers the rest and applies well beyond Arch.
+
+If you would rather not convert anything, [Bibata](https://github.com/ful1e5/Bibata_Cursor) and [Phinger](https://github.com/phisch/phinger-cursors) are excellent sets made for Linux first. There are more on the [resources page](/resources#theme).
+
+## A word about downloads
+
+Search for free cursors and you will find sites wrapped in download buttons that aren't. A cursor is a `.cur`, an `.ani`, or a zip with an `.inf` file. It is never an `.exe`. If a site gives you an installer, close the tab.

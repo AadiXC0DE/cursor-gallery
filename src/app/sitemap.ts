@@ -1,29 +1,47 @@
 import type { MetadataRoute } from "next";
-import { CURSORS } from "@/registry/cursors";
-
-const BASE_URL = "https://cursor-gallery.vercel.app";
+import { COLLECTIONS } from "@/content/collections";
+import { GAMES } from "@/content/games";
+import { PLATFORMS } from "@/content/platforms";
+import { TAGS } from "@/content/tags";
+import { getCursors, getPacks } from "@/lib/art/load";
+import { getPosts } from "@/lib/journal";
+import { SITE } from "@/lib/site";
+import { EFFECTS } from "@/registry/effects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const page = (path: string, lastModified?: string) => ({
+    url: `${SITE.url}${path}`,
+    ...(lastModified ? { lastModified } : {}),
+  });
   return [
-    { url: BASE_URL, lastModified, changeFrequency: "weekly", priority: 1 },
-    {
-      url: `${BASE_URL}/cursors`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    ...CURSORS.map((cursor) => ({
-      url: `${BASE_URL}/cursors/${cursor.id}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+    page("/"),
+    ...[
+      "/cursors",
+      "/packs",
+      "/collections",
+      "/effects",
+      "/studio",
+      "/studio/pixels",
+      "/mix",
+      "/play",
+      "/museum",
+      "/css-cursors",
+      "/journal",
+      "/resources",
+      "/docs",
+      "/use",
+      "/sponsor",
+    ].map((path) => page(path)),
+    ...PLATFORMS.map(({ id }) => page(`/use/${id}`)),
+    ...Object.keys(TAGS).map((tag) => page(`/cursors/tag/${tag}`)),
+    ...getCursors().map(({ id, added }) => ({
+      ...page(`/cursors/${id}`, added),
+      images: [`${SITE.url}/art/${id}.svg`],
     })),
-    {
-      url: `${BASE_URL}/sponsor`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
+    ...getPacks().map(({ id, added }) => page(`/packs/${id}`, added)),
+    ...EFFECTS.map(({ id, added }) => page(`/effects/${id}`, added)),
+    ...COLLECTIONS.map(({ id }) => page(`/collections/${id}`)),
+    ...GAMES.map(({ id }) => page(`/play/${id}`)),
+    ...getPosts().map(({ slug, date }) => page(`/journal/${slug}`, date)),
   ];
 }

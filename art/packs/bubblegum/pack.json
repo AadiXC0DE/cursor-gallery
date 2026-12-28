@@ -1,0 +1,13 @@
+{
+  "name": "Bubblegum",
+  "about": "Everything pumped full of air until it squeaks. Glossy foil shapes with one hard glint each, and a bubble that pops while you wait.",
+  "tags": ["glossy", "soft", "playful"],
+  "ground": "lemon",
+  "added": "2026-12-29",
+  "colors": {
+    "Edge": "#9c0f5e",
+    "Pink": "#ff62b2",
+    "Shine": "#ffc4e4",
+    "Shade": "#ec2f90"
+  }
+}

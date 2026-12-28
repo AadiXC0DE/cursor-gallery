@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Swordfish"
+  data-about="Cruises behind its bill and sprints with bubbles over links"
+  data-tags="animals pointing"
+  data-ground="marigold"
+  data-hotspot="2 2"
+  data-added="2026-12-29">
+  <g data-loop="opacity: 0 0" data-loop-hover="opacity: 0 1 1 0; x: 0 1 3 5; y: 0 -1 -2 -4" data-dur="2" data-dur-hover="0.9" data-delay="0">
+    <circle cx="9" cy="14" r="1.2" fill="#d8f3ff" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <g data-loop="opacity: 0 0" data-loop-hover="opacity: 0 1 1 0; x: 0 1 3 5; y: 0 -1 -2 -4" data-dur="2" data-dur-hover="0.9" data-delay="-0.3">
+    <circle cx="6.6" cy="18.4" r="1.7" fill="#d8f3ff" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <g data-loop="opacity: 0 0" data-loop-hover="opacity: 0 1 1 0; x: 0 1 3 5; y: 0 -1 -2 -4" data-dur="2" data-dur-hover="0.9" data-delay="-0.6">
+    <circle cx="22" cy="4.6" r="1.4" fill="#d8f3ff" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(2.5 2.5) rotate(-45)">
+    <g data-press="scale: 0.92" data-origin="0 0">
+      <g data-loop="rotate: -1.6 1.6 -1.6" data-loop-hover="rotate: -3 3 -3" data-dur="1.6" data-dur-hover="0.3" data-origin="0 0">
+        <g data-loop="rotate: -7 7 -7" data-loop-hover="rotate: -18 18 -18" data-dur="1.6" data-dur-hover="0.3" data-origin="0 30">
+          <clipPath id="tail">
+            <path d="M0 29 C2 32.6 5 33 8.6 30.6 C8 35.4 3.6 38.4 0 35.4 C-3.6 38.4 -8 35.4 -8.6 30.6 C-5 33 -2 32.6 0 29 Z"/>
+          </clipPath>
+          <path d="M0 29 C2 32.6 5 33 8.6 30.6 C8 35.4 3.6 38.4 0 35.4 C-3.6 38.4 -8 35.4 -8.6 30.6 C-5 33 -2 32.6 0 29 Z" fill="#2f6bff"/>
+          <g clip-path="url(#tail)">
+            <path d="M0 28 V38 H-10 V28 Z" fill="#1c3fb8"/>
+          </g>
+          <path d="M0 29 C2 32.6 5 33 8.6 30.6 C8 35.4 3.6 38.4 0 35.4 C-3.6 38.4 -8 35.4 -8.6 30.6 C-5 33 -2 32.6 0 29 Z" stroke="#1d1430" stroke-width="1.3"/>
+        </g>
+        <path d="M2.6 12.4 C6 9.4 11.4 11 13 16.4 C9.6 16.6 6.4 19 5 23 Z" fill="#1c3fb8" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="body">
+          <path d="M0 0 L2.2 9.6 C5.4 13 6.4 17.6 5.4 22.4 C4.6 26.8 2.6 29.6 1.6 32.4 H-1.6 C-3 29 -6.8 25 -7 18.4 C-7 14.6 -5 11.6 -2 9.6 Z"/>
+        </clipPath>
+        <path d="M0 0 L2.2 9.6 C5.4 13 6.4 17.6 5.4 22.4 C4.6 26.8 2.6 29.6 1.6 32.4 H-1.6 C-3 29 -6.8 25 -7 18.4 C-7 14.6 -5 11.6 -2 9.6 Z" fill="#2f6bff"/>
+        <g clip-path="url(#body)">
+          <path d="M-2.6 0 L-0.2 10 C-3 14 -3.6 22 0 33 H-9 V0 Z" fill="#f3f7ff"/>
+          <path d="M-2.6 0 L-1.2 9 C-6 13 -6.6 21 -2 33 H-9 V0 Z" fill="#b9c6e6"/>
+          <path d="M2.6 16.4 V22" stroke="#8fb4ff" stroke-width="1.2"/>
+        </g>
+        <path d="M0 0 L2.2 9.6 C5.4 13 6.4 17.6 5.4 22.4 C4.6 26.8 2.6 29.6 1.6 32.4 H-1.6 C-3 29 -6.8 25 -7 18.4 C-7 14.6 -5 11.6 -2 9.6 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M-2.8 15.4 C-1.4 16.4 0 16.4 1.2 15.6" stroke="#1d1430" stroke-width="1"/>
+        <circle cx="0.6" cy="12" r="1.7" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/>
+        <circle cx="0.5" cy="11.6" r="0.8" fill="#1d1430"/>
+        <g data-loop="rotate: 0 12 0" data-loop-hover="rotate: -6 26 -6" data-dur="1.6" data-dur-hover="0.3" data-origin="-2.4 18.4">
+          <path d="M-1.4 17.6 C-5.4 18.6 -9.4 21.6 -10.6 26.4 C-6.4 26.4 -2.6 24 -1 20.4 Z" fill="#2f6bff" stroke="#1d1430" stroke-width="1.3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

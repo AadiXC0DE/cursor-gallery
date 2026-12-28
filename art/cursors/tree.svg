@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Tree" data-about="Rustles in full summer green, then turns to autumn over links" data-tags="plants" data-ground="sky" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="summer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9be35c"/>
+      <stop offset="0.5" stop-color="#3fae4b"/>
+      <stop offset="1" stop-color="#17743c"/>
+    </linearGradient>
+    <linearGradient id="autumn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd04a"/>
+      <stop offset="0.5" stop-color="#ff8a2b"/>
+      <stop offset="1" stop-color="#cf3d1c"/>
+    </linearGradient>
+    <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b9753f"/>
+      <stop offset="1" stop-color="#6b3a18"/>
+    </linearGradient>
+    <linearGradient id="turf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8bd45a"/>
+      <stop offset="1" stop-color="#2f8f43"/>
+    </linearGradient>
+    <clipPath id="leaves">
+      <path d="M17 1.6 C21 1.6 24 3.6 25 6.8 C29.2 7 32.2 10.2 31.4 14 C33 18.6 29.4 22.4 25.2 21.8 C22.8 24.6 19.4 24.6 17 23 C14.6 24.6 11.2 24.6 8.8 21.8 C4.6 22.4 1 18.6 2.6 14 C1.8 10.2 4.8 7 9 6.8 C10 3.6 13 1.6 17 1.6 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M5 32.6 C6.6 29.8 11 29 17 29 C23 29 27.4 29.8 29 32.6 Z" fill="url(#turf)" stroke="#0f4a28" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M13.2 30.8 C14.8 28 14.8 24 14.2 18 H19.8 C19.2 24 19.2 28 20.8 30.8 Q17 31.8 13.2 30.8 Z" fill="url(#bark)" stroke="#3d1c06" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M16.2 25 V29" stroke="#e2a874" stroke-width="0.8" stroke-linecap="round"/>
+  <g data-loop="rotate: -1.6 1.6 -1.6; scaleX: 1 1.015 1" data-loop-hover="rotate: -3 3 -3; scaleX: 1 1.02 1" data-dur="3.4" data-dur-hover="0.8" data-origin="17 26">
+    <path d="M17 1.6 C21 1.6 24 3.6 25 6.8 C29.2 7 32.2 10.2 31.4 14 C33 18.6 29.4 22.4 25.2 21.8 C22.8 24.6 19.4 24.6 17 23 C14.6 24.6 11.2 24.6 8.8 21.8 C4.6 22.4 1 18.6 2.6 14 C1.8 10.2 4.8 7 9 6.8 C10 3.6 13 1.6 17 1.6 Z" fill="url(#summer)" stroke="#0f4a28" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M5.4 12.6 C5.4 10.2 7.4 8.8 9.8 9.2 M12 7.2 C12.8 5 15 4 17.4 4.4 M20.8 9.6 C22.6 8.4 25 9 25.8 11 M10 13.6 C11 12.4 12.8 12 14.4 12.6" stroke="#e2ffb8" stroke-width="1.5" stroke-linecap="round"/>
+    <g clip-path="url(#leaves)">
+      <path d="M1 17.6 C4 20.6 8 20.4 10 18.6 C12.4 21 16.6 21 18.6 18.4 C22 20 26.6 18 27.6 14.6 C29.4 14.6 31.4 13.4 32.4 11 V26 H1 Z" fill="#0f5c33" opacity="0.38"/>
+    </g>
+    <path d="M18.4 14.6 C19.8 16 21.8 16 23.2 14.8" stroke="#0f5c33" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+    <path d="M17 1.6 C21 1.6 24 3.6 25 6.8 C29.2 7 32.2 10.2 31.4 14 C33 18.6 29.4 22.4 25.2 21.8 C22.8 24.6 19.4 24.6 17 23 C14.6 24.6 11.2 24.6 8.8 21.8 C4.6 22.4 1 18.6 2.6 14 C1.8 10.2 4.8 7 9 6.8 C10 3.6 13 1.6 17 1.6 Z" stroke="#0f4a28" stroke-width="1" stroke-linejoin="round"/>
+    <g opacity="0" data-hover="opacity: 1">
+      <path d="M17 1.6 C21 1.6 24 3.6 25 6.8 C29.2 7 32.2 10.2 31.4 14 C33 18.6 29.4 22.4 25.2 21.8 C22.8 24.6 19.4 24.6 17 23 C14.6 24.6 11.2 24.6 8.8 21.8 C4.6 22.4 1 18.6 2.6 14 C1.8 10.2 4.8 7 9 6.8 C10 3.6 13 1.6 17 1.6 Z" fill="url(#autumn)" stroke="#7a2006" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M5.4 12.6 C5.4 10.2 7.4 8.8 9.8 9.2 M12 7.2 C12.8 5 15 4 17.4 4.4 M20.8 9.6 C22.6 8.4 25 9 25.8 11 M10 13.6 C11 12.4 12.8 12 14.4 12.6" stroke="#fff3b0" stroke-width="1.5" stroke-linecap="round"/>
+      <g clip-path="url(#leaves)">
+        <path d="M1 17.6 C4 20.6 8 20.4 10 18.6 C12.4 21 16.6 21 18.6 18.4 C22 20 26.6 18 27.6 14.6 C29.4 14.6 31.4 13.4 32.4 11 V26 H1 Z" fill="#a82a10" opacity="0.38"/>
+      </g>
+      <path d="M18.4 14.6 C19.8 16 21.8 16 23.2 14.8" stroke="#a82a10" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+      <path d="M17 1.6 C21 1.6 24 3.6 25 6.8 C29.2 7 32.2 10.2 31.4 14 C33 18.6 29.4 22.4 25.2 21.8 C22.8 24.6 19.4 24.6 17 23 C14.6 24.6 11.2 24.6 8.8 21.8 C4.6 22.4 1 18.6 2.6 14 C1.8 10.2 4.8 7 9 6.8 C10 3.6 13 1.6 17 1.6 Z" stroke="#7a2006" stroke-width="1" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g opacity="0" data-hover="opacity: 1">
+    <g data-loop="x: 0 -3 0 -3; opacity: 1 1 1 0" data-ease="linear" data-dur="1.7" data-delay="0" data-origin="7.6 18">
+      <g data-loop="y: 0 13; rotate: 0 160" data-ease="linear" data-dur="1.7" data-delay="0" data-origin="7.6 18">
+        <path d="M5.6 18 Q7.6 15.8 9.6 18 Q7.6 20.2 5.6 18 Z" fill="#ffb02e" stroke="#7a2c06" stroke-width="0.6" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g data-loop="x: 0 3 0 3; opacity: 1 1 1 0" data-ease="linear" data-dur="1.7" data-delay="-0.6" data-origin="25.6 19">
+      <g data-loop="y: 0 12; rotate: 0 160" data-ease="linear" data-dur="1.7" data-delay="-0.6" data-origin="25.6 19">
+        <path d="M23.6 19 Q25.6 16.8 27.6 19 Q25.6 21.2 23.6 19 Z" fill="#ff6a2b" stroke="#7a2c06" stroke-width="0.6" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g data-loop="x: 0 2.4 0 2.4; opacity: 1 1 1 0" data-ease="linear" data-dur="1.7" data-delay="-1.1" data-origin="13 21">
+      <g data-loop="y: 0 10; rotate: 0 160" data-ease="linear" data-dur="1.7" data-delay="-1.1" data-origin="13 21">
+        <path d="M11 21 Q13 18.8 15 21 Q13 23.2 11 21 Z" fill="#ffd04a" stroke="#7a2c06" stroke-width="0.6" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g data-loop="x: 0 -2.4 0 -2.4; opacity: 1 1 1 0" data-ease="linear" data-dur="1.7" data-delay="-0.3" data-origin="21.6 21">
+      <g data-loop="y: 0 10; rotate: 0 160" data-ease="linear" data-dur="1.7" data-delay="-0.3" data-origin="21.6 21">
+        <path d="M19.6 21 Q21.6 18.8 23.6 21 Q21.6 23.2 19.6 21 Z" fill="#e8481f" stroke="#7a2c06" stroke-width="0.6" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

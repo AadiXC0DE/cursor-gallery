@@ -1,0 +1,54 @@
+export const meta = {
+  title: "Seventeen pointers",
+  summary:
+    "Anyone can draw a nice arrow. The hard part of a pointer pack is the other sixteen. Here is what makes them hold together.",
+  date: "2026-12-29",
+  order: 7,
+  cover: ["blueprint~grab", "blueprint~hand", "blueprint~arrow"],
+  ground: "cobalt",
+};
+
+A lot of cursor sets are an arrow, a hand, and then fifteen files where you can feel somebody getting tired. A good one holds up all the way to "resize diagonal, other diagonal". Here is what that takes.
+
+## The hand is the hard one
+
+An arrow is a polygon. A hand is a hand, and people have been looking at hands their whole lives. At 32 pixels you have room for one finger you believe in and three you suggest.
+
+Two things help. Make the pointing finger longer than it should be, because at that size the finger is the message and the rest is a mitten. And draw the gaps between the fingers instead of the fingers.
+
+<Drawings
+  art="gallery~hand onebit~hand arcade~hand bubblegum~hand blueprint~hand crayon~hand"
+  ground="bone"
+  caption="Six hands. In every one the finger is too long, and in none of them does it look it."
+/>
+
+## It has to work on everything
+
+A pointer never knows what will be under it. White page, black terminal, a photo of a zebra. The old Mac and Windows answer was a black shape with a white edge, or the reverse, and nobody has found a better one. Whatever else a set does, it needs a dark line and a light line somewhere around the outside.
+
+That rules out a lot of nice ideas. Thin pastel lines vanish on white. Soft shadows vanish on black. Blueprint is white line on a clear ground, which should be impossible, so every line in it sits on a wider band of blue.
+
+We check each drawing at 32 pixels on white and on black before we look at it large. Large, everything looks good.
+
+## Four resizes are one drawing
+
+Up and down, side to side, and the two diagonals should be the same object turned. If each one is drawn separately they never quite match, and you feel it when you drag the corner of a window and the arrow seems to change weight.
+
+Pixel art can't be turned by 45 degrees without falling apart, so in One Bit and Arcade the diagonals are separate drawings, matched by hand to the straight ones.
+
+## Busy is where the personality goes
+
+The two that move are the only pointers people ever watch. Everything else is glimpsed. So the joke goes there: an egg that cracks, a potion that brews, gum that blows into a bubble and pops.
+
+It has to loop in under two seconds, though, and it can't be annoying the fortieth time. The best ones have one quiet beat in them where nothing happens.
+
+<PackFigure
+  id="onebit"
+  caption="One Bit. The busy pointer is an egg, and something is in there."
+/>
+
+## Test it by working
+
+The last check for any set is to install it and do an ordinary day with it. Does the arrow's tail cover the letter you are trying to select? Is the I-beam thin enough to see which two characters it is between? None of that shows on a poster.
+
+If you draw one, [the format](https://github.com/AadiXC0DE/cursor-gallery/blob/main/docs/drawing.md) is a folder of plain SVG files, and we would like to see it.

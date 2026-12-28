@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Ring to Dot"
+  data-about="An open ring that closes to a solid dot over links"
+  data-tags="minimal"
+  data-ground="blush"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <circle cx="17" cy="17" r="11.6" stroke="#2f6bff" stroke-width="3.6" data-hover="scale: 0.46" data-press="scale: 0.3"/>
+  <g transform="translate(17 17) scale(0.02)">
+    <circle r="6.6" fill="#2f6bff" data-hover="scale: 50" data-press="scale: 33" data-origin="0 0"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Slim Dart"
+  data-about="A folded sliver that spreads its wings over links and shuts when pressed"
+  data-tags="minimal pointing"
+  data-ground="bone"
+  data-hotspot="3 3"
+  data-added="2026-12-29">
+  <g transform="translate(2.8 2.8) rotate(-45)">
+    <g data-hover="scaleX: 1.75; scaleY: 0.92" data-press="scaleX: 0.6; scaleY: 1" data-origin="0 0">
+      <path d="M0 0 L-6 35 L0 28.6 Z" fill="#ff4b2b"/>
+      <path d="M0 0 L6 35 L0 28.6 Z" fill="#c22a10"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="16 16">
+  <path d="M7.4 16.4 V12.6 A2.2 2.2 0 0 1 11.8 12.6 V16.4 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M11.8 16.4 V12.6 A2.2 2.2 0 0 1 16.2 12.6 V16.4 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M16.2 16.4 V12.6 A2.2 2.2 0 0 1 20.6 12.6 V16.4 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M20.6 16.4 V12.6 A2.2 2.2 0 0 1 25 12.6 V16.4 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M7.4 16.4 H25 V25.4 H7.4 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M4.4 17.6 H14.6 A2.6 2.6 0 0 1 14.6 22.8 H4.4 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M9.8 25.4 H22.6 V28.6 H9.8 Z" fill="#fff7e6" stroke="#fff7e6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M7.4 16.4 V12.6 A2.2 2.2 0 0 1 11.8 12.6 V16.4 Z" fill="#e6332a" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M11.8 16.4 V12.6 A2.2 2.2 0 0 1 16.2 12.6 V16.4 Z" fill="#17130f" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M16.2 16.4 V12.6 A2.2 2.2 0 0 1 20.6 12.6 V16.4 Z" fill="#1d4ed8" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M20.6 16.4 V12.6 A2.2 2.2 0 0 1 25 12.6 V16.4 Z" fill="#e6332a" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M7.4 16.4 H25 V25.4 H7.4 Z" fill="#ffc21c" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M4.4 17.6 H14.6 A2.6 2.6 0 0 1 14.6 22.8 H4.4 Z" fill="#1d4ed8" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M9.8 25.4 H22.6 V28.6 H9.8 Z" fill="#17130f" stroke="#fff7e6" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/>
+</svg>

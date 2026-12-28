@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Light Blade" data-about="Hums with cold light, then floods pink from hilt to tip over links" data-tags="magic pointing" data-ground="ink" data-hotspot="3 3" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="cold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="0.3" stop-color="#a5f3fc"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#a5f3fc"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="12" y1="0" x2="22" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.15" stop-color="#e11d8f"/>
+      <stop offset="0.35" stop-color="#fbb6e0"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="0.65" stop-color="#fbb6e0"/>
+      <stop offset="0.85" stop-color="#be185d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.5" stop-color="#f0a71c"/>
+      <stop offset="1" stop-color="#a85a08"/>
+    </linearGradient>
+    <clipPath id="bladeClip">
+      <path d="M17 -3 L20.6 3.6 L20 25 H14 L13.4 3.6 Z"/>
+    </clipPath>
+  </defs>
+  <g transform="rotate(-45 17 17)">
+    <g data-loop="opacity: 0.35 0.6 0.35; scaleX: 1 1.12 1" data-dur="1.6" data-dur-hover="0.3" data-rest="opacity: 0.5">
+      <path d="M17 -3 L20.6 3.6 L20 25 H14 L13.4 3.6 Z" stroke="#22d3ee" stroke-width="4.4" stroke-linejoin="round" opacity="0.7" data-hover="opacity: 0"/>
+      <path d="M17 -3 L20.6 3.6 L20 25 H14 L13.4 3.6 Z" stroke="#ff4db8" stroke-width="5.4" stroke-linejoin="round" opacity="0" data-hover="opacity: 0.9"/>
+    </g>
+    <path d="M17 -3 L20.6 3.6 L20 25 H14 L13.4 3.6 Z" fill="url(#cold)"/>
+    <g clip-path="url(#bladeClip)">
+      <rect x="12" y="26" width="10" height="32" fill="url(#hot)" data-hover="y: -30"/>
+      <g opacity="0" data-hover="opacity: 1">
+        <rect x="12" y="20" width="10" height="4" fill="#ffffff" data-loop="y: 4 -28" data-dur="0.6" data-ease="linear"/>
+      </g>
+    </g>
+    <path d="M17 -3 L20.6 3.6 L20 25 H14 L13.4 3.6 Z" stroke="#075985" stroke-width="0.8" stroke-linejoin="round"/>
+    <path d="M17 0.4 V23" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M17 27 V35.4" stroke="#0b1020" stroke-width="5" stroke-linecap="round"/>
+    <path d="M17 27 V35.4" stroke="#3b4a70" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M15.6 29.6 L18.4 28.4 M15.6 31.8 L18.4 30.6 M15.6 34 L18.4 32.8" stroke="#c7d2ea" stroke-width="0.8" stroke-linecap="round"/>
+    <g data-hover="rotate: 24" data-origin="15.4 25.4">
+      <path d="M15.6 23.4 L6.4 20.8 C6 24 8.6 27.4 15.6 27.6 Z" fill="url(#gold)" stroke="#5b2c06" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M8.4 22.6 L14.6 24.4" stroke="#fff3c4" stroke-width="0.8" stroke-linecap="round"/>
+    </g>
+    <g data-hover="rotate: -24" data-origin="18.6 25.4">
+      <g transform="translate(34 0) scale(-1 1)">
+        <path d="M15.6 23.4 L6.4 20.8 C6 24 8.6 27.4 15.6 27.6 Z" fill="url(#gold)" stroke="#5b2c06" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M8.4 22.6 L14.6 24.4" stroke="#fff3c4" stroke-width="0.8" stroke-linecap="round"/>
+      </g>
+    </g>
+    <circle cx="17" cy="36.4" r="2.3" fill="url(#gold)" stroke="#5b2c06" stroke-width="0.8"/>
+    <path d="M17 21.8 L20.4 25.4 L17 29 L13.6 25.4 Z" fill="#22d3ee" stroke="#5b2c06" stroke-width="0.9" stroke-linejoin="round"/>
+    <path d="M17 21.8 L20.4 25.4 L17 29 L13.6 25.4 Z" fill="#ff4db8" stroke="#5b2c06" stroke-width="0.9" stroke-linejoin="round" opacity="0" data-hover="opacity: 1"/>
+    <path d="M15.4 25.2 L17 23.4" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="16 16">
+  <path d="M16 6.2 C21.41 6.2 25.8 10.59 25.8 16 C25.8 21.41 21.41 25.8 16 25.8 C10.59 25.8 6.2 21.41 6.2 16 C6.2 10.59 10.59 6.2 16 6.2 Z" stroke="#12141d" stroke-width="4.6"/>
+  <path d="M16 2.7 L16 12" stroke="#12141d" stroke-width="4.6"/>
+  <path d="M29.3 16 L20 16" stroke="#12141d" stroke-width="4.6"/>
+  <path d="M16 29.3 L16 20" stroke="#12141d" stroke-width="4.6"/>
+  <path d="M2.7 16 L12 16" stroke="#12141d" stroke-width="4.6"/>
+  <path d="M16 6.2 C21.41 6.2 25.8 10.59 25.8 16 C25.8 21.41 21.41 25.8 16 25.8 C10.59 25.8 6.2 21.41 6.2 16 C6.2 10.59 10.59 6.2 16 6.2 Z" stroke="#f8f5ed" stroke-width="2"/>
+  <path d="M16 2.7 L16 12" stroke="#f8f5ed" stroke-width="2"/>
+  <path d="M29.3 16 L20 16" stroke="#f8f5ed" stroke-width="2"/>
+  <path d="M16 29.3 L16 20" stroke="#f8f5ed" stroke-width="2"/>
+  <path d="M2.7 16 L12 16" stroke="#f8f5ed" stroke-width="2"/>
+  <path d="M16 9.4 L16 12" stroke="#ff6b1a" stroke-width="2"/>
+  <path d="M22.6 16 L20 16" stroke="#ff6b1a" stroke-width="2"/>
+  <path d="M16 22.6 L16 20" stroke="#ff6b1a" stroke-width="2"/>
+  <path d="M9.4 16 L12 16" stroke="#ff6b1a" stroke-width="2"/>
+  <path d="M22.93 9.07 L22.93 9.07" stroke="#ff6b1a" stroke-width="2.2"/>
+  <path d="M22.93 22.93 L22.93 22.93" stroke="#ff6b1a" stroke-width="2.2"/>
+  <path d="M9.07 22.93 L9.07 22.93" stroke="#ff6b1a" stroke-width="2.2"/>
+  <path d="M9.07 9.07 L9.07 9.07" stroke="#ff6b1a" stroke-width="2.2"/>
+</svg>

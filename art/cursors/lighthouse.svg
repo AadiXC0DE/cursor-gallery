@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Lighthouse" data-about="Sweeps its beam across the water, faster over links" data-tags="travel" data-ground="coral" data-added="2026-10-11">
+  <defs>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.6" stop-color="#e2e8f0"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="stripe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f87171"/>
+      <stop offset="0.6" stop-color="#dc2626"/>
+      <stop offset="1" stop-color="#991b1b"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="17" y1="0" x2="34" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fef9c3" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fde047" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#fef08a"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fef08a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#fef08a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <clipPath id="towerClip">
+      <path d="M13.4 28 L14.6 11.8 H19.4 L20.6 28 Z"/>
+    </clipPath>
+    <clipPath id="bay">
+      <ellipse cx="17" cy="30.2" rx="14.6" ry="3.6"/>
+    </clipPath>
+  </defs>
+  <path d="M17 7.6 L34 3.4 L34 12.6 L17 9.6 Z" fill="url(#beam)" data-loop="scaleX: 1 -1 1" data-dur="4" data-dur-hover="1.6" data-rest="scaleX: 1" data-origin="17 8.6"/>
+  <circle cx="17" cy="8.6" r="5" fill="url(#halo)" data-loop="scale: 0.9 1.15 0.9; opacity: 0.7 1 0.7" data-dur="2" data-dur-hover="0.8" data-origin="17 8.6"/>
+  <path d="M13.4 28 L14.6 11.8 H19.4 L20.6 28 Z" fill="url(#tower)" stroke="#334155" stroke-width="0.6" stroke-linejoin="round"/>
+  <g clip-path="url(#towerClip)">
+    <rect x="10" y="14.4" width="14" height="3" fill="url(#stripe)"/>
+    <rect x="10" y="20.2" width="14" height="3" fill="url(#stripe)"/>
+  </g>
+  <path d="M16 28 V25.6 C16 24.6 18 24.6 18 25.6 V28 Z" fill="#1e293b"/>
+  <rect x="16.4" y="18" width="1.2" height="1.6" rx="0.3" fill="#fde68a" stroke="#1e293b" stroke-width="0.3"/>
+  <rect x="13" y="10.8" width="8" height="1.4" rx="0.5" fill="#334155"/>
+  <path d="M13.4 10.8 V9.6 M15 10.8 V9.6 M19 10.8 V9.6 M20.6 10.8 V9.6" stroke="#334155" stroke-width="0.4"/>
+  <rect x="14.6" y="6.6" width="4.8" height="4.2" rx="0.6" fill="url(#lamp)" stroke="#334155" stroke-width="0.5"/>
+  <path d="M16.2 6.6 V10.8 M17.8 6.6 V10.8" stroke="#334155" stroke-width="0.35"/>
+  <path d="M14 6.9 L17 3.6 L20 6.9 Z" fill="url(#stripe)" stroke="#7f1d1d" stroke-width="0.5" stroke-linejoin="round"/>
+  <circle cx="17" cy="3.2" r="0.7" fill="#334155"/>
+  <ellipse cx="17" cy="29" rx="8.6" ry="2" fill="#475569" stroke="#1e293b" stroke-width="0.4"/>
+  <g clip-path="url(#bay)">
+    <path d="M-8 29.6 q2 -1.4 4 0 t4 0 t4 0 t4 0 t4 0 t4 0 t4 0 t4 0 t4 0 t4 0 t4 0 t4 0 t4 0 t4 0 V34 H-8 Z" fill="url(#sea)" opacity="0.92" data-loop="x: 0 -8" data-dur="2.4" data-dur-hover="1.2" data-ease="linear"/>
+  </g>
+</svg>

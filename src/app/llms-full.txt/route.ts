@@ -1,9 +1,8 @@
-import { llmsFullTxt } from "@/lib/llms";
+import { llmsFullText } from "@/lib/llms";
 
 export const dynamic = "force-static";
 
-export function GET() {
-  return new Response(llmsFullTxt(), {
+export const GET = () =>
+  new Response(llmsFullText(), {
     headers: { "Content-Type": "text/markdown; charset=utf-8" },
   });
-}

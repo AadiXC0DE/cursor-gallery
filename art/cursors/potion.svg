@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Potion" data-about="Bubbles away gently, then pops its cork and boils over" data-tags="magic" data-ground="lemon" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="brew" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7ae0"/>
+      <stop offset="0.5" stop-color="#b832e0"/>
+      <stop offset="1" stop-color="#5b16a8"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#e4d4ff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#b89cf0" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="cork" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e3b27a"/>
+      <stop offset="0.5" stop-color="#b9793c"/>
+      <stop offset="1" stop-color="#7a4518"/>
+    </linearGradient>
+    <clipPath id="inside">
+      <path d="M13.6 9.4 V14.4 C9.4 15.8 6.4 19.4 6.4 23.6 C6.4 29.2 11 33 17 33 C23 33 27.6 29.2 27.6 23.6 C27.6 19.4 24.6 15.8 20.4 14.4 V9.4 Z"/>
+    </clipPath>
+  </defs>
+  <g data-loop="rotate: 0 0" data-loop-hover="rotate: -2 2 -2" data-dur="2" data-dur-hover="0.16" data-origin="17 33">
+    <g data-hover="y: -3; x: 9; rotate: 62" data-origin="17 6">
+      <path d="M14 3.6 H20 L19.6 10 H14.4 Z" fill="url(#cork)" stroke="#4a2608" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M15.6 5 V7.4" stroke="#f7dcb8" stroke-width="0.8" stroke-linecap="round"/>
+    </g>
+    <path d="M13.6 9.4 V14.4 C9.4 15.8 6.4 19.4 6.4 23.6 C6.4 29.2 11 33 17 33 C23 33 27.6 29.2 27.6 23.6 C27.6 19.4 24.6 15.8 20.4 14.4 V9.4 Z" fill="url(#glass)"/>
+    <g clip-path="url(#inside)">
+      <g data-hover="y: -4.4">
+        <path d="M-7 22 q3 -1.8 6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0 V42 H-7 Z" fill="url(#brew)" data-loop="x: 0 -12" data-dur="3.6" data-dur-hover="0.9" data-ease="linear"/>
+      </g>
+      <g data-loop="y: 0 -9.6" data-ease="easeIn" data-dur="2.4" data-dur-hover="0.8" data-delay="0">
+        <g data-loop="opacity: 0 0.95 0.95 0" data-ease="easeIn" data-dur="2.4" data-dur-hover="0.8" data-delay="0">
+          <circle cx="12" cy="30" r="1.2" fill="#ffd6f7"/>
+        </g>
+      </g>
+      <g data-loop="y: 0 -9.6" data-ease="easeIn" data-dur="2.7" data-dur-hover="0.9" data-delay="-0.9">
+        <g data-loop="opacity: 0 0.95 0.95 0" data-ease="easeIn" data-dur="2.7" data-dur-hover="0.9" data-delay="-0.9">
+          <circle cx="17.4" cy="30" r="1.6" fill="#ffd6f7"/>
+        </g>
+      </g>
+      <g data-loop="y: 0 -9.6" data-ease="easeIn" data-dur="2.1" data-dur-hover="0.7" data-delay="-1.6">
+        <g data-loop="opacity: 0 0.95 0.95 0" data-ease="easeIn" data-dur="2.1" data-dur-hover="0.7" data-delay="-1.6">
+          <circle cx="22" cy="30" r="1" fill="#ffd6f7"/>
+        </g>
+      </g>
+    </g>
+    <path d="M13.6 9.4 V14.4 C9.4 15.8 6.4 19.4 6.4 23.6 C6.4 29.2 11 33 17 33 C23 33 27.6 29.2 27.6 23.6 C27.6 19.4 24.6 15.8 20.4 14.4 V9.4 Z" stroke="#3b0a6b" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M9.2 24.4 C9 21.4 10.4 19 12.8 17.6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+    <path d="M9.8 27.4 H9.81" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+    <rect x="12.2" y="8.6" width="9.6" height="2.6" rx="1.3" fill="#e9dcff" stroke="#3b0a6b" stroke-width="0.9"/>
+    <g opacity="0" data-hover="opacity: 1">
+      <g data-loop="scaleY: 0.95 1.06 0.95; scaleX: 1.04 0.98 1.04" data-dur="0.5" data-origin="17 10">
+        <path d="M11.2 18 C9.6 18 9.6 15.8 9.9 14.2 C8.2 12.8 8.2 9.8 10.4 8.8 C10 6.4 12.4 4.8 14.2 5.6 C15.2 3.2 19 3.2 20 5.6 C22 4.6 24.4 6.4 23.8 8.8 C25.9 10 25.8 12.8 24.4 13.9 C24.8 16 24.9 19.4 24.4 21.2 C23.8 22.9 21.6 22.6 21.6 20.8 C21.6 18 21.4 14.8 20.2 13.7 C19 14.9 17.6 14.7 16.8 13.7 C15.6 14.9 14 14.7 13.3 13.9 C13.1 15.4 13 18 11.2 18 Z" fill="#ffc2f3" stroke="#7a169f" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M12 9.6 C12.2 8.4 13 7.8 14 7.8 M16.4 6.6 C17 6 17.8 6 18.4 6.4" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M20.6 10.4 H20.61 M16.6 10.8 H16.61" stroke="#e879d8" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <circle cx="13" cy="5" r="1.1" fill="#ffc2f3" stroke="#7a169f" stroke-width="0.6" data-loop="y: 0 -4; x: 0 -2; opacity: 1 0" data-dur="0.8"/>
+    </g>
+  </g>
+</svg>

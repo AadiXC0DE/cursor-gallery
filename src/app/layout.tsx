@@ -1,93 +1,60 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { Geist_Mono, Noto_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
-import { CursorProvider } from "@/components/cursor/cursor-context";
-import { CursorEngine } from "@/components/cursor/cursor-engine";
-import { CURSORS } from "@/registry/cursors";
+import { Dock } from "@/components/hand/dock";
+import { Hand } from "@/components/hand/hand";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { getCursors, getPacks } from "@/lib/art/load";
+import { SITE } from "@/lib/site";
+import { EFFECTS } from "@/registry/effects";
+import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// The site is set in Segoe UI. Noto Sans is its closest relative, and stands
+// in on machines that don't have it, so it is never worth preloading.
+const noto = Noto_Sans({
+  variable: "--font-noto",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  preload: false,
 });
-
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  // Only code uses it, and code is never the first thing on a page.
+  preload: false,
 });
 
+const title = "Cursor Gallery: animated cursors, pointer packs and effects";
+const description = `${getCursors().length} animated cursors, ${getPacks().length} pointer packs and ${EFFECTS.length} effects for React, HTML and your desktop. Hover to try one, then copy it. Free and MIT licensed.`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cursor-gallery.vercel.app"),
-  title: {
-    default: "Cursor Gallery: animated cursors for React and Next.js",
-    template: "%s | Cursor Gallery",
-  },
-  description: `${CURSORS.length} animated cursors for React and Next.js, built with Motion. Hover to try one, then install it with the shadcn CLI. Free and MIT licensed.`,
-  keywords: [
-    "animated cursors",
-    "custom cursor",
-    "custom cursor react",
-    "react cursor component",
-    "nextjs custom cursor",
-    "shadcn cursor",
-    "shadcn registry",
-    "framer motion cursor",
-    "animated mouse pointer",
-    "cursor effects",
-    "cursor animation library",
-    "custom pointer css",
-    "mouse trail effect",
-    "react",
-    "next.js",
-    "framer motion",
-    "ui design",
-    "micro-interactions",
-    "web design",
-    "frontend",
-    "shadcn mcp",
-    "llms.txt",
-  ],
-  authors: [{ name: "Aadi Chowdhury", url: "https://heyaadi.com" }],
-  creator: "Aadi Chowdhury",
-  publisher: "Cursor Gallery",
-  applicationName: "Cursor Gallery",
-  category: "technology",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  metadataBase: new URL(SITE.url),
+  title: { default: title, template: "%s | Cursor Gallery" },
+  description,
+  authors: [{ name: SITE.author, url: SITE.authorUrl }],
+  creator: SITE.author,
+  applicationName: SITE.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://cursor-gallery.vercel.app",
-    title: "Cursor Gallery: animated cursors for React and Next.js",
-    description:
-      "Your pointer is on screen all day. Give it something to do. Hover to try, then install with the shadcn CLI.",
-    siteName: "Cursor Gallery",
+    url: SITE.url,
+    siteName: SITE.name,
+    title,
+    description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cursor Gallery: animated cursors for React",
-    description:
-      "Your pointer is on screen all day. Give it something to do. Hover to try, then install with the shadcn CLI.",
-    creator: "@AadiChowdhury7",
+    title,
+    description,
+    creator: SITE.xHandle,
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -100,25 +67,26 @@ export default function RootLayout({
         />
         <link
           rel="alternate"
-          type="application/json"
-          href="/r/registry.json"
-          title="shadcn registry index"
+          type="application/rss+xml"
+          href="/journal/feed.xml"
+          title="Cursor Gallery journal"
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
-      >
+      <body className={`${noto.variable} ${geistMono.variable}`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          <CursorProvider>
-            <CursorEngine />
-            {children}
-            <Analytics />
-          </CursorProvider>
+          <div className="flex min-h-screen flex-col">
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+          <Hand />
+          <Dock />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

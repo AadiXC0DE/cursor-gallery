@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linejoin="round"
+  data-name="Plain Arrow"
+  data-about="Tucks its tail away over links and gives a little when pressed"
+  data-tags="minimal pointing"
+  data-ground="lemon"
+  data-hotspot="5 3"
+  data-added="2026-12-29">
+  <g transform="translate(5.4 3.4) rotate(-22.5)">
+    <g data-press="scale: 0.88" data-origin="0 0">
+      <path d="M-2.1 17 H2.1 V30 H-2.1 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.6" data-hover="y: -11.4" data-press="y: -11.4"/>
+      <path d="M0 0 L9.9 23.8 L0 19.8 L-9.9 23.8 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.6"/>
+      <path d="M-2.1 17 H2.1 V30 H-2.1 Z" fill="#131316" stroke="#131316" stroke-width="0.8" data-hover="y: -11.4" data-press="y: -11.4"/>
+      <path d="M0 0 L9.9 23.8 L0 19.8 L-9.9 23.8 Z" fill="#131316" stroke="#131316" stroke-width="0.8"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,71 @@
+export const meta = {
+  title: "Inside an .ani file",
+  summary:
+    "Windows still animates its pointers with a format from the nineties. It is simple enough to write by hand, so we did.",
+  date: "2026-12-29",
+  order: 6,
+  cover: ["arcade~wait", "onebit~wait", "crayon~wait"],
+  ground: "lemon",
+};
+
+Every [cursor](/cursors) here downloads as an animated Windows pointer, made in your browser when you press the button. There is no server and no converter involved, just under 200 lines that write bytes in the right order. This is what they write.
+
+<Drawings
+  art="arcade~wait onebit~wait crayon~wait"
+  ground="lemon"
+  caption="Three busy pointers. As .ani files they are a stack of stills and a delay."
+/>
+
+## Start with a .cur
+
+A `.cur` is an `.ico` with one difference. It opens with six bytes:
+
+| Bytes  | Value | Meaning                            |
+| ------ | ----- | ---------------------------------- |
+| 0 to 1 | 0     | Reserved                           |
+| 2 to 3 | 2     | It is a cursor. An icon has 1 here |
+| 4 to 5 | n     | How many images are inside         |
+
+Then sixteen bytes for each image: its width and height, the hotspot, how long the image data is, and where it starts. An icon uses the hotspot's four bytes for colour planes and bit depth. A cursor puts x and y there instead, and that is the whole difference between the two formats.
+
+You can store several sizes in one file and Windows picks the closest. We write 32, 48, 64 and 96, so it stays sharp when display scaling is turned up.
+
+The pixels are a BMP with a few surprises left over from the eighties:
+
+- Rows go from the bottom up.
+- Colours are blue, green, red, alpha.
+- The header claims the image is twice as tall as it is, because a second image follows it: a mask with one bit per pixel, saying where the background shows through. Real transparency made it redundant, but it still has to be there.
+
+```ts
+view.setInt32(4, size, true);
+view.setInt32(8, size * 2, true); // Colour rows plus mask rows.
+```
+
+## Then put them in a box
+
+An `.ani` is a RIFF file, the same container as a `.wav`. RIFF is made of chunks. Each one is a four letter name, a length, and that many bytes.
+
+```text
+RIFF  ACON
+  anih   36 bytes: how many frames, how long each one lasts
+  LIST  fram
+    icon   a complete .cur
+    icon   a complete .cur
+    icon   …
+```
+
+That is all of it. The frames are entire `.cur` files, headers and all, one after another. There is no compression and nothing is shared between them, which is why ours run from half a megabyte to a whole one, and shrink to a fraction of that in a zip.
+
+Two details are easy to trip over. Chunks have to be an even length, so an odd one gets a padding byte that isn't counted in its size. And time is measured in jiffies, sixtieths of a second. If you want 15 frames a second you write 4. If you want 24, you can't have it: the choices are 2 or 3 jiffies, which are 30 and 20.
+
+## Making a loop that closes
+
+Our drawings have parts that move at different speeds. The penguin waddles every 1.2 seconds. The jellyfish has five loops between 1.6 and 3.2 seconds that hardly ever line up. In CSS that is what makes it feel alive. In a file with thirty frames, the last one has to lead back to the first.
+
+So the exporter takes the longest loop, up to three seconds, as the length of the file. Then it nudges each of the others until it fits a whole number of times. A 1.4 second loop inside a three second file becomes 1.5. You can't see the difference, and you would certainly see a jump.
+
+## Checking it
+
+The only judge that counts is Windows, so we asked it. `LoadImage` opens the file, `GetIconInfo` reports the hotspot, and `DrawIconEx` draws any frame you ask for. If all three agree with what you meant, it works in the Mouse control panel too.
+
+The code is in [windows.ts](https://github.com/AadiXC0DE/cursor-gallery/blob/main/src/lib/art/windows.ts), and it is MIT licensed if you need one.

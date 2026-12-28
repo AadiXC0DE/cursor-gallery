@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Ice lolly"
+  data-about="Bitten already, and drips fast over links"
+  data-tags="food pointing"
+  data-ground="grass"
+  data-hotspot="2.1 2.1"
+  data-added="2026-12-29">
+  <g data-loop="opacity: 0 0; y: 0 0" data-loop-hover="opacity: 1 1 1 0; y: -3 0 3 5" data-dur="2" data-dur-hover="1.1" data-delay="0" data-ease="easeIn">
+    <path d="M11.6 21.6 C13.4 24 13.299999999999999 26 11.6 26 C9.9 26 9.799999999999999 24 11.6 21.6 Z" fill="#ff5a86" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <g data-loop="opacity: 0 0; y: 0 0" data-loop-hover="opacity: 1 1 1 0; y: -3 0 3 5" data-dur="2" data-dur-hover="1.1" data-delay="-0.5" data-ease="easeIn">
+    <path d="M17.6 24.6 C19.400000000000002 27 19.3 29 17.6 29 C15.900000000000002 29 15.8 27 17.6 24.6 Z" fill="#ff5a86" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(2.5 2.5) rotate(-45)">
+    <g data-press="scale: 0.92" data-origin="0 0">
+      <g data-loop="rotate: -1.8 1.8 -1.8" data-loop-hover="rotate: -3.6 3.6 -3.6" data-dur="2.6" data-dur-hover="0.5" data-origin="0 0">
+        <clipPath id="stick">
+          <path d="M-2.3 2.2 Q-2.3 0 0 0 Q2.3 0 2.3 2.2 V14 H-2.3 Z"/>
+        </clipPath>
+        <path d="M-2.3 2.2 Q-2.3 0 0 0 Q2.3 0 2.3 2.2 V14 H-2.3 Z" fill="#ffe0b0"/>
+        <g clip-path="url(#stick)">
+          <path d="M-4 -1 H-0.6 V15 H-4 Z" fill="#d99a5c"/>
+        </g>
+        <path d="M-2.3 2.2 Q-2.3 0 0 0 Q2.3 0 2.3 2.2 V14 H-2.3 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="ice">
+          <path d="M-7.6 13.4 Q-7.6 11 -5.2 11 H5.2 Q7.6 11 7.6 13.4 V27.4 C5.6 27 4 28.4 4.2 30.4 C2 30.2 0.6 31.8 1 34 C0.6 34.8 0 35.2 -1 35 C-5 34.8 -7.6 32 -7.6 28 Z"/>
+        </clipPath>
+        <path d="M-7.6 13.4 Q-7.6 11 -5.2 11 H5.2 Q7.6 11 7.6 13.4 V27.4 C5.6 27 4 28.4 4.2 30.4 C2 30.2 0.6 31.8 1 34 C0.6 34.8 0 35.2 -1 35 C-5 34.8 -7.6 32 -7.6 28 Z" fill="#ff5a86"/>
+        <g clip-path="url(#ice)">
+          <path d="M-9 19 H9 V25.6 H-9 Z" fill="#ffd23a"/>
+          <path d="M-9 25.6 H9 V37 H-9 Z" fill="#35c8ff"/>
+          <path d="M-9 10 H-3.8 V19 H-9 Z" fill="#c42a5e"/>
+          <path d="M-9 19 H-3.8 V25.6 H-9 Z" fill="#ee8a0c"/>
+          <path d="M-9 25.6 H-3.8 V37 H-9 Z" fill="#2467e0"/>
+          <path d="M-1 14.4 V30 M3.4 14.4 V25" stroke="#ffffff" stroke-width="1.5"/>
+        </g>
+        <path d="M-7.6 13.4 Q-7.6 11 -5.2 11 H5.2 Q7.6 11 7.6 13.4 V27.4 C5.6 27 4 28.4 4.2 30.4 C2 30.2 0.6 31.8 1 34 C0.6 34.8 0 35.2 -1 35 C-5 34.8 -7.6 32 -7.6 28 Z" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+    </g>
+  </g>
+</svg>

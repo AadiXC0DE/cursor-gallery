@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Caret to Block"
+  data-about="Blinks like a text caret and widens to a solid block over links"
+  data-tags="minimal"
+  data-ground="mint"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <g data-loop="opacity: 1 0.2 1" data-loop-hover="opacity: 1 1 1" data-times="0 0.55 1" data-ease="step" data-dur="1.1">
+    <path d="M15 3.5 H19 V30.5 H15 Z" fill="#2f6bff" data-hover="scaleX: 3.75" data-press="scaleX: 3.75; scaleY: 0.82"/>
+  </g>
+</svg>

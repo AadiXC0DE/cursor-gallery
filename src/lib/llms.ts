@@ -1,128 +1,97 @@
-import fs from "fs";
-import path from "path";
-import {
-  CURSORS,
-  FEATURED_IDS,
-  type CursorDefinition,
-} from "@/registry/cursors";
-import { CURSOR_ARTWORK } from "@/lib/cursor-artwork";
-
-// Plain-text guides for language models and agents, following llms.txt
-// (https://llmstxt.org). Everything here is generated from the registry, so
-// it never drifts from what the site and the CLI actually serve.
-
-export const SITE = "https://cursor-gallery.vercel.app";
-const REPO = "https://github.com/AadiXC0DE/cursor-gallery";
-
-const source = (id: string) => {
-  const file = path.join(
-    process.cwd(),
-    "src",
-    "registry",
-    "cursors",
-    `${id}.tsx`
-  );
-  return fs.existsSync(file) ? fs.readFileSync(file, "utf-8") : "";
-};
-
-/** The component name an install gives you, read from the file itself. */
-export const componentName = (cursor: CursorDefinition) =>
-  source(cursor.id).match(/export default function (\w+)/)?.[1] ??
-  `${cursor.id.replace(/(^|-)(\w)/g, (_, __, c: string) => c.toUpperCase())}Cursor`;
-
-const hasVanilla = (cursor: CursorDefinition) => cursor.id in CURSOR_ARTWORK;
+import { PLATFORMS } from "@/content/platforms";
+import { getCursors, getPacks } from "@/lib/art/load";
+import { getPosts } from "@/lib/journal";
+import { SITE } from "@/lib/site";
+import { EFFECTS } from "@/registry/effects";
 
 const intro = () => `# Cursor Gallery
 
-> ${CURSORS.length} animated cursor components for React and Next.js, built with Motion (framer-motion) and published as a shadcn registry. One CLI command installs a cursor plus a small CustomCursor host; mounting the host once in the root layout replaces the system cursor. Free, MIT licensed.
+> ${getCursors().length} animated cursors, ${getPacks().length} pointer packs and ${EFFECTS.length} cursor effects. Free, MIT licensed, no runtime dependencies. For React, plain HTML, CSS and Windows.
 
-How to use it:
+## How to install
 
-- Install one cursor: \`npx shadcn@latest add ${SITE}/registry/<id>\`
-- Or add the namespace to components.json, then use \`npx shadcn@latest add @cursor-gallery/<id>\`:
-  \`"registries": { "@cursor-gallery": "${SITE}/r/{name}.json" }\`
-  With that in place, \`npx shadcn@latest search @cursor-gallery -q <query>\`, \`shadcn list\`, \`shadcn view\` and the shadcn MCP server can browse the whole catalog.
-- Mount it once inside \`<body>\` of the root layout:
+React (any project set up for the shadcn CLI):
 
-\`\`\`tsx
-import { CustomCursor } from "@/components/cursor/custom-cursor";
-import PenguinCursor from "@/components/cursor/penguin";
-
-<CustomCursor cursor={PenguinCursor} />
+\`\`\`bash
+npx shadcn@latest add ${SITE.url}/registry/<name>
 \`\`\`
 
-- The host follows the pointer, tells the cursor when it is over a link or button (\`isHovering\`), hides the system cursor while mounted, and renders nothing on touch screens.
-- Requirements: React 18+, framer-motion (installed by the CLI), Tailwind (any shadcn project has it).
-- Machine-readable index: ${SITE}/r/registry.json (shadcn registry.json format). Each item, with full source, is at ${SITE}/r/<id>.json.
+- Cursor: \`<name>\` is the cursor id, for example \`penguin\`. Adds \`components/cursor/penguin.tsx\` and \`components/cursor/custom-cursor.tsx\`. Mount once in the root layout: \`<CustomCursor cursor={PenguinCursor} />\`. The component name is the id in PascalCase plus "Cursor".
+- Pack: \`pack-<id>\`. Adds one CSS file; import it once. It defines \`--<id>-<role>\` custom properties for use in \`cursor\`. Also hosted at ${SITE.url}/packs/<id>/cursors.css
+- Effect: \`effect-<id>\`. Mount \`<CursorEffect effect={fn} options={{}} />\`. Each effect is a function that returns its own cleanup, so it also works outside React.
+
+Namespace for components.json: \`"@cursor-gallery": "${SITE.url}/r/{name}.json"\`
+
+Without React: every cursor and effect page has a dependency-free HTML snippet.
+
+Drawings: ${SITE.url}/art/<id>.svg (still) and ${SITE.url}/art/<id>.live.svg (animated).
+
+Accessibility: custom cursors override the visitor's pointer size and contrast settings. Prefer them on expressive pages, not on forms or tools.
 `;
 
-const line = (cursor: CursorDefinition) =>
-  `- [${cursor.name}](${SITE}/cursors/${cursor.id}): ${cursor.description}. id \`${cursor.id}\`, tags ${cursor.tags.join(", ")}`;
-
-export function llmsTxt() {
-  const featured = FEATURED_IDS.map((id) => CURSORS.find((c) => c.id === id)!);
-  const rest = CURSORS.filter((c) => !FEATURED_IDS.includes(c.id));
+export function llmsText() {
   return `${intro()}
-## Docs
+## Cursors
 
-- [README](${REPO}#readme): install, setup, and how to contribute a cursor
-- [Full catalog](${SITE}/llms-full.txt): every cursor with its install command, import and props, plus the host source
-- [Registry index](${SITE}/r/registry.json): the same catalog as shadcn registry JSON
+${getCursors()
+  .map((c) => `- [${c.name}](${SITE.url}/cursors/${c.id}): ${c.about}`)
+  .join("\n")}
 
-## Featured cursors
+## Packs
 
-${featured.map(line).join("\n")}
+${getPacks()
+  .map((p) => `- [${p.name}](${SITE.url}/packs/${p.id}): ${p.about}`)
+  .join("\n")}
 
-## All other cursors
+## Effects
 
-${rest.map(line).join("\n")}
+${EFFECTS.map((e) => `- [${e.name}](${SITE.url}/effects/${e.id}): ${e.about}`).join("\n")}
 
-## Optional
+## Guides
 
-- [Sponsor](${SITE}/sponsor): ways to support the project
-- [Source on GitHub](${REPO}): MIT licensed
+- [Docs](${SITE.url}/docs): installing on the web, Windows, macOS and Linux
+${PLATFORMS.map((p) => `- [${p.title}](${SITE.url}/use/${p.id}): ${p.answer}`).join("\n")}
+- [CSS cursors](${SITE.url}/css-cursors): every value of the cursor property
+- [Mix](${SITE.url}/mix): combine pointers from different packs
+- [Museum](${SITE.url}/museum): history of the pointer from 1968
+${getPosts()
+  .map((p) => `- [${p.title}](${SITE.url}/journal/${p.slug}): ${p.summary}`)
+  .join("\n")}
 `;
 }
 
-export function llmsFullTxt() {
-  const host = fs.readFileSync(
-    path.join(process.cwd(), "src", "registry", "custom-cursor.tsx"),
-    "utf-8"
-  );
-  const entry = (cursor: CursorDefinition) => {
-    const name = componentName(cursor);
-    return `### ${cursor.name}
-
-${cursor.description}.
-
-- id: \`${cursor.id}\`
-- page: ${SITE}/cursors/${cursor.id}
-- tags: ${cursor.tags.join(", ")}
-- install: \`npx shadcn@latest add ${SITE}/registry/${cursor.id}\` (or \`@cursor-gallery/${cursor.id}\`)
-- import: \`import ${name} from "@/components/cursor/${cursor.id}";\`
-- use: \`<CustomCursor cursor={${name}} />\`
-- registry item with source: ${SITE}/r/${cursor.id}.json
-- vanilla HTML snippet: ${hasVanilla(cursor) ? "yes, dependency free, copy it from the cursor page" : "no, React only"}
-`;
-  };
+export function llmsFullText() {
+  const add = (name: string) =>
+    `npx shadcn@latest add ${SITE.url}/registry/${name}`;
   return `${intro()}
-## Cursor props
-
-Every cursor is a default-exported React component with this signature. The host passes the first three; \`isStatic\` freezes it on a still frame for previews.
-
-\`\`\`ts
-{ x: number; y: number; isHovering?: boolean; isStatic?: boolean }
-\`\`\`
-
-The illustrated cursors (the ones with a vanilla snippet) also hold still when the user has reduced motion turned on. To switch cursors, install another one and change the import.
-
-## The host component (components/cursor/custom-cursor.tsx)
-
-\`\`\`tsx
-${host.trim()}
-\`\`\`
-
 ## Every cursor
 
-${CURSORS.map(entry).join("\n")}`;
+${getCursors()
+  .map(
+    (c) => `### ${c.name} (\`${c.id}\`)
+${c.about}. Tags: ${c.tags.join(", ")}. Clicks at ${c.hotspot.join(", ")} of ${c.box}.
+\`${add(c.id)}\``
+  )
+  .join("\n\n")}
+
+## Every pack
+
+${getPacks()
+  .map(
+    (p) => `### ${p.name} (\`pack-${p.id}\`)
+${p.about}
+Roles: ${Object.keys(p.roles).join(", ")}
+\`${add(`pack-${p.id}`)}\``
+  )
+  .join("\n\n")}
+
+## Every effect
+
+${EFFECTS.map(
+  (e) => `### ${e.name} (\`effect-${e.id}\`)
+${e.about} Kind: ${e.kind}. Function: \`${e.fn}\`.
+Options: ${e.options.map((o) => `${o.key} (default ${JSON.stringify(o.value)})`).join(", ")}
+\`${add(`effect-${e.id}`)}\``
+).join("\n\n")}
+`;
 }

@@ -1,53 +1,82 @@
+<a href="https://cursor-gallery.vercel.app"><img src="docs/banner.png" alt="Cursor Gallery: cursors, pointer packs and effects" /></a>
+
 # Cursor Gallery
 
-A cursor is the thing your pointer does all day, and almost nobody designs it. This is a registry of 150+ animated ones for shadcn/ui.
+**[cursor-gallery.vercel.app](https://cursor-gallery.vercel.app)**
+
+Your pointer is on screen all day and almost nobody designs it. This is a few hundred that somebody did.
+
+**Take one**
+
+- **[Cursors](https://cursor-gallery.vercel.app/cursors).** Animated drawings, each with something to do when it meets a link. Hover one on the site and it comes with you. There are [collections](https://cursor-gallery.vercel.app/collections) if you'd rather have a set.
+- **[Pointer packs](https://cursor-gallery.vercel.app/packs).** Seventeen pointers each: arrow, link, text, busy, all the resizes. Recolour one and install it on Windows, or use it on a site with one CSS file.
+- **[Effects](https://cursor-gallery.vercel.app/effects).** Trails, fields and pointers that react. Tune them live and copy the code with your settings in it.
+
+**Make one**
+
+- **[Studio](https://cursor-gallery.vercel.app/studio).** Start from a shape or your own image, set the exact pixel that clicks, export PNG, SVG or `.cur`.
+- **[Pixel editor](https://cursor-gallery.vercel.app/studio/pixels).** Draw frame by frame and leave with an animated `.ani`.
+- **[Mix](https://cursor-gallery.vercel.app/mix).** The arrow from one pack, the hand from another, the egg that hatches while you wait from a third.
+
+**Stay a while**
+
+- **[Museum](https://cursor-gallery.vercel.app/museum).** Pointers from 1968 to now, and you can use every one.
+- **[Play](https://cursor-gallery.vercel.app/play).** Four games with no controls but your mouse. In one of them you are a dog.
+- **[Journal](https://cursor-gallery.vercel.app/journal)**, a live [reference for the CSS `cursor` property](https://cursor-gallery.vercel.app/css-cursors), and a hand-checked list of [everyone else's good work](https://cursor-gallery.vercel.app/resources).
+
+Free, MIT licensed, no runtime dependencies.
 
 [![CI](https://github.com/AadiXC0DE/cursor-gallery/actions/workflows/ci.yml/badge.svg)](https://github.com/AadiXC0DE/cursor-gallery/actions/workflows/ci.yml)
 
-![Cursor Gallery](https://cursor-gallery.vercel.app/opengraph-image)
+![A few of the cursors](docs/cursors.png)
 
-## Install one
+## Use one
+
+**React**, in any project set up for the shadcn CLI:
 
 ```bash
-npx shadcn@latest add https://cursor-gallery.vercel.app/registry/dot-ring
+npx shadcn@latest add https://cursor-gallery.vercel.app/registry/penguin
 ```
-
-Swap `dot-ring` for whatever you picked on the site. The CLI installs `framer-motion` and adds two files to your components folder:
-
-- `components/cursor/dot-ring.tsx`, the cursor itself
-- `components/cursor/custom-cursor.tsx`, a small host that follows the pointer and hides the system cursor. Every cursor shares it, so it only lands once.
-
-Then mount it once in your root layout, inside `<body>`:
 
 ```tsx
 import { CustomCursor } from "@/components/cursor/custom-cursor";
-import DotRingCursor from "@/components/cursor/dot-ring";
+import PenguinCursor from "@/components/cursor/penguin";
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en">
-      <body>
-        {children}
-        <CustomCursor cursor={DotRingCursor} />
-      </body>
-    </html>
-  );
+// Once, inside <body>
+<CustomCursor cursor={PenguinCursor} />;
+```
+
+The files are copied into your project and React is their only import. Moving the mouse never re-renders anything.
+
+**Effects** are `effect-<name>`:
+
+```bash
+npx shadcn@latest add https://cursor-gallery.vercel.app/registry/effect-silk
+```
+
+```tsx
+<CursorEffect effect={silk} options={{ width: 20 }} />
+```
+
+**Packs** are real CSS cursors, so they need no JavaScript at all:
+
+```css
+@import url("https://cursor-gallery.vercel.app/packs/gallery/cursors.css");
+
+.handle {
+  cursor: var(--gallery-grab);
 }
 ```
 
-That's it. The host stays out of the way until the mouse first moves, does nothing on touch screens, and tells the cursor when it's over a link or button so it can react. Trying a different cursor later is one more `add` and a changed import. Both files are yours to edit.
+**No build step?** Every cursor and effect page has an HTML tab with one snippet to paste. There is also a bookmarklet for each cursor, to try it on any website.
 
-Not on the CLI? Every cursor has a copy button on the site with its React source, and many also come as a plain HTML snippet with no dependencies.
+**Windows.** Every cursor downloads as `.ani` or `.cur`, and every pack as a zip with an `install.inf`. [The guide](https://cursor-gallery.vercel.app/journal/put-one-on-your-computer) covers macOS and Linux too.
 
-## Use it from AI agents and scripts
+![Pointer packs](docs/packs.png)
 
-Everything on the site is also plain data, so a coding agent can find and install a cursor without opening a browser.
+## Use it from a coding agent
 
-**shadcn namespace.** Add this to `components.json` once:
+Add the registry to `components.json` once:
 
 ```json
 {
@@ -57,31 +86,23 @@ Everything on the site is also plain data, so a coding agent can find and instal
 }
 ```
 
-Then install by name, search, or list the whole catalog:
+Then `npx shadcn@latest add @cursor-gallery/rubber-duck` works, and so does the [shadcn MCP server](https://ui.shadcn.com/docs/mcp). There is a plain-text index at [/llms.txt](https://cursor-gallery.vercel.app/llms.txt).
 
-```bash
-npx shadcn@latest add @cursor-gallery/penguin
-npx shadcn@latest search @cursor-gallery -q duck
-npx shadcn@latest list @cursor-gallery
+## Before you ship one
+
+A custom cursor overrides the size and contrast someone may have set on their own pointer, and no website can tell that they did. Everything here does nothing on touch screens and respects reduced motion, but where you use it is up to you. Portfolios, games and launch pages: yes. Checkouts and tools people use all day: please don't. [More on that](https://cursor-gallery.vercel.app/journal/before-you-replace-the-pointer).
+
+## Draw one
+
+A cursor is a single file. Put an SVG in `art/cursors/`, add a few attributes for the motion, and the site makes the page, the React component, the HTML, the stills and the Windows files from it.
+
+```svg
+<g data-loop="rotate: -6 6 -6" data-dur="1.2" data-dur-hover="0.6">…</g>
 ```
 
-The [shadcn MCP server](https://ui.shadcn.com/docs/mcp) (`npx shadcn@latest mcp init`) reads the same namespace, so Claude Code, Cursor, Codex and other MCP clients can browse and install cursors when you ask them to.
+You can also draw a sprite as text, in a `.pix` file. [docs/drawing.md](docs/drawing.md) has the format and what we look for, and [CONTRIBUTING.md](CONTRIBUTING.md) has the rest.
 
-**Registry index.** [`/r/registry.json`](https://cursor-gallery.vercel.app/r/registry.json) lists every item in the shadcn registry format, and `/r/<id>.json` returns one item with its full source.
-
-**llms.txt.** [`/llms.txt`](https://cursor-gallery.vercel.app/llms.txt) is a short guide with a link to every cursor. [`/llms-full.txt`](https://cursor-gallery.vercel.app/llms-full.txt) adds the install command, import line and props for each one, plus the host component source.
-
-**A page per cursor.** `https://cursor-gallery.vercel.app/cursors/<id>` has the live preview, the install command and the source.
-
-## What you get
-
-- 150+ cursors, from a dot ring that reacts to your click to a trail that lags behind the pointer
-- React components built on Motion, with a hover state for links and buttons
-- A shadcn registry, an llms.txt and a page per cursor, so people and agents can both find them
-- Reads fine in light and dark
-- The illustrated ones hold still when reduced motion is on
-
-## Run it locally
+## Run it
 
 ```bash
 git clone https://github.com/AadiXC0DE/cursor-gallery.git
@@ -90,25 +111,16 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+| Where                      | What                                                        |
+| -------------------------- | ----------------------------------------------------------- |
+| `art/cursors`, `art/packs` | The drawings. Everything else is made from these            |
+| `src/lib/art`              | Reads them and writes React, HTML, CSS, SVG, `.cur`, `.ani` |
+| `src/registry/effects`     | Effects, one file each                                      |
+| `src/content`              | Journal posts and the resources list                        |
+| `tools/sheet.ts`           | Renders drawings to a PNG without a browser                 |
 
-## Adding a cursor
-
-Fork it, drop your component in, open a PR. CI runs ESLint, Prettier, tsc and a build, so clear these first:
-
-```bash
-npm run lint
-npm run format
-npx tsc --noEmit
-npm run build
-```
-
-Details in [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-## Stack
-
-Next.js 16 on the app router, Tailwind v4, shadcn/ui, Motion for the animation, Shiki for the code panels.
+Built with Next.js and Tailwind.
 
 ## License
 
-MIT. See [LICENSE](./LICENSE).
+[MIT](LICENSE), drawings included. Use them for anything.

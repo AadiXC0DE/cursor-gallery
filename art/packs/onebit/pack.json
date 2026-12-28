@@ -1,0 +1,11 @@
+{
+  "name": "One Bit",
+  "about": "Black pixels, white pixels, nothing in between. Checkerboard shade does the work of grey, and the busy pointer is an egg with somebody in it.",
+  "tags": ["pixel", "retro", "monochrome"],
+  "ground": "bone",
+  "added": "2026-12-29",
+  "colors": {
+    "Ink": "#000000",
+    "Paper": "#ffffff"
+  }
+}

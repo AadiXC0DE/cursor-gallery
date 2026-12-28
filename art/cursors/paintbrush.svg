@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Paintbrush"
+  data-about="Sways on its bristles and dips through three paints over links"
+  data-tags="tools pointing"
+  data-ground="ink"
+  data-hotspot="2 2"
+  data-added="2026-12-29">
+  <circle cx="12" cy="4" r="1.8" fill="#ff3d8b" data-loop="scale: 0 0" data-loop-hover="scale: 0 1.2 1 0" data-dur="1.8" data-dur-hover="1.8" data-times="0 0.12 0.7 1" data-delay="0" data-origin="12 4"/>
+  <circle cx="16.4" cy="7.2" r="1" fill="#ff3d8b" data-loop="scale: 0 0" data-loop-hover="scale: 0 1.2 1 0" data-dur="1.8" data-dur-hover="1.8" data-times="0 0.12 0.7 1" data-delay="-0.1" data-origin="16.4 7.2"/>
+  <circle cx="4" cy="12.4" r="1.8" fill="#ffd23a" data-loop="scale: 0 0" data-loop-hover="scale: 0 1.2 1 0" data-dur="1.8" data-dur-hover="1.8" data-times="0 0.12 0.7 1" data-delay="-0.6" data-origin="4 12.4"/>
+  <circle cx="8" cy="16.6" r="1.1" fill="#ffd23a" data-loop="scale: 0 0" data-loop-hover="scale: 0 1.2 1 0" data-dur="1.8" data-dur-hover="1.8" data-times="0 0.12 0.7 1" data-delay="-0.7" data-origin="8 16.6"/>
+  <circle cx="19.6" cy="4.4" r="1.5" fill="#35c8ff" data-loop="scale: 0 0" data-loop-hover="scale: 0 1.2 1 0" data-dur="1.8" data-dur-hover="1.8" data-times="0 0.12 0.7 1" data-delay="-1.2" data-origin="19.6 4.4"/>
+  <circle cx="3.4" cy="18" r="1" fill="#35c8ff" data-loop="scale: 0 0" data-loop-hover="scale: 0 1.2 1 0" data-dur="1.8" data-dur-hover="1.8" data-times="0 0.12 0.7 1" data-delay="-1.3" data-origin="3.4 18"/>
+  <g transform="translate(2.5 2.5) rotate(-45)">
+    <g data-press="scale: 0.92" data-origin="0 0">
+      <g data-loop="rotate: -2.2 2.2 -2.2" data-loop-hover="rotate: -5 5 -5" data-dur="2.6" data-dur-hover="0.6" data-origin="0 0">
+        <clipPath id="handle">
+          <path d="M-3 21 C-3 24 -4.8 26 -4.6 29 C-4.4 33 -2.4 37 -1.6 39.6 Q0 41.4 1.6 39.6 C2.4 37 4.4 33 4.6 29 C4.8 26 3 24 3 21 Z"/>
+        </clipPath>
+        <path d="M-3 21 C-3 24 -4.8 26 -4.6 29 C-4.4 33 -2.4 37 -1.6 39.6 Q0 41.4 1.6 39.6 C2.4 37 4.4 33 4.6 29 C4.8 26 3 24 3 21 Z" fill="#19c3b2"/>
+        <g clip-path="url(#handle)">
+          <path d="M-6 20 H-1 C-1.4 26 -2.2 30 -0.4 42 H-6 Z" fill="#0b7f8c"/>
+          <path d="M-6 36 H6 V42 H-6 Z" fill="#fff3dc"/>
+        </g>
+        <path d="M-3 21 C-3 24 -4.8 26 -4.6 29 C-4.4 33 -2.4 37 -1.6 39.6 Q0 41.4 1.6 39.6 C2.4 37 4.4 33 4.6 29 C4.8 26 3 24 3 21 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="hair">
+          <path d="M0 0 C4 4 5.6 7.4 5 11 L3.8 16 H-3.8 L-5 11 C-5.6 7.4 -3 5 0 0 Z"/>
+        </clipPath>
+        <path d="M0 0 C4 4 5.6 7.4 5 11 L3.8 16 H-3.8 L-5 11 C-5.6 7.4 -3 5 0 0 Z" fill="#ffdcae"/>
+        <g clip-path="url(#hair)">
+          <path d="M-6 9 H-1.4 L-1 16 H-6 Z" fill="#d99a5c"/>
+          <path d="M0 -1 C5 4 7 8 6 11 C4.6 9.4 3.4 12.6 1.8 11 C0.4 9.4 -1 12.4 -2.4 10.8 C-3.6 9.6 -5 11.6 -6 10 C-7 7 -3 4 0 -1 Z" fill="#ff3d8b"/>
+          <path d="M0 -1 C-0.4 4 -2.4 7 -1.8 11 C-3.6 9.6 -5 11.6 -6 10 C-7 7 -3 4 0 -1 Z" fill="#c01676"/>
+          <g data-loop="opacity: 0 0" data-loop-hover="opacity: 0 1 0 0" data-dur="1.8" data-dur-hover="1.8" data-ease="step">
+            <path d="M0 -1 C5 4 7 8 6 11 C4.6 9.4 3.4 12.6 1.8 11 C0.4 9.4 -1 12.4 -2.4 10.8 C-3.6 9.6 -5 11.6 -6 10 C-7 7 -3 4 0 -1 Z" fill="#ffd23a"/>
+            <path d="M0 -1 C-0.4 4 -2.4 7 -1.8 11 C-3.6 9.6 -5 11.6 -6 10 C-7 7 -3 4 0 -1 Z" fill="#ee8a0c"/>
+          </g>
+          <g data-loop="opacity: 0 0" data-loop-hover="opacity: 0 0 1 0" data-dur="1.8" data-dur-hover="1.8" data-ease="step">
+            <path d="M0 -1 C5 4 7 8 6 11 C4.6 9.4 3.4 12.6 1.8 11 C0.4 9.4 -1 12.4 -2.4 10.8 C-3.6 9.6 -5 11.6 -6 10 C-7 7 -3 4 0 -1 Z" fill="#35c8ff"/>
+            <path d="M0 -1 C-0.4 4 -2.4 7 -1.8 11 C-3.6 9.6 -5 11.6 -6 10 C-7 7 -3 4 0 -1 Z" fill="#2467e0"/>
+          </g>
+        </g>
+        <path d="M0 0 C4 4 5.6 7.4 5 11 L3.8 16 H-3.8 L-5 11 C-5.6 7.4 -3 5 0 0 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="ferrule">
+          <path d="M-3.9 15.4 H3.9 L3.2 22.4 H-3.2 Z"/>
+        </clipPath>
+        <path d="M-3.9 15.4 H3.9 L3.2 22.4 H-3.2 Z" fill="#e6edf9"/>
+        <g clip-path="url(#ferrule)">
+          <path d="M-5 15 H-1.2 V23 H-5 Z" fill="#8e9cc0"/>
+          <path d="M-5 18 H5" stroke="#1d1430" stroke-width="1"/>
+        </g>
+        <path d="M-3.9 15.4 H3.9 L3.2 22.4 H-3.2 Z" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+    </g>
+  </g>
+</svg>

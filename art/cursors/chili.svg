@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Chili"
+  data-about="Curls quietly, then catches fire down its back over links"
+  data-tags="food plants pointing"
+  data-ground="lemon"
+  data-hotspot="2 2"
+  data-added="2026-12-29">
+  <g data-press="scale: 0.92" data-origin="2.5 2.5">
+    <g transform="translate(9.6 9.6) scale(0.8)">
+      <g data-loop="scaleY: 0 0; opacity: 0 0" data-loop-hover="scaleY: 0.75 1.12 0.85 1.05 0.75; rotate: -4 4 -3 5 -4; opacity: 1 1 1 1 1" data-dur="2" data-dur-hover="0.55" data-delay="0" data-origin="0 0">
+        <path d="M-4 1 C-5 -4 -1.6 -5 -0.6 -10 C3 -7 5 -3.4 4 1 Z" fill="#ff9416" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M-1.8 1 C-2.2 -2 0 -3 0.4 -5 C2.2 -3 2.4 -1.4 2 1 Z" fill="#ffe45c"/>
+      </g>
+    </g>
+    <g transform="translate(23.4 13.4) scale(1)">
+      <g data-loop="scaleY: 0 0; opacity: 0 0" data-loop-hover="scaleY: 0.75 1.12 0.85 1.05 0.75; rotate: -4 4 -3 5 -4; opacity: 1 1 1 1 1" data-dur="2" data-dur-hover="0.5" data-delay="-0.35" data-origin="0 0">
+        <path d="M-4 1 C-5 -4 -1.6 -5 -0.6 -10 C3 -7 5 -3.4 4 1 Z" fill="#ff9416" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M-1.8 1 C-2.2 -2 0 -3 0.4 -5 C2.2 -3 2.4 -1.4 2 1 Z" fill="#ffe45c"/>
+      </g>
+    </g>
+    <g transform="translate(16 12.8) scale(1.08)">
+      <g data-loop="scaleY: 0 0; opacity: 0 0" data-loop-hover="scaleY: 0.75 1.12 0.85 1.05 0.75; rotate: -4 4 -3 5 -4; opacity: 1 1 1 1 1" data-dur="2" data-dur-hover="0.65" data-delay="-0.2" data-origin="0 0">
+        <path d="M-4 1 C-5 -4 -1.6 -5 -0.6 -10 C3 -7 5 -3.4 4 1 Z" fill="#ff9416" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M-1.8 1 C-2.2 -2 0 -3 0.4 -5 C2.2 -3 2.4 -1.4 2 1 Z" fill="#ffe45c"/>
+      </g>
+    </g>
+    <g transform="translate(2.5 2.5) rotate(-45)">
+      <g data-loop="rotate: -2 2 -2" data-loop-hover="rotate: -3 3 -3" data-dur="2.8" data-dur-hover="0.3" data-origin="0 0">
+        <path d="M2.2 26 C3.4 29.4 5.4 31.6 8.8 33.4 L10.8 30.2 C8.4 29 6.8 27.2 6 24.4 Z" fill="#2fae54" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="pod">
+          <path d="M0 0 C-3 5 -9.4 10.4 -9.6 18.6 C-9.8 26.4 -3.6 31 2.6 30 C8 29 9 24.4 5.6 20.6 C1.6 16.2 1.4 8 0 0 Z"/>
+        </clipPath>
+        <path d="M0 0 C-3 5 -9.4 10.4 -9.6 18.6 C-9.8 26.4 -3.6 31 2.6 30 C8 29 9 24.4 5.6 20.6 C1.6 16.2 1.4 8 0 0 Z" fill="#ff3b30"/>
+        <g clip-path="url(#pod)">
+          <path d="M0 0 C-1.4 6 -6 11 -6 18 C-6 24 -2 28 4 29 V32 H-12 V0 Z" fill="#b81340"/>
+          <path d="M-0.8 10.4 C-0.6 14.4 0.4 18 2.4 20.8 C1.4 22 0 21 -0.8 19.4 C-2.2 16.6 -2.4 13 -0.8 10.4 Z" fill="#ffa08c"/>
+        </g>
+        <path d="M0 0 C-3 5 -9.4 10.4 -9.6 18.6 C-9.8 26.4 -3.6 31 2.6 30 C8 29 9 24.4 5.6 20.6 C1.6 16.2 1.4 8 0 0 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M-3.6 29.8 C-3 27.4 -0.8 28.2 -0.4 26 C0 23.8 2.2 25 3 22.8 C3.6 20.8 5 21.4 5.6 19.6 C9.8 22.2 10.4 27 7 29.4 C4 31.6 0 31.8 -3.6 29.8 Z" fill="#4fd05a" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="16 16">
+  <defs>
+    <linearGradient id="puff" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ffc4e4"/><stop offset=".42" stop-color="#ff62b2"/><stop offset=".84" stop-color="#ec2f90"/><stop offset="1" stop-color="#ff62b2"/></linearGradient>
+  </defs>
+  <path d="M22.6 13.5 C21.8 15.17 21.8 16.83 22.6 18.5 C18.2 17.8 13.8 17.8 9.4 18.5 C8.5 16.83 8.5 15.17 9.4 13.5 C13.8 14.2 18.2 14.2 22.6 13.5 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M22.6 13.5 C21.8 15.17 21.8 16.83 22.6 18.5 C18.2 17.8 13.8 17.8 9.4 18.5 C8.5 16.83 8.5 15.17 9.4 13.5 C13.8 14.2 18.2 14.2 22.6 13.5 Z" fill="url(#puff)"/>
+  <path d="M10.44 14.84 C9.09 14.87 9.43 15.02 11.44 15.28" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M30 16 C28.82 18.08 25.26 22.08 23.19 24.16 C21.27 25.92 19.79 24.32 20.38 22.24 C21.12 20 21.86 18.24 21.86 16 C21.86 13.76 21.12 12 20.38 9.76 C19.79 7.68 21.27 6.08 23.19 7.84 C25.26 9.92 28.82 13.92 30 16 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M30 16 C28.82 18.08 25.26 22.08 23.19 24.16 C21.27 25.92 19.79 24.32 20.38 22.24 C21.12 20 21.86 18.24 21.86 16 C21.86 13.76 21.12 12 20.38 9.76 C19.79 7.68 21.27 6.08 23.19 7.84 C25.26 9.92 28.82 13.92 30 16 Z" fill="url(#puff)"/>
+  <path d="M22.82 10.43 C22.06 8.6 21.96 8.5 22.51 10.15" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M2 16 C3.18 13.92 6.74 9.92 8.81 7.84 C10.73 6.08 12.21 7.68 11.62 9.76 C10.88 12 10.14 13.76 10.14 16 C10.14 18.24 10.88 20 11.62 22.24 C12.21 24.32 10.73 25.92 8.81 24.16 C6.74 22.08 3.18 18.08 2 16 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M2 16 C3.18 13.92 6.74 9.92 8.81 7.84 C10.73 6.08 12.21 7.68 11.62 9.76 C10.88 12 10.14 13.76 10.14 16 C10.14 18.24 10.88 20 11.62 22.24 C12.21 24.32 10.73 25.92 8.81 24.16 C6.74 22.08 3.18 18.08 2 16 Z" fill="url(#puff)"/>
+  <path d="M8.89 10.78 C10.65 9.17 10.83 8.79 9.45 9.64" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

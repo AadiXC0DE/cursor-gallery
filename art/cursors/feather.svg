@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Feather" data-bleed="2" data-about="A quill that sways on its nib and signs with a flourish over links" data-tags="animals pointing" data-ground="coral" data-hotspot="3 3" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="vane" x1="15" y1="10" x2="20" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f2fbff"/>
+      <stop offset="0.3" stop-color="#8fd8ff"/>
+      <stop offset="0.7" stop-color="#2f8cff"/>
+      <stop offset="1" stop-color="#1d3fc4"/>
+    </linearGradient>
+    <linearGradient id="far" x1="17" y1="8" x2="25" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b3fb8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0e1a63" stop-opacity="0.8"/>
+    </linearGradient>
+    <clipPath id="vaneClip">
+      <path d="M16.4 6.6 C12.8 9 10 13.4 9.6 18.2 L12.4 18.8 L9.6 21.6 C9.7 26 11.2 29.8 13.4 32.4 L15.4 31 L15 33.8 C17 35.8 20 36.4 23 35.4 C24.8 30.2 24.6 24.6 23 19.4 L20.6 19.6 L22 16.4 C20.8 12.4 19 9.2 16.4 6.6 Z"/>
+    </clipPath>
+  </defs>
+  <g opacity="0" data-hover="opacity: 1">
+    <path d="M3 3.6 C5 0.4 8 0.4 8.4 2.6 C8.8 4.8 11 5 12.4 2.8 C13.6 0.8 16.2 0.8 16.6 2.8 C17 4.8 19.4 5 20.8 3 C22.6 0.6 26 1.4 31 3.4" stroke="#3147ff" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="46" data-loop="strokeDashoffset: 46 0 0 0; opacity: 1 1 1 0" data-times="0 0.6 0.85 1" data-dur="1.8"/>
+  </g>
+  <g transform="rotate(-45 17 17)">
+    <g data-loop="rotate: -3 3 -3" data-loop-hover="rotate: -5 4 -2 5 -5" data-dur="3.2" data-dur-hover="0.7" data-origin="17 -2.8">
+      <path d="M16.4 6.6 C12.8 9 10 13.4 9.6 18.2 L12.4 18.8 L9.6 21.6 C9.7 26 11.2 29.8 13.4 32.4 L15.4 31 L15 33.8 C17 35.8 20 36.4 23 35.4 C24.8 30.2 24.6 24.6 23 19.4 L20.6 19.6 L22 16.4 C20.8 12.4 19 9.2 16.4 6.6 Z" fill="url(#vane)"/>
+      <g clip-path="url(#vaneClip)">
+        <path d="M16.4 4 C16 14 16.2 16 17.6 21 C18.6 26 20.2 30.4 24 38 L30 38 V4 Z" fill="url(#far)"/>
+        <path d="M16.2 13.6 L8 17.4 M17 19 L8 23.6 M18.2 24.2 L9.6 29 M19.8 29.2 L12.6 34.4" stroke="#12236e" stroke-width="1.7"/>
+        <path d="M16.4 12 L24 18 M17.4 19 L26 25.6 M19 26 L26 31.4" stroke="#bfe9ff" stroke-width="0.7" opacity="0.6"/>
+      </g>
+      <path d="M16.4 6.6 C12.8 9 10 13.4 9.6 18.2 L12.4 18.8 L9.6 21.6 C9.7 26 11.2 29.8 13.4 32.4 L15.4 31 L15 33.8 C17 35.8 20 36.4 23 35.4 C24.8 30.2 24.6 24.6 23 19.4 L20.6 19.6 L22 16.4 C20.8 12.4 19 9.2 16.4 6.6 Z" stroke="#14134a" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M16.8 0 C16 8 16 14 17.6 21 C18.6 26 20.2 30.4 22.2 34" stroke="#14134a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M17 -2.8 L18.7 1.8 L17.5 9 H14.9 L15.2 1.8 Z" fill="#fff4d6" stroke="#14134a" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M16.8 0 C16 8 16 14 17.6 21 C18.6 26 20.2 30.4 22.2 34" stroke="#fff4d6" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M17 -2.8 L18.6 1.8 H15.3 Z" fill="#14134a"/>
+    </g>
+  </g>
+</svg>

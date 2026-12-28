@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Snowflake" data-about="Turns slowly as it falls, and grows new crystals over links" data-tags="weather" data-ground="cobalt" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="ice" x1="6" y1="4" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d9f4ff"/>
+      <stop offset="1" stop-color="#8fdcff"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#6fd0ff"/>
+    </linearGradient>
+  </defs>
+  <g data-loop="rotate: 0 60" data-dur="7" data-dur-hover="2.6" data-ease="linear">
+    <path d="M17 17 L17 2 M13.22 5.44 L17 8.4 L20.78 5.44 M17 17 L29.99 9.5 M25.12 7.95 L24.45 12.7 L28.9 14.5 M17 17 L29.99 24.5 M28.9 19.5 L24.45 21.3 L25.12 26.05 M17 17 L17 32 M20.78 28.56 L17 25.6 L13.22 28.56 M17 17 L4.01 24.5 M8.88 26.05 L9.55 21.3 L5.1 19.5 M17 17 L4.01 9.5 M5.1 14.5 L9.55 12.7 L8.88 7.95" stroke="#12309e" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 1.2 L18.75 3.51 L17 5.8 L15.25 3.51 Z" fill="#12309e" stroke="#12309e" stroke-width="2" stroke-linejoin="round" opacity="0" data-hover="opacity: 1"/>
+    <path d="M30.68 9.1 L29.56 11.77 L26.7 11.4 L27.8 8.74 Z" fill="#12309e" stroke="#12309e" stroke-width="2" stroke-linejoin="round" opacity="0" data-hover="opacity: 1"/>
+    <path d="M30.68 24.9 L27.8 25.26 L26.7 22.6 L29.56 22.23 Z" fill="#12309e" stroke="#12309e" stroke-width="2" stroke-linejoin="round" opacity="0" data-hover="opacity: 1"/>
+    <path d="M17 32.8 L15.25 30.49 L17 28.2 L18.75 30.49 Z" fill="#12309e" stroke="#12309e" stroke-width="2" stroke-linejoin="round" opacity="0" data-hover="opacity: 1"/>
+    <path d="M3.32 24.9 L4.44 22.23 L7.3 22.6 L6.2 25.26 Z" fill="#12309e" stroke="#12309e" stroke-width="2" stroke-linejoin="round" opacity="0" data-hover="opacity: 1"/>
+    <path d="M3.32 9.1 L6.2 8.74 L7.3 11.4 L4.44 11.77 Z" fill="#12309e" stroke="#12309e" stroke-width="2" stroke-linejoin="round" opacity="0" data-hover="opacity: 1"/>
+    <path d="M17 17 L17 2 M13.22 5.44 L17 8.4 L20.78 5.44 M17 17 L29.99 9.5 M25.12 7.95 L24.45 12.7 L28.9 14.5 M17 17 L29.99 24.5 M28.9 19.5 L24.45 21.3 L25.12 26.05 M17 17 L17 32 M20.78 28.56 L17 25.6 L13.22 28.56 M17 17 L4.01 24.5 M8.88 26.05 L9.55 21.3 L5.1 19.5 M17 17 L4.01 9.5 M5.1 14.5 L9.55 12.7 L8.88 7.95" stroke="url(#ice)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 12.4 L20.98 14.7 L20.98 19.3 L17 21.6 L13.02 19.3 L13.02 14.7 Z" fill="url(#core)" stroke="#12309e" stroke-width="0.8" stroke-linejoin="round"/>
+    <g opacity="0" data-hover="opacity: 1">
+      <g data-loop="scale: 0.94 1.03 0.94" data-dur="0.9">
+        <path d="M17 1.2 L18.75 3.51 L17 5.8 L15.25 3.51 Z M30.68 9.1 L29.56 11.77 L26.7 11.4 L27.8 8.74 Z M30.68 24.9 L27.8 25.26 L26.7 22.6 L29.56 22.23 Z M17 32.8 L15.25 30.49 L17 28.2 L18.75 30.49 Z M3.32 24.9 L4.44 22.23 L7.3 22.6 L6.2 25.26 Z M3.32 9.1 L6.2 8.74 L7.3 11.4 L4.44 11.77 Z" fill="#ffffff" stroke="#12309e" stroke-width="0.7" stroke-linejoin="round"/>
+        <path d="M20.4 11.11 L21.4 9.38 M23.8 17 L25.8 17 M20.4 22.89 L21.4 24.62 M13.6 22.89 L12.6 24.62 M10.2 17 L8.2 17 M13.6 11.11 L12.6 9.38" stroke="#12309e" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M20.4 11.11 L21.4 9.38 M23.8 17 L25.8 17 M20.4 22.89 L21.4 24.62 M13.6 22.89 L12.6 24.62 M10.2 17 L8.2 17 M13.6 11.11 L12.6 9.38" stroke="#7fe3ff" stroke-width="1.9" stroke-linecap="round"/>
+      </g>
+    </g>
+    <path d="M15 16.2 L17 14.6 L18.4 15.6" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

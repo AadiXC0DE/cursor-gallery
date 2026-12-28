@@ -1,0 +1,120 @@
+name: Pixel fireball
+about: Flickers as it flies and burns blue over links
+tags: magic pixel
+ground: ink
+hotspot: 8 8
+added: 2026-12-29
+fps: 8
+hover-fps: 12
+k: #3a0f2a
+r: #e0283f
+o: #ff8a1c
+y: #ffe04a
+w: #ffffff
+u: #5a5bff
+c: #3ec8ff
+---
+...kkkkk........
+..kooooork......
+.koyyyyoorkk....
+koyywwyyoorrk...
+koywwwwyyoork.k.
+koywwwwyyooorkrk
+koyywwyyyyoorrk.
+koyyyyyyyooork..
+.koyyyyooooorrk.
+.kroooooyooorork
+..krroooooorrk.k
+...kkrrooorkrrk.
+....krkrrork.krk
+.....k.krrrk..k.
+........kkrk....
+..........k.....
+---
+...kkkkk........
+..koooooork.....
+.koyyyyyoork.k..
+koyywwyyyoorkrk.
+koywwwwyyyoorrk.
+koywwwwyyyoork..
+koyywwyyyooorrk.
+koyyyyyyooooork.
+.kooyyyyyooorrrk
+.kroooooooorkkk.
+..krroooyoork...
+..kkkrrooooork..
+.krk.krrroorrk..
+..k...kkrrkkrrk.
+.........krk.krk
+..........k...k.
+---
+...kkkkk..k.....
+..kooooorkrk....
+.koyyyyoorrk....
+koyywwyyooork...
+koywwwwyyoorrkk.
+koywwwwyyyooorrk
+koyywwyyyyooork.
+koyyyyyyooorrk..
+.koyyyyyoooork..
+.krooooooyoorrk.
+..krrooooooorork
+...kkrroorrrkkk.
+...krrkrrokrrk..
+....kk..krrkrrk.
+.........krk.krk
+..........k...k.
+---
+hover
+...kkkkk........
+..kuuuuuuk......
+.kuccccuuukk....
+kuccwwccuuuuk...
+kucwwwwccuuuk.k.
+kucwwwwccuuuukuk
+kuccwwccccuuuuk.
+kucccccccuuuuk..
+.kuccccuuuuuuuk.
+.kuuuuuucuuuuuuk
+..kuuuuuuuuuuk.k
+...kkuuuuuukuuk.
+....kukuuuuk.kuk
+.....k.kuuuk..k.
+........kkuk....
+..........k.....
+---
+hover
+...kkkkk..k.....
+..kuuuuuukuk....
+.kuccccuuuuk....
+kuccwwccuuuuk...
+kucwwwwccuuuukk.
+kucwwwwcccuuuuuk
+kuccwwccccuuuuk.
+kuccccccuuuuuk..
+.kucccccuuuuuk..
+.kuuuuuuucuuuuk.
+..kuuuuuuuuuuuuk
+...kkuuuuuuukkk.
+...kuukuuukuuk..
+....kk..kuukuuk.
+.........kuk.kuk
+..........k...k.
+---
+hover
+...kkkkk........
+..kuuuuuuuk.....
+.kucccccuuuk.k..
+kuccwwcccuuukuk.
+kucwwwwcccuuuuk.
+kucwwwwcccuuuk..
+kuccwwcccuuuuuk.
+kuccccccuuuuuuk.
+.kuucccccuuuuuuk
+.kuuuuuuuuuukkk.
+..kuuuuucuuuk...
+..kkkuuuuuuuuk..
+.kuk.kuuuuuuuk..
+..k...kkuukkuuk.
+.........kuk.kuk
+..........k...k.

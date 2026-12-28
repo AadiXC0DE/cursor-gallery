@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Notched Ring"
+  data-about="A ring with a notch that clicks round half a turn over links"
+  data-tags="minimal"
+  data-ground="blush"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <path d="M13.354 5.778 A11.8 11.8 0 1 1 5.778 13.354" stroke="#0c9c94" stroke-width="5.4" data-hover="rotate: 180" data-press="rotate: 270"/>
+  <circle cx="17" cy="17" r="3.6" fill="#0c9c94" data-press="scale: 1.5"/>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Fountain pen"
+  data-about="Balances on its nib and signs with a flourish over links"
+  data-tags="tools pointing"
+  data-ground="blush"
+  data-hotspot="2 2"
+  data-added="2026-12-29">
+  <path d="M3 2.4 C7 0.6 12 1 11 4 C10 6.6 7.4 3.4 13 2 C19 0.8 18.4 7.4 16.2 6 C13.8 4.2 19.6 0.8 23 3 C26.4 5.4 24.4 11 22.2 9 C20 6.6 27 2.6 32.2 6.6" stroke="#4a3bff" stroke-width="1.6" stroke-dasharray="64 80" data-loop="strokeDashoffset: 64 64" data-loop-hover="strokeDashoffset: 64 0 0 -64" data-dur="3" data-dur-hover="2.2" data-times="0 0.5 0.75 1"/>
+  <g transform="translate(2.5 2.5) rotate(-45)">
+    <g data-press="scale: 0.92" data-origin="0 0">
+      <g data-loop="rotate: -1.6 1.6 -1.6" data-loop-hover="rotate: -6 2 -5 5 -2 -6" data-dur="3" data-dur-hover="1.1" data-origin="0 0">
+        <clipPath id="barrel">
+          <path d="M-3.8 14 H3.8 L5.2 19 V33.6 Q5.2 38 0 38 Q-5.2 38 -5.2 33.6 V19 Z"/>
+        </clipPath>
+        <path d="M-3.8 14 H3.8 L5.2 19 V33.6 Q5.2 38 0 38 Q-5.2 38 -5.2 33.6 V19 Z" fill="#ff5a4d"/>
+        <g clip-path="url(#barrel)">
+          <path d="M-6 12 H-1.8 V42 H-6 Z" fill="#b3174b"/>
+          <path d="M2 20.4 H3.4 V32 H2 Z" fill="#ffb3a0"/>
+          <path d="M-6 13 H6 V18.6 H-6 Z" fill="#3a2f6b"/>
+          <path d="M1.2 14 H2.8 V18.6 H1.2 Z" fill="#7d72c4"/>
+          <path d="M-6 24.4 H6 V27.6 H-6 Z" fill="#ffcf3f"/>
+          <path d="M-6 24.4 H-1.8 V27.6 H-6 Z" fill="#d98412"/>
+          <path d="M-6 18.6 H6 M-6 24.4 H6 M-6 27.6 H6" stroke="#1d1430" stroke-width="1"/>
+        </g>
+        <path d="M-3.8 14 H3.8 L5.2 19 V33.6 Q5.2 38 0 38 Q-5.2 38 -5.2 33.6 V19 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="nib">
+          <path d="M0 0 C1.4 4.4 5 8 4.6 14.4 H-4.6 C-5 8 -1.4 4.4 0 0 Z"/>
+        </clipPath>
+        <path d="M0 0 C1.4 4.4 5 8 4.6 14.4 H-4.6 C-5 8 -1.4 4.4 0 0 Z" fill="#ffcf3f"/>
+        <g clip-path="url(#nib)">
+          <path d="M0 0 V16 H-6 V0 Z" fill="#d98412"/>
+        </g>
+        <path d="M0 0 C1.4 4.4 5 8 4.6 14.4 H-4.6 C-5 8 -1.4 4.4 0 0 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M0 3.6 V9" stroke="#1d1430" stroke-width="1"/>
+        <circle cx="0" cy="9.8" r="1.3" fill="#1d1430"/>
+      </g>
+    </g>
+  </g>
+</svg>

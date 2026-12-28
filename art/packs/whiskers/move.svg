@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="16 16">
+  <path d="M16 2.8 C13.4 5.2 11.4 7.8 10.4 10.4 C10 11.8 10.8 12.4 12 12.4 L20 12.4 C21.2 12.4 22 11.8 21.6 10.4 C20.6 7.8 18.6 5.2 16 2.8 Z" fill="#f8993a" stroke="#2c1a33" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/>,<path d="M16 5.6 C14.4 7.2 13.2 8.8 12.6 10.6 L19.4 10.6 C18.8 8.8 17.6 7.2 16 5.6 Z" fill="#ff86a4"/>
+  <path d="M29.2 16 C26.8 13.4 24.2 11.4 21.6 10.4 C20.2 10 19.6 10.8 19.6 12 L19.6 20 C19.6 21.2 20.2 22 21.6 21.6 C24.2 20.6 26.8 18.6 29.2 16 Z" fill="#f8993a" stroke="#2c1a33" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/>,<path d="M26.4 16 C24.8 14.4 23.2 13.2 21.4 12.6 L21.4 19.4 C23.2 18.8 24.8 17.6 26.4 16 Z" fill="#ff86a4"/>
+  <path d="M16 29.2 C18.6 26.8 20.6 24.2 21.6 21.6 C22 20.2 21.2 19.6 20 19.6 L12 19.6 C10.8 19.6 10 20.2 10.4 21.6 C11.4 24.2 13.4 26.8 16 29.2 Z" fill="#f8993a" stroke="#2c1a33" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/>,<path d="M16 26.4 C17.6 24.8 18.8 23.2 19.4 21.4 L12.6 21.4 C13.2 23.2 14.4 24.8 16 26.4 Z" fill="#ff86a4"/>
+  <path d="M2.8 16 C5.2 18.6 7.8 20.6 10.4 21.6 C11.8 22 12.4 21.2 12.4 20 L12.4 12 C12.4 10.8 11.8 10 10.4 10.4 C7.8 11.4 5.2 13.4 2.8 16 Z" fill="#f8993a" stroke="#2c1a33" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/>,<path d="M5.6 16 C7.2 17.6 8.8 18.8 10.6 19.4 L10.6 12.6 C8.8 13.2 7.2 14.4 5.6 16 Z" fill="#ff86a4"/>
+  <path d="M15.63 11.11 C9.35 11.68 10.07 21.37 16.38 20.89 C22.66 20.41 21.93 10.71 15.63 11.11 Z" fill="#fff1dc" stroke="#2c1a33" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/>
+  <path d="M16 15.42 C17.09 15.42 17.51 16.51 18.1 17.1 C18.77 17.86 18.1 18.86 17.18 18.61 C16.42 18.4 15.58 18.4 14.82 18.61 C13.9 18.86 13.23 17.86 13.9 17.1 C14.49 16.51 14.91 15.42 16 15.42 Z" fill="#ff86a4"/>
+  <ellipse cx="13.6" cy="14.4" rx="0.8" ry="0.8" fill="#ff86a4"/>
+  <ellipse cx="16" cy="13.3" rx="0.8" ry="0.8" fill="#ff86a4"/>
+  <ellipse cx="18.4" cy="14.4" rx="0.8" ry="0.8" fill="#ff86a4"/>
+</svg>

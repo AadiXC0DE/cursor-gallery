@@ -1,0 +1,22 @@
+name: Cursor idea
+description: Something you would like to point with
+labels: ["enhancement"]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: What is it?
+      placeholder: A toaster
+    validations:
+      required: true
+  - type: textarea
+    id: hover
+    attributes:
+      label: What does it do over a link?
+      placeholder: Two slices jump out
+  - type: checkboxes
+    id: draw
+    attributes:
+      label: Would you like to draw it?
+      options:
+        - label: Yes, I'll send a pull request

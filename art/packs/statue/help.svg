@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="4 3">
+  <path d="M8.99 13.32 L12.04 11.11 L16.47 17.21 L14.94 17.2 L15.19 19.1 L13.19 19.11 Z M4.4 3.8 L11.55 7.44 L11.89 8.24 L12.71 8.05 L18 10.79 L12.8 12.16 L9.75 14.37 L6.85 18.89 Z" fill="#f4f2ed" stroke="#2b3146" stroke-width="1.76" paint-order="stroke"/>
+  <clipPath id="c1"><path d="M8.99 13.32 L12.04 11.11 L16.47 17.21 L14.94 17.2 L15.19 19.1 L13.19 19.11 Z"/></clipPath>
+  <g clip-path="url(#c1)">
+    <path d="M8.94 13.36 L10.2 12.44 L15.55 19.81 L14.28 20.72 Z" fill="#a3adc6"/>
+    <path d="M8.94 13.36 L12.09 11.07 L13.77 13.38 L10.62 15.67 Z" fill="#a3adc6"/>
+    <path d="M11.75 12.92 L16.34 19.23" stroke="#a3adc6" stroke-width="0.59"/>
+  </g>
+  <clipPath id="c2"><path d="M4.4 3.8 L11.55 7.44 L11.89 8.24 L12.71 8.05 L18 10.79 L12.8 12.16 L9.75 14.37 L6.85 18.89 Z"/></clipPath>
+  <g clip-path="url(#c2)">
+    <path d="M4.4 3.8 L6.85 18.89 L9.75 14.37 L11.28 13.27 Z" fill="#a3adc6" fill-opacity="0.6"/>
+    <path d="M4.4 3.8 L18 10.79 L15.49 11.57 L7.72 8.37 Z" fill="#ffffff"/>
+    <path d="M4.4 3.8 L6.85 18.89 L8.36 16.75 L7.72 8.37 Z" fill="#a3adc6" fill-opacity="0.6"/>
+  </g>
+  <clipPath id="c3"><path d="M8.99 13.32 L12.04 11.11 L16.47 17.21 L14.94 17.2 L15.19 19.1 L13.19 19.11 Z"/></clipPath>
+  <g clip-path="url(#c3)">
+    <path d="M11.31 17.74 L12.36 15.86 L13.81 16.09 L14.91 13.84" stroke="#f2b32c" stroke-width="1.23" stroke-linecap="butt" stroke-linejoin="miter"/>
+  </g>
+  <path d="M18.4 18.6 C18.6 15.6 21 14 23.8 14 C27 14 28.8 16 28.6 18.6 C28.4 21.6 24.2 21.8 23.8 24.8" stroke="#2b3146" stroke-width="6.4"/>
+  <path d="M23.7 26.8 C24.64 26.8 25.4 27.56 25.4 28.5 C25.4 29.44 24.64 30.2 23.7 30.2 C22.76 30.2 22 29.44 22 28.5 C22 27.56 22.76 26.8 23.7 26.8 Z" fill="#f2b32c" stroke="#2b3146" stroke-width="2.4" paint-order="stroke"/>
+  <path d="M18.4 18.6 C18.6 15.6 21 14 23.8 14 C27 14 28.8 16 28.6 18.6 C28.4 21.6 24.2 21.8 23.8 24.8" stroke="#a3adc6" stroke-width="3.8"/>
+  <path d="M17.9 18.05 C18.1 15.05 20.5 13.45 23.3 13.45 C26.5 13.45 28.3 15.45 28.1 18.05 C27.9 21.05 23.7 21.25 23.3 24.25" stroke="#f4f2ed" stroke-width="2.3"/>
+</svg>

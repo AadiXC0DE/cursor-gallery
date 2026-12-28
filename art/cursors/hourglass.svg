@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Hourglass" data-about="Runs out of sand, turns itself over and starts again" data-tags="retro" data-ground="mint" data-added="2026-10-11">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d97706"/>
+      <stop offset="0.5" stop-color="#92400e"/>
+      <stop offset="1" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#bae6fd" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <clipPath id="glassClip">
+      <path d="M10.4 6.2 C10.4 11 15.4 13.6 16.2 17 C15.4 20.4 10.4 23 10.4 27.8 H23.6 C23.6 23 18.6 20.4 17.8 17 C18.6 13.6 23.6 11 23.6 6.2 Z"/>
+    </clipPath>
+  </defs>
+  <g data-loop="rotate: 0 0 180" data-dur="4" data-dur-hover="2" data-ease="linear easeInOut" data-times="0 0.8 1" data-rest="rotate: 0">
+    <path d="M10.4 6.2 C10.4 11 15.4 13.6 16.2 17 C15.4 20.4 10.4 23 10.4 27.8 H23.6 C23.6 23 18.6 20.4 17.8 17 C18.6 13.6 23.6 11 23.6 6.2 Z" fill="url(#glass)"/>
+    <g clip-path="url(#glassClip)">
+      <rect x="9" y="9.4" width="16" height="7.8" fill="url(#sand)" data-loop="scaleY: 1 0 0" data-dur="4" data-dur-hover="2" data-times="0 0.8 1" data-rest="scaleY: 0.55" data-origin="17 17.2"/>
+      <path d="M8 28 C11 22.6 14.6 20.6 17 20.6 C19.4 20.6 23 22.6 26 28 Z" fill="url(#sand)" data-loop="scaleY: 0 1 1" data-dur="4" data-dur-hover="2" data-times="0 0.8 1" data-rest="scaleY: 0.5" data-origin="17 28"/>
+      <line x1="17" y1="16.6" x2="17" y2="28" stroke="#fbbf24" stroke-width="0.7" data-loop="opacity: 1 1 0 0" data-dur="4" data-dur-hover="2" data-times="0 0.78 0.8 1"/>
+    </g>
+    <path d="M10.4 6.2 C10.4 11 15.4 13.6 16.2 17 C15.4 20.4 10.4 23 10.4 27.8 H23.6 C23.6 23 18.6 20.4 17.8 17 C18.6 13.6 23.6 11 23.6 6.2 Z" stroke="#7dd3fc" stroke-width="0.6"/>
+    <path d="M12 8 C12.2 10.6 14 12.6 15 13.8" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round" opacity="0.8"/>
+    <rect x="8.4" y="5.8" width="1.4" height="22.4" rx="0.6" fill="url(#wood)"/>
+    <rect x="24.2" y="5.8" width="1.4" height="22.4" rx="0.6" fill="url(#wood)"/>
+    <rect x="7.2" y="3.4" width="19.6" height="2.8" rx="1.2" fill="url(#wood)" stroke="#292524" stroke-width="0.5"/>
+    <rect x="7.2" y="27.8" width="19.6" height="2.8" rx="1.2" fill="url(#wood)" stroke="#292524" stroke-width="0.5"/>
+    <path d="M8.6 4.3 H25.4 M8.6 28.7 H25.4" stroke="#fde68a" stroke-width="0.4" stroke-linecap="round" opacity="0.5"/>
+  </g>
+</svg>

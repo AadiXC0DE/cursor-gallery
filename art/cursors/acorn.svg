@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Acorn"
+  data-about="Rocks on its point and tips its cap over links"
+  data-tags="plants pointing"
+  data-ground="mint"
+  data-hotspot="2 2"
+  data-added="2026-12-29">
+  <g transform="translate(2.5 2.5) rotate(-45)">
+    <g data-press="scale: 0.92" data-origin="0 0">
+      <g data-loop="rotate: -2.4 2.4 -2.4" data-loop-hover="rotate: -3 3 -3" data-dur="2.6" data-dur-hover="1" data-origin="0 0">
+        <clipPath id="nut">
+          <path d="M0 0 C1 2.8 3 3.6 5.6 5.4 C10 8.6 10.6 13.6 9.6 20.6 Q0 25 -9.6 20.6 C-10.6 13.6 -10 8.6 -5.6 5.4 C-3 3.6 -1 2.8 0 0 Z"/>
+        </clipPath>
+        <path d="M0 0 C1 2.8 3 3.6 5.6 5.4 C10 8.6 10.6 13.6 9.6 20.6 Q0 25 -9.6 20.6 C-10.6 13.6 -10 8.6 -5.6 5.4 C-3 3.6 -1 2.8 0 0 Z" fill="#ffb851"/>
+        <g clip-path="url(#nut)">
+          <path d="M0 -1 C-5 6 -6 14 -4.4 25 H-13 V-1 Z" fill="#d9782a"/>
+          <path d="M4.4 8 C6.8 10 7.6 12.4 7.4 15.4 C6.2 15.6 5.6 14.4 5.4 13 C5.2 11 4 10 4.4 8 Z" fill="#ffe0a0"/>
+          <path d="M-12 18.6 Q0 23 12 18.6 V26 H-12 Z" fill="#fff3dc"/>
+        </g>
+        <path d="M0 0 C1 2.8 3 3.6 5.6 5.4 C10 8.6 10.6 13.6 9.6 20.6 Q0 25 -9.6 20.6 C-10.6 13.6 -10 8.6 -5.6 5.4 C-3 3.6 -1 2.8 0 0 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <g data-loop="y: 0 0 0 0" data-loop-hover="y: 0 3.6 3.6 0; rotate: 0 9 -4 0" data-dur="2" data-dur-hover="1" data-times="0 0.35 0.7 1" data-origin="0 20">
+          <path d="M-1.9 29 L-1.4 34.6 Q0.4 36.4 2.6 35 L1.9 29 Z" fill="#8a4522" stroke="#1d1430" stroke-width="1.3"/>
+          <clipPath id="cap">
+            <path d="M-11.6 19.6 C-12 16.4 -9.4 16.4 0 16.4 C9.4 16.4 12 16.4 11.6 19.6 C11 26 6.6 30.4 0 30.4 C-6.6 30.4 -11 26 -11.6 19.6 Z"/>
+          </clipPath>
+          <path d="M-11.6 19.6 C-12 16.4 -9.4 16.4 0 16.4 C9.4 16.4 12 16.4 11.6 19.6 C11 26 6.6 30.4 0 30.4 C-6.6 30.4 -11 26 -11.6 19.6 Z" fill="#a85a2a"/>
+          <g clip-path="url(#cap)">
+            <path d="M-14 14 H-4.4 C-5 22 -4 27 -1 32 H-14 Z" fill="#6e3318"/>
+            <path d="M-11.6 19.4 Q-9 23 -6.4 19.4 M-5.6 19.4 Q-3 23 -0.3999999999999999 19.4 M0.3999999999999999 19.4 Q3 23 5.6 19.4 M6.4 19.4 Q9 23 11.6 19.4 M-8.6 23 Q-6 26.6 -3.4 23 M-2.6 23 Q0 26.6 2.6 23 M3.4 23 Q6 26.6 8.6 23 M-5.6 26.6 Q-3 30.200000000000003 -0.3999999999999999 26.6 M0.3999999999999999 26.6 Q3 30.200000000000003 5.6 26.6" stroke="#1d1430" stroke-width="1"/>
+          </g>
+          <path d="M-11.6 19.6 C-12 16.4 -9.4 16.4 0 16.4 C9.4 16.4 12 16.4 11.6 19.6 C11 26 6.6 30.4 0 30.4 C-6.6 30.4 -11 26 -11.6 19.6 Z" stroke="#1d1430" stroke-width="1.3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

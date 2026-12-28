@@ -1,0 +1,13 @@
+{
+  "name": "Deli",
+  "about": "Seventeen snacks behind one counter. A pizza slice points, a lobster claw grabs, and an egg fries while you wait.",
+  "tags": ["food", "playful", "bold"],
+  "ground": "coral",
+  "added": "2026-12-29",
+  "colors": {
+    "Mustard": "#ffc928",
+    "Tomato": "#e23a2a",
+    "Leaf": "#3f9f48",
+    "Line": "#33160f"
+  }
+}

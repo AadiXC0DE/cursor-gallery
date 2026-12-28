@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="3 2.4">
+  <defs>
+    <linearGradient id="puff" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ffc4e4"/><stop offset=".42" stop-color="#ff62b2"/><stop offset=".84" stop-color="#ec2f90"/><stop offset="1" stop-color="#ff62b2"/></linearGradient>
+    <radialGradient id="ball" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#ffc4e4"/><stop offset=".45" stop-color="#ff62b2"/><stop offset=".88" stop-color="#ec2f90"/><stop offset="1" stop-color="#ff62b2"/></radialGradient>
+  </defs>
+  <path d="M12.51 9.47 C14.19 10.88 15.74 12.43 17.15 14.12 C17.92 14.88 17.92 16.12 17.15 16.89 C16.39 17.66 15.15 17.66 14.38 16.89 C12.69 15.48 11.14 13.93 9.73 12.24 C8.97 11.48 8.97 10.24 9.73 9.47 C10.5 8.7 11.74 8.7 12.51 9.47 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M12.51 9.47 C14.19 10.88 15.74 12.43 17.15 14.12 C17.92 14.88 17.92 16.12 17.15 16.89 C16.39 17.66 15.15 17.66 14.38 16.89 C12.69 15.48 11.14 13.93 9.73 12.24 C8.97 11.48 8.97 10.24 9.73 9.47 C10.5 8.7 11.74 8.7 12.51 9.47 Z" fill="url(#puff)"/>
+  <path d="M3 2.4 C6.14 1.95 13.42 4.42 16.1 6.43 C18.23 8.11 17.34 10.69 15.1 10.69 C13.08 10.69 11.85 10.69 11.4 11.14 C10.95 11.58 10.95 12.82 10.95 14.83 C10.95 17.07 8.38 17.97 6.7 15.84 C4.68 13.15 2.22 5.87 3 2.4 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M3 2.4 C6.14 1.95 13.42 4.42 16.1 6.43 C18.23 8.11 17.34 10.69 15.1 10.69 C13.08 10.69 11.85 10.69 11.4 11.14 C10.95 11.58 10.95 12.82 10.95 14.83 C10.95 17.07 8.38 17.97 6.7 15.84 C4.68 13.15 2.22 5.87 3 2.4 Z" fill="url(#puff)"/>
+  <path d="M4.35 4.86 C2.57 3.72 3.22 3.46 6.3 4.1" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M19 13.4 C19.2 8.6 27.8 8.4 27.8 13.6 C27.8 17 23.6 16.8 23.6 20.6" stroke="#9c0f5e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M19 13.4 C19.2 8.6 27.8 8.4 27.8 13.6 C27.8 17 23.6 16.8 23.6 20.6" stroke="url(#puff)" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M19.4 11.6 C20.2 9.8 21.8 9 23.4 9" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M23.6 24.7 C24.98 24.7 26.1 25.82 26.1 27.2 C26.1 28.58 24.98 29.7 23.6 29.7 C22.22 29.7 21.1 28.58 21.1 27.2 C21.1 25.82 22.22 24.7 23.6 24.7 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M23.6 24.7 C24.98 24.7 26.1 25.82 26.1 27.2 C26.1 28.58 24.98 29.7 23.6 29.7 C22.22 29.7 21.1 28.58 21.1 27.2 C21.1 25.82 22.22 24.7 23.6 24.7 Z" fill="url(#ball)"/>
+  <path d="M22.01 26.76 C22.26 26.01 22.79 25.6 23.6 25.55" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

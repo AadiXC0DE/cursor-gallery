@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Aperture" data-about="Breathes in and out, then snaps shut and opens on a new view" data-tags="mechanical precision" data-ground="lemon" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="ringFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7d88ab"/>
+      <stop offset="0.5" stop-color="#39415c"/>
+      <stop offset="1" stop-color="#161b2c"/>
+    </linearGradient>
+    <radialGradient id="glassA" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#d5f5ff"/>
+      <stop offset="0.35" stop-color="#3fa2ff"/>
+      <stop offset="0.7" stop-color="#3a2bc0"/>
+      <stop offset="1" stop-color="#120a40"/>
+    </radialGradient>
+    <radialGradient id="glassB" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#fff1b8"/>
+      <stop offset="0.35" stop-color="#ff8a4c"/>
+      <stop offset="0.7" stop-color="#e02a7c"/>
+      <stop offset="1" stop-color="#4a0a4e"/>
+    </radialGradient>
+    <clipPath id="well">
+      <circle cx="17" cy="17" r="12.4"/>
+    </clipPath>
+  </defs>
+  <circle cx="17" cy="17" r="15.6" fill="url(#ringFill)" stroke="#0b0e1a" stroke-width="1"/>
+  <path d="M31.4 17 L32.8 17 M30.91 20.73 L32.26 21.09 M29.47 24.2 L30.68 24.9 M27.18 27.18 L28.17 28.17 M24.2 29.47 L24.9 30.68 M20.73 30.91 L21.09 32.26 M17 31.4 L17 32.8 M13.27 30.91 L12.91 32.26 M9.8 29.47 L9.1 30.68 M6.82 27.18 L5.83 28.17 M4.53 24.2 L3.32 24.9 M3.09 20.73 L1.74 21.09 M2.6 17 L1.2 17 M3.09 13.27 L1.74 12.91 M4.53 9.8 L3.32 9.1 M6.82 6.82 L5.83 5.83 M9.8 4.53 L9.1 3.32 M13.27 3.09 L12.91 1.74 M17 2.6 L17 1.2 M20.73 3.09 L21.09 1.74 M24.2 4.53 L24.9 3.32 M27.18 6.82 L28.17 5.83 M29.47 9.8 L30.68 9.1 M30.91 13.27 L32.26 12.91" stroke="#0b0e1a" stroke-width="0.9"/>
+  <circle cx="17" cy="17" r="12.4" fill="url(#glassA)"/>
+  <circle cx="17" cy="17" r="12.4" fill="url(#glassB)" data-loop="opacity: 0 0 0 0" data-loop-hover="opacity: 0 1 0 0" data-times="0 0.25 0.75 1" data-ease="step" data-dur="2" data-dur-hover="2"/>
+  <path d="M12.6 15.4 C13.2 13.4 14.6 12.2 16.6 11.9" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
+  <circle cx="20.4" cy="20.6" r="1.2" fill="#ffffff" opacity="0.6"/>
+  <g clip-path="url(#well)">
+    <g data-loop="rotate: 0 24 0; scale: 1 0.76 1" data-loop-hover="rotate: 0 95 0; scale: 1.05 0.04 1.05" data-dur="3.6" data-dur-hover="1">
+      <path d="M24.4 17 L-322.88 737.69 L368.89 731.9 Z" fill="#454e69" stroke="#0e1220" stroke-width="0.6" stroke-linejoin="round"/>
+      <path d="M24.4 17 L-322.88 737.69" stroke="#aab6da" stroke-width="0.5"/>
+      <path d="M21.61 22.79 L-758.57 199.76 L-322.88 737.69 Z" fill="#69749a" stroke="#0e1220" stroke-width="0.6" stroke-linejoin="round"/>
+      <path d="M21.61 22.79 L-758.57 199.76" stroke="#aab6da" stroke-width="0.5"/>
+      <path d="M15.35 24.21 L-610.32 -474.33 L-758.57 199.76 Z" fill="#5d6784" stroke="#0e1220" stroke-width="0.6" stroke-linejoin="round"/>
+      <path d="M15.35 24.21 L-610.32 -474.33" stroke="#aab6da" stroke-width="0.5"/>
+      <path d="M10.33 20.21 L10.33 -779.79 L-610.32 -474.33 Z" fill="#4a536e" stroke="#0e1220" stroke-width="0.6" stroke-linejoin="round"/>
+      <path d="M10.33 20.21 L10.33 -779.79" stroke="#aab6da" stroke-width="0.5"/>
+      <path d="M10.33 13.79 L636 -484.75 L10.33 -779.79 Z" fill="#39415a" stroke="#0e1220" stroke-width="0.6" stroke-linejoin="round"/>
+      <path d="M10.33 13.79 L636 -484.75" stroke="#aab6da" stroke-width="0.5"/>
+      <path d="M15.35 9.79 L795.53 186.76 L636 -484.75 Z" fill="#2c3349" stroke="#0e1220" stroke-width="0.6" stroke-linejoin="round"/>
+      <path d="M15.35 9.79 L795.53 186.76" stroke="#aab6da" stroke-width="0.5"/>
+      <path d="M21.61 11.21 L368.89 731.9 L795.53 186.76 Z" fill="#343b53" stroke="#0e1220" stroke-width="0.6" stroke-linejoin="round"/>
+      <path d="M21.61 11.21 L368.89 731.9" stroke="#aab6da" stroke-width="0.5"/>
+    </g>
+  </g>
+  <circle cx="17" cy="17" r="12.4" stroke="#0b0e1a" stroke-width="1"/>
+  <path d="M4.2 13 A13.6 13.6 0 0 1 12.4 4.2" stroke="#e6ecff" stroke-width="1.1" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="17" cy="2.8" r="0.9" fill="#ff5436"/>
+</svg>

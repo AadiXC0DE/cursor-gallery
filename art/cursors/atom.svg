@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Atom" data-about="Electrons orbit in step, then the nucleus splits over links" data-tags="physics tech" data-ground="marigold" data-added="2026-01-12">
+  <defs>
+    <radialGradient id="proton" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#ffb0a0"/>
+      <stop offset="0.5" stop-color="#f43f3f"/>
+      <stop offset="1" stop-color="#9b1226"/>
+    </radialGradient>
+    <radialGradient id="neutron" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#d6e4ff"/>
+      <stop offset="0.5" stop-color="#6d8dff"/>
+      <stop offset="1" stop-color="#2b3fb8"/>
+    </radialGradient>
+    <radialGradient id="electron" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#7af0ff"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </radialGradient>
+    <radialGradient id="burst" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.4" stop-color="#fff3a8" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff3a8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(30 17 17)">
+    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#1b1642" stroke-width="2.4"/>
+    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#5b8cff" stroke-width="1"/>
+  </g>
+  <g transform="rotate(90 17 17)">
+    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#1b1642" stroke-width="2.4"/>
+    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#5b8cff" stroke-width="1"/>
+  </g>
+  <g transform="rotate(150 17 17)">
+    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#1b1642" stroke-width="2.4"/>
+    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#5b8cff" stroke-width="1"/>
+  </g>
+  <g opacity="0" data-hover="opacity: 1">
+    <circle cx="17" cy="17" r="10" fill="url(#burst)" data-loop="scale: 0.8 1.15 0.8" data-dur="0.3" data-origin="17 17"/>
+  </g>
+  <g data-loop="rotate: 0 360" data-dur="9" data-dur-hover="2.4" data-ease="linear">
+    <circle cx="17" cy="14" r="2.7" fill="url(#neutron)" stroke="#1b1642" stroke-width="0.7" data-hover="x: 0; y: -3.6"/>
+    <circle cx="19.8" cy="16" r="2.7" fill="url(#proton)" stroke="#1b1642" stroke-width="0.7" data-hover="x: 3.6; y: -1.4"/>
+    <circle cx="14.2" cy="16" r="2.7" fill="url(#proton)" stroke="#1b1642" stroke-width="0.7" data-hover="x: -3.6; y: -1.4"/>
+    <circle cx="18.8" cy="19.2" r="2.7" fill="url(#neutron)" stroke="#1b1642" stroke-width="0.7" data-hover="x: 2.4; y: 3"/>
+    <circle cx="15.2" cy="19.2" r="2.7" fill="url(#neutron)" stroke="#1b1642" stroke-width="0.7" data-hover="x: -2.4; y: 3"/>
+    <circle cx="17" cy="17" r="2.7" fill="url(#proton)" stroke="#1b1642" stroke-width="0.7" data-hover="x: 0; y: 0"/>
+  </g>
+  <g transform="rotate(30 17 17)">
+    <g data-loop="x: 15.2 0 -15.2 0 15.2" data-ease="easeIn easeOut easeIn easeOut" data-dur="2.7" data-dur-hover="0.8">
+      <g data-loop="y: 0 5.8 0 -5.8 0" data-ease="easeOut easeIn easeOut easeIn" data-dur="2.7" data-dur-hover="0.8">
+        <circle cx="17" cy="17" r="2.1" fill="url(#electron)" stroke="#1b1642" stroke-width="0.8"/>
+      </g>
+    </g>
+  </g>
+  <g transform="rotate(90 17 17)">
+    <g data-loop="x: -15.2 0 15.2 0 -15.2" data-ease="easeIn easeOut easeIn easeOut" data-dur="3.3" data-dur-hover="0.9">
+      <g data-loop="y: 0 -5.8 0 5.8 0" data-ease="easeOut easeIn easeOut easeIn" data-dur="3.3" data-dur-hover="0.9">
+        <circle cx="17" cy="17" r="2.1" fill="url(#electron)" stroke="#1b1642" stroke-width="0.8"/>
+      </g>
+    </g>
+  </g>
+  <g transform="rotate(150 17 17)">
+    <g data-loop="x: 15.2 0 -15.2 0 15.2" data-ease="easeIn easeOut easeIn easeOut" data-dur="3" data-dur-hover="1">
+      <g data-loop="y: 0 5.8 0 -5.8 0" data-ease="easeOut easeIn easeOut easeIn" data-dur="3" data-dur-hover="1">
+        <circle cx="17" cy="17" r="2.1" fill="url(#electron)" stroke="#1b1642" stroke-width="0.8"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -30,7 +30,7 @@ export function Specimen({
   return (
     <div
       className={cn(
-        "grid grid-cols-4 sm:grid-cols-6",
+        "grid grid-cols-4 sm:grid-cols-5",
         DARK_GROUNDS.includes(pack.ground) ? "text-white" : "text-black",
         className
       )}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Heron"
+  data-about="Stands still, then tucks a leg and raises its crest over links"
+  data-tags="pointing nature calm"
+  data-ground="coral"
+  data-hotspot="2 2"
+  data-added="2026-12-29">
+  <path d="M12 32.6 H30" stroke="#ffffff" stroke-width="1.4" data-loop="scaleX: 0.7 0.8 0.7" data-loop-hover="scaleX: 0.4 1.1 1.2; opacity: 1 1 0" data-dur="2.4" data-dur-hover="1" data-delay="0" data-origin="21.4 32.6"/>
+  <g data-press="scale: 0.92" data-origin="2.5 2.5">
+    <g data-loop="rotate: -0.8 0.8 -0.8" data-loop-hover="rotate: -1.4 1.4 -1.4" data-dur="3.2" data-dur-hover="0.8" data-origin="2.5 2.5">
+      <path d="M24 22 L23.6 32.4" stroke="#1d1430" stroke-width="2.9"/>
+      <path d="M24 22 L23.6 32.4" stroke="#ffcf3f" stroke-width="1.1"/>
+      <g data-hover="y: -5.4" data-origin="19.6 23">
+        <path d="M19.6 21 L19.2 32.4" stroke="#1d1430" stroke-width="2.9"/>
+        <path d="M19.6 21 L19.2 32.4" stroke="#ffcf3f" stroke-width="1.1"/>
+      </g>
+      <path d="M14.6 9.4 C21.6 9.6 20.8 13.8 17.8 15.6 C15.6 17 16 19.4 18.8 20.4" stroke="#1d1430" stroke-width="5.4"/>
+      <path d="M14.6 9.4 C21.6 9.6 20.8 13.8 17.8 15.6 C15.6 17 16 19.4 18.8 20.4" stroke="#ffffff" stroke-width="2.9"/>
+      <clipPath id="wing">
+        <path d="M15.2 19.4 C16.2 15 21.8 14.4 25.4 16.4 C28.4 18.2 30.6 21 32 24.8 C27 26.8 16.4 26.4 15.2 19.4 Z"/>
+      </clipPath>
+      <path d="M15.2 19.4 C16.2 15 21.8 14.4 25.4 16.4 C28.4 18.2 30.6 21 32 24.8 C27 26.8 16.4 26.4 15.2 19.4 Z" fill="#8fb6ea"/>
+      <g clip-path="url(#wing)">
+        <path d="M13 18.4 C17 23.8 25 24.4 33 24.2 L30 30 H13 Z" fill="#4f74bd"/>
+        <path d="M21 18.2 C23.8 18 26 19.6 27.2 21.4" stroke="#d6e6ff" stroke-width="1.3"/>
+      </g>
+      <path d="M15.2 19.4 C16.2 15 21.8 14.4 25.4 16.4 C28.4 18.2 30.6 21 32 24.8 C27 26.8 16.4 26.4 15.2 19.4 Z" stroke="#1d1430" stroke-width="1.3"/>
+      <g data-loop="rotate: 0 4 0" data-loop-hover="rotate: -14 -22 -14" data-dur="2.4" data-dur-hover="0.7" data-origin="13.6 7">
+        <path d="M11 5.6 C15 3.4 21 4 26 7.6 C22 8.2 17.6 8.4 14 8.4 Z" fill="#3a3f94" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+      <path d="M10 5.8 C13 4.4 17.4 6 17.6 9.4 C17.6 12.4 14 13.4 10.6 12.2 L7 10 Z" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M2.5 2.5 L11.4 6.4 C11.6 8.8 10.4 11 8.8 11.8 Z" fill="#ffcf3f" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M3.6 4 L10.6 9.4 L8.8 11 Z" fill="#e0701c"/>
+      <circle cx="13.2" cy="8.8" r="1.1" fill="#1d1430"/>
+    </g>
+  </g>
+</svg>

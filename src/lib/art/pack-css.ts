@@ -12,7 +12,7 @@ const FALLBACK: Partial<Record<Role, string>> = {
 };
 const fallback = (role: Role) => FALLBACK[role] ?? role;
 
-/** PNG instead of SVG because Safari ignores SVG in `cursor`. */
+/** PNG instead of SVG, which Safari draws blurry on dense screens. */
 async function png(art: Art, size: number) {
   const data = await sharp(
     Buffer.from(svgFile(art, { inner: stillMarkup(art), size }))

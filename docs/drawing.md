@@ -51,7 +51,8 @@ Put these on any element. Values are lists of numbers; the browser moves through
 Rules that keep every output working:
 
 - Never put a `transform` attribute on an element that also has motion. Wrap it in a `<g>`.
-- One element can't have both `data-loop` and `data-hover`. Nest two groups.
+- One element can't have `data-loop` together with `data-hover` or `data-press`: the loop wins. Nest two groups.
+- Tracks in one `data-loop` have the same number of values, or never change.
 - Loops start and end on the same value unless the jump is hidden.
 - No `<text>`, `<image>`, `<style>`, `<filter>`, `<foreignObject>` or scripts. Attributes only, double quoted.
 - Give gradients short ids (`body`, `belly`). They are scoped per cursor for you.

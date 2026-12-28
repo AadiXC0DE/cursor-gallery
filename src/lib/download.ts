@@ -2,6 +2,7 @@ import { zipSync, strToU8 } from "fflate";
 import { frames, svgFile } from "@/lib/art/render";
 import { ROLES, ROLE_IDS, type Role } from "@/lib/art/roles";
 import type { Art } from "@/lib/art/types";
+import { recolor } from "@/lib/color";
 import { ani, cur, installInf, type Bitmap } from "@/lib/art/windows";
 
 /** Windows picks the closest size, so ship one for each common scale. */
@@ -51,11 +52,10 @@ export async function fetchArt(
   id: string,
   colors: [from: string, to: string][] = []
 ): Promise<Art> {
-  let text = await (await fetch(`/art/${id}.art.json`)).text();
-  // Go through placeholders, or swapping two colours would undo itself.
-  colors.forEach(([from], i) => (text = text.replaceAll(from, `#~${i}~`)));
-  colors.forEach(([, to], i) => (text = text.replaceAll(`#~${i}~`, to)));
-  return JSON.parse(text);
+  const response = await fetch(`/art/${id}.art.json`);
+  if (!response.ok) throw new Error(`No drawing called ${id}`);
+  const text = await response.text();
+  return JSON.parse(colors.length ? recolor(text, colors) : text);
 }
 
 export function save(name: string, bytes: Uint8Array | string, type: string) {

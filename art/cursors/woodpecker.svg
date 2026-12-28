@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Woodpecker"
+  data-about="Taps now and then, and hammers out wood chips over links"
+  data-tags="pointing nature playful"
+  data-ground="lilac"
+  data-hotspot="2 2"
+  data-added="2026-12-29">
+  <path d="M5.4 2 l2.2 -0.8 l0.6 1.8 l-2 0.8 Z" fill="#ffdcae" stroke="#1d1430" stroke-width="1.3" data-loop="opacity: 0 0" data-loop-hover="opacity: 1 1 0; x: 0 6 9.600000000000001; y: 0 -0.5 4.5; rotate: 0 90 180" data-dur="1" data-dur-hover="0.64" data-delay="0" data-ease="linear" data-origin="6.4 2.5"/>
+  <path d="M2 5.4 l2.2 -0.8 l0.6 1.8 l-2 0.8 Z" fill="#ffdcae" stroke="#1d1430" stroke-width="1.3" data-loop="opacity: 0 0" data-loop-hover="opacity: 1 1 0; x: 0 0.5 0.8; y: 0 6 11; rotate: 0 90 180" data-dur="1" data-dur-hover="0.64" data-delay="-0.32" data-ease="linear" data-origin="3 5.9"/>
+  <path d="M5.4 3 l2.2 -0.8 l0.6 1.8 l-2 0.8 Z" fill="#ffdcae" stroke="#1d1430" stroke-width="1.3" data-loop="opacity: 0 0" data-loop-hover="opacity: 1 1 0; x: 0 9 14.4; y: 0 1.6 6.6; rotate: 0 90 180" data-dur="1" data-dur-hover="0.64" data-delay="-0.45" data-ease="linear" data-origin="6.4 3.5"/>
+  <path d="M2.5 2.5 L13.6 7.6 L8 13.4 Z" fill="#ffcf3f" stroke="#1d1430" stroke-width="1.3"/>
+  <path d="M3.4 3.8 L10.8 10.4 L8.2 12.4 Z" fill="#d98412"/>
+  <g data-press="scale: 0.92" data-origin="2.5 2.5">
+    <g data-loop="x: 0 0 -1.6 0 -1.6 0 0; y: 0 0 -1.6 0 -1.6 0 0" data-loop-hover="x: 0.6 -2 0.6 -2 0.6 -2 0.6; y: 0.6 -2 0.6 -2 0.6 -2 0.6" data-dur="2.8" data-dur-hover="0.48" data-times="0 0.6 0.68 0.76 0.84 0.92 1" data-origin="17 17">
+      <path d="M24.6 24.6 L32.6 28.4 L30 29.6 L31 32.4 L28.2 31.6 L27 33 L21 27.6 Z" fill="#146b4a" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M12.4 7.4 C13.4 3.6 17.4 1.8 23 3.4 C21.8 4.4 21.8 5 22.6 5.8 C24 6 25 6.8 25.6 8.4 C23.8 8.4 22.6 9 21.8 10.6 Z" fill="#ff3b48" stroke="#1d1430" stroke-width="1.3"/>
+      <clipPath id="bird">
+        <path d="M7.4 13.2 C7.4 9.4 10.6 6.6 14.6 6.8 C19 7 21.4 9.8 22 13.4 C26.4 15 29.4 19.6 28.6 24.6 C28 28.4 25 29.8 21.4 28.6 C15.4 26.8 12.6 23.6 12 19 C9 18.6 7.4 16.4 7.4 13.2 Z"/>
+      </clipPath>
+      <path d="M7.4 13.2 C7.4 9.4 10.6 6.6 14.6 6.8 C19 7 21.4 9.8 22 13.4 C26.4 15 29.4 19.6 28.6 24.6 C28 28.4 25 29.8 21.4 28.6 C15.4 26.8 12.6 23.6 12 19 C9 18.6 7.4 16.4 7.4 13.2 Z" fill="#3fbf5e"/>
+      <g clip-path="url(#bird)">
+        <path d="M7 14 C10 15.6 12.6 15.6 14.6 15 C14.6 22 18 26.6 27 29.4 L20 33 L4 22 Z" fill="#fff0b8"/>
+        <path d="M11 19 C13 25 17 27 24 29.4 L20 33 L9 24 Z" fill="#e0b860"/>
+        <path d="M8.6 14.6 L12.8 13.2 L14.6 15.6 L10.4 17.4 Z" fill="#ff3b48"/>
+      </g>
+      <path d="M7.4 13.2 C7.4 9.4 10.6 6.6 14.6 6.8 C19 7 21.4 9.8 22 13.4 C26.4 15 29.4 19.6 28.6 24.6 C28 28.4 25 29.8 21.4 28.6 C15.4 26.8 12.6 23.6 12 19 C9 18.6 7.4 16.4 7.4 13.2 Z" stroke="#1d1430" stroke-width="1.3"/>
+      <clipPath id="wing">
+        <path d="M16.6 16.4 C21 14.6 26.4 18 27.8 26 C22.6 26.4 17.4 23.4 16.6 16.4 Z"/>
+      </clipPath>
+      <path d="M16.6 16.4 C21 14.6 26.4 18 27.8 26 C22.6 26.4 17.4 23.4 16.6 16.4 Z" fill="#1f9a54"/>
+      <g clip-path="url(#wing)">
+        <path d="M16 17 C18.6 22 22 25 28 26 L22 29 L14 22 Z" fill="#146b4a"/>
+        <path d="M21 18.4 L23.4 21.4 M23.6 20 L25.6 23" stroke="#fff0b8" stroke-width="1.1"/>
+      </g>
+      <path d="M16.6 16.4 C21 14.6 26.4 18 27.8 26 C22.6 26.4 17.4 23.4 16.6 16.4 Z" stroke="#1d1430" stroke-width="1.3"/>
+      <circle cx="13.4" cy="11" r="2" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/>
+      <circle cx="12.9" cy="10.8" r="1" fill="#1d1430"/>
+    </g>
+  </g>
+</svg>

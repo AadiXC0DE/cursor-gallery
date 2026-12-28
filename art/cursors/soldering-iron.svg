@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Soldering iron"
+  data-about="Warms up, then glows at the tip and smokes over links"
+  data-tags="pointing tech mechanical"
+  data-ground="ink"
+  data-hotspot="2 7"
+  data-added="2026-12-29">
+  <path d="M4.6 6 C3 3.4 6.6 1.6 8.6 3.4 C10.6 5.2 13 4.6 13.4 1.6" stroke="#ffffff" stroke-width="2" stroke-dasharray="8.8 25.6" data-loop="strokeDashoffset: 8.96 8.96; opacity: 0 0" data-loop-hover="strokeDashoffset: 9.0 -16.3; opacity: 1 1" data-dur="2" data-dur-hover="1.6" data-delay="0" data-ease="linear"/>
+  <path d="M8.6 8.6 C9.6 5.4 13 8.4 15.4 6.8 C18 5 17.4 2.6 20.6 2" stroke="#ffffff" stroke-width="2" stroke-dasharray="9.9 28.8" data-loop="strokeDashoffset: 10.080000000000002 10.080000000000002; opacity: 0 0" data-loop-hover="strokeDashoffset: 10.1 -18.4; opacity: 1 1" data-dur="2" data-dur-hover="1.9" data-delay="-0.7" data-ease="linear"/>
+  <path d="M25.6 30 C32 33.4 32.6 27 29.4 24.4 C26.4 21.6 27 16.6 32.4 15.4" stroke="#1d1430" stroke-width="4"/>
+  <path d="M25.6 30 C32 33.4 32.6 27 29.4 24.4 C26.4 21.6 27 16.6 32.4 15.4" stroke="#8e9cc0" stroke-width="1.7"/>
+  <circle cx="3.6" cy="8.6" r="3" fill="#ff8a1c" data-loop="opacity: 0 0" data-loop-hover="opacity: 0.35 0.65 0.35; scale: 1 1.25 1" data-dur="1" data-dur-hover="0.7" data-origin="3.6 8.6"/>
+  <g transform="translate(2.5 7.5) rotate(-46)">
+    <g data-press="scale: 0.92" data-origin="0 0">
+      <g data-loop="rotate: -1 1 -1" data-loop-hover="rotate: -1 1 -1" data-dur="2.8" data-dur-hover="1.6" data-origin="0 0">
+        <clipPath id="shaft">
+          <path d="M-2 7 H2 V19 H-2 Z"/>
+        </clipPath>
+        <path d="M-2 7 H2 V19 H-2 Z" fill="#e6edf9"/>
+        <g clip-path="url(#shaft)">
+          <path d="M-3 6 H-0.4 V20 H-3 Z" fill="#8e9cc0"/>
+        </g>
+        <path d="M-2 7 H2 V19 H-2 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="bit">
+          <path d="M0 0 L2.4 5 V9.6 H-2.4 V5 Z"/>
+        </clipPath>
+        <path d="M0 0 L2.4 5 V9.6 H-2.4 V5 Z" fill="#ff9a5c"/>
+        <g clip-path="url(#bit)">
+          <path d="M0 -1 L-0.6 11 H-4 V-1 Z" fill="#c4562c"/>
+          <g data-loop="opacity: 0 0" data-loop-hover="opacity: 1 0.7 1" data-dur="1" data-dur-hover="0.7">
+            <path d="M0 -1 L4 6 H-4 Z" fill="#ffe45c"/>
+            <path d="M0 -1 L-0.4 6 H-4 Z" fill="#ff9416"/>
+          </g>
+        </g>
+        <path d="M0 0 L2.4 5 V9.6 H-2.4 V5 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="grip">
+          <path d="M-3 17.8 H3 L5 20.6 V29.6 C5 32.4 3.4 33.2 1.6 33.2 H-1.6 C-3.4 33.2 -5 32.4 -5 29.6 V20.6 Z"/>
+        </clipPath>
+        <path d="M-3 17.8 H3 L5 20.6 V29.6 C5 32.4 3.4 33.2 1.6 33.2 H-1.6 C-3.4 33.2 -5 32.4 -5 29.6 V20.6 Z" fill="#19c3b2"/>
+        <g clip-path="url(#grip)">
+          <path d="M-6 17 H-1.6 V38 H-6 Z" fill="#0b7f8c"/>
+          <path d="M1.4 23.4 H6 M1.4 26 H6 M1.4 28.6 H6" stroke="#a8f5e6" stroke-width="1.2"/>
+          <path d="M-6 17 H6 V20.6 H-6 Z" fill="#ffcf3f"/>
+          <path d="M-6 17 H-1.6 V20.6 H-6 Z" fill="#d98412"/>
+          <path d="M-6 20.6 H6" stroke="#1d1430" stroke-width="1"/>
+        </g>
+        <path d="M-3 17.8 H3 L5 20.6 V29.6 C5 32.4 3.4 33.2 1.6 33.2 H-1.6 C-3.4 33.2 -5 32.4 -5 29.6 V20.6 Z" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+    </g>
+  </g>
+</svg>

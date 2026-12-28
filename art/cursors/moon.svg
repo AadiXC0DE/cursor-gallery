@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Moon" data-about="Dozes with a star on a string, and wakes to swing it over links" data-tags="space calm" data-ground="plum" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffbd6"/>
+      <stop offset="0.45" stop-color="#ffe07a"/>
+      <stop offset="1" stop-color="#f0a02a"/>
+    </linearGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#8fe3ff"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#c8f4ff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#8fe3ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#8fe3ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g data-loop="rotate: -3 3 -3" data-dur="4" data-dur-hover="1.4" data-origin="15 31">
+    <path d="M21.8 2 C11.6 0.8 2.8 7.8 2.8 17.6 C2.8 27 10.4 33 18.8 32.6 C24 32.4 28 30 30.4 26.2 C22.4 28 15 23.4 15 15.4 C15 9.4 17.6 4.6 21.8 2 Z" fill="url(#gold)" stroke="#7a3f06" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M5.4 16 C5.8 11 8.8 7 13 5" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="19" cy="28.6" r="1.6" fill="#dd9626" opacity="0.6"/>
+    <circle cx="13.6" cy="26.8" r="1" fill="#dd9626" opacity="0.6"/>
+    <circle cx="12.6" cy="8.2" r="1.1" fill="#dd9626" opacity="0.6"/>
+    <path d="M5.6 16.4 Q7 18 8.4 16.4 M10.6 16.4 Q12 18 13.4 16.4" stroke="#5a2c04" stroke-width="1.1" stroke-linecap="round" data-hover="opacity: 0"/>
+    <g opacity="0" data-hover="opacity: 1">
+      <ellipse cx="7.2" cy="16.2" rx="1.5" ry="1.9" fill="#5a2c04"/>
+      <ellipse cx="12" cy="16.2" rx="1.5" ry="1.9" fill="#5a2c04"/>
+      <circle cx="7.7" cy="15.5" r="0.6" fill="#ffffff"/>
+      <circle cx="12.5" cy="15.5" r="0.6" fill="#ffffff"/>
+    </g>
+    <path d="M8.2 20 Q9.8 21.8 11.4 20" stroke="#5a2c04" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="5.8" cy="19.4" r="1.1" fill="#ff8f7a" opacity="0.7"/>
+    <circle cx="13.6" cy="19.4" r="1.1" fill="#ff8f7a" opacity="0.7"/>
+    <g data-loop="rotate: 3 -7 3" data-loop-hover="rotate: 3 -30 3" data-dur="2.6" data-dur-hover="0.9" data-origin="21.4 2.6">
+      <path d="M21.4 2.6 C22.6 6 23.6 9 24.4 12.6" stroke="#d9d0ff" stroke-width="0.8" stroke-linecap="round"/>
+      <circle cx="24.4" cy="17.4" r="9" fill="url(#shine)" opacity="0" data-hover="opacity: 1"/>
+      <g data-loop="rotate: 0 0" data-loop-hover="rotate: 0 72" data-dur="2" data-dur-hover="0.6" data-ease="linear" data-origin="24.4 17.4">
+        <path d="M24.4 12.4 L25.87 15.38 L29.16 15.85 L26.78 18.17 L27.34 21.45 L24.4 19.9 L21.46 21.45 L22.02 18.17 L19.64 15.85 L22.93 15.38 Z" fill="url(#star)" stroke="#1c4a86" stroke-width="1" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

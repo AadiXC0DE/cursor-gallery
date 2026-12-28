@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { DownloadPack } from "@/components/packs/download";
 import { Specimen, type PackSummary } from "@/components/packs/specimen";
 import type { Role } from "@/lib/art/roles";
+import { cn } from "@/lib/utils";
 
 const SHORTLIST: Role[] = ["arrow", "hand", "wait", "grab", "not-allowed"];
 
@@ -46,7 +47,14 @@ export function Recolor({
     : pack;
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
+    <div
+      className={cn(
+        "flex min-w-0 gap-5",
+        // On a pack's own page the controls come first, where they can be seen
+        // along with what they change.
+        compact ? "flex-col" : "flex-col-reverse"
+      )}
+    >
       <Specimen
         pack={shown}
         sources={changed ? sources : undefined}

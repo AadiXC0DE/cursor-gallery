@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Prism" data-about="Splits a thread of white light, and throws the rainbow wide over links" data-tags="geometry dark-mode" data-ground="plum" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#9fc2ff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#5a6cff" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7f9cff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#2b2f9c" stop-opacity="0.95"/>
+    </linearGradient>
+    <clipPath id="lens">
+      <path d="M13.6 3.4 L25 26.6 H2.2 Z"/>
+    </clipPath>
+  </defs>
+  <g data-loop="opacity: 0.85 1 0.85" data-dur="2.2" data-dur-hover="0.5" data-rest="opacity: 1">
+    <path d="M-0.4 19 L8.6 15.2" stroke="#7c8fd6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-0.4 19 L8.6 15.2" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+  </g>
+  <path d="M13.6 3.4 L18 1.8 L29.6 23.6 L25 26.6 Z" fill="url(#side)" stroke="#dfe7ff" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M13.6 3.4 L25 26.6 H2.2 Z" fill="#23306e"/>
+  <g clip-path="url(#lens)">
+    <path d="M8.4 15.2 L20.6 13.2 V13.75 Z" fill="#ff3b4e"/>
+    <path d="M8.4 15.2 L20.6 13.75 V14.3 Z" fill="#ff9a1f"/>
+    <path d="M8.4 15.2 L20.6 14.3 V14.85 Z" fill="#ffe23d"/>
+    <path d="M8.4 15.2 L20.6 14.85 V15.4 Z" fill="#3ddc6b"/>
+    <path d="M8.4 15.2 L20.6 15.4 V15.95 Z" fill="#38a8ff"/>
+    <path d="M8.4 15.2 L20.6 15.95 V16.5 Z" fill="#9b5cff"/>
+    <path d="M13.6 3.4 L25 26.6 H2.2 Z" fill="url(#front)" opacity="0.8"/>
+    <g opacity="0" data-hover="opacity: 1">
+      <path d="M-6 0 H-1 L6 30 H1 Z" fill="#ffffff" opacity="0.7" data-loop="x: 0 32" data-dur="0.9" data-ease="linear"/>
+    </g>
+  </g>
+  <path d="M13.6 3.4 L25 26.6 H2.2 Z" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M12.8 8 L6 22" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+  <g data-hover="scaleY: 1.5; rotate: 2" data-origin="20.6 15">
+    <g data-loop="scaleY: 0.72 0.82 0.72" data-loop-hover="scaleY: 0.94 1.06 0.94" data-dur="2.2" data-dur-hover="0.4" data-origin="20.6 15">
+      <path d="M20.6 14.6 L34 12.4 V15.1 Z" fill="#ff3b4e" stroke="#ff3b4e" stroke-width="0.3" stroke-linejoin="round"/>
+      <path d="M20.6 14.6 L34 15.1 V17.8 Z" fill="#ff9a1f" stroke="#ff9a1f" stroke-width="0.3" stroke-linejoin="round"/>
+      <path d="M20.6 14.6 L34 17.8 V20.5 Z" fill="#ffe23d" stroke="#ffe23d" stroke-width="0.3" stroke-linejoin="round"/>
+      <path d="M20.6 14.6 L34 20.5 V23.2 Z" fill="#3ddc6b" stroke="#3ddc6b" stroke-width="0.3" stroke-linejoin="round"/>
+      <path d="M20.6 14.6 L34 23.2 V25.9 Z" fill="#38a8ff" stroke="#38a8ff" stroke-width="0.3" stroke-linejoin="round"/>
+      <path d="M20.6 14.6 L34 25.9 V28.6 Z" fill="#9b5cff" stroke="#9b5cff" stroke-width="0.3" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

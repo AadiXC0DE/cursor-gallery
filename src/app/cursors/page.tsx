@@ -25,7 +25,6 @@ export default function CursorsPage() {
           ...summarizeCursor(cursor),
           about: cursor.about,
           tags: cursor.tags,
-          added: cursor.added,
         }))}
       />
     </>

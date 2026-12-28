@@ -1,0 +1,16 @@
+{
+  "name": "Blueprint",
+  "about": "Pointers as working drawings. Thin white linework on cobalt, with the centre lines, ticks and dimensions left in.",
+  "tags": [
+    "technical",
+    "thin",
+    "precise"
+  ],
+  "ground": "cobalt",
+  "added": "2026-12-29",
+  "colors": {
+    "Paper": "#1f3fe0",
+    "Line": "#ffffff",
+    "Guide": "#a9bcff"
+  }
+}

@@ -61,7 +61,7 @@
       <path d="M17 10.4 L19.3 13.8 L17 15.1 L14.7 13.8 Z" fill="url(#k2)" stroke="#ffffff" stroke-width="0.3" stroke-opacity="0.6" transform="rotate(270 17 17)"/>
       <path d="M17 10.4 L19.3 13.8 L17 15.1 L14.7 13.8 Z" fill="url(#k4)" stroke="#ffffff" stroke-width="0.3" stroke-opacity="0.6" transform="rotate(330 17 17)"/>
     </g>
-    <g data-loop="rotate: 0 60; scale: 1 1.14 1" data-dur="2.4" data-dur-hover="1">
+    <g data-loop="rotate: 0 30 60; scale: 1 1.14 1" data-dur="2.4" data-dur-hover="1">
       <path d="M17 12.6 L17.95 15.35 L20.81 14.8 L18.9 17 L20.81 19.2 L17.95 18.65 L17 21.4 L16.05 18.65 L13.19 19.2 L15.1 17 L13.19 14.8 L16.05 15.35 Z" fill="url(#core)" stroke="#ffffff" stroke-width="0.3"/>
       <circle cx="17" cy="17" r="1.5" fill="#ffffff"/>
     </g>

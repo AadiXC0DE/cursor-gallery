@@ -18,7 +18,10 @@ const numbers = (value: string) =>
     .split(/[\s,]+/)
     .map(Number);
 
-/** "rotate: -6 6 -6; y: 0 -1 0" */
+/**
+ * "rotate: -6 6 -6; y: 0 -1 0". Everything that moves needs the same number of
+ * values, because they share one set of keyframes.
+ */
 function parseTrack(source: string): Track {
   const track: Track = {};
   for (const part of source.split(";")) {
@@ -26,6 +29,9 @@ function parseTrack(source: string): Track {
     const [name, values] = part.split(":");
     track[name.trim() as keyof Pose] = numbers(values);
   }
+  const moving = Object.values(track).filter((v) => new Set(v).size > 1);
+  if (moving.some((v) => v.length !== moving[0].length))
+    throw new Error(`"${source}" mixes tracks of different lengths`);
   return track;
 }
 

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="3 2.4">
+  <defs>
+    <linearGradient id="puff" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ffc4e4"/><stop offset=".42" stop-color="#ff62b2"/><stop offset=".84" stop-color="#ec2f90"/><stop offset="1" stop-color="#ff62b2"/></linearGradient>
+  </defs>
+  <path d="M19.97 15.03 C22.99 17.54 25.76 20.31 28.27 23.33 C29.64 24.69 29.64 26.91 28.27 28.27 C26.91 29.64 24.69 29.64 23.33 28.27 C20.31 25.76 17.54 22.99 15.03 19.97 C13.66 18.61 13.66 16.39 15.03 15.03 C16.39 13.66 18.61 13.66 19.97 15.03 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M19.97 15.03 C22.99 17.54 25.76 20.31 28.27 23.33 C29.64 24.69 29.64 26.91 28.27 28.27 C26.91 29.64 24.69 29.64 23.33 28.27 C20.31 25.76 17.54 22.99 15.03 19.97 C13.66 18.61 13.66 16.39 15.03 15.03 C16.39 13.66 18.61 13.66 19.97 15.03 Z" fill="url(#puff)"/>
+  <path d="M3 2.4 C8.6 1.6 21.6 6 26.4 9.6 C30.2 12.6 28.6 17.2 24.6 17.2 C21 17.2 18.8 17.2 18 18 C17.2 18.8 17.2 21 17.2 24.6 C17.2 28.6 12.6 30.2 9.6 26.4 C6 21.6 1.6 8.6 3 2.4 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M3 2.4 C8.6 1.6 21.6 6 26.4 9.6 C30.2 12.6 28.6 17.2 24.6 17.2 C21 17.2 18.8 17.2 18 18 C17.2 18.8 17.2 21 17.2 24.6 C17.2 28.6 12.6 30.2 9.6 26.4 C6 21.6 1.6 8.6 3 2.4 Z" fill="url(#puff)"/>
+  <path d="M5.41 6.8 C2.23 4.75 3.39 4.3 8.89 5.43" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

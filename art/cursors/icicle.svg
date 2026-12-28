@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Icicle"
+  data-about="Catches the light, and twinkles with frost over links"
+  data-tags="pointing winter nature"
+  data-ground="tomato"
+  data-hotspot="2 2"
+  data-added="2026-12-29">
+  <g data-loop="scale: 0 0" data-loop-hover="scale: 0 1.15 0.9 0; rotate: 0 45 67.5 90" data-dur="2" data-dur-hover="1" data-delay="0" data-times="0 0.3 0.7 1" data-origin="13.6 5">
+    <path d="M14 0.7999999999999998 L15.47 3.5300000000000002 L18.2 5 L15.47 6.47 L14 9.2 L12.53 6.47 L9.8 5 L12.53 3.5300000000000002 Z" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <g data-loop="scale: 0 0" data-loop-hover="scale: 0 1.15 0.9 0; rotate: 0 -45 -67.5 -90" data-dur="2" data-dur-hover="1" data-delay="-0.35" data-times="0 0.3 0.7 1" data-origin="5.4 15.4">
+    <path d="M5 12.2 L6.33 14.67 L8.8 16 L6.33 17.33 L5 19.8 L3.67 17.33 L1.2000000000000002 16 L3.67 14.67 Z" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <g data-loop="scale: 0 0" data-loop-hover="scale: 0 1.15 0.9 0; rotate: 0 45 67.5 90" data-dur="2" data-dur-hover="1" data-delay="-0.65" data-times="0 0.3 0.7 1" data-origin="24 8.4">
+    <path d="M24.4 4.4 L25.66 6.74 L28 8 L25.66 9.26 L24.4 11.6 L23.139999999999997 9.26 L20.799999999999997 8 L23.139999999999997 6.74 Z" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(2.5 2.5) rotate(-45)">
+    <g data-press="scale: 0.92" data-origin="0 0">
+      <g data-loop="rotate: -1.4 1.4 -1.4" data-loop-hover="rotate: -2.6 2.6 -2.6" data-dur="3" data-dur-hover="0.8" data-origin="0 0">
+        <clipPath id="right">
+          <path d="M7 10 C8 15 10.4 19 11 28 H3.4 C4.4 20 6.4 16 7 10 Z"/>
+        </clipPath>
+        <path d="M7 10 C8 15 10.4 19 11 28 H3.4 C4.4 20 6.4 16 7 10 Z" fill="#8fe6ff"/>
+        <g clip-path="url(#right)">
+          <path d="M7 9 L6.4 29 H2 V9 Z" fill="#3f9bf0"/>
+        </g>
+        <path d="M7 10 C8 15 10.4 19 11 28 H3.4 C4.4 20 6.4 16 7 10 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="left">
+          <path d="M-7.4 13 C-6.4 17 -4.4 20 -3.4 28 H-11 C-10.4 20 -8 18 -7.4 13 Z"/>
+        </clipPath>
+        <path d="M-7.4 13 C-6.4 17 -4.4 20 -3.4 28 H-11 C-10.4 20 -8 18 -7.4 13 Z" fill="#8fe6ff"/>
+        <g clip-path="url(#left)">
+          <path d="M-7.4 12 L-7.6 29 H-12 V12 Z" fill="#3f9bf0"/>
+        </g>
+        <path d="M-7.4 13 C-6.4 17 -4.4 20 -3.4 28 H-11 C-10.4 20 -8 18 -7.4 13 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="main">
+          <path d="M0 0 C1.2 8 5.4 14 6 28 H-6 C-5.4 14 -1.6 8 0 0 Z"/>
+        </clipPath>
+        <path d="M0 0 C1.2 8 5.4 14 6 28 H-6 C-5.4 14 -1.6 8 0 0 Z" fill="#8fe6ff"/>
+        <g clip-path="url(#main)">
+          <path d="M0 -1 C0 10 -2.4 16 -2 29 H-8 V-1 Z" fill="#3f9bf0"/>
+          <path d="M1.4 12 C2.6 15 3.2 18 3.4 22 H2 C2 18 1.6 15 1.4 12 Z" fill="#ffffff"/>
+          <path d="M-8 -2 L8 -9 V-5.4 L-8 1.6 Z" fill="#ffffff" data-loop="y: 0 40 40" data-dur="3.2" data-dur-hover="0.8" data-times="0 0.5 1"/>
+        </g>
+        <path d="M0 0 C1.2 8 5.4 14 6 28 H-6 C-5.4 14 -1.6 8 0 0 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="snow">
+          <path d="M-12.6 28 C-12.6 25.6 -10 24.6 -8.4 26 C-7.4 23.6 -4 23.8 -3.2 25.8 C-2 23.4 2 23.4 3.2 25.6 C4.4 23.4 7.4 23.6 8.2 25.8 C10 24.6 12.6 25.6 12.6 28 C12.4 31 8.6 33 0 34.4 C-8.6 33 -12.4 31 -12.6 28 Z"/>
+        </clipPath>
+        <path d="M-12.6 28 C-12.6 25.6 -10 24.6 -8.4 26 C-7.4 23.6 -4 23.8 -3.2 25.8 C-2 23.4 2 23.4 3.2 25.6 C4.4 23.4 7.4 23.6 8.2 25.8 C10 24.6 12.6 25.6 12.6 28 C12.4 31 8.6 33 0 34.4 C-8.6 33 -12.4 31 -12.6 28 Z" fill="#ffffff"/>
+        <g clip-path="url(#snow)">
+          <path d="M-14 28.6 C-6 31.4 4 31 14 27.6 V36 H-14 Z" fill="#b9d4f6"/>
+        </g>
+        <path d="M-12.6 28 C-12.6 25.6 -10 24.6 -8.4 26 C-7.4 23.6 -4 23.8 -3.2 25.8 C-2 23.4 2 23.4 3.2 25.6 C4.4 23.4 7.4 23.6 8.2 25.8 C10 24.6 12.6 25.6 12.6 28 C12.4 31 8.6 33 0 34.4 C-8.6 33 -12.4 31 -12.6 28 Z" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+    </g>
+  </g>
+</svg>

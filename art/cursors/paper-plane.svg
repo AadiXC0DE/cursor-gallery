@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Paper Plane" data-about="Rocks on the breeze and barrel-rolls over links" data-tags="playful travel" data-ground="tomato" data-hotspot="3 3" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="wingL" x1="4" y1="27" x2="17" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8f1ff"/>
+    </linearGradient>
+    <linearGradient id="wingR" x1="4" y1="27" x2="17" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a9c3ee"/>
+      <stop offset="1" stop-color="#dbe7ff"/>
+    </linearGradient>
+    <linearGradient id="keelL" x1="14" y1="27" x2="17" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7f9fd6"/>
+      <stop offset="1" stop-color="#c3d5f7"/>
+    </linearGradient>
+    <linearGradient id="keelR" x1="14" y1="27" x2="17" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f6fae"/>
+      <stop offset="1" stop-color="#8fabdf"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-45 17 17)">
+    <g opacity="0" data-hover="opacity: 1">
+      <path d="M17 41 C20 38.6 14 36.4 17 31" stroke="#17305f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1.6 2.8" data-loop="strokeDashoffset: 0 4.4" data-dur="0.4" data-ease="linear"/>
+      <path d="M17 41 C20 38.6 14 36.4 17 31" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1.6 2.8" data-loop="strokeDashoffset: 0 4.4" data-dur="0.4" data-ease="linear"/>
+    </g>
+    <g data-loop="rotate: -3 3 -3" data-dur="2.8" data-dur-hover="1.4" data-origin="17 -2.8">
+      <g data-loop="scaleX: 1 0.84 1" data-loop-hover="scaleX: 1 -1 1" data-dur="2.8" data-dur-hover="0.9">
+        <path d="M17 -2.8 L4.8 27.2 L14.2 23.4 Z" fill="url(#wingL)"/>
+        <path d="M17 -2.8 L14.2 23.4 L17 29.6 Z" fill="url(#keelL)"/>
+        <g transform="translate(34 0) scale(-1 1)">
+          <path d="M17 -2.8 L4.8 27.2 L14.2 23.4 Z" fill="url(#wingR)"/>
+          <path d="M17 -2.8 L14.2 23.4 L17 29.6 Z" fill="url(#keelR)"/>
+        </g>
+        <path d="M17 -2.8 L4.8 27.2 L14.2 23.4 L17 29.6 L19.8 23.4 L29.2 27.2 Z" stroke="#17305f" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M17 -1 L14.2 23.4 M17 -1 L19.8 23.4" stroke="#17305f" stroke-width="0.5" opacity="0.7"/>
+        <path d="M14.6 5.4 L7 24.4" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

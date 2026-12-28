@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Light Bulb" data-about="Sits dark until you reach a link, then switches on" data-tags="playful dark-mode" data-ground="slate" data-added="2026-01-12">
+  <defs>
+    <radialGradient id="off" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#d3e1f2"/>
+      <stop offset="1" stop-color="#8ea6c8"/>
+    </radialGradient>
+    <radialGradient id="on" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fffef0"/>
+      <stop offset="0.45" stop-color="#fff07a"/>
+      <stop offset="0.85" stop-color="#ffc21f"/>
+      <stop offset="1" stop-color="#f59a0b"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe66b" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#ffd23f" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ffd23f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4f7fb"/>
+      <stop offset="0.45" stop-color="#a9b5c8"/>
+      <stop offset="1" stop-color="#566279"/>
+    </linearGradient>
+  </defs>
+  <g opacity="0" data-hover="opacity: 1" data-press="opacity: 0">
+    <circle cx="17" cy="14.4" r="19" fill="url(#halo)" data-loop="scale: 0.95 1.05 0.95" data-dur="0.9" data-origin="17 14.4"/>
+    <g data-loop="scale: 0.94 1.05 0.94" data-dur="0.9" data-origin="17 14.4">
+      <path d="M4.6 14 L1.2 14 M6.26 7.8 L3.32 6.1 M10.8 3.26 L9.1 0.32 M17 1.6 L17 -0.6 M23.2 3.26 L24.9 0.32 M27.74 7.8 L30.68 6.1 M29.4 14 L32.8 14" stroke="#5b3a00" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M4.6 14 L1.2 14 M6.26 7.8 L3.32 6.1 M10.8 3.26 L9.1 0.32 M17 1.6 L17 -0.6 M23.2 3.26 L24.9 0.32 M27.74 7.8 L30.68 6.1 M29.4 14 L32.8 14" stroke="#ffe45c" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <path d="M17 4.4 C23 4.4 27 8.6 27 14 C27 18 24.6 20 23 22.4 C22.2 23.6 22 24.4 22 25.6 H12 C12 24.4 11.8 23.6 11 22.4 C9.4 20 7 18 7 14 C7 8.6 11 4.4 17 4.4 Z" fill="url(#off)"/>
+  <path d="M14.4 25 L13 16.4 L15 18.2 L17 15.6 L19 18.2 L21 16.4 L19.6 25" stroke="#4a5872" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M13 16.4 L15 18.2 L17 15.6 L19 18.2 L21 16.4" stroke="#ff8a3d" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" data-loop="opacity: 0 0.8 0.1 0.6 0 0" data-times="0 0.1 0.15 0.22 0.4 1" data-dur="3.4"/>
+  <g opacity="0" data-hover="opacity: 1" data-press="opacity: 0">
+    <path d="M17 4.4 C23 4.4 27 8.6 27 14 C27 18 24.6 20 23 22.4 C22.2 23.6 22 24.4 22 25.6 H12 C12 24.4 11.8 23.6 11 22.4 C9.4 20 7 18 7 14 C7 8.6 11 4.4 17 4.4 Z" fill="url(#on)"/>
+    <path d="M14.4 25 L13 16.4 L15 18.2 L17 15.6 L19 18.2 L21 16.4 L19.6 25" stroke="#b45309" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M13 16.4 L15 18.2 L17 15.6 L19 18.2 L21 16.4" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path d="M17 4.4 C23 4.4 27 8.6 27 14 C27 18 24.6 20 23 22.4 C22.2 23.6 22 24.4 22 25.6 H12 C12 24.4 11.8 23.6 11 22.4 C9.4 20 7 18 7 14 C7 8.6 11 4.4 17 4.4 Z" stroke="#1f2a40" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M9.6 13.4 C9.8 10.2 11.6 7.8 14.4 7" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M12 25.4 H22 V29 C22 31 20.4 32 19.4 32.4 L18.6 33.4 H15.4 L14.6 32.4 C13.6 32 12 31 12 29 Z" fill="url(#metal)" stroke="#1f2a40" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12 28 L22 27.2 M12.2 30.4 L21.8 29.6" stroke="#1f2a40" stroke-width="0.9" stroke-linecap="round"/>
+</svg>

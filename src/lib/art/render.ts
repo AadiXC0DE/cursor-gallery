@@ -1,7 +1,6 @@
 import {
   SPRING,
   cssTransform,
-  firstFrame,
   poseAt,
   restPose,
   round,
@@ -66,11 +65,21 @@ const TIMING: Record<Ease, string> = {
   step: "step-end",
 };
 
-const declarations = (pose: Pose) => {
+const TRANSFORMS = ["x", "y", "rotate", "scale", "scaleX", "scaleY"] as const;
+
+/** Every transform a motion touches, in any state. */
+const transformKeys = ({ loop, hover, press }: Motion) =>
+  TRANSFORMS.filter((key) =>
+    [loop?.values, loop?.hoverValues, loop?.rest, hover, press].some(
+      (set) => set && key in set
+    )
+  );
+
+const declarations = (pose: Pose, motion: Motion) => {
   const list = [];
   const { opacity, strokeDashoffset, ...transform } = pose;
   if (Object.keys(transform).length)
-    list.push(`transform: ${cssTransform(transform)}`);
+    list.push(`transform: ${cssTransform(transform, transformKeys(motion))}`);
   if (opacity !== undefined) list.push(`opacity: ${round(opacity)}`);
   if (strokeDashoffset !== undefined)
     list.push(`stroke-dashoffset: ${round(strokeDashoffset)}`);
@@ -90,7 +99,7 @@ function keyframes(name: string, motion: Motion, track: Track) {
     const ease = Array.isArray(loop!.ease)
       ? `; animation-timing-function: ${TIMING[loop!.ease[Math.min(i, loop!.ease.length - 1)]]}`
       : "";
-    return `${round(at * 100)}% { ${declarations(pose)}${ease} }`;
+    return `${round(at * 100)}% { ${declarations(pose, motion)}${ease} }`;
   });
   return `@keyframes ${name} { ${steps.join(" ")} }`;
 }
@@ -109,7 +118,7 @@ export function stylesheet(art: Art) {
       `transform-box: view-box; transform-origin: ${motion.origin[0]}px ${motion.origin[1]}px`,
     ];
     if (loop) {
-      base.push(declarations(restPose(loop)));
+      base.push(declarations(restPose(loop), motion));
       const timing = Array.isArray(loop.ease) ? "linear" : TIMING[loop.ease];
       base.push(
         `animation: ${name} ${loop.duration}s ${timing} ${loop.delay ? `${loop.delay}s ` : ""}infinite`
@@ -130,8 +139,10 @@ export function stylesheet(art: Art) {
         `[data-over] .${name} { animation-duration: ${loop.hoverDuration}s }`
       );
     }
-    if (hover) rules.push(`[data-over] .${name} { ${declarations(hover)} }`);
-    if (press) rules.push(`[data-down] .${name} { ${declarations(press)} }`);
+    if (hover)
+      rules.push(`[data-over] .${name} { ${declarations(hover, motion)} }`);
+    if (press)
+      rules.push(`[data-down] .${name} { ${declarations(press, motion)} }`);
   }
   if (still.length)
     rules.push(
@@ -207,5 +218,3 @@ export function frames(
   );
   return { inner, fps };
 }
-
-export { firstFrame };

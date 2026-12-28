@@ -34,7 +34,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 z-40 w-full border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="fixed top-0 z-40 w-full border-b border-border bg-background">
       <div className="container mx-auto flex h-16 items-center justify-between gap-6 px-4">
         <Link
           href="/"

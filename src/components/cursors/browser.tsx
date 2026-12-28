@@ -2,12 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Tile, type TileCursor } from "@/components/hand/tile";
+import { spread } from "@/lib/spread";
 import { cn } from "@/lib/utils";
 
 interface Entry extends TileCursor {
   about: string;
   tags: string[];
-  added: string;
 }
 
 /** Filters that are about how a cursor works rather than what it shows. */
@@ -51,14 +51,14 @@ export function Browser({ cursors }: { cursors: Entry[] }) {
 
   const shown = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    return cursors
-      .filter((cursor) => {
+    return spread(
+      cursors.filter((cursor) => {
         if (tag && !cursor.tags.includes(tag)) return false;
         const text =
           `${cursor.name} ${cursor.about} ${cursor.tags.join(" ")}`.toLowerCase();
         return words.every((word) => text.includes(word));
       })
-      .sort((a, b) => b.added.localeCompare(a.added));
+    );
   }, [cursors, query, tag]);
 
   return (

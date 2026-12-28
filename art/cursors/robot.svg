@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Robot" data-about="Scans the page, then its head springs off its neck with delight" data-tags="tech playful" data-ground="coral" data-added="2026-01-12">
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#e3e9f5"/>
+      <stop offset="1" stop-color="#9fb0d0"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fa0ff"/>
+      <stop offset="0.5" stop-color="#2a55e8"/>
+      <stop offset="1" stop-color="#17309c"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2550"/>
+      <stop offset="1" stop-color="#0a0f28"/>
+    </linearGradient>
+    <clipPath id="screen">
+      <rect x="7.6" y="11.8" width="18.8" height="9.6" rx="3.4"/>
+    </clipPath>
+  </defs>
+  <path d="M8.4 28.6 C5.4 28.6 4.4 30.4 4.6 33 M25.6 28.6 C28.6 28.6 29.6 30.4 29.4 33" stroke="#141b3c" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M8.4 28.6 C5.4 28.6 4.4 30.4 4.6 33 M25.6 28.6 C28.6 28.6 29.6 30.4 29.4 33" stroke="#c4cfe6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M13.6 28 L20.4 26.6 L13.6 25 L20.4 23.4 L13.6 21.8 L20.4 20.4" stroke="#141b3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13.6 28 L20.4 26.6 L13.6 25 L20.4 23.4 L13.6 21.8 L20.4 20.4" stroke="#dbe3f3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.2 29.6 C8.2 27.2 9.8 26 12 26 H22 C24.2 26 25.8 27.2 25.8 29.6 V33.4 H8.2 Z" fill="url(#blue)" stroke="#141b3c" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="17" cy="30" r="1.7" fill="#ffd23f" stroke="#141b3c" stroke-width="0.7" data-loop="opacity: 1 0.45 1" data-dur="1.6" data-dur-hover="0.4"/>
+  <g data-hover="y: -3.4" data-press="y: 0.8">
+    <g data-loop="y: 0 0" data-loop-hover="y: 0.4 -0.6 0.4 -0.6 0.4" data-dur="3" data-dur-hover="0.6" data-origin="17 25">
+      <g data-loop="rotate: -1.5 1.5 -1.5" data-loop-hover="rotate: -9 9 -9" data-dur="3" data-dur-hover="0.6" data-origin="17 25">
+        <path d="M17 9 V5.4" stroke="#141b3c" stroke-width="1.6"/>
+        <circle cx="17" cy="4.8" r="2" fill="#ff4d5e" stroke="#141b3c" stroke-width="0.8" data-loop="scale: 1 1.2 1" data-dur="1.6" data-dur-hover="0.3" data-origin="17 4.8"/>
+        <rect x="2.4" y="13" width="4" height="7" rx="1.6" fill="url(#blue)" stroke="#141b3c" stroke-width="0.9"/>
+        <rect x="27.6" y="13" width="4" height="7" rx="1.6" fill="url(#blue)" stroke="#141b3c" stroke-width="0.9"/>
+        <rect x="5" y="8.4" width="24" height="16.4" rx="5.4" fill="url(#shell)" stroke="#141b3c" stroke-width="1"/>
+        <path d="M8.6 10.2 H18" stroke="#ffffff" stroke-width="1" stroke-linecap="round"/>
+        <rect x="7.6" y="11.8" width="18.8" height="9.6" rx="3.4" fill="url(#face)" stroke="#141b3c" stroke-width="0.7"/>
+        <g clip-path="url(#screen)">
+          <g data-hover="opacity: 0">
+            <g data-loop="x: 0 0 -2 -2 2 2 0" data-times="0 0.1 0.2 0.45 0.55 0.85 1" data-dur="4">
+              <rect x="11" y="13.8" width="3.4" height="4.8" rx="1.5" fill="#5ff2ff"/>
+              <rect x="19.6" y="13.8" width="3.4" height="4.8" rx="1.5" fill="#5ff2ff"/>
+            </g>
+          </g>
+          <g opacity="0" data-hover="opacity: 1">
+            <path d="M10.6 16.6 Q12.6 12.4 14.6 16.6 M19.4 16.6 Q21.4 12.4 23.4 16.6" stroke="#5ff2ff" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M15 17.4 H19 C19 20.6 15 20.6 15 17.4 Z" fill="#ff7ab8"/>
+          </g>
+          <path d="M11 10 L7 23 H4 V10 Z" fill="#ffffff" opacity="0.14"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

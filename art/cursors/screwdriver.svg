@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Screwdriver"
+  data-about="Turns a notch at a time and spins in place over links"
+  data-tags="pointing mechanical"
+  data-ground="marigold"
+  data-hotspot="2.2 2.2"
+  data-added="2026-12-29">
+  <g transform="translate(2.5 2.5) rotate(-45)">
+    <g data-press="scale: 0.92" data-origin="0 0">
+      <g data-loop="rotate: -1 1 -1" data-loop-hover="rotate: -1.6 1.6 -1.6" data-dur="2.6" data-dur-hover="0.3" data-origin="0 0">
+        <g data-loop="scaleX: 1 1 0.35 1 1" data-loop-hover="scaleX: 1 0.35 1 0.35 1" data-dur="2.6" data-dur-hover="0.6" data-origin="0 0">
+          <clipPath id="blade">
+            <path d="M-1.7 0 H1.7 L3 5.4 L1.8 10 H-1.8 L-3 5.4 Z"/>
+          </clipPath>
+          <path d="M-1.7 0 H1.7 L3 5.4 L1.8 10 H-1.8 L-3 5.4 Z" fill="#e6edf9"/>
+          <g clip-path="url(#blade)">
+            <path d="M-4 -1 H-0.4 V12 H-4 Z" fill="#8e9cc0"/>
+          </g>
+          <path d="M-1.7 0 H1.7 L3 5.4 L1.8 10 H-1.8 L-3 5.4 Z" stroke="#1d1430" stroke-width="1.3"/>
+        </g>
+        <clipPath id="shaft">
+          <path d="M-1.8 8.4 H1.8 V20 H-1.8 Z"/>
+        </clipPath>
+        <path d="M-1.8 8.4 H1.8 V20 H-1.8 Z" fill="#e6edf9"/>
+        <g clip-path="url(#shaft)">
+          <path d="M-4 8 H-0.4 V20 H-4 Z" fill="#8e9cc0"/>
+        </g>
+        <path d="M-1.8 8.4 H1.8 V20 H-1.8 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <clipPath id="handle">
+          <path d="M-3 18.4 H3 L3.4 20.6 C5.4 21.4 6 23 6 25 V34 C6 37.4 3.6 38.6 0 38.6 C-3.6 38.6 -6 37.4 -6 34 V25 C-6 23 -5.4 21.4 -3.4 20.6 Z"/>
+        </clipPath>
+        <path d="M-3 18.4 H3 L3.4 20.6 C5.4 21.4 6 23 6 25 V34 C6 37.4 3.6 38.6 0 38.6 C-3.6 38.6 -6 37.4 -6 34 V25 C-6 23 -5.4 21.4 -3.4 20.6 Z" fill="#ff4b3e"/>
+        <g clip-path="url(#handle)">
+          <path d="M-7 18 H-2 V40 H-7 Z" fill="#b3174b"/>
+          <g data-loop="x: 0 0 3 3" data-loop-hover="x: 0 3 6 6" data-dur="2.6" data-dur-hover="0.45" data-times="0 0.3 0.7 1" data-ease="linear">
+            <path d="M-10.5 24.4 V34 M-7.5 24.4 V34 M-4.5 24.4 V34 M-1.5 24.4 V34 M1.5 24.4 V34 M4.5 24.4 V34 M7.5 24.4 V34" stroke="#6f0f3c" stroke-width="1.1"/>
+          </g>
+          <path d="M-7 17 H7 V21.4 H-7 Z" fill="#ffcf3f"/>
+          <path d="M-7 17 H-1.6 V21.4 H-7 Z" fill="#d98412"/>
+          <path d="M-7 21.4 H7" stroke="#1d1430" stroke-width="1"/>
+        </g>
+        <path d="M-3 18.4 H3 L3.4 20.6 C5.4 21.4 6 23 6 25 V34 C6 37.4 3.6 38.6 0 38.6 C-3.6 38.6 -6 37.4 -6 34 V25 C-6 23 -5.4 21.4 -3.4 20.6 Z" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+    </g>
+  </g>
+</svg>

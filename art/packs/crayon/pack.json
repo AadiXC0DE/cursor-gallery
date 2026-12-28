@@ -1,0 +1,17 @@
+{
+  "name": "Crayon",
+  "about": "Drawn by somebody aged five who meant every line. Fat wax outlines, colouring that misses the edges, and a sun that spins while you wait.",
+  "tags": [
+    "hand drawn",
+    "playful",
+    "colourful"
+  ],
+  "ground": "sky",
+  "added": "2026-12-29",
+  "colors": {
+    "Outline": "#2d2152",
+    "Yellow": "#ffd02e",
+    "Red": "#ff4a36",
+    "Green": "#2fc65f"
+  }
+}

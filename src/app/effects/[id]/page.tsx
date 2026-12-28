@@ -4,6 +4,7 @@ import { Code, Command } from "@/components/code/code";
 import { CodeTabs } from "@/components/code/tabs";
 import { EffectCard } from "@/components/effects/card";
 import { Playground } from "@/components/effects/playground";
+import { Breadcrumbs } from "@/components/seo/json-ld";
 import { effectHtml, effectSource, getEffect } from "@/lib/effects";
 import { SITE } from "@/lib/site";
 import { EFFECTS } from "@/registry/effects";
@@ -40,6 +41,12 @@ export default async function EffectPage({ params }: Props) {
 
   return (
     <>
+      <Breadcrumbs
+        trail={[
+          ["Effects", "/effects"],
+          [effect.name, `/effects/${effect.id}`],
+        ]}
+      />
       <Playground key={effect.id} effect={effect} html={html} />
       <section aria-label="Code" className="shell pt-14 md:pt-20">
         <CodeTabs

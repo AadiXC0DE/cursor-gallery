@@ -6,6 +6,8 @@ import sharp from "sharp";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { COLLECTIONS } from "@/content/collections";
+import { PLATFORMS } from "@/content/platforms";
+import { TAGS } from "@/content/tags";
 import { WALL } from "@/lib/featured";
 import { getPosts } from "@/lib/journal";
 import { GROUNDS } from "./grounds";
@@ -63,6 +65,12 @@ describe("the collection", () => {
     }
   );
 
+  it("has a page for every tag it uses", () => {
+    const used = new Set(cursors.flatMap(({ tags }) => tags));
+    expect([...used].filter((tag) => !(tag in TAGS))).toEqual([]);
+    expect(Object.keys(TAGS).filter((tag) => !used.has(tag))).toEqual([]);
+  });
+
   it("only points at drawings that exist", () => {
     const ids = [
       ...cursors.map(({ id }) => id),
@@ -74,6 +82,11 @@ describe("the collection", () => {
     for (const { id, cursors: set } of COLLECTIONS)
       expect(
         set.filter((name) => !ids.includes(name)),
+        id
+      ).toEqual([]);
+    for (const { id, art } of PLATFORMS)
+      expect(
+        art.filter((name) => !ids.includes(name)),
         id
       ).toEqual([]);
     for (const post of getPosts())

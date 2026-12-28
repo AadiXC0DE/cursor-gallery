@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { COLLECTIONS } from "@/content/collections";
 import { GAMES } from "@/content/games";
+import { PLATFORMS } from "@/content/platforms";
+import { TAGS } from "@/content/tags";
 import { getCursors, getPacks } from "@/lib/art/load";
 import { getPosts } from "@/lib/journal";
 import { SITE } from "@/lib/site";
@@ -27,9 +29,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/journal",
       "/resources",
       "/docs",
+      "/use",
       "/sponsor",
     ].map((path) => page(path)),
-    ...getCursors().map(({ id, added }) => page(`/cursors/${id}`, added)),
+    ...PLATFORMS.map(({ id }) => page(`/use/${id}`)),
+    ...Object.keys(TAGS).map((tag) => page(`/cursors/tag/${tag}`)),
+    ...getCursors().map(({ id, added }) => ({
+      ...page(`/cursors/${id}`, added),
+      images: [`${SITE.url}/art/${id}.svg`],
+    })),
     ...getPacks().map(({ id, added }) => page(`/packs/${id}`, added)),
     ...EFFECTS.map(({ id, added }) => page(`/effects/${id}`, added)),
     ...COLLECTIONS.map(({ id }) => page(`/collections/${id}`)),

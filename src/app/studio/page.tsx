@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Faq } from "@/components/seo/faq";
 import { PageTitle } from "@/components/site/page-title";
 import { StudioSwitch } from "@/components/studio/switch";
 import { Studio } from "@/components/studio/studio";
@@ -19,6 +20,7 @@ export default function StudioPage() {
       </PageTitle>
       <StudioSwitch current="shape" />
       <Studio />
+      <Faq page="studio" />
     </>
   );
 }

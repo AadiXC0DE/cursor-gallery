@@ -1,4 +1,5 @@
 import { COLLECTIONS } from "@/content/collections";
+import { PLATFORMS } from "@/content/platforms";
 import { getCursors, getPacks } from "@/lib/art/load";
 import { getPosts } from "@/lib/journal";
 import { EFFECTS } from "@/registry/effects";
@@ -6,7 +7,14 @@ import { EFFECTS } from "@/registry/effects";
 export const dynamic = "force-static";
 
 export interface SearchEntry {
-  group: "Cursors" | "Collections" | "Packs" | "Effects" | "Journal" | "Pages";
+  group:
+    | "Cursors"
+    | "Collections"
+    | "Packs"
+    | "Effects"
+    | "Guides"
+    | "Journal"
+    | "Pages";
   name: string;
   href: string;
   image?: string;
@@ -41,6 +49,12 @@ export function GET() {
       href: `/collections/${collection.id}`,
       image: `/art/${collection.cursors[0]}.svg`,
       words: `${collection.id} ${collection.about}`,
+    })),
+    ...PLATFORMS.map((platform) => ({
+      group: "Guides" as const,
+      name: platform.title,
+      href: `/use/${platform.id}`,
+      words: `${platform.name} install add how to`,
     })),
     ...getPosts().map((post) => ({
       group: "Journal" as const,

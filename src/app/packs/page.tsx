@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Faq } from "@/components/seo/faq";
 import { PageTitle } from "@/components/site/page-title";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { getPacks } from "@/lib/art/load";
@@ -49,6 +50,7 @@ export default function PacksPage() {
           </Link>
         ))}
       </div>
+      <Faq page="packs" />
     </>
   );
 }

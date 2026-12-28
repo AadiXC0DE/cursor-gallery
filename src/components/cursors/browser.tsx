@@ -1,8 +1,10 @@
 "use client";
 
 import { Shuffle } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Tile, type TileCursor } from "@/components/hand/tile";
+import { TAGS } from "@/content/tags";
 import { surprise } from "@/lib/hand";
 import { spread } from "@/lib/spread";
 import { cn } from "@/lib/utils";
@@ -12,43 +14,24 @@ interface Entry extends TileCursor {
   tags: string[];
 }
 
-/** Filters that are about how a cursor works rather than what it shows. */
-const FIRST = ["pointing", "minimal", "pixel", "hands"];
-
-export function Browser({ cursors }: { cursors: Entry[] }) {
+/** The gallery. Every tag has its own page, so the filters are real links. */
+export function Browser({ cursors, tag }: { cursors: Entry[]; tag?: string }) {
   const [query, setQuery] = useState("");
-  const [tag, setTag] = useState<string | null>(null);
 
-  const tags = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const cursor of cursors)
-      for (const name of cursor.tags)
-        counts.set(name, (counts.get(name) ?? 0) + 1);
-    return [...counts]
-      .filter(([, count]) => count >= 4)
-      .sort(
-        ([a, x], [b, y]) =>
-          Number(FIRST.includes(b)) - Number(FIRST.includes(a)) || y - x
-      )
-      .map(([name]) => name);
-  }, [cursors]);
-
-  // Filters live in the address, so a filtered view can be shared.
+  // The search is in the address, so a result can be shared.
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const timer = setTimeout(() => {
-      setQuery(params.get("q") ?? "");
-      setTag(params.get("tag"));
-    });
+    const saved = new URLSearchParams(window.location.search).get("q");
+    if (!saved) return;
+    const timer = setTimeout(() => setQuery(saved));
     return () => clearTimeout(timer);
   }, []);
-  const remember = (nextQuery: string, nextTag: string | null) => {
-    setQuery(nextQuery);
-    setTag(nextTag);
-    const params = new URLSearchParams();
-    if (nextQuery) params.set("q", nextQuery);
-    if (nextTag) params.set("tag", nextTag);
-    window.history.replaceState(null, "", params.size ? `?${params}` : "?");
+  const search = (next: string) => {
+    setQuery(next);
+    window.history.replaceState(
+      null,
+      "",
+      next ? `?q=${encodeURIComponent(next)}` : window.location.pathname
+    );
   };
 
   const shown = useMemo(() => {
@@ -70,37 +53,36 @@ export function Browser({ cursors }: { cursors: Entry[] }) {
           <input
             type="search"
             value={query}
-            onChange={(event) => remember(event.target.value, tag)}
+            onChange={(event) => search(event.target.value)}
             aria-label="Filter cursors"
             placeholder="Filter"
-            className="h-14 w-28 shrink-0 bg-transparent text-base outline-none placeholder:text-muted-foreground focus-visible:outline-none sm:w-48"
+            className="h-14 w-24 shrink-0 bg-transparent text-base outline-none placeholder:text-muted-foreground focus-visible:outline-none sm:w-40"
           />
-          <div
-            role="group"
-            aria-label="Tags"
+          <nav
+            aria-label="Kinds of cursor"
             className="no-scrollbar flex items-center gap-1 overflow-x-auto"
           >
-            {[null, ...tags].map((name) => (
-              <button
+            {[undefined, ...Object.keys(TAGS)].map((name) => (
+              <Link
                 key={name ?? "all"}
-                type="button"
-                aria-pressed={tag === name}
-                onClick={() => remember(query, name)}
+                href={name ? `/cursors/tag/${name}` : "/cursors"}
+                scroll={false}
+                aria-current={tag === name ? "page" : undefined}
                 className={cn(
-                  "h-9 shrink-0 px-3.5 text-sm font-semibold first-letter:uppercase",
+                  "flex h-9 shrink-0 items-center px-3.5 text-sm font-semibold capitalize",
                   tag === name
                     ? "bg-foreground text-background"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {name ?? "all"}
-              </button>
+              </Link>
             ))}
-          </div>
+          </nav>
           <button
             type="button"
             onClick={() => void surprise()}
-            className="ml-auto hidden shrink-0 items-center gap-2 text-sm font-semibold hover:underline hover:underline-offset-4 pointer-fine:flex"
+            className="ml-auto hidden shrink-0 items-center gap-2 text-sm font-semibold hover:underline hover:underline-offset-4 pointer-fine:sm:flex"
           >
             <Shuffle className="size-4" aria-hidden="true" />
             Surprise me
@@ -116,12 +98,8 @@ export function Browser({ cursors }: { cursors: Entry[] }) {
       ) : (
         <div className="shell flex flex-col items-start gap-5 py-24">
           <p className="display text-4xl">No such cursor</p>
-          <button
-            type="button"
-            className="btn-line"
-            onClick={() => remember("", null)}
-          >
-            Show all {cursors.length}
+          <button type="button" className="btn-line" onClick={() => search("")}>
+            Clear the filter
           </button>
         </div>
       )}

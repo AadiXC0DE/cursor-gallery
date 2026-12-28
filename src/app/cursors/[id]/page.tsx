@@ -7,7 +7,9 @@ import { Bookmark } from "@/components/cursors/bookmark";
 import { DownloadCursor } from "@/components/cursors/download";
 import { Bench, Stage } from "@/components/cursors/stage";
 import { Tile } from "@/components/hand/tile";
+import { Breadcrumbs } from "@/components/seo/json-ld";
 import { WearButton } from "@/components/hand/wear-button";
+import { TAGS } from "@/content/tags";
 import { DARK_GROUNDS } from "@/lib/art/grounds";
 import { htmlSource } from "@/lib/art/html";
 import { getCursor, getCursors, type Cursor } from "@/lib/art/load";
@@ -82,12 +84,31 @@ export default async function CursorPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <Breadcrumbs
+        trail={[
+          ["Cursors", "/cursors"],
+          [cursor.name, `/cursors/${id}`],
+        ]}
+      />
       <Stage cursor={summarizeCursor(cursor)}>
         <div className="flex flex-col gap-5">
           <h1 className="display break-words text-6xl sm:text-7xl xl:text-8xl">
             {cursor.name}
           </h1>
           <p className="max-w-md text-lg leading-relaxed">{cursor.about}.</p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+            {cursor.tags
+              .filter((tag) => tag in TAGS)
+              .map((tag) => (
+                <Link
+                  key={tag}
+                  href={`/cursors/tag/${tag}`}
+                  className="capitalize underline decoration-current/40 decoration-2 underline-offset-4 hover:decoration-current"
+                >
+                  {tag}
+                </Link>
+              ))}
+          </p>
         </div>
         <Bench dark={dark} />
         <div className="flex flex-wrap gap-3">

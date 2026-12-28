@@ -32,6 +32,7 @@ const COLUMNS = [
   {
     title: "Look up",
     links: [
+      ["Guides", "/use"],
       ["Docs", "/docs"],
       ["CSS cursors", "/css-cursors"],
       ["GitHub", SITE.repo],

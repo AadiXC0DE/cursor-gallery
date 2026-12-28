@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Browser } from "@/components/cursors/browser";
+import { Faq } from "@/components/seo/faq";
 import { PageTitle } from "@/components/site/page-title";
 import { getCursors } from "@/lib/art/load";
-import { summarizeCursor } from "@/lib/summary";
+import { browserEntries } from "@/lib/summary";
 
 export function generateMetadata(): Metadata {
   return {
@@ -20,13 +21,8 @@ export default function CursorsPage() {
         {cursors.length} of them, each drawn by hand and each with something to
         do when it meets a link. Hover to pick one up, click to take it.
       </PageTitle>
-      <Browser
-        cursors={cursors.map((cursor) => ({
-          ...summarizeCursor(cursor),
-          about: cursor.about,
-          tags: cursor.tags,
-        }))}
-      />
+      <Browser cursors={browserEntries()} />
+      <Faq page="cursors" />
     </>
   );
 }

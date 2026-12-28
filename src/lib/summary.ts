@@ -1,6 +1,6 @@
 import type { TileCursor } from "@/components/hand/tile";
 import type { PackSummary } from "@/components/packs/specimen";
-import { getCursor, type Cursor, type Pack } from "@/lib/art/load";
+import { getCursor, getCursors, type Cursor, type Pack } from "@/lib/art/load";
 import type { Role } from "@/lib/art/roles";
 
 /** Just what the browser needs, so drawings stay on the server. */
@@ -25,3 +25,11 @@ export const tilesFor = (ids: string[]) =>
     const cursor = getCursor(id);
     return cursor ? [summarizeCursor(cursor)] : [];
   });
+
+/** What the gallery filters by. */
+export const browserEntries = () =>
+  getCursors().map((cursor) => ({
+    ...summarizeCursor(cursor),
+    about: cursor.about,
+    tags: cursor.tags,
+  }));

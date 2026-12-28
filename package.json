@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "sheet": "tsx tools/sheet.ts"
+    "sheet": "tsx tools/sheet.ts",
+    "audit": "tsx tools/audit.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

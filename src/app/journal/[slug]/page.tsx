@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Cover, PostCard } from "@/components/journal/post-card";
+import { Breadcrumbs } from "@/components/seo/json-ld";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { getPosts } from "@/lib/journal";
 import { SITE } from "@/lib/site";
@@ -59,6 +60,12 @@ export default async function PostPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <Breadcrumbs
+        trail={[
+          ["Journal", "/journal"],
+          [post.title, `/journal/${slug}`],
+        ]}
       />
       <article>
         <header

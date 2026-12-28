@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Code, Command } from "@/components/code/code";
 import { CodeTabs } from "@/components/code/tabs";
 import { WearButton } from "@/components/hand/wear-button";
+import { Breadcrumbs } from "@/components/seo/json-ld";
 import { Recolor } from "@/components/packs/recolor";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { getPack, getPacks } from "@/lib/art/load";
@@ -39,6 +40,12 @@ export default async function PackPage({ params }: Props) {
 
   return (
     <>
+      <Breadcrumbs
+        trail={[
+          ["Pointer packs", "/packs"],
+          [pack.name, `/packs/${pack.id}`],
+        ]}
+      />
       <div
         className={cn("pt-16", dark ? "text-white" : "text-black")}
         style={{ background: GROUNDS[pack.ground] }}

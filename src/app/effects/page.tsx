@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EffectCard } from "@/components/effects/card";
+import { Faq } from "@/components/seo/faq";
 import { PageTitle } from "@/components/site/page-title";
 import { EFFECTS } from "@/registry/effects";
 
@@ -21,6 +22,7 @@ export default function EffectsPage() {
           <EffectCard key={effect.id} effect={effect} className="h-96" />
         ))}
       </div>
+      <Faq page="effects" />
     </>
   );
 }

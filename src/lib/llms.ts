@@ -1,3 +1,4 @@
+import { PLATFORMS } from "@/content/platforms";
 import { getCursors, getPacks } from "@/lib/art/load";
 import { getPosts } from "@/lib/journal";
 import { SITE } from "@/lib/site";
@@ -49,6 +50,7 @@ ${EFFECTS.map((e) => `- [${e.name}](${SITE.url}/effects/${e.id}): ${e.about}`).j
 ## Guides
 
 - [Docs](${SITE.url}/docs): installing on the web, Windows, macOS and Linux
+${PLATFORMS.map((p) => `- [${p.title}](${SITE.url}/use/${p.id}): ${p.answer}`).join("\n")}
 - [CSS cursors](${SITE.url}/css-cursors): every value of the cursor property
 - [Mix](${SITE.url}/mix): combine pointers from different packs
 - [Museum](${SITE.url}/museum): history of the pointer from 1968

@@ -53,6 +53,11 @@ export interface Art {
   box: number;
   /** The pixel that does the clicking, in view box units. */
   hotspot: [number, number];
+  /**
+   * Room to leave on every side in files, for parts that float outside the
+   * box. In a page they just overflow.
+   */
+  bleed: number;
   /** True for sprites, which must not be smoothed when scaled. */
   pixelated: boolean;
   nodes: ArtNode[];

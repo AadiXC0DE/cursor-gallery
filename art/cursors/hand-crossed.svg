@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Fingers Crossed"
+  data-about="Hopes for the best, and wraps its fingers tighter over links"
+  data-tags="hand magical"
+  data-ground="lilac"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <g data-press="scale: 0.92" data-origin="17 32">
+    <g data-loop="opacity: 0 0 0; scale: 0.4 0.4 0.4" data-loop-hover="opacity: 0 1 0; scale: 0.3 1.1 0.3; rotate: 0 45 90" data-dur="1" data-dur-hover="0.7" data-origin="26.4 7.4">
+      <path d="M26.4 2.4 Q27 6.8 31.4 7.4 Q27 8 26.4 12.4 Q25.8 8 21.4 7.4 Q25.8 6.8 26.4 2.4 Z" fill="#ffc51f" stroke="#1d1430" stroke-width="1"/>
+    </g>
+    <g data-loop="rotate: 0 -1.75 0" data-loop-hover="rotate: 0 -7 0" data-dur="2.6" data-dur-hover="0.7" data-origin="16 20">
+      <path d="M17.4 20 Q18.4 12 10.4 4.6" stroke="#1d1430" stroke-width="7.5"/>
+    </g>
+    <g data-loop="rotate: 0 -1.75 0" data-loop-hover="rotate: 0 -7 0" data-dur="2.6" data-dur-hover="0.7" data-origin="16 20">
+      <path d="M17.4 20 Q18.4 12 10.4 4.6" stroke="#623722" stroke-width="4.9"/>
+    </g>
+    <g data-loop="rotate: 0 -1.75 0" data-loop-hover="rotate: 0 -7 0" data-dur="2.6" data-dur-hover="0.7" data-origin="16 20">
+      <path d="M16.77 19.53 Q17.77 11.53 9.77 4.13" stroke="#99603e" stroke-width="3.33"/>
+    </g>
+    <g data-loop="rotate: 0 1.75 0" data-loop-hover="rotate: 0 7 0" data-dur="2.6" data-dur-hover="0.7" data-origin="13 20">
+      <path d="M11.8 20 Q11.4 12 17.6 4.2" stroke="#1d1430" stroke-width="7.5"/>
+    </g>
+    <path d="M8.8 17 H26 C28 20.4 27 25.6 24 28 V31 H11.4 V28.4 C8.8 25.8 8 21.4 8.8 17 Z" fill="#1d1430" stroke="#1d1430" stroke-width="2.6"/>
+    <g data-loop="rotate: 0 1.75 0" data-loop-hover="rotate: 0 7 0" data-dur="2.6" data-dur-hover="0.7" data-origin="13 20">
+      <path d="M11.8 20 Q11.4 12 17.6 4.2" stroke="#623722" stroke-width="4.9"/>
+    </g>
+    <path d="M8.8 17 H26 C28 20.4 27 25.6 24 28 V31 H11.4 V28.4 C8.8 25.8 8 21.4 8.8 17 Z" fill="#623722"/>
+    <g data-loop="rotate: 0 1.75 0" data-loop-hover="rotate: 0 7 0" data-dur="2.6" data-dur-hover="0.7" data-origin="13 20">
+      <path d="M11.17 19.53 Q10.77 11.53 16.97 3.73" stroke="#99603e" stroke-width="3.33"/>
+    </g>
+    <clipPath id="c0">
+      <path d="M8.8 17 H26 C28 20.4 27 25.6 24 28 V31 H11.4 V28.4 C8.8 25.8 8 21.4 8.8 17 Z"/>
+    </clipPath>
+    <g clip-path="url(#c0)">
+      <path transform="translate(-1.2 -0.9)" d="M8.8 17 H26 C28 20.4 27 25.6 24 28 V31 H11.4 V28.4 C8.8 25.8 8 21.4 8.8 17 Z" fill="#99603e"/>
+    </g>
+    <path d="M25.4 17.6 L25.2 22.4" stroke="#1d1430" stroke-width="6.8"/>
+    <path d="M25.4 17.6 L25.2 22.4" stroke="#623722" stroke-width="4.2"/>
+    <path d="M24.86 17.2 L24.66 22" stroke="#99603e" stroke-width="2.86"/>
+    <path d="M20.4 16.4 L20.4 22.4" stroke="#1d1430" stroke-width="7.4"/>
+    <path d="M20.4 16.4 L20.4 22.4" stroke="#623722" stroke-width="4.8"/>
+    <path d="M19.79 15.94 L19.79 21.94" stroke="#99603e" stroke-width="3.26"/>
+    <path d="M10.8 26 Q11.8 21.4 20 22.4" stroke="#1d1430" stroke-width="7.4"/>
+    <path d="M10.8 26 Q11.8 21.4 20 22.4" stroke="#623722" stroke-width="4.8"/>
+    <path d="M10.19 25.54 Q11.19 20.94 19.39 21.94" stroke="#99603e" stroke-width="3.26"/>
+    <path d="M10.6 25.8 Q11.2 27.6 12.8 28.2" stroke="#99603e" stroke-width="3.6"/>
+    <path d="M10 29 H26 V33.2 H10 Z" fill="#ffffff"/>
+    <clipPath id="c1">
+      <path d="M10 29 H26 V33.2 H10 Z"/>
+    </clipPath>
+    <g clip-path="url(#c1)">
+      <path d="M9 31 H27" stroke="#1fa39a" stroke-width="1.6"/>
+      <path d="M21 28 H28 V35 H21 Z" fill="#1d1430" opacity="0.22"/>
+    </g>
+    <path d="M10 29 H26 V33.2 H10 Z" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+</svg>

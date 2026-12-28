@@ -14,6 +14,7 @@ const COLUMNS = [
     title: "Make",
     links: [
       ["Studio", "/studio"],
+      ["Pixel editor", "/studio/pixels"],
       ["Mix a pack", "/mix"],
       ["Draw one", `${SITE.repo}/blob/main/docs/drawing.md`],
     ],

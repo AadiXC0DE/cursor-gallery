@@ -30,6 +30,8 @@ The sheet shows each drawing large on its ground, and at its real 32px on white 
 
 On the root: `name`, `about` (one plain sentence, no full stop, under 80 characters, says what it does), `tags` (one to four, reuse existing ones), `ground` (a colour name from `src/lib/art/grounds.ts`; it must make the drawing pop), `hotspot` (the pixel that clicks; defaults to the centre), `added` (today).
 
+If something floats outside the box while idling, like a note leaving a cassette, set `data-bleed` to the units of room it needs. Pages let it overflow, but files would cut it off.
+
 ### Motion
 
 Put these on any element. Values are lists of numbers; the browser moves through them.

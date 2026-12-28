@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Plus to Cross"
+  data-about="A plus that spins into a cross over links and shrinks when pressed"
+  data-tags="minimal precision"
+  data-ground="coral"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <g data-hover="rotate: 135" data-press="rotate: 135; scale: 0.76">
+    <path d="M13.5 3 H20.5 V13.5 H31 V20.5 H20.5 V31 H13.5 V20.5 H3 V13.5 H13.5 Z" fill="#ffffff"/>
+    <path d="M15 4.5 H19 V15 H29.5 V19 H19 V29.5 H15 V19 H4.5 V15 H15 Z" fill="#131316"/>
+  </g>
+</svg>

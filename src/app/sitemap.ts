@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/packs",
       "/effects",
       "/studio",
+      "/studio/pixels",
       "/mix",
       "/play",
       "/museum",

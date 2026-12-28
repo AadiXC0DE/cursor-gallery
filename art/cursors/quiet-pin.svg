@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Drop Pin"
+  data-about="Marks the exact spot, and its eye opens wide over links"
+  data-tags="minimal travel"
+  data-ground="lilac"
+  data-hotspot="3 3"
+  data-added="2026-12-29">
+  <g transform="translate(2.8 2.8) rotate(-45)">
+    <g data-press="scale: 0.88" data-origin="0 0">
+      <path d="M0 0 C2.4 6 11.6 13.6 11.6 24 A11.6 11.6 0 0 1 -11.6 24 C-11.6 13.6 -2.4 6 0 0 Z" fill="#ff4b2b"/>
+      <circle cx="0" cy="24" r="4.4" fill="#ffffff" data-hover="scale: 1.7" data-press="scale: 0.8" data-origin="0 24"/>
+    </g>
+  </g>
+</svg>

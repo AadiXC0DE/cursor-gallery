@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Small Orbit"
+  data-about="One dot circles another, and pulls in until they touch over links"
+  data-tags="minimal"
+  data-ground="lilac"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <circle cx="17" cy="17" r="7" fill="#2f6bff" data-hover="scale: 1.15" data-press="scale: 0.8"/>
+  <g data-loop="rotate: 0 360" data-dur="3.2" data-ease="linear" data-rest="rotate: 45">
+    <circle cx="3.6" cy="17" r="3.3" fill="#ff4b2b" data-hover="x: 2.05" data-press="x: 4.5"/>
+  </g>
+</svg>

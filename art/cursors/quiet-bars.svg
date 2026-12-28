@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Bars to Arrow"
+  data-about="Three level bars that swing into an arrow over links"
+  data-tags="minimal pointing"
+  data-ground="marigold"
+  data-hotspot="7 8"
+  data-added="2026-12-29">
+  <g data-press="scale: 0.86" data-origin="7 8">
+  <g data-hover="rotate: 45" data-press="rotate: 45" data-origin="17 17">
+    <g data-hover="x: -8.252; y: 4.852; rotate: -45" data-press="x: -8.252; y: 4.852; rotate: -45" data-origin="17 8.4">
+      <path d="M4 6.2 H30 V10.6 H4 Z" fill="#2f6bff" data-hover="scaleX: 0.577" data-press="scaleX: 0.577" data-origin="17 17"/>
+    </g>
+    <g data-hover="x: -8.252; y: -4.852; rotate: 45" data-press="x: -8.252; y: -4.852; rotate: 45" data-origin="17 25.6">
+      <path d="M4 23.4 H30 V27.8 H4 Z" fill="#2f6bff" data-hover="scaleX: 0.577" data-press="scaleX: 0.577" data-origin="17 17"/>
+    </g>
+    <path d="M4 14.8 H30 V19.2 H4 Z" fill="#2f6bff" data-hover="x: 2" data-press="x: 2"/>
+  </g>
+  </g>
+</svg>

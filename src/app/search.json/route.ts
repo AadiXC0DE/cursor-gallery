@@ -42,6 +42,7 @@ export function GET() {
     })),
     ...[
       ["Studio", "/studio", "make your own custom editor cur svg upload"],
+      ["Pixel editor", "/studio/pixels", "draw sprite animated ani frames"],
       ["Mix a pack", "/mix", "combine custom set windows build your own"],
       ["Play", "/play", "games aim fitts steady herd ducklings"],
       ["Museum", "/museum", "history timeline hourglass beach ball engelbart"],

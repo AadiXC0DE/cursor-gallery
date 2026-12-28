@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Endless Line"
+  data-about="A gap runs round the figure forever, and links stand it up as an eight"
+  data-tags="minimal geometry"
+  data-ground="slate"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <g data-hover="rotate: 90" data-press="rotate: 90; scale: 0.84">
+    <path d="M17 17 C20.4 12.8 22.4 10.8 25 10.8 A6.2 6.2 0 0 1 25 23.2 C22.4 23.2 20.4 21.2 17 17 C13.6 12.8 11.6 10.8 9 10.8 A6.2 6.2 0 0 0 9 23.2 C11.6 23.2 13.6 21.2 17 17 Z" stroke="#ff7a1a" stroke-width="4" stroke-dasharray="72.754 8" data-loop="strokeDashoffset: -4 -84.754" data-dur="2.8" data-ease="linear"/>
+  </g>
+</svg>

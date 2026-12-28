@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Square to Diamond"
+  data-about="A square that tips onto its corner while its centre stays level"
+  data-tags="minimal geometry"
+  data-ground="grass"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <g data-hover="rotate: 45" data-press="rotate: 90; scale: 0.82">
+    <path d="M5 5 H29 V29 H5 Z" fill="#ffffff"/>
+    <path d="M6.5 6.5 H27.5 V27.5 H6.5 Z" fill="#131316"/>
+  </g>
+  <path d="M12.6 12.6 H21.4 V21.4 H12.6 Z" fill="#ffffff" data-press="scale: 0.6"/>
+</svg>

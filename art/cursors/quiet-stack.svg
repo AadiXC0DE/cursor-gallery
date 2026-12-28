@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linejoin="round"
+  data-name="Two Arrows"
+  data-about="A pointer and its echo that line up as one over links"
+  data-tags="minimal pointing"
+  data-ground="mint"
+  data-hotspot="3 3"
+  data-added="2026-12-29">
+  <g data-press="scale: 0.88" data-origin="3.6 3.6">
+    <g transform="translate(6.6 6.6)">
+      <path d="M3.6 3.6 L25 11.4 L15.4 15.4 L11.4 25 Z" fill="#2f6bff" stroke="#2f6bff" stroke-width="1" data-hover="x: -6.6; y: -6.6" data-press="x: -6.6; y: -6.6"/>
+    </g>
+    <path d="M3.6 3.6 L25 11.4 L15.4 15.4 L11.4 25 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.8"/>
+    <path d="M3.6 3.6 L25 11.4 L15.4 15.4 L11.4 25 Z" fill="#131316" stroke="#131316" stroke-width="1"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 /**
  * Orders tiles so no two neighbours share a colour, whether the grid is two,
- * three, four or six wide, and so the different styles are mixed together.
+ * three, four, six or eight wide, and so the different styles are mixed together.
  * The result is always the same for the same list.
  */
 export function spread<T extends { id: string; ground: string }>(items: T[]) {
@@ -13,7 +13,7 @@ export function spread<T extends { id: string; ground: string }>(items: T[]) {
   const left = [...items].sort((a, b) => hash(a.id) - hash(b.id));
   const placed: T[] = [];
   while (left.length) {
-    const near = [1, 2, 3, 4, 6].map(
+    const near = [1, 3, 4, 6, 8, 2].map(
       (step) => placed[placed.length - step]?.ground
     );
     // Relax the farthest neighbours first when the colours run short.

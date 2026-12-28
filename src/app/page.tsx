@@ -17,6 +17,7 @@ import { htmlSource } from "@/lib/art/html";
 import { HOME_EFFECTS, HOME_PACKS, WALL } from "@/lib/featured";
 import { getPosts } from "@/lib/journal";
 import { SITE } from "@/lib/site";
+import { spread } from "@/lib/spread";
 import { summarizePack, tilesFor } from "@/lib/summary";
 import { cn } from "@/lib/utils";
 import { EFFECTS } from "@/registry/effects";
@@ -86,7 +87,7 @@ export default function Home() {
           </p>
         </div>
         <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 max-sm:[&>:nth-last-child(-n+2)]:hidden">
-          {tilesFor(WALL).map((cursor) => (
+          {spread(tilesFor(WALL)).map((cursor) => (
             <Tile key={cursor.id} cursor={cursor} />
           ))}
         </div>

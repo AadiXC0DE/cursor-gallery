@@ -1,7 +1,7 @@
 /** One place for every address, so moving the site is a one-line change. */
 export const SITE = {
   name: "Cursor Gallery",
-  url: "https://cursor-gallery.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://cursor-gallery.vercel.app",
   repo: "https://github.com/AadiXC0DE/cursor-gallery",
   author: "Aadi Chowdhury",
   authorUrl: "https://heyaadi.com",

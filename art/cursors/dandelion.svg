@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Dandelion" data-about="Seed clock swaying in golden light as seeds drift away" data-tags="nature calm" data-ground="grass" data-added="2026-10-11">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Dandelion" data-bleed="4" data-about="Seed clock swaying in golden light as seeds drift away" data-tags="nature calm" data-ground="grass" data-added="2026-10-11">
   <defs>
     <radialGradient id="halo" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#fef9c3" stop-opacity="0.6"/>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/site/page-title";
+import { StudioSwitch } from "@/components/studio/switch";
 import { Studio } from "@/components/studio/studio";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function StudioPage() {
         Make a pointer of your own. It all happens in this tab, so nothing you
         open here gets uploaded anywhere.
       </PageTitle>
+      <StudioSwitch current="shape" />
       <Studio />
     </>
   );

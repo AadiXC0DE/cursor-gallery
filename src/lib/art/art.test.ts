@@ -101,6 +101,31 @@ describe("every drawing", () => {
     expect(stylesheet(art) + stillMarkup(art)).not.toMatch(/NaN|undefined/);
   });
 
+  it.each(drawings)("%s fits in its files while idling", async (_, art) => {
+    const scale = 3;
+    const room = 8;
+    const side = (art.box + room * 2) * scale;
+    const allowed = art.bleed + 0.8;
+    for (const inner of frames(art, { fps: 5, max: 10 }).inner) {
+      const pixels = await sharp(
+        Buffer.from(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${side}" height="${side}" viewBox="${-room} ${-room} ${art.box + room * 2} ${art.box + room * 2}" fill="none">${inner}</svg>`
+        )
+      )
+        .ensureAlpha()
+        .raw()
+        .toBuffer();
+      let outside = 0;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] < 80) continue;
+        const x = (((i - 3) / 4) % side) / scale - room;
+        const y = Math.floor((i - 3) / 4 / side) / scale - room;
+        outside = Math.max(outside, -x, -y, x - art.box, y - art.box);
+      }
+      expect(outside).toBeLessThanOrEqual(allowed);
+    }
+  });
+
   it.each(drawings)("%s renders something", async (_, art) => {
     const { channels } = await sharp(
       Buffer.from(svgFile(art, { size: 32 }))

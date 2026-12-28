@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Thumbs Up"
+  data-about="Gives a steady thumbs up and pumps it over links"
+  data-tags="hand playful"
+  data-ground="bone"
+  data-hotspot="16.1 4.7"
+  data-added="2026-12-29">
+  <g transform="translate(2.1 0.65) scale(1)">
+    <g data-press="scale: 0.9" data-origin="14 4">
+      <g data-loop="rotate: -1.5 1.5 -1.5" data-loop-hover="rotate: 2 -9 2" data-dur="2.6" data-dur-hover="0.6" data-origin="6 28">
+        <path d="M14.4 18 Q15.6 12 13.6 5.4" stroke="#1d1430" stroke-width="8"/>
+        <path d="M6 17.4 C10 17 11.4 14.6 12.6 12.4 H24 C27 16 27 26 24 30 H12 C9.6 30 8.6 28.8 6 28.8 Z" fill="#1d1430" stroke="#1d1430" stroke-width="2.6"/>
+        <path d="M14.4 18 Q15.6 12 13.6 5.4" stroke="#e08d5e" stroke-width="5.4"/>
+        <path d="M6 17.4 C10 17 11.4 14.6 12.6 12.4 H24 C27 16 27 26 24 30 H12 C9.6 30 8.6 28.8 6 28.8 Z" fill="#e08d5e"/>
+        <path d="M13.71 17.48 Q14.91 11.48 12.91 4.88" stroke="#ffc79b" stroke-width="3.67"/>
+        <clipPath id="c0">
+          <path d="M6 17.4 C10 17 11.4 14.6 12.6 12.4 H24 C27 16 27 26 24 30 H12 C9.6 30 8.6 28.8 6 28.8 Z"/>
+        </clipPath>
+        <g clip-path="url(#c0)">
+          <path transform="translate(-1.2 -0.9)" d="M6 17.4 C10 17 11.4 14.6 12.6 12.4 H24 C27 16 27 26 24 30 H12 C9.6 30 8.6 28.8 6 28.8 Z" fill="#ffc79b"/>
+        </g>
+        <path d="M17 28 L23.4 28" stroke="#1d1430" stroke-width="6.5"/>
+        <path d="M17 28 L23.4 28" stroke="#e08d5e" stroke-width="3.9"/>
+        <path d="M16.5 27.63 L22.9 27.63" stroke="#ffc79b" stroke-width="2.65"/>
+        <path d="M17 24 L25 24" stroke="#1d1430" stroke-width="6.8"/>
+        <path d="M17 24 L25 24" stroke="#e08d5e" stroke-width="4.2"/>
+        <path d="M16.46 23.6 L24.46 23.6" stroke="#ffc79b" stroke-width="2.86"/>
+        <path d="M17 19.8 L26 19.8" stroke="#1d1430" stroke-width="7"/>
+        <path d="M17 19.8 L26 19.8" stroke="#e08d5e" stroke-width="4.4"/>
+        <path d="M16.44 19.38 L25.44 19.38" stroke="#ffc79b" stroke-width="2.99"/>
+        <path d="M17 15.4 L25.6 15.4" stroke="#1d1430" stroke-width="7"/>
+        <path d="M17 15.4 L25.6 15.4" stroke="#e08d5e" stroke-width="4.4"/>
+        <path d="M16.44 14.98 L25.04 14.98" stroke="#ffc79b" stroke-width="2.99"/>
+        <path d="M1.6 15.6 H7.4 V30.8 H1.6 Z" fill="#2fc7b5"/>
+        <clipPath id="c1">
+          <path d="M1.6 15.6 H7.4 V30.8 H1.6 Z"/>
+        </clipPath>
+        <g clip-path="url(#c1)">
+          <path d="M0 25.6 H9 V32 H0 Z" fill="#138a83"/>
+        </g>
+        <path d="M1.6 15.6 H7.4 V30.8 H1.6 Z" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+    </g>
+  </g>
+</svg>

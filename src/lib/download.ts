@@ -37,8 +37,8 @@ export async function windowsCursor(art: Art, scale = 1) {
       await Promise.all(
         sizes.map((size) =>
           rasterize(svgFile(art, { inner: frame, size }), size, [
-            (art.hotspot[0] / art.box) * size,
-            (art.hotspot[1] / art.box) * size,
+            ((art.hotspot[0] + art.bleed) / (art.box + art.bleed * 2)) * size,
+            ((art.hotspot[1] + art.bleed) / (art.box + art.bleed * 2)) * size,
           ])
         )
       )

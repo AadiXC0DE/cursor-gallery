@@ -126,7 +126,9 @@ export function stylesheet(art: Art) {
       rules.push(keyframes(name, motion, loop.values));
       still.push(`.${name}`);
     } else {
-      base.push(`transition: transform 0.45s ${SPRING}, opacity 0.2s`);
+      base.push(
+        `transition: transform 0.45s ${SPRING}, opacity 0.2s, stroke-dashoffset 0.35s`
+      );
     }
     rules.push(`.${name} { ${base.join("; ")} }`);
     if (loop?.hoverValues) {
@@ -186,8 +188,10 @@ export function svgFile(
 ) {
   const dimensions = size ? ` width="${size}" height="${size}"` : "";
   const body = inner ?? (motion ? innerMarkup(art) : stillMarkup(art));
+  const side = art.box + art.bleed * 2;
+  const viewBox = `${-art.bleed} ${-art.bleed} ${side} ${side}`;
   const style = motion ? `<style>${stylesheet(art)}</style>` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg"${dimensions} viewBox="0 0 ${art.box} ${art.box}" fill="none">${style}${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg"${dimensions} viewBox="${viewBox}" fill="none">${style}${body}</svg>`;
 }
 
 /**
@@ -199,7 +203,13 @@ export function frames(
   { fps = 15, max = 48, hover = false } = {}
 ): { inner: string[]; fps: number } {
   const loops = motions(art).filter((motion) => motion.loop);
-  if (!loops.length) return { inner: [stillMarkup(art)], fps };
+  if (!loops.length)
+    return {
+      inner: [
+        stillMarkup(art, (motion) => (hover ? (motion.hover ?? {}) : {})),
+      ],
+      fps,
+    };
   const durations = loops.map(({ loop }) =>
     hover ? (loop!.hoverDuration ?? loop!.duration) : loop!.duration
   );

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Rock Horns"
+  data-about="Throws the horns and headbangs over links"
+  data-tags="hand music"
+  data-ground="tomato"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <g transform="translate(0.83 0.53) scale(0.95)">
+    <g data-press="scale: 0.92" data-origin="17 32">
+      <g data-loop="rotate: -2 2 -2" data-loop-hover="rotate: -9 8 -9" data-dur="2.4" data-dur-hover="0.44" data-origin="17 31">
+        <path d="M9.8 18 L7.8 4.4" stroke="#1d1430" stroke-width="7.6"/>
+        <path d="M25.4 19 L28 7" stroke="#1d1430" stroke-width="7"/>
+        <path d="M7.4 15.6 H27.4 C28.6 20 27.4 25 24.4 27.6 V31 H10.6 V28 C8 25.4 6.8 20 7.4 15.6 Z" fill="#1d1430" stroke="#1d1430" stroke-width="2.6"/>
+        <path d="M9.8 18 L7.8 4.4" stroke="#eda287" stroke-width="5"/>
+        <path d="M25.4 19 L28 7" stroke="#eda287" stroke-width="4.4"/>
+        <path d="M7.4 15.6 H27.4 C28.6 20 27.4 25 24.4 27.6 V31 H10.6 V28 C8 25.4 6.8 20 7.4 15.6 Z" fill="#eda287"/>
+        <path d="M9.16 17.52 L7.16 3.92" stroke="#ffdcc4" stroke-width="3.4"/>
+        <path d="M24.84 18.58 L27.44 6.58" stroke="#ffdcc4" stroke-width="2.99"/>
+        <clipPath id="c0">
+          <path d="M7.4 15.6 H27.4 C28.6 20 27.4 25 24.4 27.6 V31 H10.6 V28 C8 25.4 6.8 20 7.4 15.6 Z"/>
+        </clipPath>
+        <g clip-path="url(#c0)">
+          <path transform="translate(-1.2 -0.9)" d="M7.4 15.6 H27.4 C28.6 20 27.4 25 24.4 27.6 V31 H10.6 V28 C8 25.4 6.8 20 7.4 15.6 Z" fill="#ffdcc4"/>
+        </g>
+        <path d="M20.5 14.6 L20.4 21" stroke="#1d1430" stroke-width="7.3"/>
+        <path d="M20.5 14.6 L20.4 21" stroke="#eda287" stroke-width="4.7"/>
+        <path d="M19.9 14.15 L19.8 20.55" stroke="#ffdcc4" stroke-width="3.2"/>
+        <path d="M15 14 L15 21" stroke="#1d1430" stroke-width="7.5"/>
+        <path d="M15 14 L15 21" stroke="#eda287" stroke-width="4.9"/>
+        <path d="M14.37 13.53 L14.37 20.53" stroke="#ffdcc4" stroke-width="3.33"/>
+        <path d="M10 25.4 Q10.6 20.8 18.6 21.6" stroke="#1d1430" stroke-width="7.3"/>
+        <path d="M10 25.4 Q10.6 20.8 18.6 21.6" stroke="#eda287" stroke-width="4.7"/>
+        <path d="M9.4 24.95 Q10 20.35 18 21.15" stroke="#ffdcc4" stroke-width="3.2"/>
+        <path d="M9.8 25.2 Q10.4 27 12 27.6" stroke="#ffdcc4" stroke-width="3.6"/>
+        <path d="M9 28.4 H26 V33.2 H9 Z" fill="#3a2f5c"/>
+        <clipPath id="c1">
+          <path d="M9 28.4 H26 V33.2 H9 Z"/>
+        </clipPath>
+        <g clip-path="url(#c1)">
+          <path d="M20.6 28 H28 V35 H20.6 Z" fill="#251c42"/>
+        </g>
+        <path d="M9 28.4 H26 V33.2 H9 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M12.6 30.8 H12.61 M17.5 30.8 H17.51 M22.4 30.8 H22.41" stroke="#e6edf9" stroke-width="2.4"/>
+      </g>
+    </g>
+  </g>
+</svg>

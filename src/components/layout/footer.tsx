@@ -8,24 +8,31 @@ const COLUMNS = [
       ["Cursors", "/cursors"],
       ["Pointer packs", "/packs"],
       ["Effects", "/effects"],
-      ["Studio", "/studio"],
     ],
   },
   {
-    title: "Learn",
+    title: "Make",
     links: [
+      ["Studio", "/studio"],
+      ["Mix a pack", "/mix"],
+      ["Draw one", `${SITE.repo}/blob/main/docs/drawing.md`],
+    ],
+  },
+  {
+    title: "Look around",
+    links: [
+      ["Play", "/play"],
+      ["Museum", "/museum"],
       ["Journal", "/journal"],
-      ["CSS cursors", "/css-cursors"],
-      ["Docs", "/docs"],
       ["Resources", "/resources"],
     ],
   },
   {
-    title: "Project",
+    title: "Look up",
     links: [
+      ["Docs", "/docs"],
+      ["CSS cursors", "/css-cursors"],
       ["GitHub", SITE.repo],
-      ["Draw one", `${SITE.repo}/blob/main/docs/drawing.md`],
-      ["Releases", `${SITE.repo}/releases`],
       ["Sponsor", "/sponsor"],
     ],
   },
@@ -49,7 +56,7 @@ export function Footer() {
             . Everything here is free under the MIT license.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {COLUMNS.map(({ title, links }) => (
             <nav key={title} aria-label={title}>
               <p className="mb-4 text-sm font-bold">{title}</p>

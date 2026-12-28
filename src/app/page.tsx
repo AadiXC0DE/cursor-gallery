@@ -3,20 +3,28 @@ import Link from "next/link";
 import { Code, Command } from "@/components/code/code";
 import { CodeTabs } from "@/components/code/tabs";
 import { EffectCard } from "@/components/effects/card";
+import { Pickup } from "@/components/hand/pickup";
 import { Tile } from "@/components/hand/tile";
 import { PostCard } from "@/components/journal/post-card";
 import { Hero } from "@/components/layout/hero";
 import { PackShowcase } from "@/components/packs/showcase";
 import { Recolor } from "@/components/packs/recolor";
+import { EXHIBITS } from "@/content/museum";
+import { GAMES } from "@/content/games";
+import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { getCursor, getCursors, getPack, getPacks } from "@/lib/art/load";
 import { htmlSource } from "@/lib/art/html";
 import { HOME_EFFECTS, HOME_PACKS, WALL } from "@/lib/featured";
 import { getPosts } from "@/lib/journal";
 import { SITE } from "@/lib/site";
 import { summarizePack, tilesFor } from "@/lib/summary";
+import { cn } from "@/lib/utils";
 import { EFFECTS } from "@/registry/effects";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/** Left out of the short version of the timeline. */
+const SKIPPED_YEARS = ["1997", "2015", "2025", "1973"];
 
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -101,6 +109,14 @@ export default function Home() {
           </p>
         </div>
         <PackShowcase packs={packs.map(summarizePack)} />
+        <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t-2 border-border pt-8 md:flex-row md:items-center">
+          <p className="max-w-lg text-lg leading-relaxed">
+            Can’t choose? Take the sword from one and the paw from another.
+          </p>
+          <Link href="/mix" className="btn">
+            Mix your own
+          </Link>
+        </div>
       </section>
 
       {!!effects.length && (
@@ -142,6 +158,79 @@ export default function Home() {
             </Link>
           </div>
           <Recolor pack={summarizePack(getPack("gallery")!)} compact />
+        </div>
+      </section>
+
+      <section aria-labelledby="play" className="pt-28 md:pt-44">
+        <div className="shell flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
+          <h2 id="play" className="display text-5xl md:text-7xl">
+            Waste some time
+          </h2>
+          <p className="max-w-sm leading-relaxed text-muted-foreground">
+            Four games, played with nothing but the pointer you came in with.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4">
+          {GAMES.map((game) => (
+            <Link
+              key={game.id}
+              href={`/play/${game.id}`}
+              className={cn(
+                "group flex aspect-[4/5] flex-col justify-between p-4 md:p-6",
+                DARK_GROUNDS.includes(game.ground) ? "text-white" : "text-black"
+              )}
+              style={{ background: GROUNDS[game.ground] }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/art/${game.art[0]}.svg`}
+                alt=""
+                loading="lazy"
+                className="w-20 transition-transform duration-300 group-hover:-translate-y-2 md:w-32"
+              />
+              <span className="flex flex-col gap-2">
+                <span className="display text-3xl md:text-4xl">
+                  {game.name}
+                </span>
+                <span className="text-sm leading-snug max-sm:hidden">
+                  {game.about}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="museum"
+        className="mt-28 bg-[#efe8da] text-black md:mt-44"
+      >
+        <div className="shell flex flex-col gap-14 py-16 md:py-24">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <h2 id="museum" className="display text-5xl md:text-7xl">
+              Since 1968
+            </h2>
+            <Link href="/museum" className="btn-ink">
+              Visit the museum
+            </Link>
+          </div>
+          <ol className="grid grid-cols-3 gap-x-4 gap-y-12 sm:grid-cols-4 lg:grid-cols-8">
+            {EXHIBITS.filter(({ year }) => !SKIPPED_YEARS.includes(year)).map(
+              (exhibit) => (
+                <li key={exhibit.year}>
+                  <Pickup
+                    art={exhibit.art}
+                    className="flex flex-col items-start gap-5"
+                    imageClassName="!w-16 md:!w-20"
+                  >
+                    <span className="text-sm font-bold tabular-nums">
+                      {exhibit.year}
+                    </span>
+                  </Pickup>
+                </li>
+              )
+            )}
+          </ol>
         </div>
       </section>
 

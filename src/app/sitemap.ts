@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GAMES } from "@/content/games";
 import { getCursors, getPacks } from "@/lib/art/load";
 import { getPosts } from "@/lib/journal";
 import { SITE } from "@/lib/site";
@@ -16,6 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/packs",
       "/effects",
       "/studio",
+      "/mix",
+      "/play",
+      "/museum",
       "/css-cursors",
       "/journal",
       "/resources",
@@ -25,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getCursors().map(({ id, added }) => page(`/cursors/${id}`, added)),
     ...getPacks().map(({ id, added }) => page(`/packs/${id}`, added)),
     ...EFFECTS.map(({ id, added }) => page(`/effects/${id}`, added)),
+    ...GAMES.map(({ id }) => page(`/play/${id}`)),
     ...getPosts().map(({ slug, date }) => page(`/journal/${slug}`, date)),
   ];
 }

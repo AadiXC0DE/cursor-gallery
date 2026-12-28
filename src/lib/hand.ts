@@ -89,3 +89,13 @@ export function loadArt(id: string) {
   }
   return art;
 }
+
+/** Puts on a random cursor, never the same one twice in a row. */
+export async function surprise() {
+  const { cursors } = (await (await fetch("/cursors.json")).json()) as {
+    cursors: { id: string; name: string }[];
+  };
+  const others = cursors.filter(({ id }) => id !== state.worn?.id);
+  const { id, name } = others[Math.floor(Math.random() * others.length)];
+  wear({ kind: "cursor", id, name });
+}

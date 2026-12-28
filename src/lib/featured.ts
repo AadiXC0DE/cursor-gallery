@@ -35,7 +35,7 @@ export const WALL = [
 ];
 
 /** Effects given room on the home page. The first one gets the most. */
-export const HOME_EFFECTS = ["fluid", "ascii", "silk"];
+export const HOME_EFFECTS = ["fluid", "ascii", "halftone"];
 
 /** Packs offered first on the home page. */
 export const HOME_PACKS = ["gallery", "bubblegum", "whiskers", "onebit"];

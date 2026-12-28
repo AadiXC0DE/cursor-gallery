@@ -42,6 +42,9 @@ export function GET() {
     })),
     ...[
       ["Studio", "/studio", "make your own custom editor cur svg upload"],
+      ["Mix a pack", "/mix", "combine custom set windows build your own"],
+      ["Play", "/play", "games aim fitts steady herd ducklings"],
+      ["Museum", "/museum", "history timeline hourglass beach ball engelbart"],
       ["CSS cursors", "/css-cursors", "keywords reference property values"],
       ["Resources", "/resources", "links libraries tools themes"],
       ["Docs", "/docs", "install react html windows shadcn api"],

@@ -200,7 +200,7 @@ function Meadow({ round: { field, setStatus, finish } }: { round: Round }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={i}
-            src="/art/rubber-duck.svg"
+            src="/art/extras~duckling.svg"
             alt=""
             draggable={false}
             width={SIZE}

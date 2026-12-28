@@ -22,6 +22,8 @@ export const NAV = [
   { label: "Packs", href: "/packs" },
   { label: "Effects", href: "/effects" },
   { label: "Studio", href: "/studio" },
+  { label: "Play", href: "/play" },
+  { label: "Museum", href: "/museum" },
   { label: "Journal", href: "/journal" },
   { label: "Resources", href: "/resources" },
 ];
@@ -44,7 +46,7 @@ export function Header() {
           Cursor Gallery
         </Link>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-5 xl:flex">
           <nav
             aria-label="Main"
             className="flex gap-6 text-[11px] font-black uppercase tracking-[0.16em] text-muted-foreground"
@@ -70,7 +72,7 @@ export function Header() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
           <Search className={iconButton} />
           <ThemeToggle className={iconButton} />
           <Sheet open={open} onOpenChange={setOpen}>
@@ -90,6 +92,7 @@ export function Header() {
               <nav aria-label="Main" className="flex flex-col px-6 py-4">
                 {[
                   ...NAV,
+                  { label: "Mix", href: "/mix" },
                   { label: "CSS cursors", href: "/css-cursors" },
                   { label: "Docs", href: "/docs" },
                 ].map(({ label, href }) => (
@@ -98,7 +101,7 @@ export function Header() {
                     href={href}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "display py-3 text-3xl",
+                      "display py-2.5 text-2xl",
                       path.startsWith(href) && "text-muted-foreground"
                     )}
                   >

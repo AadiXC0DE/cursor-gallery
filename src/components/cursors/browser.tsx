@@ -1,7 +1,9 @@
 "use client";
 
+import { Shuffle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Tile, type TileCursor } from "@/components/hand/tile";
+import { surprise } from "@/lib/hand";
 import { spread } from "@/lib/spread";
 import { cn } from "@/lib/utils";
 
@@ -95,9 +97,14 @@ export function Browser({ cursors }: { cursors: Entry[] }) {
               </button>
             ))}
           </div>
-          <output className="ml-auto hidden shrink-0 items-center text-sm text-muted-foreground sm:flex">
-            {shown.length}
-          </output>
+          <button
+            type="button"
+            onClick={() => void surprise()}
+            className="ml-auto hidden shrink-0 items-center gap-2 text-sm font-semibold hover:underline hover:underline-offset-4 pointer-fine:flex"
+          >
+            <Shuffle className="size-4" aria-hidden="true" />
+            Surprise me
+          </button>
         </div>
       </div>
       {shown.length ? (

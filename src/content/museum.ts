@@ -1,7 +1,7 @@
 import type { Ground } from "@/lib/art/grounds";
 
 export interface Exhibit {
-  /** A drawing id: `museum~alto`, `onebit~hand` or a cursor. */
+  /** A drawing id: `extras~alto`, `onebit~hand` or a cursor. */
   art: string;
   year: string;
   title: string;
@@ -16,7 +16,7 @@ export interface Exhibit {
 /** In order. Every drawing is ours, made after the original idea. */
 export const EXHIBITS: Exhibit[] = [
   {
-    art: "museum~upright",
+    art: "extras~upright",
     year: "1968",
     title: "The bug",
     text: "Douglas Engelbart shows a mouse to an audience for the first time. On screen it moves a small arrow that points straight up. His team calls it a bug.",
@@ -27,7 +27,7 @@ export const EXHIBITS: Exhibit[] = [
     },
   },
   {
-    art: "museum~alto",
+    art: "extras~alto",
     year: "1973",
     title: "The lean",
     text: "The Alto at Xerox PARC draws its cursor on a grid of 16 by 16 dots. Alan Kay tilts the arrow so that one side is a straight column and the other a clean diagonal. It never stands up again.",
@@ -38,7 +38,7 @@ export const EXHIBITS: Exhibit[] = [
     },
   },
   {
-    art: "museum~watch",
+    art: "extras~watch",
     year: "1984",
     title: "The wristwatch",
     text: "Susan Kare draws the pointers for the first Macintosh. When it is busy, the arrow turns into a watch, which is a kinder way of saying please wait.",
@@ -49,7 +49,7 @@ export const EXHIBITS: Exhibit[] = [
     },
   },
   {
-    art: "museum~hourglass",
+    art: "extras~hourglass",
     year: "1985",
     title: "The hourglass",
     text: "Windows 1.0 waits with an hourglass, an idea it picks up from the Apple Lisa. It stays for more than twenty years, through every version up to XP.",
@@ -72,7 +72,7 @@ export const EXHIBITS: Exhibit[] = [
     try: "Move over the source link below.",
   },
   {
-    art: "museum~disc",
+    art: "extras~disc",
     year: "1989",
     title: "The spinning disc",
     text: "NeXTSTEP 1.0 reads from slow magneto-optical discs, so its busy pointer is one, turning. Version 2 adds colour. A decade later it moves to the Mac, and people who never saw the disc call it a beach ball.",
@@ -94,7 +94,7 @@ export const EXHIBITS: Exhibit[] = [
     },
   },
   {
-    art: "museum~ring",
+    art: "extras~ring",
     year: "2007",
     title: "The blue ring",
     text: "Windows Vista retires the hourglass for a glowing ring. It says that something is happening and nothing about how long. Windows 8 later flattens it.",
@@ -105,7 +105,7 @@ export const EXHIBITS: Exhibit[] = [
     },
   },
   {
-    art: "museum~shake",
+    art: "extras~shake",
     year: "2015",
     title: "Shake to find",
     text: "Screens have grown and the arrow hasn’t. OS X El Capitan notices that people wiggle the mouse when they lose it, and makes the pointer enormous until they stop.",
@@ -118,7 +118,7 @@ export const EXHIBITS: Exhibit[] = [
     shake: true,
   },
   {
-    art: "museum~multiplayer",
+    art: "extras~multiplayer",
     year: "2016",
     title: "Somebody else",
     text: "Figma opens multiplayer editing to everyone. For the first time a lot of people share a page with pointers that aren’t theirs. Engelbart had shown two on one screen in 1968.",
@@ -129,7 +129,7 @@ export const EXHIBITS: Exhibit[] = [
     },
   },
   {
-    art: "museum~circle",
+    art: "extras~circle",
     year: "2020",
     title: "The circle",
     text: "The iPad gets a pointer, and it isn’t an arrow. It is a soft circle that turns into a bar over text and melts into buttons.",
@@ -141,7 +141,7 @@ export const EXHIBITS: Exhibit[] = [
     try: "Move over the source link below.",
   },
   {
-    art: "museum~return",
+    art: "extras~return",
     year: "2025",
     title: "The arrow again",
     text: "iPadOS 26 puts the arrow back. After five years of circles it leans to the left, just as it did on the Alto.",

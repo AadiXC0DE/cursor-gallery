@@ -50,6 +50,8 @@ ${EFFECTS.map((e) => `- [${e.name}](${SITE.url}/effects/${e.id}): ${e.about}`).j
 
 - [Docs](${SITE.url}/docs): installing on the web, Windows, macOS and Linux
 - [CSS cursors](${SITE.url}/css-cursors): every value of the cursor property
+- [Mix](${SITE.url}/mix): combine pointers from different packs
+- [Museum](${SITE.url}/museum): history of the pointer from 1968
 ${getPosts()
   .map((p) => `- [${p.title}](${SITE.url}/journal/${p.slug}): ${p.summary}`)
   .join("\n")}

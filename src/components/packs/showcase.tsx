@@ -42,10 +42,10 @@ export function PackShowcase({ packs }: { packs: PackSummary[] }) {
       <div className="flex min-w-0 flex-col gap-5">
         <Specimen pack={pack} />
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-start">
-          <p className="max-w-md leading-relaxed text-muted-foreground">
+          <p className="max-w-sm leading-relaxed text-muted-foreground">
             {pack.about}
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex shrink-0 flex-wrap gap-2 [&>*]:px-5">
             <WearButton
               item={{ kind: "pack", id: pack.id, name: pack.name }}
               className="btn-line bg-transparent text-foreground hover:bg-transparent"

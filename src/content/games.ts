@@ -33,7 +33,7 @@ export const GAMES: Game[] = [
     rules:
       "Ducklings run from you. Use that to get every one of them into the pond, three times over.",
     ground: "grass",
-    art: ["dog", "rubber-duck", "rubber-duck"],
+    art: ["dog", "extras~duckling", "extras~duckling"],
     mouseOnly: false,
     unit: "s",
   },

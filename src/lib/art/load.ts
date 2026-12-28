@@ -89,23 +89,23 @@ export const getCursor = (id: string) =>
 export const getPack = (id: string) =>
   getPacks().find((pack) => pack.id === id);
 
-/** Drawings that only appear in the museum. */
-export const getExhibits = once((): Art[] => {
-  const folder = path.join(ROOT, "museum");
+/** Drawings for the museum and the games, not in the gallery. */
+export const getExtras = once((): Art[] => {
+  const folder = path.join(ROOT, "extras");
   return fs
     .readdirSync(folder)
     .filter(isArt)
     .map((file) =>
-      read(path.join(folder, file), `museum-${file.replace(/\.\w+$/, "")}`)
+      read(path.join(folder, file), `extras-${file.replace(/\.\w+$/, "")}`)
     );
 });
 
-/** Any drawing by its address: `penguin`, `arcade~hand` or `museum~alto`. */
+/** Any drawing by its address: `penguin`, `arcade~hand` or `extras~alto`. */
 export function findArt(address: string): Art | undefined {
   const [first, second] = address.split("~");
   if (!second) return getCursor(first);
-  if (first === "museum")
-    return getExhibits().find(({ id }) => id === `museum-${second}`);
+  if (first === "extras")
+    return getExtras().find(({ id }) => id === `extras-${second}`);
   return getPack(first)?.roles[second as Role];
 }
 
@@ -114,5 +114,5 @@ export const allArt = () => [
   ...getPacks().flatMap((pack) =>
     Object.keys(pack.roles).map((role) => `${pack.id}~${role}`)
   ),
-  ...getExhibits().map(({ id }) => id.replace("museum-", "museum~")),
+  ...getExtras().map(({ id }) => id.replace("extras-", "extras~")),
 ];

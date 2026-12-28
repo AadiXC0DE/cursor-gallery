@@ -101,6 +101,26 @@ import { silk } from "@/components/cursor/effects/silk";
             returns a function that stops it, so it works in any framework. The
             loop sleeps when the pointer is still.
           </p>
+          <Code
+            language="vue"
+            title="Trail.vue"
+            code={`<script setup>
+import { onMounted, onUnmounted } from "vue";
+import { silk } from "./effects/silk";
+
+let stop;
+onMounted(() => (stop = silk({ width: 20 })));
+onUnmounted(() => stop());
+</script>`}
+          />
+          <Code
+            language="svelte"
+            title="Trail.svelte"
+            code={`<script>
+  import { silk } from "./effects/silk";
+  $effect(() => silk({ width: 20 }));
+</script>`}
+          />
         </Section>
 
         <Section id="packs" title="Packs in CSS">

@@ -97,10 +97,8 @@ export function GameFrame({
   useEffect(() => letGo, []);
 
   const button = dark ? "btn-paper" : "btn-ink";
-  const show = (score: number) =>
-    game.unit === "s"
-      ? `${(score / 1000).toFixed(1)} s`
-      : `${Math.round(score)} ms`;
+  const amount = (score: number) =>
+    game.unit === "s" ? (score / 1000).toFixed(1) : String(Math.round(score));
 
   return (
     <div
@@ -152,12 +150,13 @@ export function GameFrame({
         <div className="flex h-full flex-col justify-center gap-10 overflow-y-auto p-5 md:flex-row md:items-center md:justify-between md:p-12">
           <div className="flex flex-col items-start gap-7">
             <h1 className="display text-7xl whitespace-nowrap md:text-[9rem]">
-              {show(phase.score)}
+              {amount(phase.score)}
+              <span className="text-[0.5em] normal-case"> {game.unit}</span>
             </h1>
             <p className="text-lg" role="status">
               {phase.record
                 ? "That is your best so far."
-                : `Your best is ${show(phase.best)}.`}
+                : `Your best is ${amount(phase.best)} ${game.unit}.`}
             </p>
             <div className="flex flex-wrap gap-3">
               <button

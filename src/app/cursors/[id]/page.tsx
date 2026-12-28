@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Code, Command } from "@/components/code/code";
 import { CodeTabs } from "@/components/code/tabs";
+import { Bookmark } from "@/components/cursors/bookmark";
 import { DownloadCursor } from "@/components/cursors/download";
 import { Bench, Stage } from "@/components/cursors/stage";
 import { Tile } from "@/components/hand/tile";
@@ -141,6 +142,21 @@ import ${component} from "@/components/cursor/${id}";
                     language="html"
                     code={htmlSource(cursor, size)}
                   />
+                </>
+              ),
+            },
+            {
+              id: "anywhere",
+              label: "Any site",
+              content: (
+                <>
+                  <p className="max-w-2xl leading-relaxed text-muted-foreground">
+                    Try it on a site that isn’t yours. Drag this button to your
+                    bookmarks bar, open any page, and click it there. Click
+                    again to take it off. It is a bookmark, so there is nothing
+                    to install and it only runs when you press it.
+                  </p>
+                  <Bookmark id={id} name={cursor.name} />
                 </>
               ),
             },

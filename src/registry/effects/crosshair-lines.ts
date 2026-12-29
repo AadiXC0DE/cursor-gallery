@@ -29,6 +29,9 @@ export function crosshairLines({
   const top = spring();
   const right = spring();
   const bottom = spring();
+  /** How far the lines have run out from the pointer, 0 to 1. */
+  const open = spring();
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let from: { x: number; y: number } | null = null;
   let to = { x: 0, y: 0 };
   let stay = 0;
@@ -68,8 +71,15 @@ export function crosshairLines({
       if (!pointer.inside && !pointer.down) {
         held = false;
         from = null;
-        return false;
-      }
+        // They wind back in instead of vanishing.
+        open.to(0, 17, 0, dt);
+        if (calm || open.at < 0.004) {
+          open.at = open.speed = 0;
+          return false;
+        }
+      } else if (calm) open.at = 1;
+      else open.to(1, 11, 0, dt);
+      const out = pointer.inside || pointer.down;
       const { x, y } = pointer;
       if (pointer.down) {
         from ??= { x, y };
@@ -112,7 +122,7 @@ export function crosshairLines({
           Math.abs(side.speed) / 20
         );
       });
-      held = true;
+      held = out;
 
       context.fillStyle = context.strokeStyle = color;
       const line = (atX: number, atY: number, w: number, h: number) =>
@@ -120,12 +130,23 @@ export function crosshairLines({
       const thin = weight / 2;
       // Open in the middle, so the spot itself is never covered.
       const hole = 9;
-      line(0, y - thin, x - hole, weight);
-      line(x + hole, y - thin, width - x - hole, weight);
-      line(x - thin, 0, weight, y - hole);
-      line(x - thin, y + hole, weight, height - y - hole);
+      const far = open.at * Math.max(width, height);
+      const west = Math.min(x - hole, far);
+      const east = Math.min(width - x - hole, far);
+      const north = Math.min(y - hole, far);
+      const south = Math.min(height - y - hole, far);
+      line(x - hole - west, y - thin, west, weight);
+      line(x + hole, y - thin, east, weight);
+      line(x - thin, y - hole - north, weight, north);
+      line(x - thin, y + hole, weight, south);
       context.beginPath();
-      context.arc(x, y, Math.max(weight, 1.8), 0, Math.PI * 2);
+      context.arc(
+        x,
+        y,
+        Math.max(weight, 1.8) * Math.min(open.at * 4, 1),
+        0,
+        Math.PI * 2
+      );
       context.fill();
 
       if (ticks > 0) {
@@ -134,15 +155,21 @@ export function crosshairLines({
         for (let n = 1; n * ticks < Math.max(width, height); n++) {
           const at = n * ticks;
           const major = n % 5 === 0;
-          const size = major ? 9 : 4;
-          if (at < width && Math.abs(at - x) > hole + 4) {
+          // Ticks stand up as the pointer passes, like grass.
+          const tall = (away: number) =>
+            (major ? 9 : 4) + 9 * Math.exp(-((away / 54) ** 2));
+          const besideX = Math.abs(at - x);
+          const besideY = Math.abs(at - y);
+          if (at < width && besideX > hole + 4 && besideX < far) {
+            const size = tall(besideX);
             line(at - thin, y - size, weight, size * 2);
             if (major && Math.abs(at - x) > 70) {
               context.textAlign = "center";
               context.fillText(String(at), at, y - 19);
             }
           }
-          if (at < height && Math.abs(at - y) > hole + 4) {
+          if (at < height && besideY > hole + 4 && besideY < far) {
+            const size = tall(besideY);
             line(x - size, at - thin, size * 2, weight);
             if (major && Math.abs(at - y) > 60) {
               context.textAlign = "left";
@@ -152,6 +179,7 @@ export function crosshairLines({
         }
       }
 
+      if (!out) return;
       const l = left.at;
       const t = top.at;
       const r = right.at;
@@ -221,7 +249,9 @@ export function crosshairLines({
       // On a link everything goes on one plate, clear of its words.
       if (box) plate(`${place}  ${sizeOf(box.width, box.height)}`, l, clear);
       if (measured) plate(sizeOf(r - l, b - t), l, clear);
-      return restless > 0.05 || (from && !pointer.down) ? undefined : false;
+      return restless > 0.05 || open.at < 0.995 || (from && !pointer.down)
+        ? undefined
+        : false;
     },
   });
 }

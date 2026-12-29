@@ -16,6 +16,7 @@ export function RunEffect({
   ground,
   options,
   wander = true,
+  middle = 0.5,
   className,
   children,
 }: {
@@ -24,6 +25,8 @@ export function RunEffect({
   ground?: Ground;
   options?: EffectValues;
   wander?: boolean;
+  /** Height the invisible pointer keeps to, 0 to 1. Raise it above words. */
+  middle?: number;
   className?: string;
   children?: ReactNode;
 }) {
@@ -38,7 +41,9 @@ export function RunEffect({
     let visible = false;
     let current = true;
     let resumeAt = 0;
-    const phase = Math.random() * 10;
+    let phase = Math.random() * 10;
+    let last = 0;
+    let hurry = 0;
 
     const send = (type: string, x: number, y: number) => {
       const rect = target.getBoundingClientRect();
@@ -53,14 +58,30 @@ export function RunEffect({
     };
     const drift = (time: number) => {
       frame = requestAnimationFrame(drift);
+      const dt = Math.min(Math.max(time - last, 0) / 1000, 0.1);
+      last = time;
       if (time < resumeAt) return;
-      const t = time / 1000 + phase;
       const { clientWidth: w, clientHeight: h } = target;
-      send(
-        "pointermove",
-        w * (0.5 + 0.34 * Math.sin(t * 0.9) + 0.06 * Math.sin(t * 2.7)),
-        h * (0.5 + 0.28 * Math.sin(t * 1.35 + 1) + 0.05 * Math.cos(t * 3.1))
-      );
+      const at = (t: number) => ({
+        x: w * (0.5 + 0.34 * Math.sin(t * 0.9) + 0.06 * Math.sin(t * 2.7)),
+        y:
+          h *
+          (middle +
+            0.56 * middle * Math.sin(t * 1.35 + 1) +
+            0.05 * Math.cos(t * 3.1)),
+      });
+      // Paced in pixels, because half of these feed on speed and go quiet if
+      // it dawdles. Off with a dash, so a card fills up at once.
+      hurry *= Math.exp(-1.5 * dt);
+      const pace =
+        (380 + 170 * Math.sin(time / 700) + 700 * hurry) *
+        Math.min(Math.sqrt(w / 480), 1.7);
+      const from = at(phase);
+      const ahead = at(phase + 0.02);
+      const stride = Math.hypot(ahead.x - from.x, ahead.y - from.y) / 0.02;
+      phase += dt * Math.min(pace / (stride || 1), 4);
+      const { x, y } = at(phase);
+      send("pointermove", x, y);
     };
     const onReal = (event: PointerEvent) => {
       if (event.isTrusted) resumeAt = performance.now() + 1500;
@@ -70,6 +91,8 @@ export function RunEffect({
       const effect = await import(`@/registry/effects/${id}`);
       if (!current || !visible || stop) return;
       stop = effect[fn]({ ...JSON.parse(key), target });
+      last = performance.now();
+      hurry = 1;
       if (wander) frame = requestAnimationFrame(drift);
     };
     const observer = new IntersectionObserver(([entry]) => {
@@ -90,7 +113,7 @@ export function RunEffect({
       cancelAnimationFrame(frame);
       stop?.();
     };
-  }, [id, fn, key, wander]);
+  }, [id, fn, key, wander, middle]);
 
   return (
     <div

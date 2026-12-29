@@ -6,8 +6,8 @@ export interface PawOptions {
   /** Stripes up the arm. */
   stripe?: string;
   ink?: string;
-  /** Edge the cat is sitting behind. */
-  side?: "bottom" | "top" | "left" | "right";
+  /** Edge the cat is sitting behind. `auto` takes the one with room to reach. */
+  side?: "auto" | "bottom" | "top" | "left" | "right";
   /** Width of the paw, in pixels. */
   size?: number;
 }
@@ -18,7 +18,7 @@ export function paw({
   color = "#ff9a3d",
   stripe = "#d9601a",
   ink = "#18181b",
-  side = "bottom",
+  side: wanted = "auto",
   size = 118,
 }: PawOptions = {}) {
   const x = spring();
@@ -42,6 +42,9 @@ export function paw({
       const context = context2d(stage);
       const { width, height, pointer } = stage;
       context.clearRect(0, 0, width, height);
+      // Reaching across a wide page shows off the whole arm. A narrow one only
+      // has room at the top, since words tend to sit at the bottom.
+      const side = wanted === "auto" ? (width < 600 ? "top" : "right") : wanted;
       const upright = side === "bottom" || side === "top";
       const edgeX = side === "left" ? -size : width + size;
       const edgeY = side === "top" ? -size : height + size;
@@ -116,7 +119,7 @@ export function paw({
       // Tabby stripes, measured back from the paw so they travel with it.
       context.fillStyle = stripe;
       const around = long * 1.08;
-      for (let n = 0; n < 14; n++) {
+      for (let n = 0; n < 48; n++) {
         const t = 1 - (size * (0.8 + n * 0.42)) / around;
         if (t < 0) break;
         const u = 1 - t;

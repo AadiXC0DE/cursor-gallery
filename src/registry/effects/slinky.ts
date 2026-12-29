@@ -29,6 +29,8 @@ export function slinky({
   let chain: Coil[] = [];
   let shown = 0;
   let owed = 0;
+  /** How fast it is dropping once nobody holds it. */
+  let drop = 0;
   /** Gap between coils when it hangs still. */
   const rest = size / 17;
 
@@ -47,13 +49,14 @@ export function slinky({
           vy: 0,
         }));
       }
-      shown += ((pointer.inside ? 1 : 0) - shown) * ease(10, dt);
+      shown += (1 - shown) * ease(10, dt);
+      drop = pointer.inside ? 0 : drop + 2400 * dt;
 
       const head = chain[0];
       const steps = Math.floor((owed += dt) / STEP);
       owed -= steps * STEP;
-      const goX = (pointer.x - head.x) / (steps || 1);
-      const goY = (pointer.y - head.y) / (steps || 1);
+      const goX = drop ? 0 : (pointer.x - head.x) / (steps || 1);
+      const goY = drop ? drop * STEP : (pointer.y - head.y) / (steps || 1);
       const drag = Math.exp(-3.6 * STEP);
       for (let n = 0; n < steps; n++) {
         head.x += goX;
@@ -77,7 +80,7 @@ export function slinky({
         }
       }
 
-      let busy = Math.abs((pointer.inside ? 1 : 0) - shown) > 0.01;
+      let busy = 1 - shown > 0.01;
       const thick = size / 15;
       for (let i = chain.length - 1; i >= 0; i--) {
         const coil = chain[i];
@@ -108,11 +111,11 @@ export function slinky({
         context.lineWidth = thick;
         context.stroke();
       }
-      if (busy) return;
-      if (!pointer.inside) {
-        chain = [];
-        context.clearRect(0, 0, stage.width, stage.height);
-      }
+      if (pointer.inside) return busy ? undefined : false;
+      // Let go of, it falls off the page.
+      if (chain.some(({ y }) => y < stage.height + size)) return;
+      chain = [];
+      shown = 0;
       return false;
     },
   });

@@ -14,7 +14,7 @@ export interface SilkOptions {
 export function silk({
   target,
   colors = ["#ff5436", "#ffb81f", "#2a4bff"],
-  width = 24,
+  width = 30,
   length = 34,
 }: SilkOptions = {}) {
   type Point = { x: number; y: number };
@@ -30,6 +30,14 @@ export function silk({
   /** Short round strokes, so the ribbon stays whole even when it doubles back. */
   const trace = (context: CanvasRenderingContext2D, points: Point[]) => {
     const last = points.length - 1;
+    // Bunched up it would only be a blot, so it narrows as it catches up.
+    let long = 0;
+    for (let i = 1; i <= last; i++)
+      long += Math.hypot(
+        points[i].x - points[i - 1].x,
+        points[i].y - points[i - 1].y
+      );
+    const full = width * shown * Math.min(long / (width * 5), 1) ** 0.7;
     let { x, y } = points[0];
     let fromX = x;
     let fromY = y;
@@ -43,7 +51,7 @@ export function silk({
         // Swells quickly behind the pointer, then draws out to a point.
         const along = (i - 1 + t) / (last - 1);
         const swell = Math.sin(Math.PI * along ** 0.55);
-        context.lineWidth = Math.max(width * shown * swell, 0.1);
+        context.lineWidth = Math.max(full * swell, 0.1);
         context.beginPath();
         context.moveTo(x, y);
         x = (1 - t) ** 2 * fromX + 2 * t * (1 - t) * turn.x + t * t * toX;
@@ -109,7 +117,7 @@ export function silk({
           head.y += ribbon.vy * step;
         }
         for (let i = 1; i < points.length; i++) {
-          const lag = ease((44 - slack * 12) * (1 - (i / length) * 0.4), dt);
+          const lag = ease((34 - slack * 9) * (1 - (i / length) * 0.42), dt);
           points[i].x += (points[i - 1].x - points[i].x) * lag;
           points[i].y += (points[i - 1].y - points[i].y) * lag;
         }

@@ -61,6 +61,7 @@ export function Playground({
         fn={effect.fn}
         ground={ground}
         options={values}
+        middle={0.36}
         className={cn(
           "flex h-[34rem] items-end pt-16 lg:h-[44rem]",
           dark ? "text-white" : "text-black"

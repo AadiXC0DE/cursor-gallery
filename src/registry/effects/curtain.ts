@@ -13,6 +13,8 @@ export interface CurtainOptions {
 }
 
 const STEP = 1 / 90;
+/** Strings with the same bead order repeat this often. */
+const REPEAT = 12;
 
 /** A bead curtain across the page. Walk through it. */
 export function curtain({
@@ -29,14 +31,22 @@ export function curtain({
     oldX: Float32Array;
     oldY: Float32Array;
     awake: boolean;
+    /** Hanging straight, so it can be drawn from the picture. */
+    plumb: boolean;
   };
   let strands: Strand[] = [];
   let owed = 0;
+  let still = 0;
   let handX = 0;
   let handY = 0;
   const pitch = bead * 1.5;
   // Each colour is drawn once and stamped, which is far quicker than arcs.
   const stamps = colors.map(() => document.createElement("canvas"));
+  // Strings hanging still are cut from a drawing of the whole curtain.
+  const hung = document.createElement("canvas");
+  const colorOf = (column: number, i: number) =>
+    Math.floor((i + Math.abs((column % REPEAT) - REPEAT / 2)) / 2) %
+    stamps.length;
 
   return createStage({
     target,
@@ -61,8 +71,38 @@ export function curtain({
         const count = down - (i % 2);
         const y = Float32Array.from({ length: count }, (_, n) => n * pitch - 4);
         const x = new Float32Array(count).fill(home);
-        return { home, x, y, oldX: x.slice(), oldY: y.slice(), awake: false };
+        return {
+          home,
+          x,
+          y,
+          oldX: x.slice(),
+          oldY: y.slice(),
+          awake: false,
+          plumb: true,
+        };
       });
+      hung.width = Math.ceil(REPEAT * (bead + 2) * dpr);
+      hung.height = Math.ceil(height * dpr);
+      const context = hung.getContext("2d")!;
+      context.scale(dpr, dpr);
+      context.fillStyle = "#18181b";
+      const size = bead + 2;
+      for (let column = 0; column < REPEAT; column++) {
+        context.fillRect(
+          (column + 0.5) * size - 0.75,
+          0,
+          1.5,
+          (down - 2) * pitch
+        );
+        for (let i = 1; i < down; i++)
+          context.drawImage(
+            stamps[colorOf(column, i)],
+            column * size,
+            i * pitch - 4 - size / 2,
+            size,
+            size
+          );
+      }
     },
     frame(stage, dt) {
       const context = context2d(stage);
@@ -73,8 +113,9 @@ export function curtain({
       owed -= steps * STEP;
       const fromX = pointer.x - pointer.dx;
       const fromY = pointer.y - pointer.dy;
-      const drag = Math.exp(-1.7 * STEP);
+      const drag = Math.exp(-2.1 * STEP);
       const fall = 1400 * STEP * STEP;
+      still = pointer.dx || pointer.dy ? 0 : still + dt;
       let busy = false;
       for (const strand of strands) {
         const { x, y, oldX, oldY } = strand;
@@ -83,7 +124,10 @@ export function curtain({
           Math.min(pointer.x, fromX) - radius - gap < strand.home &&
           Math.max(pointer.x, fromX) + radius + gap > strand.home;
         if (near && (pointer.dx || pointer.dy)) strand.awake = true;
+        // Leaning on a hand that has just gone.
+        if (!strand.plumb && !pointer.inside) strand.awake = true;
         if (!strand.awake) continue;
+        strand.plumb = false;
         let motion = 0;
         for (let n = 1; n <= steps; n++) {
           handX = fromX + (pointer.dx * n) / steps;
@@ -107,39 +151,71 @@ export function curtain({
               y[i] += (dy / (away || 1)) * push * 0.25;
             }
           }
-          for (let pass = 0; pass < 5; pass++)
-            for (let i = 1; i < x.length; i++) {
-              const dx = x[i] - x[i - 1];
-              const dy = y[i] - y[i - 1];
-              const away = Math.hypot(dx, dy) || 1;
-              const off = (away - pitch) / away;
-              const share = i === 1 ? 0 : 0.5;
-              x[i - 1] += dx * off * share;
-              y[i - 1] += dy * off * share;
-              x[i] -= dx * off * (1 - share);
-              y[i] -= dy * off * (1 - share);
-            }
+          // Each bead is set at arm's length from the one above, so one pass
+          // is enough. The bead above gets the tug back as speed.
+          for (let i = 1; i < x.length; i++) {
+            const dx = x[i] - x[i - 1];
+            const dy = y[i] - y[i - 1];
+            const off = pitch / (Math.hypot(dx, dy) || 1) - 1;
+            x[i] += dx * off;
+            y[i] += dy * off;
+            if (i === 1) continue;
+            oldX[i - 1] += dx * off * 0.92;
+            oldY[i - 1] += dy * off * 0.92;
+          }
           for (let i = 1; i < x.length; i++)
             motion = Math.max(motion, Math.abs(x[i] - oldX[i]));
         }
-        if (steps && motion < 0.006 && !pointer.dx) strand.awake = false;
+        const end = x.length - 1;
+        if (
+          steps &&
+          motion < 0.014 &&
+          !pointer.dx &&
+          Math.abs(x[end] - strand.home) < 0.5
+        ) {
+          // Close enough to plumb that nobody sees the last of it.
+          strand.awake = false;
+          strand.plumb = true;
+          x.fill(strand.home);
+          for (let i = 0; i <= end; i++) y[i] = i * pitch - 4;
+          oldX.set(x);
+          oldY.set(y);
+        }
+        // Resting against a hand that is not going anywhere.
+        if (pointer.inside && still > 5) strand.awake = false;
         busy ||= strand.awake;
       }
 
+      const size = bead + 2;
+      const { dpr } = stage;
       context.beginPath();
-      for (const { x, y } of strands) {
+      strands.forEach(({ plumb, home, x, y }, column) => {
+        if (plumb) {
+          const high = Math.min(y[y.length - 1] + size / 2 + 1, stage.height);
+          context.drawImage(
+            hung,
+            (column % REPEAT) * size * dpr,
+            0,
+            size * dpr,
+            high * dpr,
+            home - size / 2,
+            0,
+            size,
+            high
+          );
+          return;
+        }
         context.moveTo(x[0], y[0]);
         for (let i = 1; i < x.length; i++) context.lineTo(x[i], y[i]);
-      }
+      });
       context.strokeStyle = "#18181b";
       context.lineWidth = 1.5;
       context.stroke();
-      const size = bead + 2;
-      strands.forEach(({ x, y }, column) => {
-        const fold = Math.abs((column % 12) - 6);
+      strands.forEach(({ plumb, x, y }, column) => {
+        if (plumb) return;
         for (let i = 1; i < x.length; i++)
           context.drawImage(
-            stamps[Math.floor((i + fold) / 2) % stamps.length],
+            stamps[colorOf(column, i)],
             x[i] - size / 2,
             y[i] - size / 2,
             size,

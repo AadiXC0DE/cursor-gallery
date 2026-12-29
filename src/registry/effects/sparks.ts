@@ -43,7 +43,8 @@ export function sparks({
     angle: number,
     speed: number,
     life: number,
-    fork = false
+    fork = false,
+    spent = 0
   ) => {
     if (live.length >= MOST) return;
     live.push({
@@ -51,7 +52,7 @@ export function sparks({
       y,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-      age: 0,
+      age: life * spent,
       life,
       size: size * (fork ? 0.6 : 0.55 + Math.random() * 0.6),
       fork,
@@ -77,7 +78,12 @@ export function sparks({
 
       const moved = Math.hypot(pointer.dx, pointer.dy);
       if (pointer.inside && (moved > 0.5 || pointer.down)) {
-        owed += (moved / 100) * amount + (pointer.down ? dt * amount * 5 : 0);
+        // Lean on the wheel and it roars. A slow scrape only gives embers.
+        const bite = Math.min(moved / dt / 750, 1.5);
+        owed +=
+          (moved / 100) * amount * (0.6 + bite) +
+          (pointer.down ? dt * amount * 5 : 0);
+        const dull = pointer.down ? 0 : Math.max(0.3 - bite * 0.5, 0);
         // The wheel throws them back the way it came, and a little up.
         const back =
           moved > 0.5
@@ -92,7 +98,9 @@ export function sparks({
             pointer.y - pointer.dy * along,
             back + wide,
             rush * (0.35 + Math.random() ** 2 * 1.5),
-            0.35 + Math.random() * 0.95
+            0.35 + Math.random() * 0.95,
+            false,
+            dull * Math.random()
           );
         }
       }

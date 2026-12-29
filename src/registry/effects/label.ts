@@ -89,13 +89,15 @@ export function label({
       context.translate(pointer.x, pointer.y);
       context.rotate(angle.at);
       context.beginPath();
-      context.roundRect(
-        side > 0 ? -tall : -long,
-        -tall,
-        long + tall,
-        tall * 2,
-        tall
-      );
+      // A luggage tag: square at the loose end, corners cut at the eyelet.
+      const cut = tall * 0.3;
+      context.moveTo(-side * tall, -cut);
+      context.lineTo(-side * cut, -tall);
+      context.lineTo(side * long, -tall);
+      context.lineTo(side * long, tall);
+      context.lineTo(-side * cut, tall);
+      context.lineTo(-side * tall, cut);
+      context.closePath();
       context.fillStyle = color;
       context.fill();
       context.clip();

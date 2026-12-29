@@ -31,6 +31,9 @@ export function ring({
   /** Velocity, smoothed, for the stretch. */
   let vx = 0;
   let vy = 0;
+  /** Rings like a struck hoop when it stops short or is clicked. */
+  const hum = spring(0);
+  let rushed = 0;
   /** 1 while the ring is loose, 0 once it holds a link. */
   let loose = 1;
   let held = false;
@@ -41,6 +44,15 @@ export function ring({
     hideCursor: true,
     front: true,
     ignoreReducedMotion: true,
+    press() {
+      hum.speed -= size * 2;
+    },
+    release() {
+      // Lets go with a snap.
+      hum.speed += size * 5;
+      width.speed += size * 7;
+      height.speed += size * 7;
+    },
     frame(stage, dt) {
       const context = context2d(stage);
       const { pointer } = stage;
@@ -55,7 +67,7 @@ export function ring({
       const over = pointer.over?.isConnected ? pointer.over : null;
       const box = over && boxOf(stage, over);
       const hug = pointer.down ? GAP - 5 : GAP;
-      const round = held ? size * (pointer.down ? 0.62 : 1) : 0;
+      const round = held ? size * (pointer.down ? 0.5 : 1) : 0;
       const wide = box ? box.width + hug * 2 : round;
       const high = box ? box.height + hug * 2 : round;
       // Square corners stay square. Round ones grow with the gap.
@@ -82,15 +94,53 @@ export function ring({
 
       const w = Math.max(width.at, 0);
       const h = Math.max(height.at, 0);
-      context.strokeStyle = context.fillStyle = color;
+      context.fillStyle = color;
+      const speed = Math.hypot(vx, vy);
+      // Stopping hard sets it ringing.
+      if (loose > 0.5) hum.speed += Math.max(rushed - speed, 0) * 0.14;
+      rushed = speed;
+      hum.to(0, 44, 0.86, dt);
       if (w > 1 && h > 1) {
         // Stretch along the way it is going, and thin out across it.
-        const speed = Math.hypot(vx, vy);
         const long = 1 + (loose * 0.75 * speed) / (speed + 900);
         const thin = 1 / long;
         const ux = speed > 0.01 ? vx / speed : 1;
         const uy = speed > 0.01 ? vy / speed : 0;
         const skew = (long - thin) * ux * uy;
+        const line = Math.min(weight, w / 2);
+        // Ink piles up at the back and runs thin at the front.
+        const slip = (loose * line * 0.42 * speed) / (speed + 500);
+        const wave = Math.min(Math.max(hum.at, -w / 7), w / 7) * loose;
+        const heading = Math.atan2(uy, ux);
+        const outline = (grow: number, forward: number) => {
+          const wide = Math.max(w + grow, 0);
+          const high = Math.max(h + grow, 0);
+          const atX = ux * forward;
+          const atY = uy * forward;
+          if (Math.abs(wave) < 0.05) {
+            const bend = Math.max(
+              corner.at + (corner.at > 0.5 ? grow / 2 : 0),
+              0
+            );
+            context.roundRect(
+              atX - wide / 2,
+              atY - high / 2,
+              wide,
+              high,
+              Math.min(bend, wide / 2, high / 2)
+            );
+            return;
+          }
+          for (let i = 0; i < 72; i++) {
+            const angle = (i / 72) * Math.PI * 2;
+            const r = 1 + (wave / w) * 2 * Math.cos((angle - heading) * 3);
+            const px = atX + (Math.cos(angle) * wide * r) / 2;
+            const py = atY + (Math.sin(angle) * high * r) / 2;
+            if (i) context.lineTo(px, py);
+            else context.moveTo(px, py);
+          }
+          context.closePath();
+        };
         context.save();
         context.translate(x.at, y.at);
         context.transform(
@@ -102,17 +152,10 @@ export function ring({
           0
         );
         context.beginPath();
-        context.roundRect(
-          -w / 2,
-          -h / 2,
-          w,
-          h,
-          Math.min(Math.max(corner.at, 0), w / 2, h / 2)
-        );
-        // Stroked outside the stretch, so the line keeps one width.
+        outline(line, 0);
+        outline(-line, slip);
+        context.fill("evenodd");
         context.restore();
-        context.lineWidth = Math.min(weight, w / 2);
-        context.stroke();
       }
       context.beginPath();
       context.arc(pointer.x, pointer.y, Math.max(dot.at, 0), 0, Math.PI * 2);
@@ -126,7 +169,8 @@ export function ring({
           Math.abs(corner.at - bend) >
           0.1 ||
         Math.abs(x.speed) + Math.abs(y.speed) + Math.abs(width.speed) > 1 ||
-        Math.abs(dot.speed) > 0.5;
+        Math.abs(dot.speed) > 0.5 ||
+        Math.abs(hum.at) + Math.abs(hum.speed) / 40 > 0.08;
       return moving ? undefined : false;
     },
   });

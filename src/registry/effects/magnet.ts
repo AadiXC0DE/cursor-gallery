@@ -156,7 +156,8 @@ export function magnet({
         if (!near && !x.at && !y.at) continue;
         // Full strength on top of it, fading out to nothing at the limit.
         const lean = near
-          ? strength * (1 - gap / reach) * (pointer.down ? 0.4 : 1)
+          ? // Hardly anything from far off, then a real tug.
+            strength * (1 - (gap / reach) ** 1.7) * (pointer.down ? 0.4 : 1)
           : 0;
         // Never further than half its own height, or menus would pile up.
         const most = Math.min(width, height) / 2;
@@ -177,6 +178,10 @@ export function magnet({
           continue;
         }
         restless ||= !rest;
+        // The practice chips are loose enough to roll as they slide.
+        const sign = element.firstElementChild;
+        if (sign instanceof SVGElement && demo.contains(element))
+          sign.style.transform = `rotate(${((x.at / width) * 1.1).toFixed(3)}rad)`;
         element.style.translate = `${x.at.toFixed(2)}px ${y.at.toFixed(2)}px`;
       }
       return restless ? undefined : false;

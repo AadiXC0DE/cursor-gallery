@@ -26,10 +26,20 @@ export function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between gap-6 px-4">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 text-lg font-black uppercase italic tracking-tighter"
+          className="group flex shrink-0 items-start text-lg font-black uppercase italic leading-none tracking-tighter"
         >
-          <span className="size-2.5 rounded-full bg-foreground" />
           Cursor Gallery
+          {/* The full stop, if full stops were any use for clicking. */}
+          <svg
+            viewBox="0 0 20 27"
+            aria-hidden="true"
+            className="-ml-px mt-2.5 h-4 transition-transform duration-200 ease-out group-hover:-translate-x-1 group-hover:-translate-y-1"
+          >
+            <path
+              d="M0 0V22.5L5.8 17.4L9.6 25.6L14 23.6L10.3 15.7L18 15Z"
+              fill="#ff5436"
+            />
+          </svg>
         </Link>
 
         <div className="hidden items-center gap-5 xl:flex">

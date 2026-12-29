@@ -2,10 +2,26 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import { Scene, type Actor, type Does } from "@/components/site/scene";
 import type { Exhibit as ExhibitData } from "@/content/museum";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { hold, letGo } from "@/lib/hand";
 import { cn } from "@/lib/utils";
+
+const HABITS: Does[] = ["hop", "look", "slide", "flee", "hop", "look", "slide"];
+
+/** The bottom edge: a whole row of the pointer of that year. */
+function row(art: string, year: string): Actor[] {
+  const does = HABITS[Number(year) % HABITS.length];
+  return Array.from({ length: 13 }, (_, i) => ({
+    art,
+    x: i * 8.4,
+    y: i % 2 ? 84 : 66,
+    size: 12,
+    does,
+    by: does === "slide" ? (i % 2 ? 0.1 : -0.1) : does === "hop" ? 0.7 : 0.4,
+  }));
+}
 
 /** One year. While the pointer is inside, it is the pointer of that year. */
 export function Exhibit({
@@ -33,7 +49,7 @@ export function Exhibit({
       )}
       style={{ background: GROUNDS[exhibit.ground] }}
     >
-      <div className="shell grid items-center gap-8 py-16 md:min-h-[34rem] md:grid-cols-[1fr_1fr] md:gap-16 md:py-20">
+      <div className="shell grid items-center gap-8 pb-40 pt-16 md:grid-cols-[1fr_1fr] md:gap-16 md:pb-52 md:pt-20">
         <div className="flex flex-col gap-10">
           <p
             className="display -ml-1 text-[27vw] leading-[0.8] !tracking-[-0.025em] md:text-[13rem]"
@@ -47,7 +63,7 @@ export function Exhibit({
             src={`/art/${exhibit.art}.live.svg`}
             alt=""
             loading="lazy"
-            className="tile-art !mb-0 !w-40 md:!w-48"
+            className="tile-art !mb-0 !w-56 md:!w-80"
           />
         </div>
         <div className="flex max-w-md flex-col items-start gap-5">
@@ -70,6 +86,10 @@ export function Exhibit({
           </Link>
         </div>
       </div>
+      <Scene
+        actors={row(exhibit.art, exhibit.year)}
+        className="top-auto h-28 md:h-40"
+      />
     </section>
   );
 }

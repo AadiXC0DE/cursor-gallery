@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Chameleon"
+  data-about="Watches a fly, changes colour and has it for lunch over links"
+  data-tags="animals pointing"
+  data-ground="blush"
+  data-hotspot="4 5"
+  data-added="2026-12-29">
+  <path d="M2 31 H32" stroke="#1d1430" stroke-width="4.6"/>
+  <path d="M2 31 H32" stroke="#a8622e" stroke-width="2.2"/>
+  <path d="M11.4 15.6 L4.4 5.4" stroke="#1d1430" stroke-width="3.4" data-loop="scale: 0 0" data-loop-hover="scale: 0 0 1 1 0 0" data-times="0 0.3 0.4 0.46 0.58 1" data-dur-hover="1.3" data-origin="11.4 15.6"/>
+  <path d="M11.4 15.6 L4.4 5.4" stroke="#ff5a8a" stroke-width="1.5" data-loop="scale: 0 0" data-loop-hover="scale: 0 0 1 1 0 0" data-times="0 0.3 0.4 0.46 0.58 1" data-dur-hover="1.3" data-origin="11.4 15.6"/>
+  <g data-loop="x: 0 0.8 0 -0.4 0.5 0; y: 0 -0.8 0 0.6 -0.5 0; scale: 1 1" data-loop-hover="x: 0 0 0 6.6 6.6 0; y: 0 0 0 9.6 9.6 0; scale: 1 1 1 0.3 0 0" data-times="0 0.3 0.46 0.58 0.6 1" data-dur="0.9" data-dur-hover="1.3" data-origin="4 5">
+    <path d="M3.4 4.4 C0.6 3.6 1.4 0.8 3.8 2.8 C5 0.4 7.6 1.4 5 4.4 Z" fill="#dff4ff" stroke="#1d1430" stroke-width="1"/>
+    <ellipse cx="4" cy="5.4" rx="2.1" ry="1.7" fill="#1d1430"/>
+  </g>
+  <g data-press="scaleY: 0.9" data-origin="18 30">
+    <path d="M12.6 24 L11.6 30 M22 24.6 L22.6 30" stroke="#1d1430" stroke-width="4.6"/>
+    <path d="M12.6 24 L11.6 29.6 M22 24.6 L22.6 29.6" stroke="#2f9e4f" stroke-width="2"/>
+    <path d="M27 21.6 C32.6 21 33 13.4 28.4 13 C24.6 12.8 24.4 17.4 27.4 17.2" stroke="#1d1430" stroke-width="4.8"/>
+    <path d="M27 21.6 C32.6 21 33 13.4 28.4 13 C24.6 12.8 24.4 17.4 27.4 17.2" stroke="#5fd35a" stroke-width="2.2"/>
+    <clipPath id="skin"><path d="M7 17.4 C6.8 14 9.4 9 14.4 7 C17.4 9 18.4 11 19 12.6 C24 12.4 28.6 16.4 28.4 21 C28 26 22 27.4 16.6 26.6 C11 26 7.2 22 7 17.4 Z"/></clipPath>
+    <path d="M7 17.4 C6.8 14 9.4 9 14.4 7 C17.4 9 18.4 11 19 12.6 C24 12.4 28.6 16.4 28.4 21 C28 26 22 27.4 16.6 26.6 C11 26 7.2 22 7 17.4 Z" fill="#5fd35a"/>
+    <g clip-path="url(#skin)">
+      <path d="M6 22 C14 25 22 25 29 19 V29 H6 Z" fill="#2f9e4f"/>
+      <path d="M20 12 V20 M24 13 V20" stroke="#d6f56a" stroke-width="1.7"/>
+      <g data-loop="opacity: 0 0" data-loop-hover="opacity: 0 1 1 1 1 0" data-times="0 0.2 0.4 0.6 0.85 1" data-dur-hover="1.3">
+        <path d="M4 4 H31 V30 H4 Z" fill="#ff6a3d"/>
+        <path d="M6 22 C14 25 22 25 29 19 V29 H6 Z" fill="#c92c5f"/>
+        <path d="M20 12 V20 M24 13 V20" stroke="#ffe23d" stroke-width="1.7"/>
+      </g>
+    </g>
+    <path d="M7 17.4 C6.8 14 9.4 9 14.4 7 C17.4 9 18.4 11 19 12.6 C24 12.4 28.6 16.4 28.4 21 C28 26 22 27.4 16.6 26.6 C11 26 7.2 22 7 17.4 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M7.6 19.4 Q11.4 20.4 14.6 19" stroke="#1d1430" stroke-width="1.2"/>
+    <circle cx="13.2" cy="13.8" r="3.3" fill="#ffe9a0" stroke="#1d1430" stroke-width="1.3"/>
+    <circle cx="12.2" cy="12.8" r="1.4" fill="#1d1430" data-loop="x: 0 0.6 0 0 2 2 0; y: 0 0.4 0 0 1 1 0" data-loop-hover="x: 0 0" data-dur="2.8"/>
+  </g>
+</svg>

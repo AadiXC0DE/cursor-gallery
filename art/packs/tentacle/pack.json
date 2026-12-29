@@ -1,0 +1,13 @@
+{
+  "name": "Tentacle",
+  "about": "One octopus on every shift, with arms to spare. It points, hugs, turns red when you may not, and spins its legs while you wait.",
+  "tags": ["animal", "sea", "playful"],
+  "ground": "mint",
+  "colors": {
+    "Skin": "#8b4dff",
+    "Suckers": "#ffc0dc",
+    "Temper": "#ff4d5e",
+    "Ink": "#24104a"
+  },
+  "added": "2026-12-29"
+}

@@ -1,7 +1,7 @@
 import type { Ground } from "@/lib/art/grounds";
 
 export interface Game {
-  id: "quick" | "steady" | "you" | "herd";
+  id: "quick" | "steady" | "you" | "herd" | "spill" | "hotspot" | "laser";
   name: string;
   about: string;
   rules: string;
@@ -10,8 +10,10 @@ export interface Game {
   art: string[];
   /** Needs a pointer that hovers, so it can't work with a finger. */
   mouseOnly: boolean;
-  /** How to print a score. Lower is better in all of them. */
-  unit: "s" | "ms";
+  /** How to print a score. Seconds are counted in milliseconds. */
+  unit: "s" | "ms" | "px" | "%";
+  /** Which way is up. Left out, a lower score is the better one. */
+  higherWins?: boolean;
 }
 
 export const GAMES: Game[] = [
@@ -58,5 +60,40 @@ export const GAMES: Game[] = [
     art: ["dart", "foam-finger", "narwhal"],
     mouseOnly: false,
     unit: "ms",
+  },
+  {
+    id: "spill",
+    name: "Spill",
+    about: "Three full cups, one steady hand, and a dog in the office.",
+    rules:
+      "Pick up the cup at the machine and carry it to the desk. Stop or start too fast and it slops over. After seven seconds it is cold and nobody wants it.",
+    ground: "coral",
+    art: ["coffee", "dog", "typewriter"],
+    mouseOnly: false,
+    unit: "%",
+    higherWins: true,
+  },
+  {
+    id: "hotspot",
+    name: "Hotspot",
+    about: "Every cursor clicks with one pixel. Find it.",
+    rules:
+      "Ten cursors, very large. Click the exact spot you think does the clicking. You are scored on how far off you were, in pixels of the real thing.",
+    ground: "lilac",
+    art: ["scissors", "hand-ok", "witch-hat"],
+    mouseOnly: false,
+    unit: "px",
+  },
+  {
+    id: "laser",
+    name: "Laser",
+    about: "You are the red dot. Keep the cat interested for a minute.",
+    rules:
+      "Too close and it catches you. Too far away, or too still, and it gets bored. Three catches or one bored cat and it is over. The cat speeds up.",
+    ground: "plum",
+    art: ["cat", "extras~laser-dot", "extras~paw"],
+    mouseOnly: false,
+    unit: "s",
+    higherWins: true,
   },
 ];

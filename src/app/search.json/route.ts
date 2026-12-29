@@ -66,6 +66,22 @@ export function GET() {
       ["Studio", "/studio", "make your own custom editor cur svg upload"],
       ["Pixel editor", "/studio/pixels", "draw sprite animated ani frames"],
       ["Mix a pack", "/mix", "combine custom set windows build your own"],
+      ["Tools", "/tools", "all utilities free browser"],
+      [
+        "Cursor converter",
+        "/tools/convert",
+        "tool png svg jpg webp gif ico to cur ani open extract hotspot",
+      ],
+      [
+        "Mouse test",
+        "/tools/mouse-test",
+        "tool button double click checker polling rate hz scroll wheel tester",
+      ],
+      [
+        "Cursor CSS checker",
+        "/tools/css",
+        "tool validate url fallback not working fix debug",
+      ],
       ["Play", "/play", "games aim fitts steady herd ducklings"],
       ["Museum", "/museum", "history timeline hourglass beach ball engelbart"],
       ["CSS cursors", "/css-cursors", "keywords reference property values"],

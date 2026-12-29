@@ -44,7 +44,7 @@ export const COLLECTIONS: Collection[] = [
     about: "Things that float, swim or would rather be left alone.",
     ground: "cobalt",
     cursors: list(
-      "jellyfish octopus pufferfish narwhal koi swordfish pixel-fish pixel-crab rubber-duck heron lighthouse soap-bubble"
+      "jellyfish octopus pufferfish narwhal koi axolotl swordfish pixel-fish pixel-crab rubber-duck heron lighthouse soap-bubble"
     ),
     also: [
       { label: "Bubbles", href: "/effects/bubbles" },
@@ -57,7 +57,7 @@ export const COLLECTIONS: Collection[] = [
     about: "Everything in here is better with a bit of a poke.",
     ground: "marigold",
     cursors: list(
-      "yoyo slinky pinball newtons-cradle domino pinwheel gyroscope snow-globe kaleidoscope hand-puppet foam-finger labyrinth"
+      "yoyo slinky pinball newtons-cradle domino gumball pinwheel cuckoo-clock gyroscope snow-globe kaleidoscope hand-puppet foam-finger labyrinth"
     ),
     also: [{ label: "The Blocks pack", href: "/packs/blocks" }],
   },
@@ -67,7 +67,7 @@ export const COLLECTIONS: Collection[] = [
     about: "Dials, tapes and a computer that fits on a desk.",
     ground: "lemon",
     cursors: list(
-      "cassette dial pixel-floppy typewriter vinyl gamepad arcade-coin lava-lamp disco-ball camera alarm-clock oscilloscope"
+      "cassette dial pixel-floppy typewriter pixel-joystick record-needle vinyl gamepad arcade-coin lava-lamp disco-ball camera alarm-clock oscilloscope"
     ),
     also: [
       { label: "The One Bit pack", href: "/packs/onebit" },
@@ -80,7 +80,7 @@ export const COLLECTIONS: Collection[] = [
     about: "Don’t point with your food. Unless it’s these.",
     ground: "tomato",
     cursors: list(
-      "pizza boba chopsticks chili donut ice-lolly coffee asparagus carrot pixel-mushroom hand-pinch acorn"
+      "pizza boba chopsticks ramen chili donut ice-lolly coffee asparagus carrot pixel-mushroom hand-pinch acorn"
     ),
   },
   {
@@ -89,7 +89,7 @@ export const COLLECTIONS: Collection[] = [
     about: "One sword, one wizard, several bad decisions.",
     ground: "grass",
     cursors: list(
-      "sword pixel-wizard pixel-chest pixel-slime saber pixel-potion key pixel-bomb crown pixel-fireball gem pixel-heart"
+      "sword pixel-wizard pixel-chest pixel-dragon pixel-map pixel-slime saber pixel-potion key pixel-bomb crown pixel-fireball gem pixel-heart"
     ),
     also: [{ label: "The Arcade pack", href: "/packs/arcade" }],
   },
@@ -99,7 +99,7 @@ export const COLLECTIONS: Collection[] = [
     about: "Past the clouds and most of the way to somewhere else.",
     ground: "ink",
     cursors: list(
-      "astronaut rocket ufo planet moon moon-phase pixel-rocket hot-air-balloon paper-plane cloud atom radar"
+      "astronaut rocket ufo planet pixel-alien pixel-ufo moon moon-phase pixel-rocket hot-air-balloon paper-plane cloud atom radar"
     ),
   },
   {
@@ -108,7 +108,7 @@ export const COLLECTIONS: Collection[] = [
     about: "Cursors in no particular hurry, for pages that aren’t either.",
     ground: "lilac",
     cursors: list(
-      "zen snail lantern origami-crane dandelion lava-lamp moon koi hourglass coffee jellyfish cactus"
+      "zen snail sloth lantern pixel-turtle origami-crane dandelion lava-lamp moon koi hourglass coffee jellyfish cactus"
     ),
     also: [{ label: "Grass", href: "/effects/grass" }],
   },
@@ -118,8 +118,55 @@ export const COLLECTIONS: Collection[] = [
     about: "Tools with a proper tip on them, so they click where they point.",
     ground: "sky",
     cursors: list(
-      "pencil screwdriver scissors soldering-iron paintbrush fountain-pen trowel match drafting-compass caliper magnifier gear-train"
+      "pencil screwdriver scissors soldering-iron pneumatic-drill tape-measure paintbrush fountain-pen trowel match drafting-compass caliper magnifier gear-train"
     ),
     also: [{ label: "The Blueprint pack", href: "/packs/blueprint" }],
+  },
+  {
+    id: "kitchen",
+    name: "Something’s burning",
+    about: "A kitchen where everything goes off at once, mostly on purpose.",
+    ground: "mint",
+    cursors: list(
+      "toaster egg kettle whisk frying-pan ramen chopsticks coffee match chili flame gumball"
+    ),
+  },
+  {
+    id: "stationery",
+    name: "The stationery cupboard",
+    about: "Borrowed from work. The stapler came willingly and still bites.",
+    ground: "lilac",
+    cursors: list(
+      "stapler highlighter rubber-stamp paperclip tape-measure pencil fountain-pen scissors drafting-compass typewriter magnifier paper-plane"
+    ),
+    also: [{ label: "The Blueprint pack", href: "/packs/blueprint" }],
+  },
+  {
+    id: "zoo",
+    name: "Please don’t feed them",
+    about: "Beaks, tongues and one set of teeth, all pointed at your links.",
+    ground: "coral",
+    cursors: list(
+      "crocodile flamingo chameleon giraffe toucan hedgehog sloth axolotl penguin pixel-snake pixel-dino owl"
+    ),
+  },
+  {
+    id: "sports-day",
+    name: "Sports day",
+    about: "It’s the taking part that counts. The bowling pin disagrees.",
+    ground: "grass",
+    cursors: list(
+      "tennis-racket bowling golf foam-finger dart yoyo pinball domino hand-fist-bump arcade-coin pixel-joystick crown"
+    ),
+  },
+  {
+    id: "campsite",
+    name: "A night in a tent",
+    about: "One fire, one lantern and a noise nobody wants to go and check.",
+    ground: "slate",
+    cursors: list(
+      "pixel-campfire pixel-lantern metal-detector pixel-storm pixel-map compass tree owl hedgehog moon match pixel-ufo"
+    ),
+    also: [{ label: "Spotlight", href: "/effects/spotlight" }],
   },
 ];

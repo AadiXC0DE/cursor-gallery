@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Coffee machine" data-hotspot="17 17">
+  <path d="M5 31.4 V4 C5 3 5.8 2.2 6.8 2.2 H27.2 C28.2 2.2 29 3 29 4 V13 H25.4 V27 H29 V31.4 Z" fill="#2c3550" stroke="#141021" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M10.6 13 H25.4 V27 H10.6 Z" fill="#141021"/>
+  <path d="M7 4.2 H27 V8 H7 Z" fill="#4c5b86"/>
+  <path d="M14 13 H22 V16 H20 L19.2 18.4 H16.8 L16 16 H14 Z" fill="#c9d2e6" stroke="#141021" stroke-width="1"/>
+  <path d="M18 18.4 V22.4" stroke="#b87444" stroke-width="1.7"/>
+  <path d="M13.8 22 H22.2 L21.4 27 H14.6 Z" fill="#fff6e4" stroke="#141021" stroke-width="1"/>
+  <circle cx="24.4" cy="10.4" r="1.4" fill="#ff5436"/><circle cx="20.2" cy="10.4" r="1.4" fill="#8be3b4"/>
+  <path d="M5 29 H29" stroke="#4c5b86" stroke-width="1.5"/>
+</svg>

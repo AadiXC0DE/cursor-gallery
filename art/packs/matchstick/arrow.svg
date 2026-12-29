@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="4 3">
+  <g transform="translate(17.8 28.8) rotate(-113.39) scale(1)">
+    <path d="M0 -1.6 L16.12 -1.6 L16.12 1.6 L0 1.6 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.88 L16.12 0.88" stroke="#cf9348" stroke-width="0.96" stroke-linecap="butt"/>
+  </g>
+  <path d="M4.8 4.2 L5.2 21.6 L20 15.4 Z" fill="#2f55d4"/>
+  <g transform="translate(21.6 14.6) rotate(157.2) scale(1)">
+    <path d="M0 -1.6 L19.09 -1.6 L19.09 1.6 L0 1.6 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.88 L19.09 0.88" stroke="#cf9348" stroke-width="0.96" stroke-linecap="butt"/>
+  </g>
+  <g transform="translate(5.2 24.4) rotate(-91.15) scale(1)">
+    <path d="M0 -1.6 L20 -1.6 L20 1.6 L0 1.6 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.88 L20 0.88" stroke="#cf9348" stroke-width="0.96" stroke-linecap="butt"/>
+  </g>
+  <g transform="translate(22.8 16.8) rotate(-145.44) scale(1)">
+    <path d="M0 -1.6 L21.86 -1.6 L21.86 1.6 L0 1.6 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.88 L21.86 0.88" stroke="#cf9348" stroke-width="0.96" stroke-linecap="butt"/>
+  </g>
+  <g transform="translate(6.4 7) rotate(-121.76) scale(1)">
+    <path d="M0 -1.6 L2.47 -1.6 L2.47 1.6 L0 1.6 Z M-1.94 0 C-1.94 -2.8860000000000006 4.09 -2.9970000000000003 4.09 0 C4.09 2.9970000000000003 -1.94 2.8860000000000006 -1.94 0 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.88 L2.47 0.88" stroke="#cf9348" stroke-width="0.96" stroke-linecap="butt"/>
+    <path d="M-1.94 0 C-1.94 -2.8860000000000006 4.09 -2.9970000000000003 4.09 0 C4.09 2.9970000000000003 -1.94 2.8860000000000006 -1.94 0 Z" fill="#ec3325"/>
+    <path d="M0.41 -0.84 L1.88 -0.93" stroke="#ff9784" stroke-width="0.77"/>
+  </g>
+</svg>

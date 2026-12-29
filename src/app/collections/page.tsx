@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTitle } from "@/components/site/page-title";
+import { Scene } from "@/components/site/scene";
 import { COLLECTIONS } from "@/content/collections";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { cn } from "@/lib/utils";
+import { sceneFor } from "./scenes";
 
 export const metadata: Metadata = {
   title: "Cursor collections",
@@ -25,26 +27,18 @@ export default function CollectionsPage() {
             key={collection.id}
             href={`/collections/${collection.id}`}
             className={cn(
-              "group flex min-h-80 flex-col justify-between gap-12 p-6 md:p-10",
+              "relative flex min-h-[27rem] flex-col justify-end overflow-hidden p-6 md:min-h-[34rem] md:p-10",
               DARK_GROUNDS.includes(collection.ground)
                 ? "text-white"
                 : "text-black"
             )}
             style={{ background: GROUNDS[collection.ground] }}
           >
-            <span className="grid grid-cols-4 gap-5">
-              {collection.cursors.slice(0, 4).map((id) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={id}
-                  src={`/art/${id}.svg`}
-                  alt=""
-                  loading="lazy"
-                  className="w-full max-w-24 transition-transform duration-300 group-hover:-translate-y-1.5"
-                />
-              ))}
-            </span>
-            <span className="flex flex-col gap-3">
+            <Scene
+              actors={sceneFor(collection)}
+              className="bottom-44 md:bottom-48"
+            />
+            <span className="relative z-10 flex min-h-32 flex-col gap-3">
               <span className="display text-4xl md:text-5xl">
                 {collection.name}
               </span>

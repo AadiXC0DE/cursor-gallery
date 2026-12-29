@@ -738,5 +738,185 @@
     "platforms": ["web"],
     "note": "p5.js experiments that treat familiar Mac cursors as drawing tools, such as a grabbing hand that scratches. A write-up, not a library.",
     "verified": "2026-12-29"
+  },
+  {
+    "name": "Apple Cursor",
+    "url": "https://github.com/ful1e5/apple_cursor",
+    "kind": "theme",
+    "author": "Abdulkaiz Khatri",
+    "license": "GPL-3.0",
+    "platforms": ["windows", "linux"],
+    "note": "An open source set in the style of the macOS pointers, by the author of Bibata. The repository has not changed since September 2024.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Google Cursor",
+    "url": "https://github.com/ful1e5/Google_Cursor",
+    "kind": "theme",
+    "author": "Abdulkaiz Khatri",
+    "license": "GPL-3.0",
+    "platforms": ["windows", "linux"],
+    "note": "An open source theme inspired by Google's look. From the same author as Bibata and clickgen.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "WhiteSur Cursors",
+    "url": "https://github.com/vinceliuice/WhiteSur-cursors",
+    "kind": "theme",
+    "author": "vinceliuice",
+    "license": "GPL-3.0",
+    "platforms": ["linux"],
+    "note": "A cursor theme for Linux desktops that goes with the WhiteSur desktop theme.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Layan Cursors",
+    "url": "https://github.com/vinceliuice/Layan-cursors",
+    "kind": "theme",
+    "author": "vinceliuice",
+    "license": "GPL-3.0",
+    "platforms": ["linux"],
+    "note": "A cursor theme for Linux desktops, made to match the Layan desktop theme. Last changed in February 2024.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Volantes Cursors",
+    "url": "https://github.com/varlesh/volantes-cursors",
+    "kind": "theme",
+    "author": "varlesh",
+    "license": "GPL-2.0",
+    "platforms": ["linux"],
+    "note": "A Linux cursor theme with its sources in the repository. Finished rather than active: the last change was in October 2022.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "macOS cursors for Windows",
+    "url": "https://github.com/antiden/macOS-cursors-for-Windows",
+    "kind": "theme",
+    "author": "antiden",
+    "license": "MIT",
+    "platforms": ["windows"],
+    "note": "Two versions, two types and three sizes, which the author tested on Windows 10 and 11 with 4K scaling.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Cursor Toolbox",
+    "url": "https://github.com/charakterziffer/cursor-toolbox",
+    "kind": "tool",
+    "author": "charakterziffer",
+    "license": "GPL-3.0",
+    "platforms": ["linux"],
+    "note": "Scripts that turn one SVG file into a complete X11 cursor theme. A good start if you draw in Inkscape.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Piskel",
+    "url": "https://www.piskelapp.com/",
+    "kind": "tool",
+    "author": "Piskel",
+    "license": "Apache-2.0",
+    "platforms": ["web"],
+    "note": "Free sprite editor in the browser. Draw frames there, export PNGs or a GIF, then convert them to a cursor.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Aseprite",
+    "url": "https://www.aseprite.org/",
+    "kind": "tool",
+    "author": "Igara Studio",
+    "license": "Proprietary",
+    "platforms": ["windows", "macos", "linux"],
+    "note": "The desktop pixel art and animation editor many game artists use. Paid.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "MDN: getCoalescedEvents()",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/getCoalescedEvents",
+    "kind": "read",
+    "author": "MDN contributors",
+    "license": "Creative Commons (version not stated on page)",
+    "platforms": ["web"],
+    "note": "How to get every position a mouse reported between two frames. Needed for smooth drawing and for measuring a mouse.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Chrome: aligned input events",
+    "url": "https://developer.chrome.com/blog/aligning-input-events",
+    "kind": "read",
+    "author": "Chrome for Developers",
+    "license": "Not stated",
+    "platforms": ["web"],
+    "note": "Why Chrome delivers mouse moves once per frame, and what that means for anything that follows the pointer.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Pointer Events Level 3",
+    "url": "https://www.w3.org/TR/pointerevents3/",
+    "kind": "read",
+    "author": "W3C",
+    "license": "Not stated",
+    "platforms": ["web"],
+    "note": "The specification behind mouse, pen and touch input on the web, including pointer capture and coalesced events.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "The evolution of the ICO format, part 1",
+    "url": "https://devblogs.microsoft.com/oldnewthing/20101018-00/?p=12513",
+    "kind": "read",
+    "author": "Raymond Chen",
+    "license": "Not stated",
+    "platforms": ["windows"],
+    "note": "The Old New Thing on the monochrome beginnings of icon files, whose layout .cur files share. Explains the mask that still sits in every one.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "The evolution of the ICO format, part 4",
+    "url": "https://devblogs.microsoft.com/oldnewthing/20101022-00/?p=12473",
+    "kind": "read",
+    "author": "Raymond Chen",
+    "license": "Not stated",
+    "platforms": ["windows"],
+    "note": "How PNG pictures ended up inside icon files. Useful if a .cur parser of yours chokes on a 256 pixel image.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Microsoft: Using Cursors",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/menurc/using-cursors",
+    "kind": "read",
+    "author": "Microsoft",
+    "license": "Not stated",
+    "platforms": ["windows"],
+    "note": "How Windows programs load, create and show cursors, with C++ examples. Pairs with About Cursors.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Fitts's Law and its applications in UX",
+    "url": "https://www.nngroup.com/articles/fitts-law/",
+    "kind": "read",
+    "author": "Nielsen Norman Group",
+    "license": "Not stated",
+    "platforms": ["web", "windows", "macos", "linux"],
+    "note": "Why large, close targets are quicker to hit, and what to do about it in an interface. The idea behind our aiming games.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Pointing devices (Apple HIG)",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/pointing-devices",
+    "kind": "read",
+    "author": "Apple",
+    "license": "Not stated",
+    "platforms": ["macos"],
+    "note": "Apple's own rules for pointers on the Mac and iPad, and which one belongs where.",
+    "verified": "2026-12-29"
+  },
+  {
+    "name": "Pointer Pointer",
+    "url": "https://pointerpointer.com/",
+    "kind": "inspiration",
+    "author": "Pointer Pointer",
+    "license": "Not stated",
+    "platforms": ["web"],
+    "note": "Hold your mouse still and it finds a photo of someone pointing at it. Still the best joke about a cursor.",
+    "verified": "2026-12-29"
   }
 ]

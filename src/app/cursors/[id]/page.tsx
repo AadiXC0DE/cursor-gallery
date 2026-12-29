@@ -90,7 +90,10 @@ export default async function CursorPage({ params }: Props) {
           [cursor.name, `/cursors/${id}`],
         ]}
       />
-      <Stage cursor={summarizeCursor(cursor)}>
+      <Stage
+        cursor={summarizeCursor(cursor)}
+        points={cursor.hotspot[0] < cursor.box / 3}
+      >
         <div className="flex flex-col gap-5">
           <h1 className="display break-words text-6xl sm:text-7xl xl:text-8xl">
             {cursor.name}

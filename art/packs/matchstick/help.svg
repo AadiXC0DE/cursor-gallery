@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="4 3">
+  <g transform="translate(13.12 19.94) rotate(-113.39) scale(1)">
+    <path d="M0 -1.4 L10.32 -1.4 L10.32 1.4 L0 1.4 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.77 L10.32 0.77" stroke="#cf9348" stroke-width="0.84" stroke-linecap="butt"/>
+  </g>
+  <path d="M4.8 4.2 L5.06 15.34 L14.53 11.37 Z" fill="#2f55d4"/>
+  <g transform="translate(15.55 10.86) rotate(157.2) scale(1)">
+    <path d="M0 -1.4 L12.22 -1.4 L12.22 1.4 L0 1.4 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.77 L12.22 0.77" stroke="#cf9348" stroke-width="0.84" stroke-linecap="butt"/>
+  </g>
+  <g transform="translate(5.06 17.13) rotate(-91.15) scale(1)">
+    <path d="M0 -1.4 L12.73 -1.4 L12.73 1.4 L0 1.4 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.77 L12.73 0.77" stroke="#cf9348" stroke-width="0.84" stroke-linecap="butt"/>
+  </g>
+  <g transform="translate(16.32 12.26) rotate(-145.68) scale(1)">
+    <path d="M0 -1.4 L13.95 -1.4 L13.95 1.4 L0 1.4 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.77 L13.95 0.77" stroke="#cf9348" stroke-width="0.84" stroke-linecap="butt"/>
+  </g>
+  <g transform="translate(6.4 7) rotate(-121.76) scale(1)">
+    <path d="M0 -1.4 L2.47 -1.4 L2.47 1.4 L0 1.4 Z M-1.39 0 C-1.39 -2.522 3.88 -2.619 3.88 0 C3.88 2.619 -1.39 2.522 -1.39 0 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.77 L2.47 0.77" stroke="#cf9348" stroke-width="0.84" stroke-linecap="butt"/>
+    <path d="M-1.39 0 C-1.39 -2.522 3.88 -2.619 3.88 0 C3.88 2.619 -1.39 2.522 -1.39 0 Z" fill="#ec3325"/>
+    <path d="M0.67 -0.74 L1.96 -0.81" stroke="#ff9784" stroke-width="0.67"/>
+  </g>
+  <path d="M18.6 17.4 C18.8 12.4 28 12.4 28 17.8 C28 21.2 23.4 21 23.4 24.6" stroke="#2b1410" stroke-width="6.2"/>
+  <path d="M18.6 17.4 C18.8 12.4 28 12.4 28 17.8 C28 21.2 23.4 21 23.4 24.6" stroke="#f6cf86" stroke-width="3.4"/>
+  <path d="M20 17 C20.6 14.2 26.6 14 26.8 17.4" stroke="#fff3d6" stroke-width="0.9"/>
+  <circle cx="23.4" cy="28.6" r="2.1" fill="#ec3325" stroke="#2b1410" stroke-width="2.6" paint-order="stroke"/>
+</svg>

@@ -47,6 +47,16 @@ ${getPacks()
 
 ${EFFECTS.map((e) => `- [${e.name}](${SITE.url}/effects/${e.id}): ${e.about}`).join("\n")}
 
+## Tools
+
+All free, all in the browser. Files are never uploaded.
+
+- [Converter](${SITE.url}/tools/convert): PNG, SVG, JPG, WebP, GIF, .cur, .ani or .ico in; .cur, .ani, PNG, a frame strip or CSS out, with a hotspot picker
+- [Mouse test](${SITE.url}/tools/mouse-test): five buttons, accidental double clicks, scroll direction and an estimate of the polling rate
+- [Cursor CSS checker](${SITE.url}/tools/css): finds what is wrong with a \`cursor\` declaration and writes a fixed one
+- [Studio](${SITE.url}/studio): make a cursor from a shape or an image
+- [Pixel editor](${SITE.url}/studio/pixels): draw an animated pixel cursor
+
 ## Guides
 
 - [Docs](${SITE.url}/docs): installing on the web, Windows, macOS and Linux

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="16 16">
+  <g transform="rotate(90 16 16)">
+    <path d="M10.8 7 L21.2 7 L21.2 25 L10.8 25 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.8" paint-order="stroke"/>
+    <path d="M16 8 L16 24" stroke="#16204a" stroke-width="5.6" stroke-linecap="butt"/>
+    <path d="M13.9 10.6 L16.2 10.6 M15.8 11.8 L18.1 11.8" stroke="#fff1d0" stroke-width="1.15" stroke-linecap="butt"/>
+    <path d="M13.9 13 L16.2 13 M15.8 14.2 L18.1 14.2" stroke="#fff1d0" stroke-width="1.15" stroke-linecap="butt"/>
+    <path d="M13.9 19 L16.2 19 M15.8 20.2 L18.1 20.2" stroke="#fff1d0" stroke-width="1.15" stroke-linecap="butt"/>
+    <path d="M13.9 21.4 L16.2 21.4 M15.8 22.6 L18.1 22.6" stroke="#fff1d0" stroke-width="1.15" stroke-linecap="butt"/>
+    <path d="M15.29 2.11 Q16 1.4 16.71 2.11 L23.09 8.49 Q23.8 9.2 22.8 9.2 L9.2 9.2 Q8.2 9.2 8.91 8.49 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.8" paint-order="stroke"/>
+    <path d="M15.86 4.23 Q16 4.09 16.14 4.23 L19.07 7.16 Q19.21 7.3 19.01 7.3 L12.99 7.3 Q12.79 7.3 12.93 7.16 Z" stroke="#fff1d0" stroke-width="1.15" stroke-dasharray="1.7 1.7"/>
+    <path d="M16.71 29.89 Q16 30.6 15.29 29.89 L8.91 23.51 Q8.2 22.8 9.2 22.8 L22.8 22.8 Q23.8 22.8 23.09 23.51 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.8" paint-order="stroke"/>
+    <path d="M16.14 27.77 Q16 27.91 15.86 27.77 L12.93 24.84 Q12.79 24.7 12.99 24.7 L19.01 24.7 Q19.21 24.7 19.07 24.84 Z" stroke="#fff1d0" stroke-width="1.15" stroke-dasharray="1.7 1.7"/>
+    <path d="M13.2 13.6 L18.8 13.6 L17.8 18.6 L14.2 18.6 Z" fill="#f4492f" stroke="#16204a" stroke-width="2" paint-order="stroke"/>
+    <circle cx="16" cy="16" r="0.8" fill="#16204a"/>
+  </g>
+</svg>

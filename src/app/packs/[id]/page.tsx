@@ -5,12 +5,13 @@ import { CodeTabs } from "@/components/code/tabs";
 import { WearButton } from "@/components/hand/wear-button";
 import { Breadcrumbs } from "@/components/seo/json-ld";
 import { Recolor } from "@/components/packs/recolor";
-import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
+import { arrange } from "@/components/site/arrange";
+import { SceneHeader } from "@/components/site/scene-header";
+import { DARK_GROUNDS } from "@/lib/art/grounds";
 import { getPack, getPacks } from "@/lib/art/load";
 import { ROLES, type Role } from "@/lib/art/roles";
 import { SITE } from "@/lib/site";
 import { summarizePack } from "@/lib/summary";
-import { cn } from "@/lib/utils";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getPacks().map(({ id }) => ({ id }));
@@ -46,21 +47,21 @@ export default async function PackPage({ params }: Props) {
           [pack.name, `/packs/${pack.id}`],
         ]}
       />
-      <div
-        className={cn("pt-16", dark ? "text-white" : "text-black")}
-        style={{ background: GROUNDS[pack.ground] }}
+      <SceneHeader
+        ground={pack.ground}
+        // Not the arrangement it has on the list of packs.
+        actors={arrange(
+          roles.map((role) => `${pack.id}~${role}`),
+          getPacks().findIndex(({ id }) => id === pack.id) + 3
+        )}
       >
-        <div className="shell flex flex-col gap-8 pb-12 pt-16 md:flex-row md:items-end md:justify-between md:pt-24">
-          <div className="flex flex-col gap-5">
-            <h1 className="display text-6xl md:text-8xl">{pack.name}</h1>
-            <p className="max-w-lg text-lg leading-relaxed">{pack.about}</p>
-          </div>
-          <WearButton
-            item={{ kind: "pack", id: pack.id, name: pack.name }}
-            className={dark ? "btn-paper" : "btn-ink"}
-          />
-        </div>
-      </div>
+        <h1 className="display text-6xl md:text-8xl">{pack.name}</h1>
+        <p className="max-w-lg text-lg leading-relaxed">{pack.about}</p>
+        <WearButton
+          item={{ kind: "pack", id: pack.id, name: pack.name }}
+          className={dark ? "btn-paper" : "btn-ink"}
+        />
+      </SceneHeader>
       <section aria-label="Every pointer" className="shell pt-10">
         <Recolor pack={summarizePack(pack)} />
       </section>

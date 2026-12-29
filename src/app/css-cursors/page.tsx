@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Code } from "@/components/code/code";
 import { CopyKeyword } from "@/components/site/copy-keyword";
+import { wall } from "@/components/site/arrange";
 import { PageTitle } from "@/components/site/page-title";
+import { Scene } from "@/components/site/scene";
+import { GROUNDS } from "@/lib/art/grounds";
+import { ROLE_IDS } from "@/lib/art/roles";
 import { KEYWORDS } from "@/lib/css-keywords";
 
 const COUNT = KEYWORDS.reduce((sum, { items }) => sum + items.length, 0);
@@ -20,6 +24,18 @@ export default function CssCursorsPage() {
         All {COUNT} keywords the browser already knows. Hover one to see how
         your own system draws it, click to copy the line.
       </PageTitle>
+      {/* The same keywords as one of our packs draws them. */}
+      <div
+        className="relative mb-6 h-56 overflow-hidden md:h-80"
+        style={{ background: GROUNDS.lemon }}
+      >
+        <Scene
+          actors={wall(
+            ROLE_IDS.map((role) => `gallery~${role}`),
+            { cols: 10, rows: 3, size: 11, does: "hop" }
+          )}
+        />
+      </div>
       <div className="shell">
         {KEYWORDS.map(({ group, items }) => (
           <section

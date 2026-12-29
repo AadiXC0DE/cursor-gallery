@@ -2,16 +2,39 @@
 
 import { useRef, type ReactNode } from "react";
 import type { TileCursor } from "@/components/hand/tile";
+import { Scene, type Actor } from "@/components/site/scene";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { hold, letGo } from "@/lib/hand";
 import { cn } from "@/lib/utils";
 
+/** Copies of the drawing in a ring around the big one. */
+function understudies(id: string, points: boolean): Actor[] {
+  // Not every page the same: some turn round, some jump, some run.
+  const does = points
+    ? "look"
+    : (["orbit", "hop", "flee"] as const)[id.length % 3];
+  return Array.from({ length: 14 }, (_, i) => {
+    const angle = (i / 14) * Math.PI * 2;
+    return {
+      art: id,
+      x: Math.round(500 + Math.cos(angle) * 430) / 10,
+      y: Math.round(510 + Math.sin(angle) * 430) / 10,
+      size: i % 2 ? 14 : 10,
+      does,
+      by: does === "orbit" ? 0.6 : 1,
+    };
+  });
+}
+
 /** The top of a cursor's page: the drawing, big, and things to try it on. */
 export function Stage({
   cursor,
+  points = false,
   children,
 }: {
   cursor: TileCursor;
+  /** It has a tip, so its copies can aim at things. */
+  points?: boolean;
   children: ReactNode;
 }) {
   const image = useRef<HTMLImageElement>(null);
@@ -29,7 +52,8 @@ export function Stage({
       )}
       style={{ background: GROUNDS[cursor.ground] }}
     >
-      <div className="flex items-center justify-center px-6 pt-12 lg:py-16">
+      <div className="relative flex min-h-[25rem] items-center justify-center overflow-hidden px-6 lg:min-h-0">
+        <Scene actors={understudies(cursor.id, points)} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={image}
@@ -37,7 +61,7 @@ export function Stage({
           alt={`${cursor.name} cursor`}
           width={340}
           height={340}
-          className="tile-art !mb-0 !w-[min(21rem,58vw)]"
+          className="tile-art relative !mb-0 !w-[min(25rem,52vw)]"
         />
       </div>
       <div className="flex flex-col justify-center gap-8 px-4 py-12 sm:px-8 lg:pr-16">

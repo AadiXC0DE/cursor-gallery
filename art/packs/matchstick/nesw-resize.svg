@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="16 16">
+  <g transform="rotate(45 16 16)">
+    <g transform="translate(16 27) rotate(-90) scale(1)">
+      <path d="M0 -1.6 L22 -1.6 L22 1.6 L0 1.6 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+      <path d="M0.3 0.88 L22 0.88" stroke="#cf9348" stroke-width="0.96" stroke-linecap="butt"/>
+    </g>
+    <g transform="translate(10.2 10.2) rotate(-47.05) scale(1)">
+      <path d="M0 -1.5 L7.92 -1.5 L7.92 1.5 L0 1.5 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+      <path d="M0.3 0.83 L7.92 0.83" stroke="#cf9348" stroke-width="0.9" stroke-linecap="butt"/>
+    </g>
+    <g transform="translate(21.8 10.2) rotate(-132.95) scale(1)">
+      <path d="M0 -1.5 L7.92 -1.5 L7.92 1.5 L0 1.5 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+      <path d="M0.3 0.83 L7.92 0.83" stroke="#cf9348" stroke-width="0.9" stroke-linecap="butt"/>
+    </g>
+    <g transform="translate(16 7.4) rotate(-90) scale(1)">
+      <path d="M0 -1.6 L3.4 -1.6 L3.4 1.6 L0 1.6 Z M-1.22 0 C-1.22 -3.016 5.09 -3.132 5.09 0 C5.09 3.132 -1.22 3.016 -1.22 0 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+      <path d="M0.3 0.88 L3.4 0.88" stroke="#cf9348" stroke-width="0.96" stroke-linecap="butt"/>
+      <path d="M-1.22 0 C-1.22 -3.016 5.09 -3.132 5.09 0 C5.09 3.132 -1.22 3.016 -1.22 0 Z" fill="#ec3325"/>
+      <path d="M1.24 -0.88 L2.78 -0.97" stroke="#ff9784" stroke-width="0.77"/>
+    </g>
+    <g transform="rotate(180 16 16)">
+      <g transform="translate(10.2 10.2) rotate(-47.05) scale(1)">
+        <path d="M0 -1.5 L7.92 -1.5 L7.92 1.5 L0 1.5 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+        <path d="M0.3 0.83 L7.92 0.83" stroke="#cf9348" stroke-width="0.9" stroke-linecap="butt"/>
+      </g>
+      <g transform="translate(21.8 10.2) rotate(-132.95) scale(1)">
+        <path d="M0 -1.5 L7.92 -1.5 L7.92 1.5 L0 1.5 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+        <path d="M0.3 0.83 L7.92 0.83" stroke="#cf9348" stroke-width="0.9" stroke-linecap="butt"/>
+      </g>
+      <g transform="translate(16 7.4) rotate(-90) scale(1)">
+        <path d="M0 -1.6 L3.4 -1.6 L3.4 1.6 L0 1.6 Z M-1.22 0 C-1.22 -3.016 5.09 -3.132 5.09 0 C5.09 3.132 -1.22 3.016 -1.22 0 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+        <path d="M0.3 0.88 L3.4 0.88" stroke="#cf9348" stroke-width="0.96" stroke-linecap="butt"/>
+        <path d="M-1.22 0 C-1.22 -3.016 5.09 -3.132 5.09 0 C5.09 3.132 -1.22 3.016 -1.22 0 Z" fill="#ec3325"/>
+        <path d="M1.24 -0.88 L2.78 -0.97" stroke="#ff9784" stroke-width="0.77"/>
+      </g>
+    </g>
+  </g>
+</svg>

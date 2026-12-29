@@ -10,6 +10,7 @@ import {
 } from "react";
 import { GAMES, type Game } from "@/content/games";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
+import { GameScene } from "@/components/play/scenes";
 import { hold, letGo } from "@/lib/hand";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +19,7 @@ export interface Round {
   field: RefObject<HTMLDivElement | null>;
   /** Text for the top of the screen: progress, time. */
   setStatus: (status: string) => void;
-  /** Ends the game with a score in ms, and optionally something to look at. */
+  /** Ends the game with a score in the game's unit (ms for seconds), and optionally something to look at. */
   finish: (score: number, extra?: ReactNode) => void;
 }
 
@@ -37,8 +38,8 @@ const key = (id: string) => `cursor-gallery:best:${id}`;
 
 function readBest(id: string) {
   try {
-    const saved = Number(localStorage.getItem(key(id)));
-    return saved > 0 ? saved : null;
+    const saved = localStorage.getItem(key(id));
+    return saved && Number.isFinite(Number(saved)) ? Number(saved) : null;
   } catch {
     return null;
   }
@@ -73,7 +74,8 @@ export function GameFrame({
 
   const finish = (score: number, extra: ReactNode = null) => {
     const before = readBest(id);
-    const record = before === null || score < before;
+    const record =
+      before === null || (game.higherWins ? score > before : score < before);
     if (record) saveBest(id, score);
     setPhase({
       name: "done",
@@ -98,7 +100,11 @@ export function GameFrame({
 
   const button = dark ? "btn-paper" : "btn-ink";
   const amount = (score: number) =>
-    game.unit === "s" ? (score / 1000).toFixed(1) : String(Math.round(score));
+    game.unit === "s"
+      ? (score / 1000).toFixed(1)
+      : game.unit === "px"
+        ? score.toFixed(1)
+        : String(Math.round(score));
 
   return (
     <div
@@ -125,7 +131,8 @@ export function GameFrame({
       )}
 
       {phase.name === "ready" && (
-        <div className="flex h-full flex-col items-start justify-end gap-7 p-5 pb-12 md:p-12">
+        <div className="relative flex h-full flex-col items-start justify-end gap-7 p-5 pb-12 md:p-12 [&>:not(:first-child)]:relative [&>:not(:first-child)]:z-10">
+          <GameScene id={id} className="bottom-[23rem] md:bottom-[24rem]" />
           <h1 className="display text-6xl md:text-[8.5rem]">{game.name}</h1>
           <p className="max-w-lg text-lg leading-relaxed">{game.rules}</p>
           {game.mouseOnly && (
@@ -147,8 +154,8 @@ export function GameFrame({
       )}
 
       {phase.name === "done" && (
-        <div className="flex h-full flex-col justify-center gap-10 overflow-y-auto p-5 md:flex-row md:items-center md:justify-between md:p-12">
-          <div className="flex flex-col items-start gap-7">
+        <div className="relative flex h-full flex-col justify-center gap-10 overflow-y-auto p-5 md:flex-row md:items-center md:justify-between md:p-12">
+          <div className="relative z-10 flex flex-col items-start gap-7">
             <h1 className="display text-7xl whitespace-nowrap md:text-[9rem]">
               {amount(phase.score)}
               <span className="text-[0.5em] normal-case"> {game.unit}</span>
@@ -171,7 +178,10 @@ export function GameFrame({
               </Link>
             </div>
           </div>
-          {phase.extra}
+          {phase.extra ?? (
+            // Nothing to look at? Then watch it play.
+            <GameScene id={id} className="left-[58%] max-md:hidden" />
+          )}
         </div>
       )}
     </div>

@@ -4,6 +4,7 @@ import {
   Copy,
   Eraser,
   FlipHorizontal2,
+  SquareSplitHorizontal,
   Grid3x3,
   Layers,
   PaintBucket,
@@ -97,6 +98,7 @@ export function PixelEditor({ sprites }: { sprites: TileCursor[] }) {
   const [color, setColor] = useState(PALETTE[0]);
   const [onion, setOnion] = useState(true);
   const [grid, setGrid] = useState(true);
+  const [mirror, setMirror] = useState(false);
   const [past, setPast] = useState<Drawing[]>([]);
   const [future, setFuture] = useState<Drawing[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -177,8 +179,8 @@ export function PixelEditor({ sprites }: { sprites: TileCursor[] }) {
   const sprite = () => parseSprite("my-cursor", toSprite(drawing));
 
   return (
-    <div className="shell grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
-      <div className="flex min-w-0 flex-col gap-5">
+    <div className="grid gap-10 px-4 lg:grid-cols-[auto_20rem] lg:justify-center lg:gap-14">
+      <div className="flex min-w-0 flex-col gap-5 lg:w-[min(44rem,calc(100svh-19rem))]">
         <div className="flex flex-wrap items-center gap-1">
           {TOOLS.map(({ id, label, key, Icon }) => (
             <ToolButton
@@ -211,6 +213,12 @@ export function PixelEditor({ sprites }: { sprites: TileCursor[] }) {
           />
           <span className="mx-2 h-6 w-px bg-border" />
           <ToolButton
+            label="Draw both halves at once"
+            Icon={SquareSplitHorizontal}
+            pressed={mirror}
+            onClick={() => setMirror(!mirror)}
+          />
+          <ToolButton
             label="Show the grid"
             Icon={Grid3x3}
             pressed={grid}
@@ -229,6 +237,7 @@ export function PixelEditor({ sprites }: { sprites: TileCursor[] }) {
           ghost={onion && at > 0 ? frames[at - 1] : undefined}
           size={size}
           grid={grid}
+          mirror={mirror}
           hotspot={hotspot}
           tool={tool}
           color={color}
@@ -483,6 +492,7 @@ function Board({
   ghost,
   size,
   grid,
+  mirror,
   hotspot,
   tool,
   color,
@@ -495,6 +505,7 @@ function Board({
   ghost?: Frame;
   size: number;
   grid: boolean;
+  mirror: boolean;
   hotspot: [number, number];
   tool: Tool;
   color: string;
@@ -550,6 +561,10 @@ function Board({
       }
       context.stroke();
     }
+    if (mirror) {
+      context.fillStyle = "#ff5436";
+      context.fillRect(size * cell * 0.5 - 2, 0, 4, size * cell);
+    }
     context.lineWidth = 6;
     context.strokeStyle = "#ffffff";
     context.strokeRect(hotspot[0] * cell, hotspot[1] * cell, cell, cell);
@@ -557,7 +572,7 @@ function Board({
     context.strokeStyle = "#2a4bff";
     context.strokeRect(hotspot[0] * cell, hotspot[1] * cell, cell, cell);
     context.lineWidth = 1;
-  }, [shown, ghost, size, grid, hotspot]);
+  }, [shown, ghost, size, grid, mirror, hotspot]);
 
   const cellAt = (event: PointerEvent) => {
     const box = canvas.current!.getBoundingClientRect();
@@ -570,6 +585,9 @@ function Board({
     );
     return y * size + x;
   };
+  /** The cell, and its twin on the other side when mirroring. */
+  const paired = (cell: number) =>
+    mirror ? [cell, cell - (cell % size) + (size - 1 - (cell % size))] : [cell];
   // The right button always rubs out, whichever tool is up.
   const ink = (event: PointerEvent) =>
     tool === "erase" || event.buttons === 2 ? null : color;
@@ -606,14 +624,16 @@ function Board({
           return onStroke(fill(frame, size, cell, ink(event)));
         event.currentTarget.setPointerCapture(event.pointerId);
         last.current = cell;
-        setStroke(frame.with(cell, ink(event)));
+        const next = [...frame];
+        for (const step of paired(cell)) next[step] = ink(event);
+        setStroke(next);
       }}
       onPointerMove={(event) => {
         if (!stroke) return;
         const cell = cellAt(event);
         if (cell === last.current) return;
         const next = [...stroke];
-        for (const step of line(size, last.current, cell))
+        for (const step of line(size, last.current, cell).flatMap(paired))
           next[step] = ink(event);
         last.current = cell;
         setStroke(next);
@@ -624,7 +644,7 @@ function Board({
       }}
       onPointerCancel={() => setStroke(null)}
       className={cn(
-        "aspect-square w-full max-w-[44rem] touch-none",
+        "aspect-square w-full max-w-[min(44rem,calc(100svh-19rem))] touch-none max-lg:max-w-full",
         tool === "hotspot" ? "cursor-crosshair" : "cursor-cell"
       )}
     />

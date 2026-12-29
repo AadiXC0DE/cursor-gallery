@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq } from "@/components/seo/faq";
+import { arrange } from "@/components/site/arrange";
 import { PageTitle } from "@/components/site/page-title";
+import { Scene } from "@/components/site/scene";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { getPacks } from "@/lib/art/load";
 import type { Role } from "@/lib/art/roles";
@@ -14,7 +16,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/packs" },
 };
 
-const FACES: Role[] = ["arrow", "hand", "wait", "grab"];
+/** The best looking first, because arrangements feature the first one. */
+const FACES: Role[] = [
+  "arrow",
+  "hand",
+  "grab",
+  "help",
+  "move",
+  "pen",
+  "wait",
+  "not-allowed",
+  "crosshair",
+  "up",
+];
 
 export default function PacksPage() {
   return (
@@ -24,29 +38,28 @@ export default function PacksPage() {
         add a single CSS file and your whole site changes hands.
       </PageTitle>
       <div className="grid md:grid-cols-2">
-        {getPacks().map((pack) => (
+        {getPacks().map((pack, i) => (
           <Link
             key={pack.id}
             href={`/packs/${pack.id}`}
             className={cn(
-              "group flex min-h-80 flex-col justify-between gap-12 p-6 md:p-10",
+              "relative min-h-[24rem] overflow-hidden p-6 md:min-h-[30rem] md:p-10",
               DARK_GROUNDS.includes(pack.ground) ? "text-white" : "text-black"
             )}
             style={{ background: GROUNDS[pack.ground] }}
           >
-            <span className="display text-4xl md:text-5xl">{pack.name}</span>
-            <span className="grid grid-cols-4 items-center gap-6">
-              {FACES.map((role) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={role}
-                  src={`/art/${pack.id}~${role}.${role === "wait" ? "live." : ""}svg`}
-                  alt=""
-                  loading="lazy"
-                  className="w-full max-w-28 transition-transform duration-300 group-hover:-translate-y-1.5"
-                />
-              ))}
+            <span className="display relative z-10 block text-4xl md:text-5xl">
+              {pack.name}
             </span>
+            <Scene
+              actors={arrange(
+                FACES.filter((role) => role in pack.roles).map(
+                  (role) => `${pack.id}~${role}`
+                ),
+                i
+              )}
+              className="top-20 md:top-28"
+            />
           </Link>
         ))}
       </div>

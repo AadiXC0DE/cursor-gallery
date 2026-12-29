@@ -14,14 +14,20 @@ Your pointer is on screen all day and almost nobody designs it. This is a few hu
 
 **Make one**
 
-- **[Studio](https://cursor-gallery.vercel.app/studio).** Start from a shape or your own image, set the exact pixel that clicks, export PNG, SVG or `.cur`.
+- **[Studio](https://cursor-gallery.vercel.app/studio).** Start from any cursor in the gallery, a shape or your own image. Recolour it, make it move, set the exact pixel that clicks, then export `.ani`, `.cur`, SVG, PNG or CSS.
 - **[Pixel editor](https://cursor-gallery.vercel.app/studio/pixels).** Draw frame by frame and leave with an animated `.ani`.
 - **[Mix](https://cursor-gallery.vercel.app/mix).** The arrow from one pack, the hand from another, the egg that hatches while you wait from a third.
+
+**Fix the one you have**
+
+- **[Converter](https://cursor-gallery.vercel.app/tools/convert).** PNG, SVG, GIF, `.cur` and `.ani`, in any direction, in your browser.
+- **[Mouse test](https://cursor-gallery.vercel.app/tools/mouse-test).** Buttons, accidental double clicks, wheel and polling rate.
+- **[CSS checker](https://cursor-gallery.vercel.app/tools/css).** Why your custom cursor doesn't show up, and a line that does.
 
 **Stay a while**
 
 - **[Museum](https://cursor-gallery.vercel.app/museum).** Pointers from 1968 to now, and you can use every one.
-- **[Play](https://cursor-gallery.vercel.app/play).** Four games with no controls but your mouse. In one of them you are a dog.
+- **[Play](https://cursor-gallery.vercel.app/play).** Seven games with no controls but your mouse. In one of them you are a dog. In another you are the red dot, and there is a cat.
 - **[Journal](https://cursor-gallery.vercel.app/journal)**, a live [reference for the CSS `cursor` property](https://cursor-gallery.vercel.app/css-cursors), and a hand-checked list of [everyone else's good work](https://cursor-gallery.vercel.app/resources).
 
 Free, MIT licensed, no runtime dependencies.

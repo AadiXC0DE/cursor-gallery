@@ -3,11 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Code } from "@/components/code/code";
 import { Breadcrumbs, JsonLd } from "@/components/seo/json-ld";
+import { arrange } from "@/components/site/arrange";
+import { SceneHeader } from "@/components/site/scene-header";
 import { SnippetPicker } from "@/components/site/snippet-picker";
 import { PLATFORMS } from "@/content/platforms";
-import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { tilesFor } from "@/lib/summary";
-import { cn } from "@/lib/utils";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
@@ -45,7 +45,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PlatformPage({ params }: Props) {
   const platform = await find(params);
   if (!platform) notFound();
-  const dark = DARK_GROUNDS.includes(platform.ground);
   const desktop = platform.id === "windows" || platform.id === "mac";
 
   return (
@@ -69,33 +68,13 @@ export default async function PlatformPage({ params }: Props) {
           })),
         }}
       />
-      <header
-        className={cn("pt-16", dark ? "text-white" : "text-black")}
-        style={{ background: GROUNDS[platform.ground] }}
+      <SceneHeader
+        ground={platform.ground}
+        actors={arrange(platform.art, PLATFORMS.indexOf(platform) + 4)}
       >
-        <div className="shell grid gap-10 py-14 md:py-20 lg:grid-cols-[1.6fr_1fr] lg:items-center">
-          <div className="flex flex-col gap-6">
-            <h1 className="display text-5xl md:text-7xl">{platform.title}</h1>
-            <p className="max-w-2xl text-lg leading-relaxed">
-              {platform.answer}
-            </p>
-          </div>
-          <div
-            className="flex items-center gap-[6%] lg:justify-end"
-            aria-hidden="true"
-          >
-            {platform.art.map((art) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={art}
-                src={`/art/${art}.svg`}
-                alt=""
-                className="w-24 md:w-28"
-              />
-            ))}
-          </div>
-        </div>
-      </header>
+        <h1 className="display text-5xl md:text-7xl">{platform.title}</h1>
+        <p className="max-w-2xl text-lg leading-relaxed">{platform.answer}</p>
+      </SceneHeader>
 
       <div className="shell grid gap-14 pt-14 md:pt-20 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
         <section aria-labelledby="steps" className="flex flex-col gap-8">

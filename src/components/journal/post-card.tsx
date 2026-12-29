@@ -1,24 +1,18 @@
 import Link from "next/link";
+import { coverScene } from "@/components/journal/covers";
+import { Scene } from "@/components/site/scene";
 import { GROUNDS } from "@/lib/art/grounds";
 import type { Post } from "@/lib/journal";
 
-/** The drawings a post is about, on its colour. */
+/** The drawings a post is about, on its colour, doing what it is about. */
 export function Cover({ post, className }: { post: Post; className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`flex items-center justify-center gap-[6%] px-[8%] ${className ?? ""}`}
+      className={`relative overflow-hidden ${className ?? ""}`}
       style={{ background: GROUNDS[post.ground] }}
     >
-      {post.cover.map((art) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={art}
-          src={`/art/${art}.svg`}
-          alt=""
-          className="min-w-0 max-w-40 flex-1"
-        />
-      ))}
+      <Scene actors={coverScene(post)} />
     </div>
   );
 }

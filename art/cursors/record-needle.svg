@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Record needle"
+  data-about="Rides the groove, and scratches like it means it over links"
+  data-tags="music retro pointing"
+  data-ground="lemon"
+  data-hotspot="7.4 24.4"
+  data-added="2026-12-29">
+  <g data-loop="rotate: 0 0; opacity: 0 0" data-loop-hover="opacity: 0 1 1 0; y: 4 0 -3 -6; rotate: -10 10 -10 10" data-dur-hover="1" data-origin="17 5">
+    <path d="M14 9.4 V3.6 L20 2.4 V8" stroke="#1d1430" stroke-width="3.2"/><path d="M14 9.4 V3.6 L20 2.4 V8" stroke="#ff4f8b" stroke-width="1.2"/>
+    <circle cx="12.8" cy="9.4" r="1.7" fill="#ff4f8b" stroke="#1d1430" stroke-width="1.3"/><circle cx="18.8" cy="8.2" r="1.7" fill="#ff4f8b" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <path d="M1.6 25.4 V27.8 C1.6 33.6 28.4 33.6 28.4 27.8 V25.4 Z" fill="#3a3354" stroke="#1d1430" stroke-width="1.3"/>
+  <ellipse cx="15" cy="25.4" rx="13.4" ry="5" fill="#5a4f86" stroke="#1d1430" stroke-width="1.3"/>
+  <g data-loop="rotate: 0 0" data-loop-hover="rotate: 0 1.6 -1.6 0" data-dur-hover="0.3" data-origin="15 25.4">
+    <path d="M4.4 25.6 C5 22.8 10 21.8 14 21.8 M25.6 25.2 C25 28 20 29 16 29" stroke="#b9aee0" stroke-width="1"/>
+    <ellipse cx="15.4" cy="25.4" rx="4.6" ry="1.8" fill="#ff5a4e" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <g data-press="rotate: 6" data-origin="29 13">
+    <g data-loop="rotate: 0 -0.8 0" data-loop-hover="rotate: 0 -4 0.6 -3 0; x: 0 1.4 -1 1.4 0" data-dur="1.2" data-dur-hover="0.5" data-origin="29 13">
+      <path d="M7.4 24.4 L8.4 20" stroke="#1d1430" stroke-width="2.4"/>
+      <path d="M12 17.4 L18 13 H29" stroke="#1d1430" stroke-width="4.6"/><path d="M12 17.4 L18 13 H29" stroke="#dbe6f5" stroke-width="2"/>
+      <path d="M5.6 17 L11.8 13.4 L15.2 18 L8.6 22.2 Z" fill="#2f6bff" stroke="#1d1430" stroke-width="1.3"/><path d="M8.6 17.4 L11.4 15.8" stroke="#ffffff" stroke-width="1.3"/>
+    </g>
+  </g>
+  <path d="M26.4 13 H31.8 V29 H26.4 Z" fill="#8792ad" stroke="#1d1430" stroke-width="1.3"/><path d="M30.2 14 V28.4" stroke="#4a5470" stroke-width="2"/>
+  <circle cx="29.1" cy="12.6" r="3.6" fill="#dbe6f5" stroke="#1d1430" stroke-width="1.3"/><circle cx="29.1" cy="12.6" r="1.1" fill="#1d1430"/>
+</svg>

@@ -16,7 +16,7 @@ export function CodeTabs({
     >
       <Tabs.List
         aria-label="Format"
-        className="flex gap-x-7 gap-y-2 overflow-x-auto border-b-2 border-border"
+        className="flex gap-x-7 gap-y-2 no-scrollbar overflow-x-auto border-b-2 border-border"
       >
         {tabs.map(({ id, label }) => (
           <Tabs.Trigger

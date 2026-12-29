@@ -1,4 +1,12 @@
-export type FaqPage = "cursors" | "packs" | "effects" | "studio";
+export type FaqPage =
+  | "cursors"
+  | "packs"
+  | "effects"
+  | "studio"
+  | "tools"
+  | "convert"
+  | "mouse-test"
+  | "css-check";
 
 export const FAQ: Record<FaqPage, { q: string; a: string }[]> = {
   cursors: [
@@ -78,7 +86,7 @@ export const FAQ: Record<FaqPage, { q: string; a: string }[]> = {
   studio: [
     {
       q: "How do I make my own cursor?",
-      a: "Start from a shape or open an image, choose its size, click the pixel that should do the clicking, and download it. You can leave with a PNG, an SVG, a line of CSS or a Windows .cur file.",
+      a: "Start from any cursor in the gallery, a shape, a letter or your own image. Change its colours and outlines, click the pixel that should do the clicking, and download it. You can leave with a PNG, an SVG, a line of CSS or a Windows .cur or .ani file.",
     },
     {
       q: "What size should a cursor be?",
@@ -90,11 +98,87 @@ export const FAQ: Record<FaqPage, { q: string; a: string }[]> = {
     },
     {
       q: "Can I make an animated cursor?",
-      a: "Yes, in the pixel editor. Draw a few frames, set the speed and download an .ani file for Windows.",
+      a: "Yes. Choose a movement, such as wiggle or spin, set its speed and download an .ani file for Windows. In the pixel editor you can draw each frame yourself. Browsers only show still cursors from CSS, so on a website an animated one needs a little JavaScript.",
     },
     {
       q: "Are my images uploaded?",
       a: "No. Everything happens in your browser, and nothing you open here leaves your computer.",
+    },
+  ],
+  tools: [
+    {
+      q: "Are my files uploaded anywhere?",
+      a: "No. Every tool runs in this tab, on your own computer. There is no server that receives a file, and no account.",
+    },
+    {
+      q: "Which tool turns a picture into a cursor?",
+      a: "The converter, if the picture is finished. Use the studio to turn, resize or recolour one first, and the pixel editor to draw one from nothing.",
+    },
+    {
+      q: "Do they work on a phone?",
+      a: "Yes, except for the mouse test, which has little to say about a finger. You can convert a file and check CSS from any screen.",
+    },
+  ],
+  convert: [
+    {
+      q: "How do I turn a PNG into a .cur file?",
+      a: "Drop the PNG in, click the spot that should do the clicking, and press Windows .cur. The file carries every size you ticked, so it stays sharp when Windows scales the screen.",
+    },
+    {
+      q: "How do I turn a GIF into an animated cursor?",
+      a: "Drop the GIF in and press Animated .ani. Each frame keeps its own timing, rounded to a sixtieth of a second, because that is the unit .ani files count in.",
+    },
+    {
+      q: "How do I install the file on Windows?",
+      a: "Open Settings, Bluetooth & devices, Mouse, Additional mouse settings, Pointers. Pick a pointer in the list, press Browse and choose your .cur or .ani file.",
+    },
+    {
+      q: "Can I use an .ani file on a website?",
+      a: "Not as a CSS cursor. Browsers only have to support still images there. Save a PNG for the still version, or use an element that follows the pointer if it has to move.",
+    },
+    {
+      q: "Which .cur files can it open?",
+      a: "Ones with 1, 4, 8, 24 or 32-bit pictures, and ones with PNG pictures inside. Old cursors that invert the screen beneath them show those pixels in black, because a web page can’t do that trick.",
+    },
+  ],
+  "mouse-test": [
+    {
+      q: "How do I know if my mouse is double-clicking?",
+      a: "Click slowly, one press at a time, and watch for red bars. A red bar means a second press arrived within 80 milliseconds of the first, which is faster than most people can click on purpose. A few in a row point to a worn switch.",
+    },
+    {
+      q: "How accurate is the polling rate?",
+      a: "It is a good estimate, not a lab reading. The browser only sees reports after the operating system has handled them, rounds the times, and may merge some. A mouse also sends nothing when it sits still, so move fast. The best number is the useful one.",
+    },
+    {
+      q: "Why does my 1000 Hz mouse show less?",
+      a: "Usually because it moved too slowly, or because the browser lacks raw pointer events and hands over positions once per screen refresh. Try Chrome or Edge, close busy tabs, and draw quick circles.",
+    },
+    {
+      q: "Can it see my DPI or extra buttons?",
+      a: "No. A browser gets five buttons, a wheel and a position. DPI, profiles and any further buttons stay between the mouse and its own software.",
+    },
+    {
+      q: "Why did pressing Back leave the page?",
+      a: "We ask the browser to stay, but some browsers and mouse drivers act on Back and Forward before a page hears about it. If it took you somewhere, the button works.",
+    },
+  ],
+  "css-check": [
+    {
+      q: "Why is my custom cursor not showing?",
+      a: "The most common reason is a missing keyword at the end. A cursor with a url() needs a fallback such as auto or pointer, and without it browsers ignore the whole line. After that, check that the file loads and is no larger than 128 by 128 pixels.",
+    },
+    {
+      q: "What is the maximum size of a CSS cursor?",
+      a: "128 by 128 pixels in Chrome and Firefox. Stay at 32 by 32 if you can: Chrome swaps anything larger for the normal pointer when it would overlap the browser’s own interface.",
+    },
+    {
+      q: "What do the two numbers after url() mean?",
+      a: "They are the hotspot, the pixel that clicks, counted from the top left corner. They take no units and no comma between them.",
+    },
+    {
+      q: "Can a CSS cursor be animated?",
+      a: "Not by the file. A GIF stays still, and .ani is not supported. You can change the cursor property over time, or use an element that follows the pointer.",
     },
   ],
 };

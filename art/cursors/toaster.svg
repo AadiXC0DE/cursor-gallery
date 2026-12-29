@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Toaster"
+  data-about="Hums to itself and pops up a slice that is pleased to see you"
+  data-tags="food"
+  data-ground="mint"
+  data-hotspot="17 8"
+  data-added="2026-12-29">
+  <g data-loop="y: 0 0.6 0; rotate: 0 0 0" data-loop-hover="y: 0 -7 -6 -6.6 -6 0.8 0; rotate: 0 -5 3 -2 0 0 0" data-dur="1.6" data-dur-hover="1.3" data-origin="17 14">
+    <path d="M9.4 25 V13.4 C6.8 12.2 7 8 10.8 8 H23.2 C27 8 27.2 12.2 24.6 13.4 V25 Z" fill="#c9742c" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M11.4 25 V12.4 C9.4 11.6 9.8 9.9 11.4 9.9 H22.6 C24.2 9.9 24.6 11.6 22.6 12.4 V25 Z" fill="#ffd58a"/>
+    <path d="M14.2 14.4 V15.8 M19.8 14.4 V15.8 M14.6 18 Q17 20 19.4 18" stroke="#8a4516" stroke-width="1.4"/>
+  </g>
+  <g data-hover="y: -5" data-press="y: 2.4">
+    <path d="M28 21.4 H32.2" stroke="#1d1430" stroke-width="3.4"/>
+    <path d="M28 21.4 H32" stroke="#ffcf3f" stroke-width="1.2"/>
+  </g>
+  <path d="M8 30 V32 M25 30 V32" stroke="#1d1430" stroke-width="3"/>
+  <path d="M4 30.4 V19.6 C4 16 6.4 14 9.6 14 H23.6 C26.8 14 29.2 16 29.2 19.6 V30.4 Z" fill="#ff5a4e"/>
+  <path d="M29.2 19.6 V30.4 H4 V27 H25.4 V15 C27.6 15.6 29.2 17.2 29.2 19.6 Z" fill="#c92c3f"/>
+  <path d="M7 21 C7 18.4 8.2 17.2 10.6 17.2" stroke="#ffc4b8" stroke-width="1.5"/>
+  <path d="M4 30.4 V19.6 C4 16 6.4 14 9.6 14 H23.6 C26.8 14 29.2 16 29.2 19.6 V30.4 Z" stroke="#1d1430" stroke-width="1.3"/>
+  <circle cx="16.6" cy="22.4" r="2.6" fill="#fff3dc" stroke="#1d1430" stroke-width="1.3"/>
+  <path d="M16.6 22.4 V20.8" stroke="#1d1430" stroke-width="1.1" data-hover="rotate: 150" data-origin="16.6 22.4"/>
+</svg>

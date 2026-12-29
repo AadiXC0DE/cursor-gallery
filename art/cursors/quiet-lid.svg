@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Heavy Lid"
+  data-about="Half asleep until a link turns up, then wide open, and blinks when pressed"
+  data-tags="minimal"
+  data-ground="blush"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <g transform="translate(17 17) scale(1 0.36) translate(-17 -17)">
+    <g data-loop="scaleY: 1 1 1.75 1.75 1.75 1 1" data-loop-hover="scaleY: 1 1 1 1 1 1 1" data-times="0 0.42 0.5 0.62 0.8 0.86 1" data-dur="4.6">
+      <g data-hover="scaleY: 2.778" data-press="scaleY: 0.4">
+        <path d="M1.4 17 C6 9 11.4 5 17 5 S28 9 32.6 17 C28 25 22.6 29 17 29 S6 25 1.4 17 Z" fill="#0c9c94"/>
+        <g data-loop="x: 0 0 -5 -5 5 0 0" data-loop-hover="x: 0 0 0 0 0 0 0" data-times="0 0.42 0.5 0.62 0.7 0.86 1" data-dur="4.6">
+          <circle cx="17" cy="17" r="6.6" fill="#ffffff"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

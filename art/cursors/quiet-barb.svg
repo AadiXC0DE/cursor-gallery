@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Umbrella Arrow"
+  data-about="A plain slanted line that puts up two barbs to point at a link"
+  data-tags="minimal pointing"
+  data-ground="lemon"
+  data-hotspot="4 4"
+  data-added="2026-12-29">
+  <g transform="translate(4.6 4.6) rotate(-45)">
+    <g data-press="scale: 0.9" data-origin="0 0">
+      <path d="M0 0 V34" stroke="#d81b78" stroke-width="5.4" stroke-linecap="round"/>
+      <path d="M0 0 V20" stroke="#d81b78" stroke-width="5.4" stroke-linecap="round" data-hover="rotate: 45" data-press="rotate: 24" data-origin="0 0"/>
+      <path d="M0 0 V20" stroke="#d81b78" stroke-width="5.4" stroke-linecap="round" data-hover="rotate: -45" data-press="rotate: -24" data-origin="0 0"/>
+    </g>
+  </g>
+</svg>

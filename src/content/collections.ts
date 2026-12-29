@@ -21,7 +21,7 @@ export const COLLECTIONS: Collection[] = [
       "Plain shapes that do one thing well. These are the ones to put on a real site.",
     ground: "bone",
     cursors: list(
-      "quiet-arrow quiet-petals quiet-half quiet-stack quiet-dart quiet-ring quiet-dot quiet-target quiet-cross quiet-wedge quiet-pin quiet-orbit"
+      "quiet-arrow quiet-petals quiet-half quiet-stack quiet-dart quiet-ring quiet-dot quiet-target quiet-cross quiet-wedge quiet-pin quiet-blinds quiet-chevrons"
     ),
     also: [{ label: "The Gallery pack", href: "/packs/gallery" }],
   },

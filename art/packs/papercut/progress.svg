@@ -8,11 +8,11 @@
   <path d="M12.95 11.29 L12.39 13.24 L10.24 11.54 Z" fill="#5e1219"/>
   <path d="M12.65 10.74 L12.09 12.69 L9.94 10.99 Z" fill="#ff9a1f"/>
   <g transform="translate(.5 .9)">
-  <g data-loop="rotate: 0 360" data-dur="1.8" data-ease="linear" data-origin="22.8 22.6">
+  <g data-loop="rotate: 0 -18 366 360" data-times="0 0.2 0.84 1" data-dur="1.9" data-origin="22.8 22.6">
   <path d="M29.39 16.94 L26.64 21.78 L31.29 21.78 L29.74 25.78 L28.51 29.38 L23.68 26.42 L23.52 31.18 L19.93 29.63 L16.11 28.3 L18.91 23.55 L14.18 23.32 L15.85 19.77 L17.23 16.04 L21.93 18.57 L22.07 14.19 L25.6 15.56 Z" fill="#5e1219"/>
   </g>
   </g>
-  <g data-loop="rotate: 0 360" data-dur="1.8" data-ease="linear" data-origin="22.8 22.6">
+  <g data-loop="rotate: 0 -18 366 360" data-times="0 0.2 0.84 1" data-dur="1.9" data-origin="22.8 22.6">
   <path d="M29.39 16.94 L26.64 21.78 L31.29 21.78 L29.74 25.78 L28.51 29.38 L23.68 26.42 L23.52 31.18 L19.93 29.63 L16.11 28.3 L18.91 23.55 L14.18 23.32 L15.85 19.77 L17.23 16.04 L21.93 18.57 L22.07 14.19 L25.6 15.56 Z" fill="#d9361f"/>
   <path d="M22.8 22.6 L22.8 15.29 L28.25 17.38 Z" fill="#ff9a1f"/>
   <path d="M22.8 22.6 L28.25 17.38 L25.47 22.25 Z" fill="#5e1219"/>

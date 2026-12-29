@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Overlap"
+  data-about="Two discs that slide together until the part they share fits the link"
+  data-tags="minimal"
+  data-ground="ink"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <defs><clipPath id="left"><circle cx="11.5" cy="17" r="9.8"/></clipPath></defs>
+  <g data-hover="x: 3.2; scale: 1.24" data-press="x: -0.9; scale: 0.94">
+    <circle cx="11.5" cy="17" r="9.8" fill="#ff4b2b"/>
+    <circle cx="22.5" cy="17" r="9.8" fill="#2f6bff" data-hover="x: -5.2" data-press="x: 2"/>
+    <g clip-path="url(#left)">
+      <circle cx="22.5" cy="17" r="9.8" fill="#ffffff" data-hover="x: -5.2" data-press="x: 2"/>
+    </g>
+  </g>
+</svg>

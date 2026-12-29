@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" data-hotspot="16 16">
   <defs>
     <linearGradient id="puff" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#ffc4e4"/><stop offset=".42" stop-color="#ff62b2"/><stop offset=".84" stop-color="#ec2f90"/><stop offset="1" stop-color="#ff62b2"/></linearGradient>
-    <radialGradient id="ball" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#ffc4e4"/><stop offset=".45" stop-color="#ff62b2"/><stop offset=".88" stop-color="#ec2f90"/><stop offset="1" stop-color="#ff62b2"/></radialGradient>
   </defs>
+  <path d="M14.4 8 H17.6 C17.4 13.2 18.8 14.6 24 14.4 V17.6 C18.8 17.4 17.4 18.8 17.6 24 H14.4 C14.6 18.8 13.2 17.4 8 17.6 V14.4 C13.2 14.6 14.6 13.2 14.4 8 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M14.4 8 H17.6 C17.4 13.2 18.8 14.6 24 14.4 V17.6 C18.8 17.4 17.4 18.8 17.6 24 H14.4 C14.6 18.8 13.2 17.4 8 17.6 V14.4 C13.2 14.6 14.6 13.2 14.4 8 Z" fill="url(#puff)"/>
   <path d="M16 1.8 C17.56 2.7 20.56 5.38 22.12 6.95 C23.44 8.41 22.24 9.53 20.68 9.08 C19 8.52 17.68 7.96 16 7.96 C14.32 7.96 13 8.52 11.32 9.08 C9.76 9.53 8.56 8.41 9.88 6.95 C11.44 5.38 14.44 2.7 16 1.8 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
   <path d="M16 1.8 C17.56 2.7 20.56 5.38 22.12 6.95 C23.44 8.41 22.24 9.53 20.68 9.08 C19 8.52 17.68 7.96 16 7.96 C14.32 7.96 13 8.52 11.32 9.08 C9.76 9.53 8.56 8.41 9.88 6.95 C11.44 5.38 14.44 2.7 16 1.8 Z" fill="url(#puff)"/>
   <path d="M14.8 4.65 C15.76 4 16.16 3.58 16 3.4" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
@@ -15,7 +16,4 @@
   <path d="M1.8 16 C2.7 14.44 5.38 11.44 6.95 9.88 C8.41 8.56 9.53 9.76 9.08 11.32 C8.52 13 7.96 14.32 7.96 16 C7.96 17.68 8.52 19 9.08 20.68 C9.53 22.24 8.41 23.44 6.95 22.12 C5.38 20.56 2.7 17.56 1.8 16 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
   <path d="M1.8 16 C2.7 14.44 5.38 11.44 6.95 9.88 C8.41 8.56 9.53 9.76 9.08 11.32 C8.52 13 7.96 14.32 7.96 16 C7.96 17.68 8.52 19 9.08 20.68 C9.53 22.24 8.41 23.44 6.95 22.12 C5.38 20.56 2.7 17.56 1.8 16 Z" fill="url(#puff)"/>
   <path d="M7.25 11.87 C8.3 11.05 8.41 10.69 7.56 10.8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M16 12.3 C18.04 12.3 19.7 13.96 19.7 16 C19.7 18.04 18.04 19.7 16 19.7 C13.96 19.7 12.3 18.04 12.3 16 C12.3 13.96 13.96 12.3 16 12.3 Z" fill="#9c0f5e" stroke="#9c0f5e" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M16 12.3 C18.04 12.3 19.7 13.96 19.7 16 C19.7 18.04 18.04 19.7 16 19.7 C13.96 19.7 12.3 18.04 12.3 16 C12.3 13.96 13.96 12.3 16 12.3 Z" fill="url(#ball)"/>
-  <path d="M13.65 15.35 C14.01 14.24 14.8 13.64 16 13.56" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
 </svg>

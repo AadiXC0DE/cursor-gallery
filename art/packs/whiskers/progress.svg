@@ -7,7 +7,7 @@
   <path d="M22.6 28.4 C20.6 28.8 17.6 29 15 27.8" stroke="#2c1a33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M22.6 28.4 C20.6 28.8 17.6 29 15 27.8" stroke="#ff86a4" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="23.6" cy="23" r="5.4" fill="#ff86a4" stroke="#2c1a33" stroke-width="1.5"/>
-  <g data-loop="rotate: 0 -360" data-dur="1.4" data-ease="linear" data-origin="23.6 23">
+  <g data-loop="rotate: 0 30 -390 -360 -360" data-times="0 0.2 0.64 0.8 1" data-dur="1.5" data-origin="23.6 23">
   <path d="M19.71 21.27 C21.87 18.9 25.33 18.79 27.49 21.06 M19.28 24.08 C21.87 21.06 25.54 21.06 27.92 23.65 M20.58 26.24 C22.52 24.3 24.9 24.3 26.62 26.24" stroke="#2c1a33" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

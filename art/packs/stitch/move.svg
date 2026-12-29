@@ -1,24 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="16 16">
+  <path d="M16 7 V25 M7 16 H25" stroke="#16204a" stroke-width="5.6"/>
+  <path d="M16 7 V25 M7 16 H25" stroke="#f4492f" stroke-width="2.9"/>
   <g transform="rotate(0 16 16)">
-    <path d="M15.49 2.41 Q16 1.8 16.51 2.41 L21.49 8.39 Q22 9 21.2 9 L19.6 9 Q18.8 9 18.8 9.8 L18.8 13.2 Q18.8 14 18 14 L14 14 Q13.2 14 13.2 13.2 L13.2 9.8 Q13.2 9 12.4 9 L10.8 9 Q10 9 10.51 8.39 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.8" paint-order="stroke"/>
-    <path d="M15.87 4.61 Q16 4.46 16.13 4.61 L18.24 7.15 Q18.37 7.3 18.17 7.3 L17.3 7.3 Q17.1 7.3 17.1 7.5 L17.1 12.1 Q17.1 12.3 16.9 12.3 L15.1 12.3 Q14.9 12.3 14.9 12.1 L14.9 7.5 Q14.9 7.3 14.7 7.3 L13.83 7.3 Q13.63 7.3 13.76 7.15 Z" stroke="#fff1d0" stroke-width="1" stroke-dasharray="1.5 1.6"/>
+    <path d="M15.3 2.1 Q16 1.4 16.7 2.1 L21.9 7.3 Q22.8 8.4 21.5 8.4 L10.5 8.4 Q9.2 8.4 10.1 7.3 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M14.2 6.2 H17.8" stroke="#fff1d0" stroke-width="1.3" stroke-dasharray="1.5 1.4"/>
   </g>
   <g transform="rotate(90 16 16)">
-    <path d="M15.49 2.41 Q16 1.8 16.51 2.41 L21.49 8.39 Q22 9 21.2 9 L19.6 9 Q18.8 9 18.8 9.8 L18.8 13.2 Q18.8 14 18 14 L14 14 Q13.2 14 13.2 13.2 L13.2 9.8 Q13.2 9 12.4 9 L10.8 9 Q10 9 10.51 8.39 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.8" paint-order="stroke"/>
-    <path d="M15.87 4.61 Q16 4.46 16.13 4.61 L18.24 7.15 Q18.37 7.3 18.17 7.3 L17.3 7.3 Q17.1 7.3 17.1 7.5 L17.1 12.1 Q17.1 12.3 16.9 12.3 L15.1 12.3 Q14.9 12.3 14.9 12.1 L14.9 7.5 Q14.9 7.3 14.7 7.3 L13.83 7.3 Q13.63 7.3 13.76 7.15 Z" stroke="#fff1d0" stroke-width="1" stroke-dasharray="1.5 1.6"/>
+    <path d="M15.3 2.1 Q16 1.4 16.7 2.1 L21.9 7.3 Q22.8 8.4 21.5 8.4 L10.5 8.4 Q9.2 8.4 10.1 7.3 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M14.2 6.2 H17.8" stroke="#fff1d0" stroke-width="1.3" stroke-dasharray="1.5 1.4"/>
   </g>
   <g transform="rotate(180 16 16)">
-    <path d="M15.49 2.41 Q16 1.8 16.51 2.41 L21.49 8.39 Q22 9 21.2 9 L19.6 9 Q18.8 9 18.8 9.8 L18.8 13.2 Q18.8 14 18 14 L14 14 Q13.2 14 13.2 13.2 L13.2 9.8 Q13.2 9 12.4 9 L10.8 9 Q10 9 10.51 8.39 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.8" paint-order="stroke"/>
-    <path d="M15.87 4.61 Q16 4.46 16.13 4.61 L18.24 7.15 Q18.37 7.3 18.17 7.3 L17.3 7.3 Q17.1 7.3 17.1 7.5 L17.1 12.1 Q17.1 12.3 16.9 12.3 L15.1 12.3 Q14.9 12.3 14.9 12.1 L14.9 7.5 Q14.9 7.3 14.7 7.3 L13.83 7.3 Q13.63 7.3 13.76 7.15 Z" stroke="#fff1d0" stroke-width="1" stroke-dasharray="1.5 1.6"/>
+    <path d="M15.3 2.1 Q16 1.4 16.7 2.1 L21.9 7.3 Q22.8 8.4 21.5 8.4 L10.5 8.4 Q9.2 8.4 10.1 7.3 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M14.2 6.2 H17.8" stroke="#fff1d0" stroke-width="1.3" stroke-dasharray="1.5 1.4"/>
   </g>
   <g transform="rotate(270 16 16)">
-    <path d="M15.49 2.41 Q16 1.8 16.51 2.41 L21.49 8.39 Q22 9 21.2 9 L19.6 9 Q18.8 9 18.8 9.8 L18.8 13.2 Q18.8 14 18 14 L14 14 Q13.2 14 13.2 13.2 L13.2 9.8 Q13.2 9 12.4 9 L10.8 9 Q10 9 10.51 8.39 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.8" paint-order="stroke"/>
-    <path d="M15.87 4.61 Q16 4.46 16.13 4.61 L18.24 7.15 Q18.37 7.3 18.17 7.3 L17.3 7.3 Q17.1 7.3 17.1 7.5 L17.1 12.1 Q17.1 12.3 16.9 12.3 L15.1 12.3 Q14.9 12.3 14.9 12.1 L14.9 7.5 Q14.9 7.3 14.7 7.3 L13.83 7.3 Q13.63 7.3 13.76 7.15 Z" stroke="#fff1d0" stroke-width="1" stroke-dasharray="1.5 1.6"/>
+    <path d="M15.3 2.1 Q16 1.4 16.7 2.1 L21.9 7.3 Q22.8 8.4 21.5 8.4 L10.5 8.4 Q9.2 8.4 10.1 7.3 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M14.2 6.2 H17.8" stroke="#fff1d0" stroke-width="1.3" stroke-dasharray="1.5 1.4"/>
   </g>
-  <circle cx="16" cy="16" r="4.4" fill="#f4492f" stroke="#16204a" stroke-width="2.4" paint-order="stroke"/>
-  <circle cx="16" cy="16" r="3.08" stroke="#ff8d74" stroke-width="0.7"/>
-  <circle cx="14.6" cy="14.6" r="0.8" fill="#16204a"/>
-  <circle cx="17.4" cy="14.6" r="0.8" fill="#16204a"/>
-  <circle cx="17.4" cy="17.4" r="0.8" fill="#16204a"/>
-  <circle cx="14.6" cy="17.4" r="0.8" fill="#16204a"/>
 </svg>

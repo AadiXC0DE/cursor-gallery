@@ -1,13 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linejoin="round"
   data-name="Square to Diamond"
-  data-about="A square that tips onto its corner while its centre stays level"
+  data-about="A square whose four corners unfold into a diamond with room for the link"
   data-tags="minimal"
   data-ground="grass"
   data-hotspot="17 17"
   data-added="2026-12-29">
-  <g data-hover="rotate: 45" data-press="rotate: 90; scale: 0.82">
-    <path d="M5 5 H29 V29 H5 Z" fill="#ffffff"/>
-    <path d="M6.5 6.5 H27.5 V27.5 H6.5 Z" fill="#131316"/>
+  <g transform="translate(17 17) scale(1.5) translate(-17 -17)">
+    <g data-hover="scale: 0.64" data-press="scale: 0.64">
+      <path d="M9 9 H25 L17 17 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2.6" data-hover="scaleY: -1" data-press="scaleY: -0.7" data-origin="17 9"/>
+      <path d="M25 9 V25 L17 17 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2.6" data-hover="scaleX: -1" data-press="scaleX: -0.7" data-origin="25 17"/>
+      <path d="M25 25 H9 L17 17 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2.6" data-hover="scaleY: -1" data-press="scaleY: -0.7" data-origin="17 25"/>
+      <path d="M9 25 V9 L17 17 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2.6" data-hover="scaleX: -1" data-press="scaleX: -0.7" data-origin="9 17"/>
+      <path d="M9 9 H25 L17 17 Z" fill="#131316" stroke="#131316" stroke-width="0.4" data-hover="scaleY: -1" data-press="scaleY: -0.7" data-origin="17 9"/>
+      <path d="M25 9 V25 L17 17 Z" fill="#131316" stroke="#131316" stroke-width="0.4" data-hover="scaleX: -1" data-press="scaleX: -0.7" data-origin="25 17"/>
+      <path d="M25 25 H9 L17 17 Z" fill="#131316" stroke="#131316" stroke-width="0.4" data-hover="scaleY: -1" data-press="scaleY: -0.7" data-origin="17 25"/>
+      <path d="M9 25 V9 L17 17 Z" fill="#131316" stroke="#131316" stroke-width="0.4" data-hover="scaleX: -1" data-press="scaleX: -0.7" data-origin="9 17"/>
+    </g>
   </g>
-  <path d="M12.6 12.6 H21.4 V21.4 H12.6 Z" fill="#ffffff" data-press="scale: 0.6"/>
 </svg>

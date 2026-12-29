@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linejoin="round"
   data-name="Half and Half"
-  data-about="Half black, half white, and turns over to swap sides at a link"
+  data-about="Half black, half white, and the halves slip along the cut at a link"
   data-tags="minimal"
   data-ground="tomato"
   data-hotspot="17 17"
   data-added="2026-12-29">
-  <circle cx="17" cy="17" r="14.6" fill="#ffffff"/>
-  <circle cx="17" cy="17" r="13" fill="#131316"/>
   <g transform="rotate(45 17 17)">
-    <path d="M17 5.6 A11.4 11.4 0 0 0 17 28.4 Z" fill="#ffffff" data-hover="scaleX: -1" data-press="scaleX: 0.12"/>
+    <path d="M17 4.4 A12.6 12.6 0 0 0 17 29.6 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4.4" data-hover="y: -4.6" data-press="y: 4.6"/>
+    <path d="M17 4.4 A12.6 12.6 0 0 1 17 29.6 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4.4" data-hover="y: 4.6" data-press="y: -4.6"/>
+    <path d="M17 4.4 A12.6 12.6 0 0 0 17 29.6 Z" fill="#ffffff" stroke="#131316" stroke-width="1.6" data-hover="y: -4.6" data-press="y: 4.6"/>
+    <path d="M17 4.4 A12.6 12.6 0 0 1 17 29.6 Z" fill="#131316" stroke="#131316" stroke-width="1.6" data-hover="y: 4.6" data-press="y: -4.6"/>
   </g>
 </svg>

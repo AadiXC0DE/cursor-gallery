@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Blinds"
+  data-about="A disc cut into slats that tilt open over links and snap shut when pressed"
+  data-tags="minimal"
+  data-ground="lemon"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <defs><clipPath id="disc"><circle cx="17" cy="17" r="14.5"/></clipPath></defs>
+  <g data-press="rotate: 90; scale: 0.84">
+    <g clip-path="url(#disc)">
+      <g data-loop="scaleY: 1 1 0.4 1 1" data-loop-hover="scaleY: 1 1 1 1 1" data-times="0 0.1 0.2 0.34 1" data-dur="4" data-delay="0" data-origin="17 5.4">
+        <path d="M2 2.25 H32 V8.55 H2 Z" fill="#2f6bff" data-hover="scaleY: 0.42" data-press="scaleY: 1" data-origin="17 5.4"/>
+      </g>
+      <g data-loop="scaleY: 1 1 0.4 1 1" data-loop-hover="scaleY: 1 1 1 1 1" data-times="0 0.1 0.2 0.34 1" data-dur="4" data-delay="0.12" data-origin="17 11.2">
+        <path d="M2 8.05 H32 V14.35 H2 Z" fill="#2f6bff" data-hover="scaleY: 0.42" data-press="scaleY: 1" data-origin="17 11.2"/>
+      </g>
+      <g data-loop="scaleY: 1 1 0.4 1 1" data-loop-hover="scaleY: 1 1 1 1 1" data-times="0 0.1 0.2 0.34 1" data-dur="4" data-delay="0.24" data-origin="17 17">
+        <path d="M2 13.85 H32 V20.15 H2 Z" fill="#2f6bff" data-hover="scaleY: 0.42" data-press="scaleY: 1" data-origin="17 17"/>
+      </g>
+      <g data-loop="scaleY: 1 1 0.4 1 1" data-loop-hover="scaleY: 1 1 1 1 1" data-times="0 0.1 0.2 0.34 1" data-dur="4" data-delay="0.36" data-origin="17 22.8">
+        <path d="M2 19.65 H32 V25.95 H2 Z" fill="#2f6bff" data-hover="scaleY: 0.42" data-press="scaleY: 1" data-origin="17 22.8"/>
+      </g>
+      <g data-loop="scaleY: 1 1 0.4 1 1" data-loop-hover="scaleY: 1 1 1 1 1" data-times="0 0.1 0.2 0.34 1" data-dur="4" data-delay="0.48" data-origin="17 28.6">
+        <path d="M2 25.45 H32 V31.75 H2 Z" fill="#2f6bff" data-hover="scaleY: 0.42" data-press="scaleY: 1" data-origin="17 28.6"/>
+      </g>
+    </g>
+  </g>
+</svg>

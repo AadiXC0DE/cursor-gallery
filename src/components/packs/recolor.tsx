@@ -64,7 +64,7 @@ export function Recolor({
         sources={changed ? sources : undefined}
         className={compact ? "sm:grid-cols-4" : undefined}
       />
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+      <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
         {Object.entries(colors).map(([name, value]) => (
           <label
             key={name}
@@ -84,7 +84,7 @@ export function Recolor({
         {changed && (
           <button
             type="button"
-            className="link text-sm"
+            className="link flex h-11 items-center text-sm"
             onClick={() => setColors(pack.colors)}
           >
             Reset
@@ -93,7 +93,7 @@ export function Recolor({
         <DownloadPack
           {...packDownload(pack)}
           colors={changed ? swaps : []}
-          className="ml-auto"
+          className="sm:ml-auto"
         />
       </div>
     </div>

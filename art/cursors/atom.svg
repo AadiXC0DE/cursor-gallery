@@ -1,68 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Atom" data-bleed="1" data-about="Electrons orbit in step, then the nucleus splits over links" data-tags="space tech" data-ground="marigold" data-added="2026-01-12">
-  <defs>
-    <radialGradient id="proton" cx="38%" cy="32%" r="72%">
-      <stop offset="0" stop-color="#ffb0a0"/>
-      <stop offset="0.5" stop-color="#f43f3f"/>
-      <stop offset="1" stop-color="#9b1226"/>
-    </radialGradient>
-    <radialGradient id="neutron" cx="38%" cy="32%" r="72%">
-      <stop offset="0" stop-color="#d6e4ff"/>
-      <stop offset="0.5" stop-color="#6d8dff"/>
-      <stop offset="1" stop-color="#2b3fb8"/>
-    </radialGradient>
-    <radialGradient id="electron" cx="38%" cy="32%" r="72%">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.5" stop-color="#7af0ff"/>
-      <stop offset="1" stop-color="#0891b2"/>
-    </radialGradient>
-    <radialGradient id="burst" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.4" stop-color="#fff3a8" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#fff3a8" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <g transform="rotate(30 17 17)">
-    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#1b1642" stroke-width="2.4"/>
-    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#5b8cff" stroke-width="1"/>
-  </g>
-  <g transform="rotate(90 17 17)">
-    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#1b1642" stroke-width="2.4"/>
-    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#5b8cff" stroke-width="1"/>
-  </g>
-  <g transform="rotate(150 17 17)">
-    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#1b1642" stroke-width="2.4"/>
-    <ellipse cx="17" cy="17" rx="15.2" ry="5.8" stroke="#5b8cff" stroke-width="1"/>
-  </g>
-  <g opacity="0" data-hover="opacity: 1">
-    <circle cx="17" cy="17" r="10" fill="url(#burst)" data-loop="scale: 0.8 1.15 0.8" data-dur="0.3" data-origin="17 17"/>
-  </g>
-  <g data-loop="rotate: 0 360" data-dur="9" data-dur-hover="2.4" data-ease="linear">
-    <circle cx="17" cy="14" r="2.7" fill="url(#neutron)" stroke="#1b1642" stroke-width="0.7" data-hover="x: 0; y: -3.6"/>
-    <circle cx="19.8" cy="16" r="2.7" fill="url(#proton)" stroke="#1b1642" stroke-width="0.7" data-hover="x: 3.6; y: -1.4"/>
-    <circle cx="14.2" cy="16" r="2.7" fill="url(#proton)" stroke="#1b1642" stroke-width="0.7" data-hover="x: -3.6; y: -1.4"/>
-    <circle cx="18.8" cy="19.2" r="2.7" fill="url(#neutron)" stroke="#1b1642" stroke-width="0.7" data-hover="x: 2.4; y: 3"/>
-    <circle cx="15.2" cy="19.2" r="2.7" fill="url(#neutron)" stroke="#1b1642" stroke-width="0.7" data-hover="x: -2.4; y: 3"/>
-    <circle cx="17" cy="17" r="2.7" fill="url(#proton)" stroke="#1b1642" stroke-width="0.7" data-hover="x: 0; y: 0"/>
-  </g>
-  <g transform="rotate(30 17 17)">
-    <g data-loop="x: 15.2 0 -15.2 0 15.2" data-ease="easeIn easeOut easeIn easeOut" data-dur="2.7" data-dur-hover="0.8">
-      <g data-loop="y: 0 5.8 0 -5.8 0" data-ease="easeOut easeIn easeOut easeIn" data-dur="2.7" data-dur-hover="0.8">
-        <circle cx="17" cy="17" r="2.1" fill="url(#electron)" stroke="#1b1642" stroke-width="0.8"/>
-      </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Atom"
+  data-bleed="1"
+  data-about="Two electrons, one crossing, and a nucleus that can't look over links"
+  data-tags="space tech"
+  data-ground="marigold"
+  data-added="2026-01-12">
+  <g data-press="scale: 0.86; rotate: 14">
+    <g transform="translate(17 17) scale(1.15) translate(-17 -17)">
+    <g transform="rotate(42 17 17)"><path d="M3 17 A14 5.8 0 0 1 31 17" stroke="#1d1430" stroke-width="4.4"/><path d="M3 17 A14 5.8 0 0 1 31 17" stroke="#3f74ff" stroke-width="1.9"/></g>
+    <g transform="rotate(-42 17 17)"><path d="M3 17 A14 5.8 0 0 1 31 17" stroke="#1d1430" stroke-width="4.4"/><path d="M3 17 A14 5.8 0 0 1 31 17" stroke="#3f74ff" stroke-width="1.9"/></g>
+    <g data-loop="scale: 1 1.06 1" data-dur="1.4" data-loop-hover="scale: 1 0.84 1.12 0.94 1; rotate: 0 -14 12 -6 0" data-dur-hover="0.7">
+      <circle cx="21" cy="14.4" r="5.2" fill="#8a5bff" stroke="#1d1430" stroke-width="1.3"/>
+      <circle cx="18.2" cy="20.6" r="5.2" fill="#c92c4f" stroke="#1d1430" stroke-width="1.3"/>
+      <circle cx="13.4" cy="14.6" r="5.6" fill="#ff5a4e" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M10.6 14 C10.9 12.6 11.7 11.8 12.9 11.4" stroke="#ffd3c8" stroke-width="1.5"/>
     </g>
-  </g>
-  <g transform="rotate(90 17 17)">
-    <g data-loop="x: -15.2 0 15.2 0 -15.2" data-ease="easeIn easeOut easeIn easeOut" data-dur="3.3" data-dur-hover="0.9">
-      <g data-loop="y: 0 -5.8 0 5.8 0" data-ease="easeOut easeIn easeOut easeIn" data-dur="3.3" data-dur-hover="0.9">
-        <circle cx="17" cy="17" r="2.1" fill="url(#electron)" stroke="#1b1642" stroke-width="0.8"/>
-      </g>
-    </g>
-  </g>
-  <g transform="rotate(150 17 17)">
-    <g data-loop="x: 15.2 0 -15.2 0 15.2" data-ease="easeIn easeOut easeIn easeOut" data-dur="3" data-dur-hover="1">
-      <g data-loop="y: 0 5.8 0 -5.8 0" data-ease="easeOut easeIn easeOut easeIn" data-dur="3" data-dur-hover="1">
-        <circle cx="17" cy="17" r="2.1" fill="url(#electron)" stroke="#1b1642" stroke-width="0.8"/>
-      </g>
+    <g transform="rotate(42 17 17)"><path d="M31 17 A14 5.8 0 0 1 3 17" stroke="#1d1430" stroke-width="4.4"/><path d="M31 17 A14 5.8 0 0 1 3 17" stroke="#3f74ff" stroke-width="1.9"/></g>
+    <g transform="rotate(-42 17 17)"><path d="M31 17 A14 5.8 0 0 1 3 17" stroke="#1d1430" stroke-width="4.4"/><path d="M31 17 A14 5.8 0 0 1 3 17" stroke="#3f74ff" stroke-width="1.9"/></g>
+    <g transform="rotate(42 17 17)"><g data-loop="x: -13.8 -10.9 -5.0 2.2 8.8 13.1 13.8 10.9 5.0 -2.2 -8.8 -13.1 -13.8; y: -0.9 -3.7 -5.4 -5.7 -4.5 -2.1 0.9 3.7 5.4 5.7 4.5 2.1 -0.9" data-ease="linear" data-dur="2.8" data-dur-hover="0.7"><circle cx="17" cy="17" r="2.9" fill="#fff6e0" stroke="#1d1430" stroke-width="1.3"/></g></g>
+    <g transform="rotate(-42 17 17)"><g data-loop="x: 13.3 13.7 10.4 4.3 -2.9 -9.4 -13.3 -13.7 -10.4 -4.3 2.9 9.4 13.3; y: 1.8 -1.2 -3.9 -5.5 -5.7 -4.3 -1.8 1.2 3.9 5.5 5.7 4.3 1.8" data-ease="linear" data-dur="2.8" data-dur-hover="0.7"><circle cx="17" cy="17" r="2.9" fill="#fff6e0" stroke="#1d1430" stroke-width="1.3"/></g></g>
     </g>
   </g>
 </svg>

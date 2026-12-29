@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { SystemDownload } from "@/components/packs/download";
 
-/** Makes the Windows cursor in the browser and saves it. */
+/** Makes the cursor for someone's desktop in the browser and saves it. */
 export function DownloadCursor({
   id,
   animated,
@@ -13,32 +12,20 @@ export function DownloadCursor({
   animated: boolean;
   className?: string;
 }) {
-  const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
+  const labels = {
+    windows: `Windows .${animated ? "ani" : "cur"}`,
+    linux: "Linux theme",
+    mac: "Mac .cape",
+  };
   return (
-    <button
-      type="button"
-      disabled={state === "busy"}
-      className={cn("btn", className)}
-      onClick={async () => {
-        setState("busy");
-        try {
-          const { fetchArt, save, windowsCursor } =
-            await import("@/lib/download");
-          const { type, bytes } = await windowsCursor(await fetchArt(id));
-          save(`${id}.${type}`, bytes, "application/octet-stream");
-          setState("idle");
-        } catch {
-          setState("failed");
-        }
+    <SystemDownload
+      tone={className}
+      className="w-60 max-w-full"
+      label={(system) => labels[system]}
+      run={async (system) => {
+        const { saveCursor } = await import("@/lib/download");
+        await saveCursor(system, id);
       }}
-    >
-      <span aria-live="polite">
-        {state === "busy"
-          ? "Drawing…"
-          : state === "failed"
-            ? "Try again"
-            : `Windows .${animated ? "ani" : "cur"}`}
-      </span>
-    </button>
+    />
   );
 }

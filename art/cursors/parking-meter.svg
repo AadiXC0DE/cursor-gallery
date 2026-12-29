@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Parking meter"
+  data-about="All smiles until the time runs out, then sticks its ticket out at you"
+  data-tags="travel retro"
+  data-ground="sky"
+  data-hotspot="17 9"
+  data-added="2026-12-29">
+  <path d="M17 22 V31" stroke="#1d1430" stroke-width="6.4"/><path d="M17 22 V31" stroke="#8b98b8" stroke-width="3.6"/><path d="M10.4 31.6 H23.6" stroke="#1d1430" stroke-width="4"/>
+  <g data-press="y: 2.4; rotate: -7" data-origin="17 27"><g data-loop="rotate: 0 0 -3 3 0" data-times="0 0.9 0.93 0.97 1" data-loop-hover="rotate: 0 -9 7 5 6 0" data-dur="6" data-dur-hover="1.3" data-origin="17 28">
+    <path d="M4 12.4 C4 4.6 9.6 1 17 1 C24.4 1 30 4.6 30 12.4 V21 C30 24 28.4 25.6 25.4 25.6 H8.6 C5.6 25.6 4 24 4 21 Z" fill="#4a7cff"/><path d="M24.4 2.6 C28 4.4 30 7.8 30 12.4 V21 C30 24 28.4 25.6 25.4 25.6 H8.6 C6.4 25.6 5 24.8 4.4 23.2 C20 25 27.6 18 24.4 2.6 Z" fill="#2338b8"/><path d="M4 12.4 C4 4.6 9.6 1 17 1 C24.4 1 30 4.6 30 12.4 V21 C30 24 28.4 25.6 25.4 25.6 H8.6 C5.6 25.6 4 24 4 21 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M7.6 12.6 C7.6 6.8 11.4 4 17 4 C22.6 4 26.4 6.8 26.4 12.6 Z" fill="#fff6e0" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M7.6 12.6 C7.6 6.8 11.4 4 17 4 C22.6 4 26.4 6.8 26.4 12.6 Z" fill="#ff4f5e" stroke="#1d1430" stroke-width="1.3" data-loop="opacity: 0 0" data-loop-hover="opacity: 1 1"/>
+    <g data-loop="rotate: 52 -40 -46 52" data-times="0 0.9 0.94 1" data-ease="linear easeOut easeIn" data-loop-hover="rotate: -62 -56 -62" data-dur="6" data-dur-hover="0.2" data-origin="17 12.4"><path d="M17 12.4 V6.6" stroke="#1d1430" stroke-width="2"/></g>
+    <path d="M10.6 16 V16.6 M23.4 16 V16.6" stroke="#1d1430" stroke-width="2.7"/>
+    <path d="M8.6 13.6 L12.4 15 M25.4 13.6 L21.6 15" stroke="#1d1430" stroke-width="1.8" data-loop="opacity: 0 0" data-loop-hover="opacity: 1 1"/>
+    <path d="M12.6 19 Q17 23.4 21.4 19" stroke="#1d1430" stroke-width="1.7" data-loop="opacity: 1 1" data-loop-hover="opacity: 0 0"/>
+    <g data-press="scaleY: 1.35" data-origin="17 20.4"><g data-loop="scaleY: 0 0 0 0 0; opacity: 0 0" data-loop-hover="scaleY: 0 0.9 0.8 1 0; opacity: 1 1" data-times="0 0.2 0.3 0.42 1" data-dur-hover="1.3" data-ease="easeOut" data-origin="17 20.4"><path d="M12.6 20.4 H21.4 V31 L19.2 29.6 L17 31 L14.8 29.6 L12.6 31 Z" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/><path d="M15 23.4 H19 M15 26.2 H19" stroke="#ff4f5e" stroke-width="1.5"/></g></g>
+    <path d="M11.8 20.4 H22.2" stroke="#1d1430" stroke-width="2.4" data-loop="opacity: 0 0" data-loop-hover="opacity: 1 1"/>
+  </g></g>
+</svg>

@@ -1,4 +1,4 @@
-import { context2d, createStage, ease } from "./stage";
+import { context2d, createStage, ease, spring } from "./stage";
 
 export interface StringOptions {
   target?: HTMLElement;
@@ -13,7 +13,7 @@ export interface StringOptions {
 
 const LINKS = 22;
 
-/** A plumb bob on a string. Hold to reel it in. */
+/** A plumb bob on a string that hums when it snaps tight. Hold to reel it in. */
 export function string({
   target,
   length = 210,
@@ -33,9 +33,17 @@ export function string({
   let knots: Knot[] = [];
   let held = false;
   let reach = 0;
+  const hum = spring();
+  let slack = 0;
 
   return createStage({
     target,
+    press() {
+      hum.speed += 420;
+    },
+    release() {
+      hum.speed -= 420;
+    },
     frame(stage, dt) {
       const context = context2d(stage);
       const { pointer } = stage;
@@ -55,7 +63,9 @@ export function string({
       held = pointer.inside;
       if (!knots.length) return false;
 
-      const goal = length * (pointer.down ? 0.3 : 1);
+      // In a small box the bob still has to fit.
+      const goal =
+        Math.min(length, stage.height * 0.42) * (pointer.down ? 0.3 : 1);
       reach += (goal - reach) * ease(7, dt);
       const link = reach / LINKS;
       const steps = Math.ceil(dt * 180);
@@ -105,14 +115,29 @@ export function string({
       }
 
       const end = knots[LINKS];
+      const straight =
+        Math.hypot(end.x - knots[0].x, end.y - knots[0].y) / (reach || 1);
+      slack = Math.max(slack - dt * 0.4, 1 - straight);
+      if (slack > 0.05 && straight > 0.985) {
+        // The slack just ran out, so it twangs.
+        hum.speed += Math.min(slack * 5200, 900) * (hum.at < 0 ? -1 : 1);
+        slack = 0;
+      }
+      hum.to(0, 82, 0.955, dt);
+      const alongX = (end.x - knots[0].x) / (reach || 1);
+      const alongY = (end.y - knots[0].y) / (reach || 1);
+      const shape = knots.map(({ x, y }, i) => {
+        const swell = Math.sin((i / LINKS) * Math.PI) * hum.at;
+        return { x: x - alongY * swell, y: y + alongX * swell };
+      });
       context.beginPath();
       context.moveTo(knots[0].x, knots[0].y);
       for (let i = 1; i < LINKS; i++)
         context.quadraticCurveTo(
-          knots[i].x,
-          knots[i].y,
-          (knots[i].x + knots[i + 1].x) / 2,
-          (knots[i].y + knots[i + 1].y) / 2
+          shape[i].x,
+          shape[i].y,
+          (shape[i].x + shape[i + 1].x) / 2,
+          (shape[i].y + shape[i + 1].y) / 2
         );
       context.lineTo(end.x, end.y);
       context.lineWidth = 3.5;
@@ -149,6 +174,7 @@ export function string({
         pointer.dx !== 0 ||
         pointer.dy !== 0 ||
         Math.abs(goal - reach) > 0.1 ||
+        Math.abs(hum.at) + Math.abs(hum.speed) / 80 > 0.1 ||
         knots.some(({ vx, vy }) => Math.abs(vx) + Math.abs(vy) > 2);
       return moving || !held ? undefined : false;
     },

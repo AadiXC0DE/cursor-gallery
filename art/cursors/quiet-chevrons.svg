@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Inside Out"
+  data-about="A cross whose two halves turn about and make a diamond round the link"
+  data-tags="minimal"
+  data-ground="mint"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <path d="M6.2 6.2 L17 17 L6.2 27.8" stroke="#ffffff" stroke-width="7.4" stroke-linecap="square" data-hover="scaleX: -1" data-press="scaleX: -0.55; x: 2.4" data-origin="11.6 17"/>
+  <path d="M27.8 6.2 L17 17 L27.8 27.8" stroke="#ffffff" stroke-width="7.4" stroke-linecap="square" data-hover="scaleX: -1" data-press="scaleX: -0.55; x: -2.4" data-origin="22.4 17"/>
+  <path d="M6.2 6.2 L17 17 L6.2 27.8" stroke="#131316" stroke-width="4.4" stroke-linecap="square" data-hover="scaleX: -1" data-press="scaleX: -0.55; x: 2.4" data-origin="11.6 17"/>
+  <path d="M27.8 6.2 L17 17 L27.8 27.8" stroke="#131316" stroke-width="4.4" stroke-linecap="square" data-hover="scaleX: -1" data-press="scaleX: -0.55; x: -2.4" data-origin="22.4 17"/>
+</svg>

@@ -1,18 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linejoin="round"
   data-name="Quarter Wedge"
-  data-about="A quarter circle that folds like a fan into a slim pointer over links"
+  data-about="A fan of three blades that folds behind the red one to point at links"
   data-tags="minimal pointing"
   data-ground="sky"
   data-hotspot="4 4"
   data-added="2026-12-29">
-  <g transform="translate(4.4 4.4)">
-    <g data-press="scale: 0.9" data-origin="0 0">
-      <path d="M0 0 L26 0 A26 26 0 0 1 22.286 13.391 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.8" data-hover="rotate: 30" data-press="rotate: 30" data-origin="0 0"/>
-      <path d="M0 0 L13.391 22.286 A26 26 0 0 1 0 26 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.8" data-hover="rotate: -30" data-press="rotate: -30" data-origin="0 0"/>
-      <path d="M0 0 L22.517 13 A26 26 0 0 1 13 22.517 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.8"/>
-      <path d="M0 0 L26 0 A26 26 0 0 1 22.286 13.391 Z" fill="#131316" stroke="#131316" stroke-width="0.8" data-hover="rotate: 30" data-press="rotate: 30" data-origin="0 0"/>
-      <path d="M0 0 L13.391 22.286 A26 26 0 0 1 0 26 Z" fill="#131316" stroke="#131316" stroke-width="0.8" data-hover="rotate: -30" data-press="rotate: -30" data-origin="0 0"/>
-      <path d="M0 0 L22.517 13 A26 26 0 0 1 13 22.517 Z" fill="#131316" stroke="#131316" stroke-width="0.8"/>
+  <g transform="translate(4.2 4.2)">
+    <g data-press="scale: 0.92" data-origin="0 0">
+      <g data-hover="rotate: 30" data-press="rotate: 12" data-origin="0 0">
+        <path d="M0 0 L26 0 A26 26 0 0 1 22.517 13 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.6"/>
+        <path d="M0 0 L26 0 A26 26 0 0 1 22.517 13 Z" fill="#131316" stroke="#131316" stroke-width="0.6"/>
+      </g>
+      <g data-hover="rotate: -30" data-press="rotate: -12" data-origin="0 0">
+        <path d="M0 0 L13 22.517 A26 26 0 0 1 0 26 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.6"/>
+        <path d="M0 0 L13 22.517 A26 26 0 0 1 0 26 Z" fill="#131316" stroke="#131316" stroke-width="0.6"/>
+      </g>
+      <g>
+        <path d="M0 0 L22.517 13 A26 26 0 0 1 13 22.517 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3.6"/>
+        <path d="M0 0 L22.517 13 A26 26 0 0 1 13 22.517 Z" fill="#ff4b2b" stroke="#ff4b2b" stroke-width="0.6"/>
+      </g>
     </g>
   </g>
 </svg>

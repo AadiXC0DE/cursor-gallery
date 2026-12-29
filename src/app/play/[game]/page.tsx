@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Herd } from "@/components/play/herd";
+import { Hotspot } from "@/components/play/hotspot";
+import { Laser } from "@/components/play/laser";
 import { Quick } from "@/components/play/quick";
+import { Spill } from "@/components/play/spill";
 import { Steady } from "@/components/play/steady";
 import { You } from "@/components/play/you";
 import { GAMES, type Game } from "@/content/games";
@@ -11,6 +14,9 @@ const COMPONENTS: Record<Game["id"], () => React.ReactNode> = {
   steady: Steady,
   you: You,
   herd: Herd,
+  spill: Spill,
+  hotspot: Hotspot,
+  laser: Laser,
 };
 
 export const dynamicParams = false;
@@ -28,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!game) return {};
   return {
     title: `${game.name}${game.name.endsWith("?") ? "" : ","} a game for your mouse`,
-    description: `${game.about} ${game.rules}`,
+    description: `${game.about} A free mouse game that runs in your browser, with nothing to install.`,
     alternates: { canonical: `/play/${game.id}` },
   };
 }

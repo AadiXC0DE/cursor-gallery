@@ -1,0 +1,83 @@
+export const meta = {
+  title: "How big should a cursor be?",
+  summary:
+    "32 by 32 pixels, with a 64 pixel copy for sharp screens. Here is where that number came from, and what happens when you ignore it.",
+  date: "2026-12-29",
+  order: 20,
+  cover: ["tape-measure", "quiet-arrow", "caliper"],
+  ground: "lemon",
+};
+
+Make it 32 by 32 pixels, and add a 64 by 64 copy for screens with twice the density. Keep the drawing a little smaller than the box. That is right for nearly every website and for Windows at its normal scale.
+
+## Where 32 comes from
+
+In 16-bit Windows, the standard cursors came from the display driver, and [they were all the same size](https://devblogs.microsoft.com/oldnewthing/20210819-00/?p=105572/). One number was enough for everybody. Windows 95 let people swap in their own, of any size, and the number stayed behind as a sort of official guess.
+
+It is still there. Raymond Chen of Microsoft published the current values in 2021, with a warning that they can change:
+
+| Windows display scale | Nominal cursor |
+| --------------------- | -------------- |
+| Under 150%            | 32 × 32        |
+| 150% to under 200%    | 48 × 48        |
+| 200% to under 300%    | 64 × 64        |
+| 300% to under 400%    | 96 × 96        |
+| 400% and up           | 128 × 128      |
+
+Browsers inherited it. In 2010 Microsoft's Internet Explorer team [compared them](https://learn.microsoft.com/en-us/archive/blogs/ieinternals/custom-cursors-in-css): Internet Explorer 8 stretched or shrank every cursor to 32 by 32, and Firefox 3.6 ignored anything that wasn't 16 or 32. That left one safe size to pick.
+
+## What browsers do now
+
+There are two limits, one at 128 pixels and one at 32.
+
+**Over 128 pixels, nothing happens.** Chrome and Firefox [ignore the image](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/cursor) and show the next cursor in your list. They don't scale it down.
+
+**Over 32 pixels, it disappears near the edges.** Since version 75, Chrome [drops a cursor larger than 32 by 32](https://chromestatus.com/feature/5825971391299584) whenever part of it would leave the page. Large cursors had been used to cover the browser's own buttons with a fake picture. A Firefox engineer [describes the same rule there](https://bugzilla.mozilla.org/show_bug.cgi?id=1866300): the clicking point can never leave the page, and if the cursor is over 32 by 32, no part of it can.
+
+So a 48 pixel cursor works in the middle of the window and turns back into an arrow at the sides. It looks like a bug in your site, but the browser is doing it on purpose.
+
+These are CSS pixels. A 64 pixel file marked as `2x` counts as 32, which is how you get a sharp cursor without crossing the line:
+
+```css
+.canvas {
+  cursor:
+    url("/wand.png") 4 3,
+    auto;
+  cursor:
+    image-set(url("/wand.png") 1x, url("/wand@2x.png") 2x) 4 3,
+    auto;
+}
+```
+
+The hotspot stays the same in both lines, because it is counted at 1x.
+
+## The box is not the drawing
+
+A cursor that fills its box looks enormous. We measured the arrows in our twenty packs, all drawn on a 32 pixel square. The middle one is 23 pixels wide and 29 tall. The narrowest is 17 wide, and one, a sword, fills the whole box.
+
+<Drawings
+  art="blocks~arrow gallery~arrow arcade~arrow"
+  ground="lemon"
+  labels="17 × 29, 22 × 29, 32 × 32"
+  caption="Three arrows on the same 32 pixel square, and how much of it each one uses."
+/>
+
+The empty part leaves room for a shadow, or for the hourglass beside a busy arrow. It also lets seventeen pointers of different shapes share one size.
+
+## Other places, other numbers
+
+| Where                               | What to make                                                                |
+| ----------------------------------- | --------------------------------------------------------------------------- |
+| A website                           | 32, plus 64 marked as 2x                                                    |
+| Windows, `.cur`                     | 32, 48, 64 and 96 in one file. Ours do, up to 64 when they move             |
+| [Roblox](/use/roblox)               | Up to 256. The click is always in the centre, so the canvas is mostly empty |
+| [Minecraft](/use/minecraft), modded | 16, 32 or 64. Nothing under 8                                               |
+| An element that follows the pointer | Anything. It is part of the page, so neither browser limit applies          |
+
+That last row is the way out if you need something big. It has [costs of its own](/journal/do-custom-cursors-slow-a-site-down).
+
+## Small is a problem too
+
+Some people set their pointer larger because they lose it otherwise, and your 32 pixels may be smaller than what they had. No website can read that setting. [Can everyone see your cursor?](/journal/can-everyone-see-your-cursor) goes into it.
+
+If you have a picture and need the sizes, the [converter](/tools/convert) makes them and lets you click the hotspot. If you have the CSS and it isn't working, [the checker](/tools/css) will tell you whether size is the reason.

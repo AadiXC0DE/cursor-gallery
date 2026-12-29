@@ -43,7 +43,7 @@ The keyword at the end is required. Without it the whole declaration is invalid 
 
 ## The size
 
-Stay at 32 by 32. The specification sets no limit, but browsers do:
+Stay at 32 by 32 ([here is why](/journal/how-big-should-a-cursor-be)). The specification sets no limit, but browsers do:
 
 - Firefox and Chromium ignore images over 128 by 128.
 - Chrome removes any cursor over 32 pixels while part of it would hang outside the page. Scam sites used giant cursors to draw a fake pointer over the browser's own buttons, so this one isn't going away. In practice a 48 pixel cursor flickers back to the normal arrow near every edge of the window.

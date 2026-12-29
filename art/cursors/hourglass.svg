@@ -1,36 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Hourglass" data-about="Runs out of sand, turns itself over and starts again" data-tags="retro" data-ground="mint" data-added="2026-10-11">
-  <defs>
-    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d97706"/>
-      <stop offset="0.5" stop-color="#92400e"/>
-      <stop offset="1" stop-color="#451a03"/>
-    </linearGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e0f2fe" stop-opacity="0.55"/>
-      <stop offset="0.5" stop-color="#bae6fd" stop-opacity="0.2"/>
-      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0.4"/>
-    </linearGradient>
-    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fde68a"/>
-      <stop offset="1" stop-color="#f59e0b"/>
-    </linearGradient>
-    <clipPath id="glassClip">
-      <path d="M10.4 6.2 C10.4 11 15.4 13.6 16.2 17 C15.4 20.4 10.4 23 10.4 27.8 H23.6 C23.6 23 18.6 20.4 17.8 17 C18.6 13.6 23.6 11 23.6 6.2 Z"/>
-    </clipPath>
-  </defs>
-  <g data-loop="rotate: 0 0 180" data-dur="4" data-dur-hover="2" data-ease="linear easeInOut" data-times="0 0.8 1" data-rest="rotate: 0">
-    <path d="M10.4 6.2 C10.4 11 15.4 13.6 16.2 17 C15.4 20.4 10.4 23 10.4 27.8 H23.6 C23.6 23 18.6 20.4 17.8 17 C18.6 13.6 23.6 11 23.6 6.2 Z" fill="url(#glass)"/>
-    <g clip-path="url(#glassClip)">
-      <rect x="9" y="9.4" width="16" height="7.8" fill="url(#sand)" data-loop="scaleY: 1 0 0" data-dur="4" data-dur-hover="2" data-times="0 0.8 1" data-rest="scaleY: 0.55" data-origin="17 17.2"/>
-      <path d="M8 28 C11 22.6 14.6 20.6 17 20.6 C19.4 20.6 23 22.6 26 28 Z" fill="url(#sand)" data-loop="scaleY: 0 1 1" data-dur="4" data-dur-hover="2" data-times="0 0.8 1" data-rest="scaleY: 0.5" data-origin="17 28"/>
-      <line x1="17" y1="16.6" x2="17" y2="28" stroke="#fbbf24" stroke-width="0.7" data-loop="opacity: 1 1 0 0" data-dur="4" data-dur-hover="2" data-times="0 0.78 0.8 1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Hourglass"
+  data-about="Its last grain is stuck, drops over links, then climbs back up"
+  data-tags="retro"
+  data-ground="mint"
+  data-added="2026-10-11">
+  <g data-press="scaleY: 0.86; scaleX: 1.08" data-origin="17 31">
+    <g data-loop="rotate: 0 0 -4 4 0" data-times="0 0.7 0.78 0.88 1" data-dur="3" data-loop-hover="rotate: 0 -15 13 -13 0 0 0 0" data-dur-hover="1.9" data-origin="17 30">
+      <g transform="rotate(8 17 17)">
+        <path d="M8 6 H26 C26 13.4 20 14 20 17 C20 20 26 20.6 26 28 H8 C8 20.6 14 20 14 17 C14 14 8 13.4 8 6 Z" fill="#eafcff"/>
+        <path d="M22.4 6 H26 C26 13.4 20 14 20 17 C20 20 26 20.6 26 28 H22.4 C22.6 21 17.4 20.4 17.4 17 C17.4 13.6 22.6 13 22.4 6 Z" fill="#a5d8f5"/>
+        <path d="M8.2 28 C8.4 24.6 13.4 22 17 21.6 C20.6 22 25.6 24.6 25.8 28 Z" fill="#ffcf3f"/>
+        <path d="M17 21.6 C20.6 22 25.6 24.6 25.8 28 H17.6 C20.4 26.4 19.6 23.6 17 21.6 Z" fill="#f59a1c"/>
+        <g data-loop="y: 0 0 0.8 -0.4 0" data-times="0 0.74 0.82 0.92 1" data-dur="3" data-loop-hover="y: 0 0.6 0 0.8 0.8 6.2 6.2 0" data-dur-hover="1.9">
+          <circle cx="17" cy="14.6" r="2.4" fill="#ffcf3f" stroke="#1d1430" stroke-width="1.3"/>
+        </g>
+        <path d="M11 9 C11.2 10.6 12 12 13.2 13.2" stroke="#ffffff" stroke-width="1.6"/>
+        <path d="M8 6 H26 C26 13.4 20 14 20 17 C20 20 26 20.6 26 28 H8 C8 20.6 14 20 14 17 C14 14 8 13.4 8 6 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M6.4 1.8 H27.6 C29.6 1.8 29.6 7 27.6 7 H6.4 C4.4 7 4.4 1.8 6.4 1.8 Z M6.4 27 H27.6 C29.6 27 29.6 32.2 27.6 32.2 H6.4 C4.4 32.2 4.4 27 6.4 27 Z" fill="#8a5bff"/>
+        <path d="M5.4 5 H29 C28.8 6.2 28.4 7 27.6 7 H6.4 C5.8 7 5.5 6 5.4 5 Z M5.4 30.2 H29 C28.8 31.4 28.4 32.2 27.6 32.2 H6.4 C5.8 32.2 5.5 31.2 5.4 30.2 Z" fill="#5327b8"/>
+        <path d="M8 3.8 H12.6" stroke="#dccfff" stroke-width="1.3"/>
+        <path d="M6.4 1.8 H27.6 C29.6 1.8 29.6 7 27.6 7 H6.4 C4.4 7 4.4 1.8 6.4 1.8 Z M6.4 27 H27.6 C29.6 27 29.6 32.2 27.6 32.2 H6.4 C4.4 32.2 4.4 27 6.4 27 Z" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
     </g>
-    <path d="M10.4 6.2 C10.4 11 15.4 13.6 16.2 17 C15.4 20.4 10.4 23 10.4 27.8 H23.6 C23.6 23 18.6 20.4 17.8 17 C18.6 13.6 23.6 11 23.6 6.2 Z" stroke="#7dd3fc" stroke-width="0.6"/>
-    <path d="M12 8 C12.2 10.6 14 12.6 15 13.8" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round" opacity="0.8"/>
-    <rect x="8.4" y="5.8" width="1.4" height="22.4" rx="0.6" fill="url(#wood)"/>
-    <rect x="24.2" y="5.8" width="1.4" height="22.4" rx="0.6" fill="url(#wood)"/>
-    <rect x="7.2" y="3.4" width="19.6" height="2.8" rx="1.2" fill="url(#wood)" stroke="#292524" stroke-width="0.5"/>
-    <rect x="7.2" y="27.8" width="19.6" height="2.8" rx="1.2" fill="url(#wood)" stroke="#292524" stroke-width="0.5"/>
-    <path d="M8.6 4.3 H25.4 M8.6 28.7 H25.4" stroke="#fde68a" stroke-width="0.4" stroke-linecap="round" opacity="0.5"/>
   </g>
 </svg>

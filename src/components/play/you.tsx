@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { burst, onReshape, play, squash } from "./feel";
 import { GameFrame, type Round } from "./frame";
 
 const SIZE = 34;
 /** Liars on screen for each flag. */
 const CROWDS = [6, 10, 15, 21, 28, 36, 45, 56];
+/** Seconds before another arrow has had enough. Less for every flag. */
+const patience = (level: number) => 26 - level;
 
 /** The lies an arrow can tell about where you are going. */
 const LIES: ((dx: number, dy: number) => [number, number])[] = [
@@ -30,6 +33,7 @@ export function You() {
 function Crowd({ round: { field, setStatus, finish } }: { round: Round }) {
   const [level, setLevel] = useState(0);
   const [flag, setFlag] = useState<{ x: number; y: number }>();
+  const [moved, setMoved] = useState(false);
   const liarsBox = useRef<HTMLDivElement>(null);
   const you = useRef<HTMLImageElement>(null);
   const pointer = useRef({ x: 0, y: 0, known: false });
@@ -39,18 +43,28 @@ function Crowd({ round: { field, setStatus, finish } }: { round: Round }) {
   // A new flag, well away from where the pointer really is.
   useEffect(() => {
     setStatus(`Flag ${level + 1} of ${CROWDS.length}, ${crowd + 1} arrows`);
-    const { clientWidth: w, clientHeight: h } = field.current!;
-    const from = pointer.current.known
-      ? pointer.current
-      : { x: w / 2, y: h / 2 };
-    let x = 0;
-    let y = 0;
-    do {
-      x = 80 + Math.random() * (w - 160);
-      y = 110 + Math.random() * (h - 190);
-    } while (Math.hypot(x - from.x, y - from.y) < Math.min(w, h) * 0.38);
-    const timer = setTimeout(() => setFlag({ x, y }));
-    return () => clearTimeout(timer);
+    const box = field.current!;
+    const plant = () => {
+      const { clientWidth: w, clientHeight: h } = box;
+      const from = pointer.current.known
+        ? pointer.current
+        : { x: w / 2, y: h / 2 };
+      let x = 0;
+      let y = 0;
+      do {
+        x = 60 + Math.random() * (w - 120);
+        y = 110 + Math.random() * (h - 190);
+      } while (Math.hypot(x - from.x, y - from.y) < Math.min(w, h) * 0.38);
+      setFlag({ x, y });
+    };
+    // A breath between two flags, to see which one you were.
+    const timer = setTimeout(plant, level ? 260 : 0);
+    // A turned phone would leave the flag off the screen.
+    const stop = onReshape(box, plant);
+    return () => {
+      clearTimeout(timer);
+      stop();
+    };
   }, [level, crowd, field, setStatus]);
 
   useEffect(() => {
@@ -63,6 +77,9 @@ function Crowd({ round: { field, setStatus, finish } }: { round: Round }) {
       x: Math.random() * w,
       y: Math.random() * h,
     }));
+    let over = 0;
+    let waiting = started.current ? performance.now() : 0;
+    let finger: { x: number; y: number } | null = null;
     // Walk off one side, come back on the other.
     const wrap = (value: number, size: number) =>
       ((value % size) + size) % size;
@@ -75,13 +92,15 @@ function Crowd({ round: { field, setStatus, finish } }: { round: Round }) {
     };
     paint();
 
-    const move = (event: globalThis.PointerEvent) => {
-      const rect = box.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
+    const go = (x: number, y: number) => {
+      if (over) return;
       const { known, x: beforeX, y: beforeY } = pointer.current;
       pointer.current = { x, y, known: true };
       if (!started.current) started.current = performance.now();
+      if (!waiting) {
+        waiting = performance.now();
+        setMoved(true);
+      }
       if (known)
         for (const liar of liars) {
           const [lx, ly] = liar.lie(x - beforeX, y - beforeY);
@@ -90,22 +109,80 @@ function Crowd({ round: { field, setStatus, finish } }: { round: Round }) {
         }
       paint();
       if (Math.hypot(x - flag.x, y - flag.y) > 26) return;
+      play("hit");
+      squash(you.current, 0.6);
+      burst(box, flag.x, flag.y, ["gallery~arrow"], 7, 26);
       if (level + 1 === CROWDS.length)
         return finish(performance.now() - started.current);
       setFlag(undefined);
       setLevel(level + 1);
     };
-    const leave = () => {
+
+    const move = (event: PointerEvent) => {
+      const rect = box.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      if (event.pointerType !== "touch") return go(x, y);
+      // A finger would give the answer away, so the field is a trackpad.
+      if (!finger) return;
+      const me = pointer.current.known
+        ? pointer.current
+        : { x: w / 2, y: h / 2 };
+      const nx = me.x + (x - finger.x) * 1.4;
+      const ny = me.y + (y - finger.y) * 1.4;
+      finger = { x, y };
+      go(Math.max(0, Math.min(w - 6, nx)), Math.max(0, Math.min(h - 6, ny)));
+    };
+    const down = (event: PointerEvent) => {
+      const rect = box.getBoundingClientRect();
+      finger = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    };
+    const leave = (event: PointerEvent) => {
+      finger = null;
+      if (event.pointerType === "touch") return;
       pointer.current.known = false;
       paint();
     };
+
+    const watch = setInterval(() => {
+      if (!waiting || over) return;
+      const left = patience(level) - (performance.now() - waiting) / 1000;
+      if (left <= 6)
+        setStatus(
+          `Flag ${level + 1} of ${CROWDS.length}, another arrow takes it in ${Math.max(0, Math.ceil(left))} s`
+        );
+      if (left > 0) return;
+      // The nearest liar goes and gets it.
+      const thief = liars.reduce((a, b) =>
+        Math.hypot(a.x - flag.x, a.y - flag.y) <
+        Math.hypot(b.x - flag.x, b.y - flag.y)
+          ? a
+          : b
+      );
+      thief.element.style.transition = "transform 0.35s ease-in";
+      thief.element.style.transform = `translate(${flag.x}px, ${flag.y}px) scale(1.8)`;
+      play("miss");
+      over = window.setTimeout(
+        () =>
+          finish(0, {
+            lost: true,
+            note: `You got to flag ${level + 1} of ${CROWDS.length}.`,
+          }),
+        1000
+      );
+    }, 200);
+
     box.addEventListener("pointermove", move);
+    box.addEventListener("pointerdown", down);
     box.addEventListener("pointerleave", leave);
     return () => {
+      clearInterval(watch);
+      clearTimeout(over);
       box.removeEventListener("pointermove", move);
+      box.removeEventListener("pointerdown", down);
       box.removeEventListener("pointerleave", leave);
     };
-  }, [flag, level, field, finish]);
+  }, [flag, level, field, finish, setStatus]);
 
   const arrow = {
     src: "/art/gallery~arrow.svg",
@@ -113,12 +190,21 @@ function Crowd({ round: { field, setStatus, finish } }: { round: Round }) {
     height: SIZE,
     draggable: false,
     // The tip of the drawing sits at 4, 3 of 32.
-    style: { left: (-4 / 32) * SIZE, top: (-3 / 32) * SIZE },
+    style: {
+      left: (-4 / 32) * SIZE,
+      top: (-3 / 32) * SIZE,
+      transformOrigin: "12% 9%",
+    },
     className: "pointer-events-none absolute will-change-transform",
   };
 
   return (
     <div className="nothing-to-point-with absolute inset-0">
+      {!moved && (
+        <p className="display absolute inset-x-5 top-[38%] text-center text-4xl md:text-7xl">
+          Wiggle to find yourself
+        </p>
+      )}
       {flag && (
         <svg
           viewBox="0 0 40 40"

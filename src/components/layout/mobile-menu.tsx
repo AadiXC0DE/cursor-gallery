@@ -33,12 +33,16 @@ export default function MobileMenu({
             Cursor Gallery
           </SheetTitle>
         </SheetHeader>
-        <nav aria-label="Main" className="flex flex-col px-6 py-4">
+        <nav
+          aria-label="Main"
+          className="flex min-h-0 flex-col overflow-y-auto px-6 py-4"
+        >
           {[
             ...NAV,
             { label: "Collections", href: "/collections" },
             { label: "Mix", href: "/mix" },
             { label: "CSS cursors", href: "/css-cursors" },
+            { label: "Resources", href: "/resources" },
             { label: "Docs", href: "/docs" },
           ].map(({ label, href }) => (
             <Link
@@ -46,7 +50,7 @@ export default function MobileMenu({
               href={href}
               onClick={() => setOpen(false)}
               className={cn(
-                "display py-2.5 text-2xl",
+                "display py-2 text-2xl",
                 path.startsWith(href) && "text-muted-foreground"
               )}
             >

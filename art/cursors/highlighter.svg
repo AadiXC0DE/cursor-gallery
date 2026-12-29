@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Highlighter"
+  data-about="Waits by the good bit and draws one fat stripe through links"
+  data-tags="tools pointing"
+  data-ground="cobalt"
+  data-hotspot="3 4"
+  data-added="2026-12-29">
+  <path d="M3 5 H28" stroke="#fff35a" stroke-width="6" data-loop="scaleX: 0 0; opacity: 0 0" data-loop-hover="scaleX: 0 0.52 0.52 0.52; opacity: 1 1 1 0" data-times="0 0.4 0.8 1" data-dur-hover="1.2" data-origin="1 5"/>
+  <g data-press="scale: 0.92" data-origin="3 4">
+    <g data-loop="rotate: -2 2 0 -2" data-loop-hover="x: 0 12 12 0; rotate: 0 6 6 0" data-dur="2.2" data-dur-hover="1.2" data-times="0 0.4 0.8 1" data-origin="3 4">
+      <g transform="translate(3 3.6) rotate(-45)">
+        <path d="M-2.6 1.6 L1.8 -1.6 L2.8 7 H-2.8 Z" fill="#fff35a" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M-3 6.4 H3 L5 12.4 H-5 Z" fill="#2c3350" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M-5 12.4 H5 V32 C5 34.4 -5 34.4 -5 32 Z" fill="#ffe23d"/>
+        <path d="M1.8 12.4 H5 V32 C5 33.4 2 34 0 33.8 C1.4 33 1.8 32 1.8 30.6 Z" fill="#e39a12"/>
+        <path d="M-5 18 H5 V25.6 H-5 Z" fill="#ffffff"/>
+        <path d="M-2.6 20.4 H2.4 M-2.6 23 H0.6" stroke="#1d1430" stroke-width="1"/>
+        <path d="M-5 12.4 H5 V32 C5 34.4 -5 34.4 -5 32 Z" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,47 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Cactus" data-about="Stands very still until its flower opens over a link" data-tags="plants" data-ground="coral" data-added="2026-10-11">
-  <defs>
-    <linearGradient id="cactus" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#86efac"/>
-      <stop offset="0.45" stop-color="#22c55e"/>
-      <stop offset="1" stop-color="#166534"/>
-    </linearGradient>
-    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fdba74"/>
-      <stop offset="0.5" stop-color="#ea580c"/>
-      <stop offset="1" stop-color="#9a3412"/>
-    </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fed7aa"/>
-      <stop offset="1" stop-color="#f97316"/>
-    </linearGradient>
-    <radialGradient id="petal" cx="40%" cy="35%" r="70%">
-      <stop offset="0" stop-color="#fdf2f8"/>
-      <stop offset="1" stop-color="#ec4899"/>
-    </radialGradient>
-  </defs>
-  <g data-loop="scaleY: 1 1.035 1; scaleX: 1 0.985 1" data-dur="2.4" data-dur-hover="1" data-origin="17 22.4">
-    <path d="M13.8 17.6 H10.8 C9.6 17.6 8.8 16.8 8.8 15.6 V12.4 C8.8 11.4 9.6 10.8 10.4 10.8 C11.2 10.8 12 11.4 12 12.4 V14.6 H13.8 Z" fill="url(#cactus)" stroke="#14532d" stroke-width="0.6" stroke-linejoin="round"/>
-    <path d="M20.2 15 H23.2 C24.4 15 25.2 14.2 25.2 13 V10.2 C25.2 9.2 24.4 8.6 23.6 8.6 C22.8 8.6 22 9.2 22 10.2 V12 H20.2 Z" fill="url(#cactus)" stroke="#14532d" stroke-width="0.6" stroke-linejoin="round"/>
-    <path d="M13.6 22.4 V9.8 C13.6 7.6 15.2 6.2 17 6.2 C18.8 6.2 20.4 7.6 20.4 9.8 V22.4 Z" fill="url(#cactus)" stroke="#14532d" stroke-width="0.6" stroke-linejoin="round"/>
-    <path d="M15.4 8.4 V21.6 M18.6 8.4 V21.6" stroke="#bbf7d0" stroke-width="0.5" stroke-linecap="round" opacity="0.55"/>
-    <path d="M14.2 10 l-0.8 -0.5 M19.8 10.6 l0.8 -0.5 M14.2 19.4 l-0.8 -0.5 M19.8 18.8 l0.8 -0.5 M9.4 13 l-0.8 -0.4 M24.6 11 l0.8 -0.4 M16.9 7 l0 -0.8" stroke="#f0fdf4" stroke-width="0.4" stroke-linecap="round"/>
-    <circle cx="15.6" cy="13.8" r="0.75" fill="#14532d"/>
-    <circle cx="18.4" cy="13.8" r="0.75" fill="#14532d"/>
-    <circle cx="15.85" cy="13.55" r="0.25" fill="#ffffff"/>
-    <circle cx="18.65" cy="13.55" r="0.25" fill="#ffffff"/>
-    <path d="M16.2 15.5 Q17 16.2 17.8 15.5" stroke="#14532d" stroke-width="0.5" stroke-linecap="round"/>
-    <ellipse cx="14.7" cy="15.3" rx="0.7" ry="0.45" fill="#fda4af" opacity="0.8"/>
-    <ellipse cx="19.3" cy="15.3" rx="0.7" ry="0.45" fill="#fda4af" opacity="0.8"/>
-    <g data-hover="scale: 1.6; rotate: 36" data-origin="17 5.8">
-      <circle cx="17" cy="4.45" r="1.15" fill="url(#petal)"/>
-      <circle cx="18.28" cy="5.38" r="1.15" fill="url(#petal)"/>
-      <circle cx="17.79" cy="6.89" r="1.15" fill="url(#petal)"/>
-      <circle cx="16.21" cy="6.89" r="1.15" fill="url(#petal)"/>
-      <circle cx="15.72" cy="5.38" r="1.15" fill="url(#petal)"/>
-      <circle cx="17" cy="5.8" r="0.85" fill="#fde047" stroke="#ca8a04" stroke-width="0.3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Cactus"
+  data-about="Acts tough in that hat, then puts both hands up at the first link"
+  data-tags="plants"
+  data-ground="blush"
+  data-added="2026-10-11">
+  <g data-press="scaleX: 1.12; scaleY: 0.86" data-origin="17 32">
+  <g data-loop="rotate: -2 2 -2" data-loop-hover="x: 0 0.6 0" data-dur="3" data-dur-hover="0.3" data-origin="17 26">
+    <g data-hover="scaleY: -1.7" data-origin="11 17.8">
+      <path d="M12 17.6 H6.4 V21.4" stroke="#1d1430" stroke-width="7.4"/>
+      <path d="M12 17.6 H6.4 V21.4" stroke="#3fbf5e" stroke-width="4.8"/>
+      <path d="M5.4 18.4 V20" stroke="#a8f08a" stroke-width="1.1"/>
+    </g>
+    <g data-hover="scaleY: -1.7" data-origin="23 15.4">
+      <path d="M22 14.6 H27.6 V18.4" stroke="#1d1430" stroke-width="7.4"/>
+      <path d="M22 14.6 H27.6 V18.4" stroke="#3fbf5e" stroke-width="4.8"/>
+      <path d="M29 14.8 V18.8" stroke="#1f8a56" stroke-width="1.6"/>
+    </g>
+    <clipPath id="cb"><path d="M10.4 28 V11 C10.4 7.4 13 5.6 17 5.6 C21 5.6 23.6 7.4 23.6 11 V28 Z"/></clipPath>
+    <path d="M10.4 28 V11 C10.4 7.4 13 5.6 17 5.6 C21 5.6 23.6 7.4 23.6 11 V28 Z" fill="#3fbf5e"/>
+    <g clip-path="url(#cb)">
+      <path d="M20 3 C20.8 10 20.8 20 20 29 H24 V3 Z" fill="#1f8a56"/>
+      <path d="M13 18.6 V21" stroke="#a8f08a" stroke-width="1.3"/>
+    </g>
+    <path d="M10.4 28 V11 C10.4 7.4 13 5.6 17 5.6 C21 5.6 23.6 7.4 23.6 11 V28 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <g data-loop="scaleY: 1 1 0.1 1 1" data-loop-hover="scaleY: 1 1 1 1 1" data-times="0 0.6 0.64 0.68 1" data-dur="3" data-origin="17 14">
+      <circle cx="14.2" cy="14" r="1.3" fill="#1d1430"/>
+      <circle cx="19.4" cy="14" r="1.3" fill="#1d1430"/>
+    </g>
+    <g data-hover="scale: 0" data-origin="17 17">
+      <path d="M15.2 18 H18.4" stroke="#1d1430" stroke-width="1.3"/>
+    </g>
+    <g data-loop="scale: 0 0" data-loop-hover="scale: 1 1" data-rest="scale: 0" data-origin="17 17.4">
+      <circle cx="16.8" cy="18.4" r="1.7" fill="#1d1430"/>
+    </g>
+    <g data-hover="y: -0.8; rotate: 10" data-origin="17 9">
+      <path d="M11.4 9 C11.6 5 12.4 1.8 14.4 1.6 C15.6 1.6 16 2.8 17 2.8 C18 2.8 18.4 1.6 19.6 1.6 C21.6 1.8 22.4 5 22.6 9 Z" fill="#ffe3ad" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M19.6 1.6 C21.6 1.8 22.4 5 22.6 9 H19.2 C19.6 6 19.6 4 18.6 2.4 Z" fill="#e0975a"/>
+      <path d="M12.4 7 Q17 8.4 21.8 7" stroke="#e8384f" stroke-width="1.8"/>
+      <path d="M4.6 6.8 C7.4 9 11 8.8 17 8.8 C23 8.8 26.6 9 29.4 6.8 C29.4 10.6 24.6 12 17 12 C9.4 12 4.6 10.6 4.6 6.8 Z" fill="#ffe3ad" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M29 8.2 C28.4 10.6 24 11.4 17 11.4 C22 11 26 10.4 29 8.2 Z" fill="#e0975a"/>
     </g>
   </g>
-  <rect x="9.2" y="21.4" width="15.6" height="2.6" rx="1" fill="url(#rim)" stroke="#7c2d12" stroke-width="0.5"/>
-  <path d="M10.2 24 H23.8 L22.6 31 H11.4 Z" fill="url(#pot)" stroke="#7c2d12" stroke-width="0.6" stroke-linejoin="round"/>
-  <path d="M12 26 C14 27 20 27 22 26" stroke="#fed7aa" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+  <clipPath id="pot"><path d="M6.4 23.6 H27.6 V27.4 H25.8 L24.2 32.4 H9.8 L8.2 27.4 H6.4 Z"/></clipPath>
+  <path d="M6.4 23.6 H27.6 V27.4 H25.8 L24.2 32.4 H9.8 L8.2 27.4 H6.4 Z" fill="#ff8a2b"/>
+  <g clip-path="url(#pot)">
+    <path d="M28 23 H23 L21.4 33 H28 Z" fill="#c8472e"/>
+    <path d="M8 27.4 H26 V29 H8.6 Z" fill="#c8472e"/>
+    <path d="M9 25.4 H12" stroke="#ffd9a0" stroke-width="1.2"/>
+  </g>
+  <path d="M6.4 23.6 H27.6 V27.4 H25.8 L24.2 32.4 H9.8 L8.2 27.4 H6.4 Z" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
 </svg>

@@ -1,0 +1,13 @@
+{
+  "name": "Signal",
+  "about": "Road signs, crossing barriers and one officer in white gloves. The traffic light runs its whole cycle while you wait.",
+  "tags": ["signs", "bold", "high contrast"],
+  "ground": "grass",
+  "colors": {
+    "Plate": "#ffcb14",
+    "Stop": "#e8291f",
+    "Glove": "#ffffff",
+    "Line": "#15171c"
+  },
+  "added": "2026-12-29"
+}

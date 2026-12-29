@@ -1,53 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Zen" data-about="Stacked stones that sway but don't fall" data-tags="calm" data-ground="bone" data-added="2026-10-11">
-  <defs>
-    <radialGradient id="s1" cx="35%" cy="30%" r="75%">
-      <stop offset="0" stop-color="#94a3b8"/>
-      <stop offset="0.6" stop-color="#475569"/>
-      <stop offset="1" stop-color="#1e293b"/>
-    </radialGradient>
-    <radialGradient id="s2" cx="35%" cy="30%" r="75%">
-      <stop offset="0" stop-color="#e7e5e4"/>
-      <stop offset="0.6" stop-color="#a8a29e"/>
-      <stop offset="1" stop-color="#57534e"/>
-    </radialGradient>
-    <radialGradient id="s3" cx="35%" cy="30%" r="75%">
-      <stop offset="0" stop-color="#cbd5e1"/>
-      <stop offset="0.6" stop-color="#64748b"/>
-      <stop offset="1" stop-color="#334155"/>
-    </radialGradient>
-    <radialGradient id="s4" cx="35%" cy="30%" r="75%">
-      <stop offset="0" stop-color="#fafaf9"/>
-      <stop offset="0.6" stop-color="#d6d3d1"/>
-      <stop offset="1" stop-color="#78716c"/>
-    </radialGradient>
-    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#86efac"/>
-      <stop offset="1" stop-color="#16a34a"/>
-    </linearGradient>
-    <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fce7f3"/>
-      <stop offset="1" stop-color="#f472b6"/>
-    </linearGradient>
-  </defs>
-  <ellipse cx="17" cy="29.6" rx="9" ry="1.2" fill="#38bdf8" opacity="0.2"/>
-  <ellipse cx="17" cy="29.6" rx="12" ry="2" stroke="#38bdf8" stroke-width="0.7" data-loop="scale: 0.5 1.1; opacity: 0.8 0" data-dur="3.2" data-dur-hover="1.6" data-ease="easeOut" data-rest="scale: 0.8; opacity: 0.45" data-origin="17 29.6"/>
-  <ellipse cx="17" cy="29.6" rx="12" ry="2" stroke="#38bdf8" stroke-width="0.7" data-loop="scale: 0.5 1.1; opacity: 0.8 0" data-dur="3.2" data-dur-hover="1.6" data-ease="easeOut" data-delay="1.6" data-rest="scale: 0.5; opacity: 0" data-origin="17 29.6"/>
-  <ellipse cx="17" cy="25.6" rx="10" ry="4" fill="url(#s1)" stroke="#0f172a" stroke-width="0.5"/>
-  <ellipse cx="13.5" cy="24" rx="3.2" ry="1.12" fill="#ffffff" opacity="0.3"/>
-  <g data-loop="rotate: -1.5 1.5 -1.5" data-loop-hover="rotate: -3 3 -3" data-dur="4" data-dur-hover="2" data-origin="17 22">
-    <ellipse cx="17.4" cy="19.8" rx="7.6" ry="3.2" fill="url(#s2)" stroke="#292524" stroke-width="0.5"/>
-    <ellipse cx="14.74" cy="18.52" rx="2.43" ry="0.9" fill="#ffffff" opacity="0.3"/>
-    <g data-loop="rotate: -2 2 -2" data-loop-hover="rotate: -4.5 4.5 -4.5" data-dur="4" data-dur-hover="2" data-delay="0.5" data-origin="17.4 16.8">
-      <ellipse cx="16.8" cy="14.8" rx="5.4" ry="2.6" fill="url(#s3)" stroke="#1e293b" stroke-width="0.5"/>
-      <ellipse cx="14.91" cy="13.76" rx="1.73" ry="0.73" fill="#ffffff" opacity="0.3"/>
-      <g data-loop="rotate: -3 3 -3" data-loop-hover="rotate: -7 7 -7" data-dur="4" data-dur-hover="2" data-delay="1" data-origin="16.8 12.4">
-        <ellipse cx="17.2" cy="10.6" rx="3.6" ry="2" fill="url(#s4)" stroke="#44403c" stroke-width="0.5"/>
-        <ellipse cx="15.94" cy="9.8" rx="1.15" ry="0.56" fill="#ffffff" opacity="0.3"/>
-        <path d="M17.2 8.8 C17.2 7.6 17.4 6.6 17.8 5.8" stroke="#16a34a" stroke-width="0.7" stroke-linecap="round"/>
-        <path d="M17.6 6.4 C18.6 4.6 20.6 4.2 21.6 4.8 C20.8 6.2 19 6.8 17.6 6.4 Z" fill="url(#leaf)" stroke="#15803d" stroke-width="0.3"/>
-        <path d="M17.4 7.2 C16.4 5.8 14.6 5.6 13.8 6.2 C14.6 7.4 16.2 7.8 17.4 7.2 Z" fill="url(#leaf)" stroke="#15803d" stroke-width="0.3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Zen"
+  data-about="A frog at peace on two wobbly stones, who opens one eye for links"
+  data-tags="calm"
+  data-ground="bone"
+  data-added="2026-10-11">
+  <path d="M2.6 28.8 C2.6 25.4 10 24.6 17.4 24.6 C25.4 24.6 31.8 25.8 31.6 29 C31.4 32.4 25 32.8 17 32.8 C9 32.8 2.6 32.2 2.6 28.8 Z" fill="#7d6bff"/>
+  <path d="M30 26.4 C31.2 27.2 31.7 28 31.6 29 C31.4 32.4 25 32.8 17 32.8 C10.6 32.8 5 32.4 3.2 30.4 C14 31.4 26.6 30.8 30 26.4 Z" fill="#4a36b8"/>
+  <path d="M6 28 C6.8 27.2 8 26.9 9.6 26.7" stroke="#d6ceff" stroke-width="1.4"/>
+  <path d="M2.6 28.8 C2.6 25.4 10 24.6 17.4 24.6 C25.4 24.6 31.8 25.8 31.6 29 C31.4 32.4 25 32.8 17 32.8 C9 32.8 2.6 32.2 2.6 28.8 Z" stroke="#1d1430" stroke-width="1.3"/>
+  <g data-loop="x: 0 0; rotate: 0 0" data-loop-hover="x: 0 2.6 -2 1 0 0; rotate: 0 5 -4 2 0 0" data-times="0 0.14 0.34 0.48 0.6 1" data-dur-hover="1.6" data-origin="17 24">
+    <path d="M5.4 21.4 C5.4 18.2 11.6 17.8 17.6 18 C24.2 18.2 29 18.8 28.8 21.8 C28.6 25 22.4 25.4 17 25.4 C10.6 25.4 5.4 24.8 5.4 21.4 Z" fill="#ff8a5c"/>
+    <path d="M27.6 19.6 C28.5 20.2 28.9 20.9 28.8 21.8 C28.6 25 22.4 25.4 17 25.4 C12 25.4 7.6 25 6 23 C15 24 25 23.6 27.6 19.6 Z" fill="#d9483f"/>
+    <path d="M5.4 21.4 C5.4 18.2 11.6 17.8 17.6 18 C24.2 18.2 29 18.8 28.8 21.8 C28.6 25 22.4 25.4 17 25.4 C10.6 25.4 5.4 24.8 5.4 21.4 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <g data-press="scaleY: 0.82; scaleX: 1.08" data-origin="17 17.6">
+      <g data-loop="scaleY: 1 1.05 1.05 1; scaleX: 1 0.98 0.98 1" data-times="0 0.4 0.55 1" data-dur="3.4" data-loop-hover="scaleY: 1 1.04 1; scaleX: 1 1 1" data-dur-hover="1.6" data-origin="17 17.6">
+        <path d="M11.6 11 H22.4 L23.4 17.6 H10.6 Z" fill="#fff3a8" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M17 18.8 C12.4 20.4 5.6 20.4 5.4 17.8 C5.2 15.2 10.6 14.6 17 17 C23.4 14.6 28.8 15.2 28.6 17.8 C28.4 20.4 21.6 20.4 17 18.8 Z" fill="#5fd35a" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M17 17.9 C21 19.4 26.6 19.4 27.7 17.4" stroke="#2f9e4f" stroke-width="1.3"/>
+        <path d="M7.4 9.2 C7.4 7.6 8 6.4 8.7 5.6 C8.4 1.4 13.8 0.4 15.2 4 H18.8 C20.2 0.4 25.6 1.4 25.3 5.6 C26 6.4 26.6 7.6 26.6 9.2 C26.6 12.6 22.6 14.2 17 14.2 C11.4 14.2 7.4 12.6 7.4 9.2 Z" fill="#5fd35a"/>
+        <path d="M25.3 5.6 C26 6.4 26.6 7.6 26.6 9.2 C26.6 12.6 22.6 14.2 17 14.2 C12.8 14.2 9.6 13.2 8.2 11.6 C16 13 24 12 25.3 5.6 Z" fill="#2f9e4f"/>
+        <path d="M7.4 9.2 C7.4 7.6 8 6.4 8.7 5.6 C8.4 1.4 13.8 0.4 15.2 4 H18.8 C20.2 0.4 25.6 1.4 25.3 5.6 C26 6.4 26.6 7.6 26.6 9.2 C26.6 12.6 22.6 14.2 17 14.2 C11.4 14.2 7.4 12.6 7.4 9.2 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M10.2 5 Q12 6.8 13.8 5" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M20.2 5 Q22 6.8 23.8 5" stroke="#1d1430" stroke-width="1.3" data-hover="opacity: 0"/>
+        <g opacity="0" data-hover="opacity: 1"><circle cx="22" cy="4.6" r="2.3" fill="#ffffff" stroke="#1d1430" stroke-width="1.1"/><circle cx="21.4" cy="4.8" r="1.1" fill="#1d1430"/></g>
+        <path d="M11 9.6 Q17 12 23 9.6" stroke="#1d1430" stroke-width="1.3"/>
       </g>
     </g>
   </g>
-  <path d="M27 6 C28.4 5.2 30 5.6 30.4 6.8 C29.2 7.8 27.6 7.6 27 6 Z" fill="url(#petal)" stroke="#db2777" stroke-width="0.25" data-loop="x: 0 -3 -6; y: 0 5 11; rotate: 0 60 140; opacity: 0 1 0" data-dur="5" data-dur-hover="2.5" data-ease="linear" data-rest="x: -1; y: 2; rotate: 20; opacity: 1" data-origin="28.6 6.4"/>
 </svg>

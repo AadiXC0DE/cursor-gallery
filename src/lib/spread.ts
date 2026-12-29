@@ -12,16 +12,23 @@ export function spread<T extends { id: string; ground: string }>(items: T[]) {
   };
   const left = [...items].sort((a, b) => hash(a.id) - hash(b.id));
   const placed: T[] = [];
+  // One row of six can only avoid the neighbours it really has.
+  const steps = items.length > 6 ? [1, 3, 4, 6, 8, 2] : [1, 3];
   while (left.length) {
-    const near = [1, 3, 4, 6, 8, 2].map(
-      (step) => placed[placed.length - step]?.ground
-    );
+    const near = steps.map((step) => placed[placed.length - step]?.ground);
     // Relax the farthest neighbours first when the colours run short.
     let next = -1;
-    for (let keep = near.length; next < 0 && keep >= 0; keep--)
-      next = left.findIndex(
-        ({ ground }) => !near.slice(0, keep).includes(ground)
-      );
+    for (let keep = near.length; next < 0 && keep >= 0; keep--) {
+      const fits = ({ ground }: T) => !near.slice(0, keep).includes(ground);
+      next = left.findIndex(fits);
+      // A short list runs out of choices, so spend its commonest colour first.
+      if (next >= 0 && items.length < 30) {
+        const many = (item: T) =>
+          left.filter(({ ground }) => ground === item.ground).length;
+        const best = Math.max(...left.filter(fits).map(many));
+        next = left.findIndex((item) => fits(item) && many(item) === best);
+      }
+    }
     placed.push(...left.splice(next, 1));
   }
   return placed;

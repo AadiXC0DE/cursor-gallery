@@ -1,0 +1,52 @@
+export const meta = {
+  title: "Turn a picture into a cursor",
+  summary:
+    "From a PNG or a GIF to a .cur or .ani file that Windows accepts, and the two decisions that make it feel right.",
+  date: "2026-12-29",
+  order: 10,
+  cover: ["camera", "pixel-map", "rubber-stamp"],
+  ground: "coral",
+};
+
+A cursor file is a small picture plus one fact the picture can't tell you: which pixel does the clicking. Everything below is about getting that fact right and keeping the picture readable while you do.
+
+## Start with the right picture
+
+Pointers are tiny. Most are drawn at 32 pixels, so a photo of your dog turns into a brown smudge. What survives is a bold shape with a dark outline and a light edge around that, because the pointer has to show up on white pages and black ones.
+
+Crop close, keep the background transparent, and squint. If you can still tell what it is, carry on.
+
+## Pick the pixel
+
+Open the picture in the [converter](/tools/convert) and click the spot that should do the clicking. This is the **hotspot**. For anything pointy it is the tip. For something round, such as a target, it is the middle. For a cat it is probably the nose.
+
+People aim with the part that looks like a tip, whatever you decide. Put the hotspot somewhere else and every click will feel like a miss. [Hotspot](/play/hotspot) is a whole game about this, and it is harder than it sounds.
+
+## Save more than one size
+
+A `.cur` file can hold several sizes of the same picture. Windows picks the one that suits the screen, so a file with only 32 pixels in it looks soft on a laptop set to 150%. Tick 32, 48 and 64 at least. The file stays small.
+
+## Make it move
+
+Drop in a GIF and save it as `.ani`. Two things change on the way:
+
+- Time is counted in sixtieths of a second. A frame of 100 milliseconds becomes six of them, and very odd timings get rounded.
+- Every frame shares the same hotspot, or the click would wander about while the drawing moves. If the tip of your drawing moves a lot, choose the spot where it rests.
+
+You can also drop in several pictures at once and they become the frames, in order of their names.
+
+## Put it to work
+
+On Windows, open Settings, Bluetooth & devices, Mouse, Additional mouse settings, then the Pointers tab. Choose which pointer to replace, press Browse and pick your file. [This guide](/journal/put-one-on-your-computer) covers macOS and Linux.
+
+On a website, use a PNG:
+
+```css
+.gallery {
+  cursor:
+    url("/camera.png") 16 14,
+    auto;
+}
+```
+
+The two numbers are the hotspot, counted from the top left corner. Browsers don't play `.ani` files, so a moving one needs an element that follows the pointer. That is what [the cursors here](/cursors) are.

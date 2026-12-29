@@ -21,3 +21,29 @@ export function decodeMix(text: string, packs?: string[]): Mix {
     })
   ) as Mix;
 }
+
+export const NAME_LENGTH = 32;
+
+/** One line, no control characters, short enough for a file name. */
+export const cleanName = (name: string) =>
+  name
+    .replace(/[\s\p{C}]+/gu, " ")
+    .trimStart()
+    .slice(0, NAME_LENGTH);
+
+/** The link to a mix. `set` is all it needs; the name comes along if there is one. */
+export const mixQuery = (mix: Mix, name = "") => {
+  const tidy = cleanName(name).trim();
+  return `?set=${encodeMix(mix)}${tidy ? `&name=${encodeURIComponent(tidy)}` : ""}`;
+};
+
+/** What a link says, or null if it isn't a link to a mix. */
+export function readMixLink(search: string, packs?: string[]) {
+  const query = new URLSearchParams(search);
+  const set = query.get("set");
+  if (!set) return null;
+  return {
+    mix: decodeMix(set, packs),
+    name: cleanName(query.get("name") ?? "").trim(),
+  };
+}

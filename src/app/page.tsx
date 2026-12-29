@@ -6,7 +6,9 @@ import { EffectCard } from "@/components/effects/card";
 import { Pickup } from "@/components/hand/pickup";
 import { Tile } from "@/components/hand/tile";
 import { PostCard } from "@/components/journal/post-card";
-import { Hero } from "@/components/layout/hero";
+import { Pile } from "@/components/hero/pile";
+import { GameScene } from "@/components/play/scenes";
+import { MiniFrames, MiniMouse, MiniPixels } from "@/components/tools/minis";
 import { PackShowcase } from "@/components/packs/showcase";
 import { Recolor } from "@/components/packs/recolor";
 import { EXHIBITS } from "@/content/museum";
@@ -14,7 +16,13 @@ import { GAMES } from "@/content/games";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { getCursor, getCursors, getPack, getPacks } from "@/lib/art/load";
 import { htmlSource } from "@/lib/art/html";
-import { HOME_EFFECTS, HOME_PACKS, WALL } from "@/lib/featured";
+import {
+  HOME_EFFECTS,
+  HOME_GAMES,
+  HOME_PACKS,
+  PILE,
+  WALL,
+} from "@/lib/featured";
 import { getPosts } from "@/lib/journal";
 import { SITE } from "@/lib/site";
 import { spread } from "@/lib/spread";
@@ -26,6 +34,30 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** Left out of the short version of the timeline. */
 const SKIPPED_YEARS = ["1997", "2015", "2025", "1973"];
+
+const TOOLS = [
+  {
+    href: "/tools/convert",
+    name: "Convert",
+    about: "PNG, GIF and SVG to .cur and .ani, and back again.",
+    tone: "bg-[#ff5436]",
+    Drawing: MiniFrames,
+  },
+  {
+    href: "/tools/mouse-test",
+    name: "Mouse test",
+    about: "Every button, sneaky double clicks and the polling rate.",
+    tone: "bg-[#9bd6ff]",
+    Drawing: MiniMouse,
+  },
+  {
+    href: "/studio/pixels",
+    name: "Pixel editor",
+    about: "Sixteen by sixteen, with frames.",
+    tone: "bg-[#8be3b4]",
+    Drawing: MiniPixels,
+  },
+];
 
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -74,10 +106,15 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
-      <Hero cursors={cursors.length} packs={packs.length} />
+      <Pile
+        cursors={cursors.length}
+        packs={packs.length}
+        effects={EFFECTS.length}
+        things={tilesFor(PILE).map(({ id }) => `/art/${id}.svg`)}
+      />
 
-      <section aria-labelledby="wall">
-        <div className="shell flex flex-col justify-between gap-6 pb-10 md:flex-row md:items-end">
+      <section aria-labelledby="wall" className="pt-20 md:pt-28">
+        <div className="shell flex flex-col items-start justify-between gap-6 pb-10 md:flex-row md:items-end">
           <h2 id="wall" className="display text-5xl md:text-7xl">
             Pick one up
           </h2>
@@ -109,7 +146,7 @@ export default function Home() {
           <p className="max-w-md leading-relaxed text-muted-foreground md:justify-self-end">
             Each pack redraws every pointer your computer has: links, text,
             busy, resize, all of it. Use one on a site with a single CSS file,
-            or install it on Windows and keep it all day.
+            or install it on Windows, Mac or Linux and keep it all day.
           </p>
         </div>
         <PackShowcase packs={packs.map(summarizePack)} />
@@ -125,7 +162,7 @@ export default function Home() {
 
       {!!effects.length && (
         <section aria-labelledby="effects" className="pt-28 md:pt-44">
-          <div className="shell flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
+          <div className="shell flex flex-col items-start justify-between gap-6 pb-12 md:flex-row md:items-end">
             <h2 id="effects" className="display text-5xl md:text-7xl">
               Leave a trail
             </h2>
@@ -165,43 +202,73 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="tools" className="pt-28 md:pt-44">
+        <div className="shell flex flex-col items-start justify-between gap-6 pb-12 md:flex-row md:items-end">
+          <h2 id="tools" className="display text-5xl md:text-7xl">
+            Fix the one you have
+          </h2>
+          <Link href="/tools" className="btn-line">
+            All the tools
+          </Link>
+        </div>
+        <div className="grid lg:grid-cols-3">
+          {TOOLS.map(({ href, name, about, tone, Drawing }) => (
+            <Link
+              key={href}
+              href={href}
+              className={cn(
+                "group flex min-h-[27rem] flex-col justify-between gap-8 overflow-hidden p-5 text-black md:p-8",
+                tone
+              )}
+            >
+              <span className="flex flex-1 items-center justify-center">
+                <Drawing className="flex h-72 w-full items-center justify-center gap-2" />
+              </span>
+              <span className="flex flex-col gap-2">
+                <span className="display text-4xl md:text-5xl">{name}</span>
+                <span className="leading-snug">{about}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section aria-labelledby="play" className="pt-28 md:pt-44">
-        <div className="shell flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
+        <div className="shell flex flex-col items-start justify-between gap-6 pb-12 md:flex-row md:items-end">
           <h2 id="play" className="display text-5xl md:text-7xl">
             Waste some time
           </h2>
           <p className="max-w-sm leading-relaxed text-muted-foreground">
-            Four games, played with nothing but the pointer you came in with.
+            Small games, played with nothing but the pointer you came in with.
           </p>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4">
-          {GAMES.map((game) => (
+        <div className="grid md:grid-cols-2">
+          {HOME_GAMES.flatMap(
+            (id) => GAMES.find((game) => game.id === id) ?? []
+          ).map((game) => (
             <Link
               key={game.id}
               href={`/play/${game.id}`}
               className={cn(
-                "group flex aspect-[4/5] flex-col justify-between p-4 md:p-6",
+                "relative flex min-h-[25rem] flex-col justify-end overflow-hidden p-5 md:min-h-[31rem] md:p-8",
                 DARK_GROUNDS.includes(game.ground) ? "text-white" : "text-black"
               )}
               style={{ background: GROUNDS[game.ground] }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/art/${game.art[0]}.svg`}
-                alt=""
-                loading="lazy"
-                className="w-20 transition-transform duration-300 group-hover:-translate-y-2 md:w-32"
-              />
-              <span className="flex flex-col gap-2">
-                <span className="display text-3xl md:text-4xl">
+              <GameScene id={game.id} className="bottom-32 md:bottom-36" />
+              <span className="relative z-10 flex flex-col gap-2">
+                <span className="display text-4xl md:text-6xl">
                   {game.name}
                 </span>
-                <span className="text-sm leading-snug max-sm:hidden">
-                  {game.about}
-                </span>
+                <span className="leading-snug">{game.about}</span>
               </span>
             </Link>
           ))}
+        </div>
+        <div className="shell pt-8">
+          <Link href="/play" className="btn">
+            All {GAMES.length} games
+          </Link>
         </div>
       </section>
 
@@ -210,7 +277,7 @@ export default function Home() {
         className="mt-28 bg-[#efe8da] text-black md:mt-44"
       >
         <div className="shell flex flex-col gap-14 py-16 md:py-24">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <h2 id="museum" className="display text-5xl md:text-7xl">
               Since 1968
             </h2>
@@ -307,7 +374,7 @@ import PenguinCursor from "@/components/cursor/penguin";
             },
             {
               id: "windows",
-              label: "Windows",
+              label: "Your desktop",
               content: (
                 <p className="max-w-2xl leading-relaxed text-muted-foreground">
                   Every cursor page has an animated{" "}
@@ -320,7 +387,15 @@ import PenguinCursor from "@/components/cursor/penguin";
                   <Link href="/docs#windows" className="link text-foreground">
                     docs
                   </Link>{" "}
-                  have the steps for macOS and Linux.
+                  have every step. There is a theme for{" "}
+                  <Link href="/use/linux" className="link text-foreground">
+                    Linux
+                  </Link>{" "}
+                  and a cape for{" "}
+                  <Link href="/use/mac" className="link text-foreground">
+                    Mac
+                  </Link>{" "}
+                  as well.
                 </p>
               ),
             },
@@ -329,7 +404,7 @@ import PenguinCursor from "@/components/cursor/penguin";
       </section>
 
       <section aria-labelledby="journal" className="shell pt-28 md:pt-44">
-        <div className="flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
+        <div className="flex flex-col items-start justify-between gap-6 pb-12 md:flex-row md:items-end">
           <h2 id="journal" className="display text-5xl md:text-7xl">
             Read up
           </h2>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="16 16">
+  <path d="M14.16 2.64 Q16 0.8 17.84 2.64 L29.36 14.16 Q31.2 16 29.36 17.84 L17.84 29.36 Q16 31.2 14.16 29.36 L2.64 17.84 Q0.8 16 2.64 14.16 Z" fill="#ffcb14" stroke="#15171c" stroke-width="2.4" paint-order="stroke"/>
+  <path d="M14.83 4.65 Q16 3.49 17.17 4.65 L27.35 14.83 Q28.51 16 27.35 17.17 L17.17 27.35 Q16 28.51 14.83 27.35 L4.65 17.17 Q3.49 16 4.65 14.83 Z" stroke="#15171c" stroke-width="1.1"/>
+  <path d="M16 9 L16 23 M9 16 L23 16" stroke="#15171c" stroke-width="2.6"/>
+  <g transform="rotate(0 16 16)">
+    <path d="M16 6 L19.8 10.6 L12.2 10.6 Z" fill="#15171c"/>
+  </g>
+  <g transform="rotate(90 16 16)">
+    <path d="M16 6 L19.8 10.6 L12.2 10.6 Z" fill="#15171c"/>
+  </g>
+  <g transform="rotate(180 16 16)">
+    <path d="M16 6 L19.8 10.6 L12.2 10.6 Z" fill="#15171c"/>
+  </g>
+  <g transform="rotate(270 16 16)">
+    <path d="M16 6 L19.8 10.6 L12.2 10.6 Z" fill="#15171c"/>
+  </g>
+</svg>

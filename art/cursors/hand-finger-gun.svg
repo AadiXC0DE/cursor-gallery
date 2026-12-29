@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Finger gun"
+  data-about="Fires at every link, then blows the smoke off its own finger"
+  data-tags="hands pointing"
+  data-ground="mint"
+  data-hotspot="3 10"
+  data-added="2026-12-29">
+  <g data-loop="opacity: 0 0" data-loop-hover="opacity: 0 1 0 0; scale: 0.4 1.2 1.3 0.4" data-times="0 0.12 0.34 1" data-dur-hover="0.8" data-origin="6 10"><path d="M3 5.6 L1.6 3.4 M7 4 L7 1.6 M1.8 14.6 L1 16.4" stroke="#1d1430" stroke-width="2"/></g>
+  <g data-press="rotate: 14" data-origin="26 26"><g data-loop="rotate: 0 1 2 0" data-loop-hover="rotate: 0 22 0 0" data-times="0 0.2 0.6 1" data-dur="2.4" data-dur-hover="0.8" data-origin="28 26">
+    <path d="M19 14 L20.6 4.4" stroke="#1d1430" stroke-width="7.4"/><path d="M19 14 L20.6 4.4" stroke="#c4743c" stroke-width="4.8"/><path d="M18.6 14 L20.2 4" stroke="#eeaa6c" stroke-width="3.2"/>
+    <path d="M5 10.6 L22 15" stroke="#1d1430" stroke-width="7.4"/><path d="M14 13 H27 C30 16 30.4 22 28.4 27 L17 26 C14 22 13 17 14 13 Z" fill="#c4743c" stroke="#1d1430" stroke-width="2.6"/>
+    <path d="M5 10.6 L22 15" stroke="#c4743c" stroke-width="4.8"/><path d="M14 13 H27 C30 16 30.4 22 28.4 27 L17 26 C14 22 13 17 14 13 Z" fill="#c4743c"/><path d="M5 10.1 L21 14.2" stroke="#eeaa6c" stroke-width="3.2"/><path d="M19 12.8 C24 12 27 13.4 27.6 17 C28 20 27.4 23 26.6 25 L20 24.4 Z" fill="#eeaa6c"/>
+    <path d="M14.6 18.4 H21" stroke="#1d1430" stroke-width="6"/><path d="M14.6 18.4 H21" stroke="#eeaa6c" stroke-width="3.4"/><path d="M15.2 22 H21" stroke="#1d1430" stroke-width="6"/><path d="M15.2 22 H21" stroke="#eeaa6c" stroke-width="3.4"/><path d="M17 25.4 H21.4" stroke="#1d1430" stroke-width="5.6"/><path d="M17 25.4 H21.4" stroke="#eeaa6c" stroke-width="3"/>
+    <path d="M17.6 28 L29.6 26 L32 31 L19.4 33 Z" fill="#ff4f5e" stroke="#1d1430" stroke-width="1.3"/><path d="M26.4 26.6 L29.6 26 L32 31 L28.6 31.6 Z" fill="#b81f45"/>
+  </g></g>
+  <g data-loop="opacity: 0 0" data-loop-hover="opacity: 0 0 1 0; y: 0 0 -3 -6; scale: 0.4 0.4 1 1.4" data-dur-hover="0.8" data-origin="4 6"><circle cx="4.6" cy="6.6" r="1.9" fill="#ffffff" stroke="#1d1430" stroke-width="1.1"/></g>
+</svg>

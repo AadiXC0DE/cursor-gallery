@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTitle } from "@/components/site/page-title";
+import { Scene } from "@/components/site/scene";
 import { COLLECTIONS } from "@/content/collections";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { cn } from "@/lib/utils";
+import { sceneFor } from "./scenes";
 
 export const metadata: Metadata = {
   title: "Cursor collections",
@@ -19,32 +21,25 @@ export default function CollectionsPage() {
         Cursors that belong together, picked by hand. Download a whole set or
         steal one.
       </PageTitle>
-      <div className="grid sm:grid-cols-2">
+      <div className="grid sm:grid-cols-2 sm:[&>:last-child:nth-child(odd)]:col-span-2">
         {COLLECTIONS.map((collection) => (
           <Link
             key={collection.id}
             href={`/collections/${collection.id}`}
             className={cn(
-              "group flex min-h-80 flex-col justify-between gap-12 p-6 md:p-10",
+              "relative flex min-h-[27rem] flex-col justify-end overflow-hidden md:min-h-[34rem]",
               DARK_GROUNDS.includes(collection.ground)
                 ? "text-white"
                 : "text-black"
             )}
             style={{ background: GROUNDS[collection.ground] }}
           >
-            <span className="grid grid-cols-4 gap-5">
-              {collection.cursors.slice(0, 4).map((id) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={id}
-                  src={`/art/${id}.svg`}
-                  alt=""
-                  loading="lazy"
-                  className="w-full max-w-24 transition-transform duration-300 group-hover:-translate-y-1.5"
-                />
-              ))}
-            </span>
-            <span className="flex flex-col gap-3">
+            <Scene
+              actors={sceneFor(collection)}
+              className="bottom-40 md:bottom-44"
+            />
+            {/* On the ground's own colour, so nothing stands in front of it. */}
+            <span className="relative z-10 flex min-h-40 flex-col gap-3 bg-inherit p-6 pt-3 md:min-h-44 md:px-10 md:pt-4">
               <span className="display text-4xl md:text-5xl">
                 {collection.name}
               </span>

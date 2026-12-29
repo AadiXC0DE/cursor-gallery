@@ -1,50 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Typewriter" data-bleed="1" data-about="Types something urgent, faster over links" data-tags="retro" data-ground="marigold" data-added="2026-10-11">
-  <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#99f6e4"/>
-      <stop offset="0.35" stop-color="#2dd4bf"/>
-      <stop offset="1" stop-color="#0f766e"/>
-    </linearGradient>
-    <linearGradient id="roller" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#475569"/>
-      <stop offset="1" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f1f5f9"/>
-    </linearGradient>
-    <radialGradient id="key" cx="40%" cy="35%" r="70%">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#e7e5e4"/>
-    </radialGradient>
-  </defs>
-  <g data-loop="x: 3 1.5 0 -1.5 -3 3" data-dur="3" data-dur-hover="1.4" data-ease="easeOut easeOut easeOut easeOut easeInOut" data-times="0 0.2 0.4 0.6 0.8 1" data-rest="x: 0">
-    <rect x="10" y="1.5" width="14" height="12" rx="0.8" fill="url(#paper)" stroke="#94a3b8" stroke-width="0.5"/>
-    <path d="M12 4 H22 M12 6.2 H20.5 M12 8.4 H21.5" stroke="#94a3b8" stroke-width="0.7" stroke-linecap="round"/>
-    <path d="M12 10.6 H18.2" stroke="#334155" stroke-width="0.8" stroke-linecap="round" data-loop="scaleX: 0.08 0.3 0.55 0.8 1 0.08" data-dur="3" data-dur-hover="1.4" data-ease="easeOut" data-times="0 0.2 0.4 0.6 0.8 1" data-rest="scaleX: 0.55" data-origin="12 10.6"/>
-    <rect x="6" y="11.6" width="22" height="3.6" rx="1.8" fill="url(#roller)" stroke="#020617" stroke-width="0.4"/>
-    <path d="M7.4 12.5 H26.6" stroke="#ffffff" stroke-width="0.6" stroke-linecap="round" opacity="0.3"/>
-    <circle cx="5.4" cy="13.4" r="2" fill="#e2e8f0" stroke="#475569" stroke-width="0.5"/>
-    <circle cx="28.6" cy="13.4" r="2" fill="#e2e8f0" stroke="#475569" stroke-width="0.5"/>
-    <circle cx="5.4" cy="13.4" r="0.7" fill="#94a3b8"/>
-    <circle cx="28.6" cy="13.4" r="0.7" fill="#94a3b8"/>
-    <path d="M6.2 11.2 L3.4 8.6" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
-    <circle cx="3.1" cy="8.3" r="0.8" fill="#e2e8f0" stroke="#475569" stroke-width="0.3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Typewriter"
+  data-bleed="1"
+  data-about="Taps out a line, and every carriage return nearly knocks it over"
+  data-tags="retro"
+  data-ground="marigold"
+  data-added="2026-10-11">
+  <g data-loop="rotate: 0 0 0 0 0 -5 2 0; y: 0 0 0 0 0 0 0 0" data-loop-hover="rotate: 0 0 0 0 0 -10 4 0; y: 0 0.5 0 0.5 0 -0.6 0 0" data-times="0 0.15 0.3 0.45 0.62 0.7 0.8 1" data-dur="3" data-dur-hover="1" data-origin="5 31.6">
+    <g data-loop="x: 2 1 0 -1 -2 2.6 2 2" data-ease="easeOut" data-times="0 0.15 0.3 0.45 0.62 0.7 0.8 1" data-dur="3" data-dur-hover="1">
+      <g data-press="y: -2">
+        <path d="M9.6 15 L8.8 3.4 L22.6 2 L24 15 Z" fill="#fff6e4"/>
+        <path d="M19.8 2.3 L22.6 2 L24 15 H20.6 Z" fill="#dccbe0"/>
+        <path d="M9.6 15 L8.8 3.4 L22.6 2 L24 15 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M12 6.4 L18.4 5.8 M12.2 9.4 L16 9.1" stroke="#ff4f5e" stroke-width="1.6"/>
+      </g>
+      <path d="M3 11.6 V16.2 M31 11.6 V16.2" stroke="#1d1430" stroke-width="3.6"/>
+      <path d="M5.6 11.4 H28.4 V16.6 H5.6 Z" fill="#5a5f8c" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M8 13.2 H13" stroke="#b9bfe6" stroke-width="1.4"/>
+    </g>
+    <path d="M8.4 15.6 H25.6 C27 15.6 27.8 16.4 28.2 17.6 L31.8 28 C32.6 30.6 31.4 32 29 32 H5 C2.6 32 1.4 30.6 2.2 28 L5.8 17.6 C6.2 16.4 7 15.6 8.4 15.6 Z" fill="#1fbfae"/>
+    <path d="M25.6 15.6 C27 15.6 27.8 16.4 28.2 17.6 L31.8 28 C32.6 30.6 31.4 32 29 32 H5 C3.4 32 2.4 31.4 2 30.2 H25 C27.6 30.2 28.4 28.6 27.8 26.6 Z" fill="#0c7f8c"/>
+    <path d="M5.6 23 L7.2 18.6 C7.4 18 7.8 17.8 8.4 17.8" stroke="#b5f5e2" stroke-width="1.4"/>
+    <path d="M8.4 15.6 H25.6 C27 15.6 27.8 16.4 28.2 17.6 L31.8 28 C32.6 30.6 31.4 32 29 32 H5 C2.6 32 1.4 30.6 2.2 28 L5.8 17.6 C6.2 16.4 7 15.6 8.4 15.6 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <g fill="#fff6e4" stroke="#1d1430" stroke-width="1.2">
+      <circle cx="8.6" cy="21.2" r="2.1" data-loop="y: 0 1.2 0 0 0 0 0 0" data-times="0 0.15 0.3 0.45 0.62 0.7 0.8 1" data-dur="3" data-dur-hover="1"/>
+      <circle cx="14.2" cy="21.2" r="2.1"/>
+      <circle cx="19.8" cy="21.2" r="2.1" data-loop="y: 0 0 0 1.2 0 0 0 0" data-times="0 0.15 0.3 0.45 0.62 0.7 0.8 1" data-dur="3" data-dur-hover="1"/>
+      <circle cx="25.4" cy="21.2" r="2.1"/>
+      <circle cx="11.4" cy="27" r="2.1"/>
+      <circle cx="17" cy="27" r="2.1" data-loop="y: 0 0 1.2 0 0 0 0 0" data-times="0 0.15 0.3 0.45 0.62 0.7 0.8 1" data-dur="3" data-dur-hover="1"/>
+      <circle cx="22.6" cy="27" r="2.1" fill="#ff4f5e" data-loop="y: 0 0 0 0 1.2 0 0 0" data-times="0 0.15 0.3 0.45 0.62 0.7 0.8 1" data-dur="3" data-dur-hover="1"/>
+    </g>
   </g>
-  <path d="M5.6 16 H28.4 L31.4 27.2 C31.6 28.2 30.9 29 29.9 29 H4.1 C3.1 29 2.4 28.2 2.6 27.2 Z" fill="url(#body)" stroke="#134e4a" stroke-width="0.8" stroke-linejoin="round"/>
-  <rect x="5" y="15.4" width="24" height="1.6" rx="0.8" fill="#0f766e"/>
-  <path d="M15.6 15.4 L17 13.9 L18.4 15.4 Z" fill="#e2e8f0" stroke="#475569" stroke-width="0.3"/>
-  <path d="M6.8 17.8 H27.2" stroke="#ffffff" stroke-width="0.7" stroke-linecap="round" opacity="0.45"/>
-  <circle cx="8.6" cy="20.4" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6"/>
-  <circle cx="12.8" cy="20.4" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6" data-loop="y: 0 0.8 0 0" data-dur="0.6" data-dur-hover="0.3" data-times="0 0.12 0.25 1"/>
-  <circle cx="17" cy="20.4" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6"/>
-  <circle cx="21.2" cy="20.4" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6" data-loop="y: 0 0.8 0 0" data-dur="0.6" data-dur-hover="0.3" data-times="0 0.12 0.25 1" data-delay="0.2"/>
-  <circle cx="25.4" cy="20.4" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6"/>
-  <circle cx="6.6" cy="24" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6"/>
-  <circle cx="10.8" cy="24" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6"/>
-  <circle cx="15" cy="24" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6" data-loop="y: 0 0.8 0 0" data-dur="0.6" data-dur-hover="0.3" data-times="0 0.12 0.25 1" data-delay="0.4"/>
-  <circle cx="19.2" cy="24" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6"/>
-  <circle cx="23.4" cy="24" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6"/>
-  <circle cx="27.6" cy="24" r="1.35" fill="url(#key)" stroke="#1f2937" stroke-width="0.6"/>
-  <rect x="10.4" y="26.3" width="13.2" height="1.6" rx="0.8" fill="url(#key)" stroke="#1f2937" stroke-width="0.5"/>
 </svg>

@@ -1,0 +1,13 @@
+{
+  "name": "Matchstick",
+  "about": "One box of matches and a steady hand. Sticks lean into arrows, a matchbook lends its fingers, and a flame runs round the ring while you wait.",
+  "tags": ["wood", "playful", "bold"],
+  "ground": "sky",
+  "colors": {
+    "Wood": "#f6cf86",
+    "Head": "#ec3325",
+    "Flame": "#ffb21c",
+    "Char": "#2b1410"
+  },
+  "added": "2026-12-29"
+}

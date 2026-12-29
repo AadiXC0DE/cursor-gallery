@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { parseArt, parseSprite } from "./parse";
+import { parseArt, parseSprite, pressable } from "./parse";
 import { ROLE_IDS, type Role } from "./roles";
 import type { Ground } from "./grounds";
 import type { Art } from "./types";
@@ -47,7 +47,8 @@ export const getCursors = once((): Cursor[] => {
     .readdirSync(folder)
     .filter(isArt)
     .map((file) => {
-      const art = read(path.join(folder, file), file.replace(/\.\w+$/, ""));
+      const drawn = read(path.join(folder, file), file.replace(/\.\w+$/, ""));
+      const art = drawn.pixelated ? pressable(drawn) : drawn;
       const { meta } = art;
       return {
         ...art,

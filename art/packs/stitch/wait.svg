@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="16 16">
+  <circle cx="16" cy="16" r="12.4" fill="#3a6fe0" stroke="#16204a" stroke-width="2.8" paint-order="stroke"/>
+  <circle cx="16" cy="16" r="9.4" stroke="#16204a" stroke-width="0.9" stroke-opacity="0.45"/>
+  <path d="M14.37 6.74 L17.95 6.81" stroke="#fff1d0" stroke-width="1.8" data-loop="opacity: 1 1 0 0" data-times="0 0.72 0.8 1" data-dur="1.8" data-ease="linear" data-delay="-1.8" data-rest="opacity: 1"/>
+  <path d="M20.12 7.55 L22.99 9.71" stroke="#fff1d0" stroke-width="1.8" data-loop="opacity: 1 1 0 0" data-times="0 0.72 0.8 1" data-dur="1.8" data-ease="linear" data-delay="-1.62" data-rest="opacity: 1"/>
+  <path d="M24.3 11.59 L25.35 15.02" stroke="#fff1d0" stroke-width="1.8" data-loop="opacity: 1 1 0 0" data-times="0 0.72 0.8 1" data-dur="1.8" data-ease="linear" data-delay="-1.44" data-rest="opacity: 1"/>
+  <path d="M25.31 17.31 L24.14 20.7" stroke="#fff1d0" stroke-width="1.8" data-loop="opacity: 1 1 0 0" data-times="0 0.72 0.8 1" data-dur="1.8" data-ease="linear" data-delay="-1.26" data-rest="opacity: 1"/>
+  <path d="M22.76 22.53 L19.82 24.59" stroke="#fff1d0" stroke-width="1.8" data-loop="opacity: 1 1 0 0" data-times="0 0.72 0.8 1" data-dur="1.8" data-ease="linear" data-delay="-1.08" data-rest="opacity: 1"/>
+  <path d="M17.63 25.26 L14.05 25.19" stroke="#fff1d0" stroke-width="1.8" data-loop="opacity: 1 1 0 0" data-times="0 0.72 0.8 1" data-dur="1.8" data-ease="linear" data-delay="-0.9" data-rest="opacity: 1"/>
+  <path d="M11.88 24.45 L9.01 22.29" stroke="#fff1d0" stroke-width="1.8" data-loop="opacity: 1 1 0 0" data-times="0 0.72 0.8 1" data-dur="1.8" data-ease="linear" data-delay="-0.72" data-rest="opacity: 1"/>
+  <path d="M7.7 20.41 L6.65 16.98" stroke="#fff1d0" stroke-width="1.8" data-loop="opacity: 1 1 0 0" data-times="0 0.72 0.8 1" data-dur="1.8" data-ease="linear" data-delay="-0.54" data-rest="opacity: 1"/>
+  <path d="M6.69 14.69 L7.86 11.3" stroke="#fff1d0" stroke-width="1.8" data-loop="opacity: 1 1 0 0" data-times="0 0.72 0.8 1" data-dur="1.8" data-ease="linear" data-delay="-0.36" data-rest="opacity: 1"/>
+  <path d="M9.24 9.47 L12.18 7.41" stroke="#fff1d0" stroke-width="1.8" data-loop="opacity: 1 1 0 0" data-times="0 0.72 0.8 1" data-dur="1.8" data-ease="linear" data-delay="-0.18" data-rest="opacity: 1"/>
+  <g data-loop="rotate: 0 -14 8 0" data-dur="1.8" data-origin="16 16">
+    <circle cx="16" cy="16" r="5.2" fill="#f4492f" stroke="#16204a" stroke-width="2" paint-order="stroke"/>
+    <circle cx="16" cy="16" r="3.64" stroke="#ff8d74" stroke-width="0.83"/>
+    <circle cx="14.4" cy="14.4" r="0.95" fill="#16204a"/>
+    <circle cx="17.6" cy="14.4" r="0.95" fill="#16204a"/>
+    <circle cx="17.6" cy="17.6" r="0.95" fill="#16204a"/>
+    <circle cx="14.4" cy="17.6" r="0.95" fill="#16204a"/>
+    <path d="M14.4 14.4 L17.6 17.6 M17.6 14.4 L14.4 17.6" stroke="#fff1d0" stroke-width="0.9"/>
+  </g>
+  <g data-loop="rotate: 0 360" data-dur="1.8" data-ease="linear" data-origin="16 16">
+    <g transform="translate(22.4 7.4) rotate(-84) scale(0.74)">
+      <path d="M0 0 L-1.7 -7 L-1.9 -20 Q-1.9 -24 0 -24 Q1.9 -24 1.9 -20 L1.7 -7 Z" fill="#dbe4f7" stroke="#16204a" stroke-width="2.7" paint-order="stroke"/>
+      <path d="M0 -21.3 L0 -17.6" stroke="#16204a" stroke-width="1.3"/>
+      <path d="M-0.6 -13 L-0.5 -6" stroke="#ffffff" stroke-width="0.9"/>
+    </g>
+  </g>
+</svg>

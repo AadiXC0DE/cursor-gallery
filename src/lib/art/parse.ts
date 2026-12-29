@@ -257,3 +257,32 @@ export function parseSprite(id: string, source: string): Art {
     meta,
   };
 }
+
+/**
+ * Gives a sprite something to do when it is pressed. Its frames can't react on
+ * their own, so the whole sprite moves: as its `press` line says, or else down
+ * by a tenth, towards its tip if it has one and the floor if it doesn't.
+ */
+export function pressable(art: Art): Art {
+  const { box, hotspot, meta, nodes } = art;
+  const [x, y] = hotspot;
+  const points = Math.hypot(x - box / 2, y - box / 2) > box / 5;
+  return {
+    ...art,
+    nodes: [
+      {
+        tag: "g",
+        attrs: {},
+        children: nodes,
+        motion: {
+          index: nodes.length,
+          origin: points ? [x, y] : [box / 2, box],
+          press: parsePose(
+            meta.press ??
+              (points ? "scale: 0.88" : "scaleX: 1.08; scaleY: 0.86")
+          ),
+        },
+      },
+    ],
+  };
+}

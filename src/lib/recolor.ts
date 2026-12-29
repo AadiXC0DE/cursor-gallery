@@ -1,10 +1,13 @@
 import type { PackSummary } from "@/components/packs/specimen";
 import { stillMarkup, svgFile } from "@/lib/art/render";
 import type { Role } from "@/lib/art/roles";
-import { fetchArt, rasterize } from "@/lib/download";
+
+/** Brings a zip library with it, so it waits until something needs drawing. */
+const files = () => import("@/lib/download");
 
 /** Bitmap to a PNG data address, which every browser accepts as a cursor. */
 export async function pngUrl(svg: string, size: number) {
+  const { rasterize } = await files();
   const { data } = await rasterize(svg, size);
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
@@ -18,6 +21,7 @@ export async function recolorRoles(
   pack: PackSummary,
   colors: [string, string][]
 ) {
+  const { fetchArt } = await files();
   const entries = await Promise.all(
     pack.roles.map(async (role) => {
       const art = await fetchArt(`${pack.id}~${role}`, colors);

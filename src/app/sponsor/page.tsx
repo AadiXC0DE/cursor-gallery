@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GitHubMark } from "@/components/brand-marks";
 import { PageTitle } from "@/components/site/page-title";
+import { crowd, wall } from "@/components/site/arrange";
+import { Scene } from "@/components/site/scene";
 import { GROUNDS } from "@/lib/art/grounds";
 import { SITE } from "@/lib/site";
 
@@ -13,7 +15,8 @@ export const metadata: Metadata = {
 
 const WAYS = [
   {
-    art: "coffee",
+    // A shelf of cups. They jump.
+    actors: wall(["coffee"], { cols: 4, rows: 2, size: 34, does: "hop" }),
     ground: "coral",
     title: "Buy a coffee",
     body: "One-off, any amount. It goes straight to the person who draws these.",
@@ -21,7 +24,8 @@ const WAYS = [
     href: SITE.coffee,
   },
   {
-    art: "pixel-coin",
+    // A pile of change. It scatters.
+    actors: crowd(["pixel-coin"], { cols: 6, rows: 3, size: 27 }),
     ground: "sky",
     title: "Star the repo",
     body: "Costs nothing, and it is how other people find the project.",
@@ -41,12 +45,11 @@ export default function SponsorPage() {
         {WAYS.map((way) => (
           <section
             key={way.title}
-            className="flex min-h-[28rem] flex-col items-start justify-between gap-12 p-6 md:p-10"
+            className="relative flex min-h-[36rem] flex-col items-start justify-end overflow-hidden p-6 md:min-h-[42rem] md:p-10"
             style={{ background: GROUNDS[way.ground] }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/art/${way.art}.live.svg`} alt="" className="size-40" />
-            <div className="flex flex-col items-start gap-5">
+            <Scene actors={way.actors} className="bottom-72" />
+            <div className="relative z-10 flex flex-col items-start gap-5">
               <h2 className="display text-4xl md:text-5xl">{way.title}</h2>
               <p className="max-w-sm text-lg leading-relaxed">{way.body}</p>
               <Link href={way.href} target="_blank" className="btn-ink">

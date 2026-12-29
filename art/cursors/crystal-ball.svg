@@ -1,40 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Crystal Ball" data-about="Swirls with mist until a star appears over links" data-tags="magic" data-ground="lemon" data-added="2026-10-11">
-  <defs>
-    <radialGradient id="orb" cx="40%" cy="35%" r="70%">
-      <stop offset="0" stop-color="#ede9fe"/>
-      <stop offset="0.45" stop-color="#7c3aed"/>
-      <stop offset="1" stop-color="#1e1b4b"/>
-    </radialGradient>
-    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0.6" stop-color="#c084fc" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#c084fc" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fef3c7"/>
-      <stop offset="0.45" stop-color="#f59e0b"/>
-      <stop offset="1" stop-color="#78350f"/>
-    </linearGradient>
-    <clipPath id="orbClip">
-      <circle cx="17" cy="14" r="10"/>
-    </clipPath>
-  </defs>
-  <circle cx="17" cy="14" r="13" fill="url(#aura)" data-loop="scale: 0.92 1.06 0.92; opacity: 0.6 1 0.6" data-dur="2.6" data-dur-hover="1" data-origin="17 14"/>
-  <circle cx="17" cy="14" r="10" fill="url(#orb)"/>
-  <g clip-path="url(#orbClip)">
-    <g data-loop="rotate: 0 360" data-dur="8" data-dur-hover="2.4" data-ease="linear" data-origin="17 14">
-      <ellipse cx="13" cy="11.6" rx="6" ry="3.2" fill="#c084fc" opacity="0.55"/>
-      <ellipse cx="21.4" cy="17" rx="5" ry="2.6" fill="#22d3ee" opacity="0.4"/>
-      <ellipse cx="15.4" cy="19" rx="4" ry="2" fill="#f0abfc" opacity="0.45"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Crystal Ball"
+  data-about="Looks around for your future, and over links it sees a click"
+  data-tags="magic"
+  data-ground="lemon"
+  data-added="2026-10-11">
+  <g data-loop="rotate: 0 0 0 0 0" data-loop-hover="rotate: 0 -4 4 -2 0" data-times="0 0.12 0.24 0.36 1" data-dur="3.6" data-dur-hover="1.6" data-press="y: 1.4" data-origin="17 32">
+    <circle cx="17" cy="13.8" r="12.4" fill="#9a5cff"/>
+    <path d="M22.4 2.8 C30.6 6.4 31.8 17 26 22.4 C21 27.2 13 27 8.4 22.6 C19.6 23.4 27 14.4 22.4 2.8 Z" fill="#6236d6"/>
+    <path d="M7 11.6 C7.8 8.2 9.8 5.8 12.6 4.6" stroke="#ecdcff" stroke-width="1.9"/>
+    <circle cx="17" cy="13.8" r="12.4" stroke="#1d1430" stroke-width="1.3"/>
+    <g data-hover="scaleY: 0; opacity: 0" data-origin="17 14.4">
+      <g data-loop="scaleY: 1 1 0.08 1 1" data-times="0 0.42 0.46 0.5 1" data-dur="3.6" data-origin="17 14.4">
+        <path d="M7.8 14.4 C11.4 8.2 22.6 8.2 26.2 14.4 C22.6 20.6 11.4 20.6 7.8 14.4 Z" fill="#fff6e4" stroke="#1d1430" stroke-width="1.3"/>
+        <g data-loop="x: -2.8 -2.8 2.8 2.8 -2.8" data-times="0 0.4 0.5 0.9 1" data-dur="3.6">
+          <circle cx="17" cy="14.4" r="3.7" fill="#1fbfae" stroke="#1d1430" stroke-width="1.2"/>
+          <circle cx="17" cy="14.4" r="1.5" fill="#1d1430"/>
+        </g>
+      </g>
     </g>
-    <path d="M17.5 14 L17.59 14.09 L17.67 14.22 L17.72 14.37 L17.73 14.53 L17.71 14.71 L17.65 14.9 L17.55 15.08 L17.41 15.25 L17.22 15.4 L17 15.52 L16.75 15.6 L16.47 15.63 L16.17 15.62 L15.87 15.55 L15.57 15.43 L15.28 15.25 L15.02 15.01 L14.79 14.72 L14.6 14.38 L14.47 14 L14.4 13.59 L14.4 13.16 L14.47 12.71 L14.62 12.27 L14.85 11.85 L15.15 11.46 L15.53 11.11 L15.97 10.82 L16.46 10.6 L17 10.45 L17.57 10.4 L18.16 10.43 L18.75 10.57 L19.32 10.8 L19.87 11.13 L20.36 11.56 L20.79 12.07 L21.15 12.65 L21.41 13.3 L21.56 14 L21.61 14.73 L21.53 15.47 L21.34 16.21 L21.02 16.92 L20.59 17.59 L20.04 18.18 L19.39 18.7 L18.66 19.11 L17.86 19.41 L17 19.58 L16.11 19.61 L15.21 19.5 L14.33 19.24 L13.48 18.84 L12.7 18.3 L11.99 17.64 L11.4 16.86 L10.92 15.97 L10.59 15.02 L10.41 14 L10.39 12.95 L10.54 11.9 L10.85 10.87 L11.34 9.89" stroke="#ffffff" stroke-width="0.6" stroke-linecap="round" opacity="0.35" data-loop="rotate: 0 -360" data-dur="5" data-dur-hover="1.5" data-ease="linear" data-origin="17 14"/>
-    <path d="M13.4 14.4 Q13.4 15.6 14.6 15.6 Q13.4 15.6 13.4 16.8 Q13.4 15.6 12.2 15.6 Q13.4 15.6 13.4 14.4 Z" fill="#ffffff" data-loop="opacity: 0.15 1 0.15; scale: 0.6 1 0.6" data-dur="1.6" data-rest="opacity: 1; scale: 1" data-origin="13.4 15.6"/>
-    <path d="M20.4 9.4 Q20.4 10.4 21.4 10.4 Q20.4 10.4 20.4 11.4 Q20.4 10.4 19.4 10.4 Q20.4 10.4 20.4 9.4 Z" fill="#ffffff" data-loop="opacity: 0.15 1 0.15; scale: 0.6 1 0.6" data-dur="1.4" data-delay="0.7" data-rest="opacity: 1; scale: 1" data-origin="20.4 10.4"/>
-    <path d="M17 9.6 Q17 14 21.4 14 Q17 14 17 18.4 Q17 14 12.6 14 Q17 14 17 9.6 Z" fill="#ffffff" data-hover="opacity: 1; scale: 1.1" data-origin="17 14"/>
+    <g opacity="0" data-hover="opacity: 1">
+      <g data-loop="scale: 1 1" data-loop-hover="scale: 1 1.06 0.8 1.1 1" data-times="0 0.5 0.6 0.72 1" data-dur="3.6" data-dur-hover="1.6" data-origin="12 6.6">
+        <path d="M12 6.6 V20.4 L15.4 17.4 L17.8 22.4 L20.8 21 L18.4 16.2 L22.8 15.8 Z" fill="#fff6e4" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+    </g>
+    <path d="M8.6 24.4 C11 22.8 14 26 17 24.4 C20 22.8 23 26 25.4 24.4 L28.8 30.2 C29.4 31.6 28.8 32.4 27.4 32.4 H6.6 C5.2 32.4 4.6 31.6 5.2 30.2 Z" fill="#ff5a4e"/>
+    <path d="M23.4 25.2 C24.2 25.2 24.8 24.8 25.4 24.4 L28.8 30.2 C29.4 31.6 28.8 32.4 27.4 32.4 H6.6 C5.4 32.4 4.8 31.8 5 30.8 H25.6 Z" fill="#b81f45"/>
+    <path d="M8.6 24.4 C11 22.8 14 26 17 24.4 C20 22.8 23 26 25.4 24.4 L28.8 30.2 C29.4 31.6 28.8 32.4 27.4 32.4 H6.6 C5.2 32.4 4.6 31.6 5.2 30.2 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <circle cx="17" cy="28.4" r="1.7" fill="#ffd93b" stroke="#1d1430" stroke-width="1.1"/>
   </g>
-  <circle cx="17" cy="14" r="10" stroke="#ddd6fe" stroke-width="0.6" opacity="0.8"/>
-  <path d="M9.6 10.4 C10.6 7.6 13 5.6 15.8 5.2" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
-  <ellipse cx="17" cy="23.8" rx="6.4" ry="1.6" fill="#92400e"/>
-  <path d="M10.4 23.6 C12.6 25.4 21.4 25.4 23.6 23.6 L25.2 28.8 C25.4 29.8 24.8 30.6 23.8 30.6 H10.2 C9.2 30.6 8.6 29.8 8.8 28.8 Z" fill="url(#gold)" stroke="#78350f" stroke-width="0.6" stroke-linejoin="round"/>
-  <path d="M10 28.2 H24" stroke="#fef3c7" stroke-width="0.5" opacity="0.6"/>
-  <circle cx="17" cy="27.2" r="0.9" fill="#a855f7" stroke="#581c87" stroke-width="0.3"/>
 </svg>

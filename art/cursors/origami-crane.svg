@@ -1,29 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Origami Crane" data-about="Flaps its paper wings, all the way down over links" data-tags="calm" data-ground="bone" data-added="2026-10-11">
-  <defs>
-    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#fecdd3"/>
-    </linearGradient>
-    <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fda4af"/>
-      <stop offset="1" stop-color="#e11d48"/>
-    </linearGradient>
-  </defs>
-  <g data-loop="y: 0 -1.6 0; rotate: 0 -3 0" data-dur="1.4" data-dur-hover="0.6" data-origin="17 20">
-    <g data-loop="scaleY: 1 0.35 1" data-loop-hover="scaleY: 1 -0.5 1" data-dur="1.4" data-dur-hover="0.6" data-origin="17 18">
-      <path d="M14.6 18 L8.6 4.4 L16.6 15.6 Z" fill="url(#light)" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
-      <path d="M16.6 15.6 L8.6 4.4 L19 17.4 Z" fill="#fda4af" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Origami Crane"
+  data-about="Flaps so hard over links that it nearly comes unfolded"
+  data-tags="calm"
+  data-ground="bone"
+  data-added="2026-10-11">
+  <g data-press="scaleY: 0.8" data-origin="17 30">
+  <g data-loop="y: 0.6 -0.8 0.6; rotate: 0 0 0" data-loop-hover="y: 1.4 -1.6 1.4; rotate: -2 3 -2" data-dur="2.4" data-dur-hover="0.5" data-origin="17 22">
+    <g data-loop="rotate: 6 -4 6; scaleY: 1 1 1" data-loop-hover="rotate: 16 -8 16; scaleY: 0.5 1.04 0.5" data-dur="2.4" data-dur-hover="0.5" data-origin="18 22">
+      <path d="M13.4 21 L25.6 1.6 L25 22 Z" fill="#c21f56" stroke="#1d1430" stroke-width="1.3"/><path d="M19.4 21.6 L25.6 1.6 L25 22 Z" fill="#8c1650" stroke="#1d1430" stroke-width="1.1"/>
     </g>
-    <path d="M13 19 L3.4 12 L11.4 20.6 Z" fill="#fecdd3" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
-    <path d="M13 19 L3.4 12 L8.2 19.4 Z" fill="#fda4af" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
-    <path d="M11 20 L17 16.4 L23 20 Z" fill="#fecdd3" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
-    <path d="M11 20 L23 20 L17 23.6 Z" fill="url(#deep)" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
-    <path d="M21 19 L29.4 8.6 L23.6 20.4 Z" fill="#fda4af" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
-    <path d="M21 19 L29.4 8.6 L22 19.6 Z" fill="#ffe4e6" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
-    <path d="M29.4 8.6 L32.2 9.6 L28.8 10.6 Z" fill="#f43f5e" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
-    <g data-loop="scaleY: 1 0.35 1" data-loop-hover="scaleY: 1 -0.5 1" data-dur="1.4" data-dur-hover="0.6" data-origin="17 18">
-      <path d="M16 18.4 L24.8 4 L18.4 17 Z" fill="url(#light)" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
-      <path d="M18.4 17 L24.8 4 L20.6 18.2 Z" fill="url(#deep)" stroke="#be123c" stroke-width="0.35" stroke-linejoin="round"/>
+    <path d="M20.6 20.4 L32.6 12.4 L25.4 27.4 L18 29 Z" fill="#e0335f" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M14.4 22.6 L6.4 9.4 L1.4 14.2 L6 13.6 L11 28.4 L17 29.4 Z" fill="#ff5f7a" stroke="#1d1430" stroke-width="1.3"/><path d="M6.2 13.4 L6.4 9.4" stroke="#1d1430" stroke-width="1.1"/>
+    <path d="M9.6 24.4 L17.6 18.6 L26.4 24.8 L17.6 31.8 Z" fill="#ff5f7a" stroke="#1d1430" stroke-width="1.3"/><path d="M17.6 18.6 L26.4 24.8 L17.6 31.8 Z" fill="#c21f56" stroke="#1d1430" stroke-width="1.1"/>
+    <g data-loop="rotate: -5 5 -5; scaleY: 1 1 1" data-loop-hover="rotate: -14 10 -14; scaleY: 0.5 1.04 0.5" data-dur="2.4" data-dur-hover="0.5" data-origin="18 24">
+      <path d="M10.6 24.6 L14.4 1.8 L24.6 24.8 L17.6 27.4 Z" fill="#ff8fa0" stroke="#1d1430" stroke-width="1.3"/><path d="M14.4 1.8 L24.6 24.8 L17.6 27.4 Z" fill="#ff4768" stroke="#1d1430" stroke-width="1.1"/>
+      <path d="M12.8 20.8 L14.2 11.6" stroke="#ffe0e2" stroke-width="1.4"/>
     </g>
-  </g>
+  </g></g>
 </svg>

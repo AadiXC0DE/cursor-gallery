@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="4 3">
+  <g transform="translate(13.64 20.93) rotate(-113.39) scale(1)">
+    <path d="M0 -1.4 L10.96 -1.4 L10.96 1.4 L0 1.4 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.77 L10.96 0.77" stroke="#cf9348" stroke-width="0.84" stroke-linecap="butt"/>
+  </g>
+  <path d="M4.8 4.2 L5.07 16.03 L15.14 11.82 Z" fill="#2f55d4"/>
+  <g transform="translate(16.22 11.27) rotate(157.2) scale(1)">
+    <path d="M0 -1.4 L12.98 -1.4 L12.98 1.4 L0 1.4 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.77 L12.98 0.77" stroke="#cf9348" stroke-width="0.84" stroke-linecap="butt"/>
+  </g>
+  <g transform="translate(5.07 17.94) rotate(-91.15) scale(1)">
+    <path d="M0 -1.4 L13.54 -1.4 L13.54 1.4 L0 1.4 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.77 L13.54 0.77" stroke="#cf9348" stroke-width="0.84" stroke-linecap="butt"/>
+  </g>
+  <g transform="translate(17.04 12.77) rotate(-145.64) scale(1)">
+    <path d="M0 -1.4 L14.83 -1.4 L14.83 1.4 L0 1.4 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.77 L14.83 0.77" stroke="#cf9348" stroke-width="0.84" stroke-linecap="butt"/>
+  </g>
+  <g transform="translate(6.4 7) rotate(-121.76) scale(1)">
+    <path d="M0 -1.4 L2.47 -1.4 L2.47 1.4 L0 1.4 Z M-1.39 0 C-1.39 -2.522 3.88 -2.619 3.88 0 C3.88 2.619 -1.39 2.522 -1.39 0 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.77 L2.47 0.77" stroke="#cf9348" stroke-width="0.84" stroke-linecap="butt"/>
+    <path d="M-1.39 0 C-1.39 -2.522 3.88 -2.619 3.88 0 C3.88 2.619 -1.39 2.522 -1.39 0 Z" fill="#ec3325"/>
+    <path d="M0.67 -0.74 L1.96 -0.81" stroke="#ff9784" stroke-width="0.67"/>
+  </g>
+  <g transform="translate(18.6 30) rotate(-52.65) scale(1)">
+    <path d="M0 -1.5 L9.56 -1.5 L9.56 1.5 L0 1.5 Z M5.62 0 C5.62 -2.574 11.01 -2.673 11.01 0 C11.01 2.673 5.62 2.574 5.62 0 Z" fill="#f6cf86" stroke="#2b1410" stroke-width="2.7" paint-order="stroke"/>
+    <path d="M0.3 0.83 L9.56 0.83" stroke="#cf9348" stroke-width="0.9" stroke-linecap="butt"/>
+    <path d="M6.56 -1.5 L9.56 -1.5 L9.56 1.5 L7.56 1.5 L5.96 0 Z" fill="#6b4234"/>
+    <path d="M5.62 0 C5.62 -2.574 11.01 -2.673 11.01 0 C11.01 2.673 5.62 2.574 5.62 0 Z" fill="#6b4234"/>
+    <path d="M7.72 -0.75 L9.03 -0.83" stroke="#8d6455" stroke-width="0.72"/>
+  </g>
+  <g data-loop="scaleY: 1 1.16 0.9 1.1 1; scaleX: 1 0.92 1.08 0.95 1; rotate: 0 -5 4 -3 0" data-dur="0.9" data-origin="25 22">
+    <g transform="translate(25 20.4) rotate(0) scale(1.02)">
+      <path d="M0 3 C-3.4 3 -4.2 -0.4 -2.4 -3 C-1.2 -4.6 -0.8 -6 -0.6 -8 C2 -6 4 -3 3.6 0 C3.4 2 2 3 0 3 Z" fill="#ffb21c" stroke="#2b1410" stroke-width="2.35" paint-order="stroke"/>
+      <path d="M0 2.4 C-1.7 2.4 -2 0.6 -1 -0.8 C-0.4 -1.6 -0.1 -2.4 0 -3.4 C1.4 -2 2 -0.8 1.8 0.6 C1.7 1.8 1 2.4 0 2.4 Z" fill="#fff3d6"/>
+    </g>
+  </g>
+</svg>

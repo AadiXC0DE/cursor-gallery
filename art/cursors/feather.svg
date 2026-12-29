@@ -1,35 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Feather" data-bleed="2" data-about="A quill that sways on its nib and signs with a flourish over links" data-tags="animals pointing" data-ground="coral" data-hotspot="3 3" data-added="2026-01-12">
-  <defs>
-    <linearGradient id="vane" x1="15" y1="10" x2="20" y2="38" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#f2fbff"/>
-      <stop offset="0.3" stop-color="#8fd8ff"/>
-      <stop offset="0.7" stop-color="#2f8cff"/>
-      <stop offset="1" stop-color="#1d3fc4"/>
-    </linearGradient>
-    <linearGradient id="far" x1="17" y1="8" x2="25" y2="38" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1b3fb8" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#0e1a63" stop-opacity="0.8"/>
-    </linearGradient>
-    <clipPath id="vaneClip">
-      <path d="M16.4 6.6 C12.8 9 10 13.4 9.6 18.2 L12.4 18.8 L9.6 21.6 C9.7 26 11.2 29.8 13.4 32.4 L15.4 31 L15 33.8 C17 35.8 20 36.4 23 35.4 C24.8 30.2 24.6 24.6 23 19.4 L20.6 19.6 L22 16.4 C20.8 12.4 19 9.2 16.4 6.6 Z"/>
-    </clipPath>
-  </defs>
-  <g opacity="0" data-hover="opacity: 1">
-    <path d="M3 3.6 C5 0.4 8 0.4 8.4 2.6 C8.8 4.8 11 5 12.4 2.8 C13.6 0.8 16.2 0.8 16.6 2.8 C17 4.8 19.4 5 20.8 3 C22.6 0.6 26 1.4 31 3.4" stroke="#3147ff" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="46" data-loop="strokeDashoffset: 46 0 0 0; opacity: 1 1 1 0" data-times="0 0.6 0.85 1" data-dur="1.8"/>
-  </g>
-  <g transform="rotate(-45 17 17)">
-    <g data-loop="rotate: -3 3 -3" data-loop-hover="rotate: -5 4 -2 5 -5" data-dur="3.2" data-dur-hover="0.7" data-origin="17 -2.8">
-      <path d="M16.4 6.6 C12.8 9 10 13.4 9.6 18.2 L12.4 18.8 L9.6 21.6 C9.7 26 11.2 29.8 13.4 32.4 L15.4 31 L15 33.8 C17 35.8 20 36.4 23 35.4 C24.8 30.2 24.6 24.6 23 19.4 L20.6 19.6 L22 16.4 C20.8 12.4 19 9.2 16.4 6.6 Z" fill="url(#vane)"/>
-      <g clip-path="url(#vaneClip)">
-        <path d="M16.4 4 C16 14 16.2 16 17.6 21 C18.6 26 20.2 30.4 24 38 L30 38 V4 Z" fill="url(#far)"/>
-        <path d="M16.2 13.6 L8 17.4 M17 19 L8 23.6 M18.2 24.2 L9.6 29 M19.8 29.2 L12.6 34.4" stroke="#12236e" stroke-width="1.7"/>
-        <path d="M16.4 12 L24 18 M17.4 19 L26 25.6 M19 26 L26 31.4" stroke="#bfe9ff" stroke-width="0.7" opacity="0.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Feather"
+  data-bleed="4"
+  data-about="A quill waiting for the right word, which is always the link"
+  data-tags="animals pointing"
+  data-ground="coral"
+  data-hotspot="3 3"
+  data-added="2026-01-12">
+  <path d="M6 2.8 C10 -1.6 11.6 6.6 14.4 2.6 C16.8 -0.8 18 6.4 21 2.8 C22.4 1.2 24 2 25.4 2.6" stroke="#2440b8" stroke-width="1.8" stroke-dasharray="30 60" data-loop="strokeDashoffset: 30 30; opacity: 0 0" data-loop-hover="strokeDashoffset: 30 0 0 0; opacity: 1 1 1 0" data-times="0 0.5 0.85 1" data-dur-hover="1.2" data-ease="linear"/>
+  <g data-press="rotate: 12" data-origin="3 3">
+    <g data-loop="rotate: 0 0 5 0 5 0 0" data-times="0 0.5 0.58 0.66 0.74 0.82 1" data-dur="3" data-loop-hover="rotate: 0 -9 6 -9 6 -7 0 0" data-dur-hover="1.2" data-origin="3 3">
+      <g transform="rotate(-45 17 17)">
+        <path d="M17 10.5 C12 12.4 9.8 16.6 9.9 21 L13 20.4 L10 25 C10.4 30 13.6 34.6 23.4 38.4 C25.6 33.4 25.4 29.4 24.6 26 L21.4 26.4 L24.5 21.8 C24.2 16.8 22 12.4 17 10.5 Z" fill="#4a86ff"/>
+        <path d="M17 10.5 C12 12.4 9.8 16.6 9.9 21 L13 20.4 L10 25 C10.4 30 13.6 34.6 23.4 38.4 C20 33 17.6 22 17 10.5 Z" fill="#2a47c4"/>
+        <path d="M14 33.4 C16.4 35.4 19.4 36.9 23.4 38.4 C24.6 35.6 25.1 33.2 25.1 31 C21.4 33.6 17.6 34.2 14 33.4 Z" fill="#fff6e0" stroke="#1d1430" stroke-width="1.2"/>
+        <path d="M21 14.8 C22 16.2 22.4 17.6 22.4 19.4" stroke="#cfe0ff" stroke-width="1.5"/>
+        <path d="M17 10.5 C12 12.4 9.8 16.6 9.9 21 L13 20.4 L10 25 C10.4 30 13.6 34.6 23.4 38.4 C25.6 33.4 25.4 29.4 24.6 26 L21.4 26.4 L24.5 21.8 C24.2 16.8 22 12.4 17 10.5 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M17 6 C17 15 17.6 23 19.6 30.4" stroke="#1d1430" stroke-width="3.6"/>
+        <path d="M17 6 C17 15 17.6 23 19.6 30.2" stroke="#fff6e0" stroke-width="1.4"/>
+        <path d="M17 -2.8 L19.9 3.4 L18.8 7.4 H15.2 L14.1 3.4 Z" fill="#ffcf3f" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M17 -2.2 V2.6" stroke="#1d1430" stroke-width="1.2"/>
       </g>
-      <path d="M16.4 6.6 C12.8 9 10 13.4 9.6 18.2 L12.4 18.8 L9.6 21.6 C9.7 26 11.2 29.8 13.4 32.4 L15.4 31 L15 33.8 C17 35.8 20 36.4 23 35.4 C24.8 30.2 24.6 24.6 23 19.4 L20.6 19.6 L22 16.4 C20.8 12.4 19 9.2 16.4 6.6 Z" stroke="#14134a" stroke-width="1" stroke-linejoin="round"/>
-      <path d="M16.8 0 C16 8 16 14 17.6 21 C18.6 26 20.2 30.4 22.2 34" stroke="#14134a" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M17 -2.8 L18.7 1.8 L17.5 9 H14.9 L15.2 1.8 Z" fill="#fff4d6" stroke="#14134a" stroke-width="0.9" stroke-linejoin="round"/>
-      <path d="M16.8 0 C16 8 16 14 17.6 21 C18.6 26 20.2 30.4 22.2 34" stroke="#fff4d6" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M17 -2.8 L18.6 1.8 H15.3 Z" fill="#14134a"/>
     </g>
   </g>
 </svg>

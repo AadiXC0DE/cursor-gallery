@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
   data-name="Dot to Pill"
-  data-about="A dot that stretches sideways into a pill over links"
+  data-about="A dot that stretches into a switch, on over links and off when pressed"
   data-tags="minimal"
   data-ground="cobalt"
   data-hotspot="17 17"
   data-added="2026-12-29">
-  <path d="M16.5 11 H17.5 V23 H16.5 Z" fill="#f5590f" data-hover="scaleX: 18.6" data-press="scaleX: 10.6"/>
-  <path d="M17 11 A6 6 0 0 0 17 23 Z" fill="#f5590f" data-hover="x: -9" data-press="x: -5"/>
-  <path d="M17 11 A6 6 0 0 1 17 23 Z" fill="#f5590f" data-hover="x: 9" data-press="x: 5"/>
+  <path d="M16.5 9.2 H17.5 V24.8 H16.5 Z" fill="#ff6a1f" data-hover="scaleX: 17" data-press="scaleX: 17"/>
+  <path d="M17 9.2 A7.8 7.8 0 0 0 17 24.8 Z" fill="#ff6a1f" data-hover="x: -8" data-press="x: -8"/>
+  <path d="M17 9.2 A7.8 7.8 0 0 1 17 24.8 Z" fill="#ff6a1f" data-hover="x: 8" data-press="x: 8"/>
+  <circle cx="17" cy="17" r="2.8" fill="#ffffff" data-hover="x: 8; scale: 1.75" data-press="x: -8; scale: 1.75"/>
 </svg>

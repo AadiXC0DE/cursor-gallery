@@ -1,38 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Drafting Compass" data-about="Sweeps the same careful arc, wider over links" data-tags="tools" data-ground="cobalt" data-added="2026-10-11">
-  <defs>
-    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#f8fafc"/>
-      <stop offset="0.5" stop-color="#94a3b8"/>
-      <stop offset="1" stop-color="#475569"/>
-    </linearGradient>
-    <radialGradient id="hinge" cx="40%" cy="35%" r="70%">
-      <stop offset="0" stop-color="#fef3c7"/>
-      <stop offset="0.6" stop-color="#f59e0b"/>
-      <stop offset="1" stop-color="#92400e"/>
-    </radialGradient>
-    <linearGradient id="pencil" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fde047"/>
-      <stop offset="1" stop-color="#ca8a04"/>
-    </linearGradient>
-    <linearGradient id="ink" x1="24.5" y1="29.5" x2="20.99" y2="19.86" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#a78bfa"/>
-    </linearGradient>
-  </defs>
-  <path d="M24.5 29.5 A15 15 0 0 0 20.99 19.86" stroke="url(#ink)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="10.47 40" data-loop="strokeDashoffset: 11.47 3.93 3.93; opacity: 1 1 0" data-loop-hover="strokeDashoffset: 11.47 0 0; opacity: 1 1 0" data-dur="2.8" data-dur-hover="1.8" data-times="0 0.6 1" data-rest="strokeDashoffset: 5.76; opacity: 1"/>
-  <g data-loop="rotate: 0 -25 0" data-loop-hover="rotate: 0 -40 0" data-dur="2.8" data-dur-hover="1.8" data-times="0 0.6 1" data-rest="rotate: -18" data-origin="9.5 29.5">
-    <path d="M15.35 6.68 L9.73 26.72 L10.87 27.08 L17.45 7.32 Z" fill="url(#steel)" stroke="#334155" stroke-width="0.5" stroke-linejoin="round"/>
-    <line x1="10.3" y1="26.9" x2="9.5" y2="29.6" stroke="#1e293b" stroke-width="0.7" stroke-linecap="round"/>
-    <path d="M16.55 7.31 L21.53 22.6 L22.87 22.2 L18.65 6.69 Z" fill="url(#steel)" stroke="#334155" stroke-width="0.5" stroke-linejoin="round"/>
-    <path d="M20.99 21.44 L22.69 27.14 L24.31 26.66 L22.61 20.96 Z" fill="url(#pencil)" stroke="#a16207" stroke-width="0.4" stroke-linejoin="round"/>
-    <path d="M22.68 27.15 L24.32 26.65 L24.5 29.5 Z" fill="#fcd9a8" stroke="#a16207" stroke-width="0.3" stroke-linejoin="round"/>
-    <path d="M23.95 28.2 L24.5 29.5 L24.3 28.1 Z" fill="#334155"/>
-    <circle cx="22.1" cy="21.6" r="0.8" fill="#e2e8f0" stroke="#334155" stroke-width="0.3"/>
-    <line x1="13.6" y1="18" x2="20.2" y2="18" stroke="#64748b" stroke-width="0.7" stroke-linecap="round"/>
-    <circle cx="16.9" cy="18" r="0.95" fill="url(#hinge)" stroke="#78350f" stroke-width="0.3"/>
-    <rect x="15.9" y="0.8" width="2.2" height="4.4" rx="1" fill="#1e293b"/>
-    <path d="M16.1 2 H17.9 M16.1 3 H17.9 M16.1 4 H17.9" stroke="#64748b" stroke-width="0.35"/>
-    <circle cx="17" cy="6.6" r="2.6" fill="url(#hinge)" stroke="#78350f" stroke-width="0.5"/>
-    <circle cx="17" cy="6.6" r="0.8" fill="#fef3c7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Drafting Compass"
+  data-about="Draws perfect circles at work, and goes for a stroll when nobody is measuring"
+  data-tags="tools"
+  data-ground="cobalt"
+  data-added="2026-10-11">
+  <g data-press="scaleX: 1.24; scaleY: 0.92" data-origin="17 32">
+  <g data-loop="y: 0 -0.8 0 -0.8 0; rotate: -3 0 3 0 -3" data-loop-hover="y: 0 -2 0 -2 0; rotate: -5 0 5 0 -5" data-dur="1.8" data-dur-hover="0.7" data-origin="17 32">
+    <g data-loop="rotate: 0 -9 0 5 0" data-loop-hover="rotate: 0 -20 0 9 0" data-dur="1.8" data-dur-hover="0.7" data-origin="17 9.4">
+      <path d="M15.4 9 L20.6 8 L27.8 23.4 L22.6 25.6 Z" fill="#ffcf3f" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M18.4 8.6 L20.6 8 L27.8 23.4 L25.4 24.4 Z" fill="#ef8a1e"/>
+      <path d="M15.4 9 L20.6 8 L27.8 23.4 L22.6 25.6 Z" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M22.6 25.6 L27.8 23.4 L28.8 32 Z" fill="#ffe3ad" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M27 29.6 L28.4 29 L28.8 32 Z" fill="#1d1430" stroke="#1d1430" stroke-width="1.1"/>
+    </g>
+    <g data-loop="rotate: 0 5 0 -9 0" data-loop-hover="rotate: 0 9 0 -20 0" data-dur="1.8" data-dur-hover="0.7" data-origin="17 9.4">
+      <path d="M13.4 8 L18.6 9 L11 26 L6.2 23.8 Z" fill="#ff5a4e" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M16.4 8.6 L18.6 9 L11 26 L8.8 25 Z" fill="#b82560"/>
+      <path d="M13.4 8 L18.6 9 L11 26 L6.2 23.8 Z" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M6.6 24 L10.6 25.8 L5 32.4 Z" fill="#dfe6ff" stroke="#1d1430" stroke-width="1.3"/>
+    </g>
+    <path d="M10.6 18.2 Q17 13.8 23.6 18.2" stroke="#1d1430" stroke-width="3.4"/>
+    <path d="M10.6 18.2 Q17 13.8 23.6 18.2" stroke="#dfe6ff" stroke-width="1"/>
+    <path d="M15.2 1.4 H18.8 V5 H15.2 Z" fill="#dfe6ff" stroke="#1d1430" stroke-width="1.3"/>
+    <circle cx="17" cy="9" r="5" fill="#fff6e6" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M21.8 8.4 A5 5 0 0 1 13.6 12.6 C18 13 20.8 11.6 21.8 8.4 Z" fill="#f0b78e"/>
+    <circle cx="17" cy="9" r="5" fill="none" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M15 7.2 L19 10.8" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
   </g>
 </svg>

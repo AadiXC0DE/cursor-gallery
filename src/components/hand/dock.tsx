@@ -9,8 +9,8 @@ export function Dock() {
   const { worn } = useHand();
   if (!worn) return null;
   return (
-    <div className="dock fixed bottom-4 left-4 z-50 flex items-stretch bg-foreground text-background shadow-2xl">
-      <span className="flex items-center gap-3 px-4 py-2.5 text-sm">
+    <div className="dock fixed bottom-4 left-4 z-50 flex items-stretch bg-foreground whitespace-nowrap text-background ring-2 ring-background max-sm:max-w-[calc(100vw-2rem)]">
+      <span className="flex min-w-0 items-center gap-3 px-3 py-2.5 text-sm sm:px-4">
         {worn.kind !== "effect" && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -23,15 +23,16 @@ export function Dock() {
             className="size-6"
           />
         )}
-        <span>
-          Wearing <strong className="font-bold">{worn.name}</strong>
+        <span className="truncate">
+          <span className="max-sm:sr-only">Wearing </span>
+          <strong className="font-bold">{worn.name}</strong>
         </span>
       </span>
       {worn.kind === "cursor" && (
         <button
           type="button"
           onClick={() => void surprise()}
-          className="flex items-center gap-2 border-l border-background/20 px-4 text-sm hover:bg-background/10"
+          className="flex shrink-0 items-center gap-2 border-l border-background/20 px-3 sm:px-4 text-sm hover:bg-background/10"
         >
           <Shuffle className="size-4" aria-hidden="true" />
           Another
@@ -40,7 +41,7 @@ export function Dock() {
       <button
         type="button"
         onClick={() => wear(null)}
-        className="flex items-center gap-2 border-l border-background/20 px-4 text-sm hover:bg-background/10"
+        className="flex shrink-0 items-center gap-2 border-l border-background/20 px-3 sm:px-4 text-sm hover:bg-background/10"
       >
         <X className="size-4" aria-hidden="true" />
         Take off

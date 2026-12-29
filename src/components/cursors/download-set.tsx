@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { SystemDownload, SYSTEMS } from "@/components/packs/download";
 
-/** Zips several cursors as Windows files. */
+/** Packs several cursors into one download. */
 export function DownloadSet({
   file,
   ids,
@@ -13,29 +12,17 @@ export function DownloadSet({
   ids: string[];
   className?: string;
 }) {
-  const [label, setLabel] = useState("Get them all for Windows");
-  const [busy, setBusy] = useState(false);
   return (
-    <button
-      type="button"
-      disabled={busy}
-      className={cn("btn min-w-72", className)}
-      onClick={async () => {
-        setBusy(true);
-        try {
-          const { cursorZip, save } = await import("@/lib/download");
-          const zip = await cursorZip(ids, (done) =>
-            setLabel(`Drawing ${done} of ${ids.length}`)
-          );
-          save(`${file}.zip`, zip, "application/zip");
-          setLabel("Get them all for Windows");
-        } catch {
-          setLabel("Try again");
-        }
-        setBusy(false);
+    <SystemDownload
+      tone={className}
+      className="w-88 max-w-full"
+      label={(system) => `Get them all for ${SYSTEMS[system]}`}
+      run={async (system, report) => {
+        const { saveCursors } = await import("@/lib/download");
+        await saveCursors(system, file, ids, (done) =>
+          report(`Drawing ${done} of ${ids.length}`)
+        );
       }}
-    >
-      <span aria-live="polite">{label}</span>
-    </button>
+    />
   );
 }

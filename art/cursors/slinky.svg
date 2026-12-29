@@ -1,76 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Slinky" data-about="Stretches out and springs back together" data-tags="toys" data-ground="bone" data-added="2026-10-11">
-  <defs>
-    <linearGradient id="c0" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#991b1b"/>
-      <stop offset="0.3" stop-color="#ef4444"/>
-      <stop offset="0.5" stop-color="#fca5a5"/>
-      <stop offset="0.7" stop-color="#ef4444"/>
-      <stop offset="1" stop-color="#991b1b"/>
-    </linearGradient>
-    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#9a3412"/>
-      <stop offset="0.3" stop-color="#f97316"/>
-      <stop offset="0.5" stop-color="#fdba74"/>
-      <stop offset="0.7" stop-color="#f97316"/>
-      <stop offset="1" stop-color="#9a3412"/>
-    </linearGradient>
-    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#92400e"/>
-      <stop offset="0.3" stop-color="#f59e0b"/>
-      <stop offset="0.5" stop-color="#fde68a"/>
-      <stop offset="0.7" stop-color="#f59e0b"/>
-      <stop offset="1" stop-color="#92400e"/>
-    </linearGradient>
-    <linearGradient id="c3" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#854d0e"/>
-      <stop offset="0.3" stop-color="#eab308"/>
-      <stop offset="0.5" stop-color="#fef08a"/>
-      <stop offset="0.7" stop-color="#eab308"/>
-      <stop offset="1" stop-color="#854d0e"/>
-    </linearGradient>
-    <linearGradient id="c4" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#3f6212"/>
-      <stop offset="0.3" stop-color="#84cc16"/>
-      <stop offset="0.5" stop-color="#bef264"/>
-      <stop offset="0.7" stop-color="#84cc16"/>
-      <stop offset="1" stop-color="#3f6212"/>
-    </linearGradient>
-    <linearGradient id="c5" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#166534"/>
-      <stop offset="0.3" stop-color="#22c55e"/>
-      <stop offset="0.5" stop-color="#86efac"/>
-      <stop offset="0.7" stop-color="#22c55e"/>
-      <stop offset="1" stop-color="#166534"/>
-    </linearGradient>
-    <linearGradient id="c6" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#155e75"/>
-      <stop offset="0.3" stop-color="#06b6d4"/>
-      <stop offset="0.5" stop-color="#67e8f9"/>
-      <stop offset="0.7" stop-color="#06b6d4"/>
-      <stop offset="1" stop-color="#155e75"/>
-    </linearGradient>
-    <linearGradient id="c7" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#1e3a8a"/>
-      <stop offset="0.3" stop-color="#3b82f6"/>
-      <stop offset="0.5" stop-color="#93c5fd"/>
-      <stop offset="0.7" stop-color="#3b82f6"/>
-      <stop offset="1" stop-color="#1e3a8a"/>
-    </linearGradient>
-    <linearGradient id="c8" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#4c1d95"/>
-      <stop offset="0.3" stop-color="#8b5cf6"/>
-      <stop offset="0.5" stop-color="#c4b5fd"/>
-      <stop offset="0.7" stop-color="#8b5cf6"/>
-      <stop offset="1" stop-color="#4c1d95"/>
-    </linearGradient>
-  </defs>
-  <ellipse cx="17" cy="6.5" rx="9" ry="2.6" stroke="url(#c0)" stroke-width="1.5"/>
-  <ellipse cx="17" cy="8.2" rx="9" ry="2.6" stroke="url(#c1)" stroke-width="1.5" data-loop="y: 0 1.05 0" data-loop-hover="y: 0 1.45 0" data-dur="1.6" data-dur-hover="1" data-delay="0.03"/>
-  <ellipse cx="17" cy="9.9" rx="9" ry="2.6" stroke="url(#c2)" stroke-width="1.5" data-loop="y: 0 2.1 0" data-loop-hover="y: 0 2.9 0" data-dur="1.6" data-dur-hover="1" data-delay="0.06"/>
-  <ellipse cx="17" cy="11.6" rx="9" ry="2.6" stroke="url(#c3)" stroke-width="1.5" data-loop="y: 0 3.15 0" data-loop-hover="y: 0 4.35 0" data-dur="1.6" data-dur-hover="1" data-delay="0.09"/>
-  <ellipse cx="17" cy="13.3" rx="9" ry="2.6" stroke="url(#c4)" stroke-width="1.5" data-loop="y: 0 4.2 0" data-loop-hover="y: 0 5.8 0" data-dur="1.6" data-dur-hover="1" data-delay="0.12"/>
-  <ellipse cx="17" cy="15" rx="9" ry="2.6" stroke="url(#c5)" stroke-width="1.5" data-loop="y: 0 5.25 0" data-loop-hover="y: 0 7.25 0" data-dur="1.6" data-dur-hover="1" data-delay="0.15"/>
-  <ellipse cx="17" cy="16.7" rx="9" ry="2.6" stroke="url(#c6)" stroke-width="1.5" data-loop="y: 0 6.3 0" data-loop-hover="y: 0 8.7 0" data-dur="1.6" data-dur-hover="1" data-delay="0.18"/>
-  <ellipse cx="17" cy="18.4" rx="9" ry="2.6" stroke="url(#c7)" stroke-width="1.5" data-loop="y: 0 7.35 0" data-loop-hover="y: 0 10.15 0" data-dur="1.6" data-dur-hover="1" data-delay="0.21"/>
-  <ellipse cx="17" cy="20.1" rx="9" ry="2.6" stroke="url(#c8)" stroke-width="1.5" data-loop="y: 0 8.4 0" data-loop-hover="y: 0 11.6 0" data-dur="1.6" data-dur-hover="1" data-delay="0.24"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Slinky"
+  data-about="Halfway down the stairs, and only finds its nerve over links"
+  data-tags="toys"
+  data-ground="bone"
+  data-added="2026-10-11">
+  <path d="M1.2 25.6 H17 V29.6 H32.8 V32.8 H1.2 Z" fill="#c9742c"/>
+  <path d="M1.2 29.8 H32.8 V32.8 H1.2 Z" fill="#8a4516"/>
+  <path d="M1.2 25.6 H17 V29.6 H32.8 V32.8 H1.2 Z" stroke="#1d1430" stroke-width="1.3"/>
+  <g data-press="scaleY: 0.72" data-origin="17 28">
+    <g data-loop="scaleY: 1 0.96 1.03 1; rotate: 0 -1.5 1.5 0" data-times="0 0.4 0.75 1" data-dur="2.6" data-loop-hover="scaleY: 1 0.8 1.1 1.05 0.84 1 1; rotate: 0 5 -15 -11 4 0 0" data-dur-hover="1.3" data-origin="9 25">
+      <g transform="translate(9.0 23.5) rotate(-97)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#ff4d5e" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#ff4d5e" stroke-width="1.5"/></g>
+      <g transform="translate(8.8 19.7) rotate(-88)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#ff4d5e" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#ff4d5e" stroke-width="1.5"/></g>
+      <g transform="translate(9.4 15.9) rotate(-75)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#ff8a2b" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#ff8a2b" stroke-width="1.5"/></g>
+      <g transform="translate(10.9 12.4) rotate(-55)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#ffcf3f" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#ffcf3f" stroke-width="1.5"/></g>
+      <g transform="translate(13.7 9.9) rotate(-28)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#ffcf3f" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#ffcf3f" stroke-width="1.5"/></g>
+      <g transform="translate(17.4 9.2) rotate(5)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#2fcf7a" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#2fcf7a" stroke-width="1.5"/></g>
+      <g transform="translate(20.9 10.5) rotate(36)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#2fcf7a" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#2fcf7a" stroke-width="1.5"/></g>
+      <g transform="translate(23.4 13.4) rotate(60)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#2f8fff" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#2f8fff" stroke-width="1.5"/></g>
+      <g transform="translate(24.7 16.9) rotate(77)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#2f8fff" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#2f8fff" stroke-width="1.5"/></g>
+      <g transform="translate(25.2 20.7) rotate(89)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#7d4bff" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#7d4bff" stroke-width="1.5"/></g>
+      <g transform="translate(25.0 24.5) rotate(97)"><ellipse cx="0" cy="0" rx="2.4" ry="6.2" fill="#3b1d8f" stroke="#1d1430" stroke-width="3.6"/><ellipse cx="0" cy="0" rx="2.4" ry="6.2" stroke="#7d4bff" stroke-width="1.5"/></g>
+    </g>
+  </g>
 </svg>

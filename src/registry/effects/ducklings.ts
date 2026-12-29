@@ -45,10 +45,15 @@ export function ducklings({
     wait: number;
     hop: number;
     rise: number;
+    /** Seconds left face down, and how far over it has gone. */
+    down: number;
+    tumble: ReturnType<typeof spring>;
   };
   let ducks: Duck[] = [];
   let still = 0;
   let shown = 0;
+  /** Seconds of hurrying before somebody trips. */
+  let luck = 0.8;
 
   /** Drawn one unit tall with its feet at 0, 0, then scaled up. */
   const draw = (context: CanvasRenderingContext2D, duck: Duck) => {
@@ -84,7 +89,9 @@ export function ducklings({
       context.stroke(leg);
     }
 
-    context.translate(0, -0.14 - lift);
+    // Tripped: over the front of its own feet.
+    context.rotate(duck.tumble.at * 1.45 * duck.body.at);
+    context.translate(0, -0.14 - lift + duck.tumble.at * 0.1);
     context.rotate(swing * 0.15);
     // The body turns with `face`, so every x in it is multiplied by that.
     const f = face;
@@ -158,6 +165,8 @@ export function ducklings({
           wait: 0,
           hop: 0,
           rise: 0,
+          down: 0,
+          tumble: spring(0),
         }));
       }
       shown += ((pointer.inside ? 1 : 0) - shown) * ease(9, dt);
@@ -185,7 +194,22 @@ export function ducklings({
           left > 1.5
             ? Math.min(left * (settled ? 4 : 7) + 14, size * 13, left / dt)
             : 0;
-        duck.pace += (pace - duck.pace) * ease(14, dt);
+        if (i && pace > size * 3) {
+          luck -= dt / count;
+          if (luck < 0 && !duck.hop && duck.down <= 0) {
+            luck = 1.5 + Math.random() * 3;
+            duck.down = 0.55;
+          }
+        }
+        if (duck.down > 0) {
+          duck.down -= dt;
+          // Up again with a hop, and a lot of catching up to do.
+          if (duck.down <= 0) duck.rise = 2.2;
+        }
+        duck.tumble.to(duck.down > 0 ? 1 : 0, 22, 0.35, dt);
+        duck.pace +=
+          ((duck.down > 0 ? 0 : pace) - duck.pace) *
+          ease(duck.down > 0 ? 9 : 14, dt);
         const travel = Math.min(duck.pace * dt, left);
         duck.x += (dx / away) * travel;
         duck.y += (dy / away) * travel;
@@ -208,7 +232,12 @@ export function ducklings({
           duck.hop = Math.max(duck.hop + duck.rise * dt, 0);
           if (!duck.hop) duck.rise = 0;
         }
-        busy ||= walking || duck.walk > 0.02 || duck.hop > 0;
+        busy ||=
+          duck.down > 0 ||
+          Math.abs(duck.tumble.at) > 0.01 ||
+          walking ||
+          duck.walk > 0.02 ||
+          duck.hop > 0;
       });
       // Shoulder room.
       for (let i = 0; i < ducks.length; i++)

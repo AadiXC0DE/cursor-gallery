@@ -1,56 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Cloud" data-about="Drifts across the sun, then chases it off and rains on links" data-tags="weather calm" data-ground="tomato" data-added="2026-01-12">
-  <defs>
-    <linearGradient id="fair" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.5" stop-color="#f2f7ff"/>
-      <stop offset="1" stop-color="#a9c3ea"/>
-    </linearGradient>
-    <linearGradient id="storm" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#a9b8d6"/>
-      <stop offset="0.5" stop-color="#7486ad"/>
-      <stop offset="1" stop-color="#435278"/>
-    </linearGradient>
-    <radialGradient id="sun" cx="38%" cy="32%" r="72%">
-      <stop offset="0" stop-color="#fff7b8"/>
-      <stop offset="0.5" stop-color="#ffd93b"/>
-      <stop offset="1" stop-color="#ff9d14"/>
-    </radialGradient>
-  </defs>
-  <g data-hover="x: -7; y: 3; scale: 0.6" data-origin="23.6 10.6">
-    <g data-loop="rotate: 0 45" data-dur="4" data-ease="linear" data-origin="23.6 10.6">
-      <path d="M30.6 10.6 L32.6 10.6 M28.55 15.55 L29.96 16.96 M23.6 17.6 L23.6 19.6 M18.65 15.55 L17.24 16.96 M16.6 10.6 L14.6 10.6 M18.65 5.65 L17.24 4.24 M23.6 3.6 L23.6 1.6 M28.55 5.65 L29.96 4.24" stroke="#7a3500" stroke-width="2.7" stroke-linecap="round"/>
-      <path d="M30.6 10.6 L32.6 10.6 M28.55 15.55 L29.96 16.96 M23.6 17.6 L23.6 19.6 M18.65 15.55 L17.24 16.96 M16.6 10.6 L14.6 10.6 M18.65 5.65 L17.24 4.24 M23.6 3.6 L23.6 1.6 M28.55 5.65 L29.96 4.24" stroke="#ffd93b" stroke-width="1.4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Cloud"
+  data-about="Leans on the sun, and over links sits on it completely and rains"
+  data-tags="weather calm"
+  data-ground="tomato"
+  data-added="2026-01-12">
+  <g data-hover="x: -6; y: 6.4; scale: 0.72" data-origin="23.6 10">
+    <g data-loop="rotate: 0 34 30 30" data-times="0 0.24 0.36 1" data-dur="2" data-origin="23.6 10">
+      <path d="M20.8 3.6 L23.6 0.4 L26.4 3.6 Z" fill="#ff8a1f" stroke="#1d1430" stroke-width="1.2" transform="rotate(0 23.6 10)"/>
+      <path d="M20.8 3.6 L23.6 0.4 L26.4 3.6 Z" fill="#ff8a1f" stroke="#1d1430" stroke-width="1.2" transform="rotate(60 23.6 10)"/>
+      <path d="M20.8 3.6 L23.6 0.4 L26.4 3.6 Z" fill="#ff8a1f" stroke="#1d1430" stroke-width="1.2" transform="rotate(120 23.6 10)"/>
+      <path d="M20.8 3.6 L23.6 0.4 L26.4 3.6 Z" fill="#ff8a1f" stroke="#1d1430" stroke-width="1.2" transform="rotate(180 23.6 10)"/>
+      <path d="M20.8 3.6 L23.6 0.4 L26.4 3.6 Z" fill="#ff8a1f" stroke="#1d1430" stroke-width="1.2" transform="rotate(240 23.6 10)"/>
+      <path d="M20.8 3.6 L23.6 0.4 L26.4 3.6 Z" fill="#ff8a1f" stroke="#1d1430" stroke-width="1.2" transform="rotate(300 23.6 10)"/>
     </g>
-    <circle cx="23.6" cy="10.6" r="5.4" fill="url(#sun)" stroke="#7a3500" stroke-width="0.9"/>
+    <circle cx="23.6" cy="10" r="6.6" fill="#ffd93b" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M19.8 8.8 C20.4 7.2 21.6 6.2 23.2 6" stroke="#fff8c9" stroke-width="1.5"/>
   </g>
-  <g opacity="0" data-hover="opacity: 1">
-    <g data-loop="y: -5 5.4" data-ease="easeIn" data-dur="0.7" data-delay="0">
-      <g data-loop="opacity: 1 1 0" data-ease="easeIn" data-dur="0.7" data-delay="0">
-        <path d="M8.6 24 C10.5 27 10.3 29.4 8.6 29.4 C6.9 29.4 6.7 27 8.6 24 Z" fill="#7fdcff" stroke="#123a9c" stroke-width="0.8" stroke-linejoin="round"/>
-      </g>
-    </g>
-    <g data-loop="y: -5 5.4" data-ease="easeIn" data-dur="0.7" data-delay="-0.4">
-      <g data-loop="opacity: 1 1 0" data-ease="easeIn" data-dur="0.7" data-delay="-0.4">
-        <path d="M14.4 24 C16.3 27 16.1 29.4 14.4 29.4 C12.7 29.4 12.5 27 14.4 24 Z" fill="#7fdcff" stroke="#123a9c" stroke-width="0.8" stroke-linejoin="round"/>
-      </g>
-    </g>
-    <g data-loop="y: -5 5.4" data-ease="easeIn" data-dur="0.7" data-delay="-0.15">
-      <g data-loop="opacity: 1 1 0" data-ease="easeIn" data-dur="0.7" data-delay="-0.15">
-        <path d="M20 24 C21.9 27 21.7 29.4 20 29.4 C18.3 29.4 18.1 27 20 24 Z" fill="#7fdcff" stroke="#123a9c" stroke-width="0.8" stroke-linejoin="round"/>
-      </g>
-    </g>
-    <g data-loop="y: -5 5.4" data-ease="easeIn" data-dur="0.7" data-delay="-0.55">
-      <g data-loop="opacity: 1 1 0" data-ease="easeIn" data-dur="0.7" data-delay="-0.55">
-        <path d="M25.6 24 C27.5 27 27.3 29.4 25.6 29.4 C23.9 29.4 23.7 27 25.6 24 Z" fill="#7fdcff" stroke="#123a9c" stroke-width="0.8" stroke-linejoin="round"/>
-      </g>
-    </g>
+  <g opacity="0" data-hover="opacity: 1" fill="#4aa8ff" stroke="#1d1430" stroke-width="1.2">
+    <path d="M9 21 C10.8 23.6 11.4 24.6 11.4 25.8 C11.4 29 6.6 29 6.6 25.8 C6.6 24.6 7.2 23.6 9 21 Z" data-loop="y: 0 9 9" data-times="0 0.7 1" data-ease="easeIn" data-dur="0.7"/>
+    <path d="M17.4 21 C19.2 23.6 19.8 24.6 19.8 25.8 C19.8 29 15 29 15 25.8 C15 24.6 15.6 23.6 17.4 21 Z" data-loop="y: 0 9 9" data-times="0 0.7 1" data-ease="easeIn" data-dur="0.7" data-delay="-0.45"/>
+    <path d="M25.4 21 C27.2 23.6 27.8 24.6 27.8 25.8 C27.8 29 23 29 23 25.8 C23 24.6 23.6 23.6 25.4 21 Z" data-loop="y: 0 9 9" data-times="0 0.7 1" data-ease="easeIn" data-dur="0.7" data-delay="-0.2"/>
   </g>
-  <g data-hover="y: -5">
-    <g data-loop="x: -0.8 0.8 -0.8" data-loop-hover="x: -0.4 0.4 -0.4" data-dur="4" data-dur-hover="0.35">
-      <path d="M8.6 27.4 C4.6 27.4 1.6 24.6 1.6 21 C1.6 17.4 4.4 15 7.6 15 C8 10.6 11.4 7.8 15.6 7.8 C19.4 7.8 22.4 10 23.6 13.4 C28.4 12.8 32.4 16 32.4 20.4 C32.4 24.4 29.2 27.4 25.2 27.4 Z" fill="url(#fair)" stroke="#22376b" stroke-width="1" stroke-linejoin="round"/>
-      <path d="M8.6 27.4 C4.6 27.4 1.6 24.6 1.6 21 C1.6 17.4 4.4 15 7.6 15 C8 10.6 11.4 7.8 15.6 7.8 C19.4 7.8 22.4 10 23.6 13.4 C28.4 12.8 32.4 16 32.4 20.4 C32.4 24.4 29.2 27.4 25.2 27.4 Z" fill="url(#storm)" stroke="#161f40" stroke-width="1" stroke-linejoin="round" opacity="0" data-hover="opacity: 1"/>
-      <path d="M10.4 15 C10.8 12.4 12.8 10.6 15.4 10.4 M4.4 20.8 C4.5 19.2 5.6 18 7.2 17.7" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.95"/>
-      <path d="M19.4 19 C20.4 17 22.4 16 24.6 16.4" stroke="#6f8cc0" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+  <g data-hover="y: -2.4" data-press="y: 1.6">
+    <g data-loop="x: 0 0.6 0.6 0; scaleY: 1 1.02 0.96 1" data-loop-hover="x: 0 -0.4 0.4 0; scaleY: 1 0.9 1.05 1" data-times="0 0.4 0.7 1" data-dur="4" data-dur-hover="0.7" data-origin="17 27">
+      <path d="M8.4 27 C3.8 27 1.4 24.2 1.6 20.8 C1.8 17.6 4 15.6 7 15.6 C7.4 11 10.6 8 15 8 C18.6 8 21.4 10 22.6 13 C27.8 12.2 32.2 15.4 32.2 20.2 C32.2 24.4 29.4 27 25.4 27 Z" fill="#ffffff"/>
+      <path d="M27.6 13.8 C30.4 14.8 32.2 17.2 32.2 20.2 C32.2 24.4 29.4 27 25.4 27 H8.4 C5.6 27 3.6 26 2.6 24.4 C8 25.4 12 24.4 14.4 22.4 C18 24.4 27.6 24 27.6 13.8 Z" fill="#a9b8f5"/>
+      <path d="M10.6 14.4 C11.4 12.6 12.8 11.6 14.8 11.4" stroke="#a9b8f5" stroke-width="1.6"/>
+      <path d="M8.4 27 C3.8 27 1.4 24.2 1.6 20.8 C1.8 17.6 4 15.6 7 15.6 C7.4 11 10.6 8 15 8 C18.6 8 21.4 10 22.6 13 C27.8 12.2 32.2 15.4 32.2 20.2 C32.2 24.4 29.4 27 25.4 27 Z" stroke="#1d1430" stroke-width="1.3"/>
     </g>
   </g>
 </svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="4 3">
+  <path d="M8.01 9 L13.85 21.02" stroke="#15171c" stroke-width="5.57" stroke-linecap="butt"/>
+  <path d="M8.62 10.26 L13.24 19.76" stroke="#ffffff" stroke-width="2.7720000000000002" stroke-linecap="butt"/>
+  <path d="M8.62 10.26 L13.24 19.76" stroke="#e8291f" stroke-width="2.7720000000000002" stroke-linecap="butt" stroke-dasharray="1.7820000000000003 1.7820000000000003" stroke-dashoffset="0"/>
+  <path d="M4.98 3.42 Q4 2.74 4.02 3.94 L4.24 15.26 Q4.26 16.46 5.34 15.94 L14.67 11.44 Q15.75 10.92 14.76 10.23 Z" fill="#ffcb14" stroke="#15171c" stroke-width="2.6" paint-order="stroke"/>
+  <path d="M6.16 6.48 Q5.91 6.31 5.91 6.61 L6.04 13.26 Q6.05 13.56 6.32 13.43 L11.84 10.76 Q12.11 10.63 11.87 10.46 Z" stroke="#15171c" stroke-width="1"/>
+  <path d="M23 22.6 L23 30.8" stroke="#15171c" stroke-width="5.4" stroke-linecap="butt"/>
+  <path d="M23 24 L23 29.4" stroke="#ffffff" stroke-width="2.6" stroke-linecap="butt"/>
+  <path d="M23 24 L23 29.4" stroke="#e8291f" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="1.8 1.8" stroke-dashoffset="0"/>
+  <path d="M14.8 20.4 Q14.8 16.4 18.8 16.4 L27 16.4 Q31 16.4 31 20.4 L31 21 Q31 25 27 25 L18.8 25 Q14.8 25 14.8 21 Z" fill="#15171c" stroke="#ffcb14" stroke-width="1.5"/>
+  <circle cx="19" cy="20.7" r="2.7" fill="#3b404b"/>
+  <g data-loop="opacity: 1 0 1" data-times="0 0.5 1" data-ease="step" data-dur="0.9" data-rest="opacity: 1">
+    <circle cx="19" cy="20.7" r="2.7" fill="#e8291f"/>
+    <path d="M17.65 20.43 C17.79 19.49 18.46 19.22 19.27 19.22" stroke="#ffffff" stroke-width="0.76"/>
+  </g>
+  <circle cx="26.8" cy="20.7" r="2.7" fill="#3b404b"/>
+  <g data-loop="opacity: 0 1 0" data-times="0 0.5 1" data-ease="step" data-dur="0.9" data-rest="opacity: 0">
+    <circle cx="26.8" cy="20.7" r="2.7" fill="#e8291f"/>
+    <path d="M25.45 20.43 C25.59 19.49 26.26 19.22 27.07 19.22" stroke="#ffffff" stroke-width="0.76"/>
+  </g>
+</svg>

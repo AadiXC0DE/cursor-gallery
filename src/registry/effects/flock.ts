@@ -132,6 +132,15 @@ export function flock({
           ay += (dx / away) * chase * close * spin * 0.8;
           // Nothing to follow, so they leave by the nearest side.
           if (!pointer.inside) ax += (bird.x < width / 2 ? -1 : 1) * speed * 4;
+          // The walls turn them, so the show stays on the page.
+          if (pointer.inside && away < Math.max(width, height)) {
+            const edge = size * 3;
+            const wall = speed * 9;
+            ax += Math.max(1 - bird.x / edge, 0) * wall;
+            ax -= Math.max(1 - (width - bird.x) / edge, 0) * wall;
+            ay += Math.max(1 - bird.y / edge, 0) * wall;
+            ay -= Math.max(1 - (height - bird.y) / edge, 0) * wall;
+          }
           bird.vx += ax * dt;
           bird.vy += ay * dt;
           // Hurry to catch up, but never hover.

@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DownloadSet } from "@/components/cursors/download-set";
 import { Tile } from "@/components/hand/tile";
+import { SceneHeader } from "@/components/site/scene-header";
 import { COLLECTIONS } from "@/content/collections";
-import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
+import { DARK_GROUNDS } from "@/lib/art/grounds";
 import { spread } from "@/lib/spread";
 import { tilesFor } from "@/lib/summary";
-import { cn } from "@/lib/utils";
+import { sceneFor } from "../scenes";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => COLLECTIONS.map(({ id }) => ({ id }));
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!collection) return {};
   return {
     title: `${collection.name}: ${collection.cursors.length} cursors`,
-    description: `${collection.about} Free for React, HTML and Windows.`,
+    description: `${collection.about} Free for React, HTML, Windows, Mac and Linux.`,
     alternates: { canonical: `/collections/${collection.id}` },
   };
 }
@@ -37,24 +38,17 @@ export default async function CollectionPage({ params }: Props) {
     COLLECTIONS[(COLLECTIONS.indexOf(collection) + 1) % COLLECTIONS.length];
   return (
     <>
-      <div
-        className={cn("pt-16", dark ? "text-white" : "text-black")}
-        style={{ background: GROUNDS[collection.ground] }}
-      >
-        <div className="shell flex flex-col gap-8 pb-12 pt-16 md:flex-row md:items-end md:justify-between md:pt-28">
-          <div className="flex flex-col gap-5">
-            <h1 className="display text-6xl md:text-8xl">{collection.name}</h1>
-            <p className="max-w-lg text-lg leading-relaxed">
-              {collection.about}
-            </p>
-          </div>
-          <DownloadSet
-            file={`${collection.id}-cursors`}
-            ids={collection.cursors}
-            className={dark ? "btn-paper" : "btn-ink"}
-          />
-        </div>
-      </div>
+      <SceneHeader ground={collection.ground} actors={sceneFor(collection)}>
+        <h1 className="display text-[clamp(2.75rem,13vw,3.75rem)] md:text-8xl">
+          {collection.name}
+        </h1>
+        <p className="max-w-lg text-lg leading-relaxed">{collection.about}</p>
+        <DownloadSet
+          file={`${collection.id}-cursors`}
+          ids={collection.cursors}
+          className={dark ? "btn-paper" : "btn-ink"}
+        />
+      </SceneHeader>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
         {spread(tilesFor(collection.cursors)).map((cursor) => (
           <Tile key={cursor.id} cursor={cursor} />

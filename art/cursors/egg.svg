@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Egg"
+  data-about="Has a toast soldier inside, who reports for duty at links"
+  data-tags="food animals"
+  data-ground="tomato"
+  data-hotspot="17 5"
+  data-added="2026-12-29">
+  <g data-press="scaleY: 0.9" data-origin="17 32"><g data-loop="rotate: 0 0 -4 3 0 0" data-times="0 0.4 0.47 0.54 0.62 1" data-loop-hover="rotate: 0 0" data-dur="3" data-origin="17 31">
+    <path d="M9.4 14 C9.4 10.6 24.6 10.6 24.6 14 L23 20 H11 Z" fill="#ffc21f" stroke="#1d1430" stroke-width="1.3"/>
+    <g data-hover="y: -8" data-press="y: 1.6"><g data-loop="y: 0 0 0 0 0" data-loop-hover="y: 0 0 3.4 -0.8 0" data-times="0 0.4 0.55 0.78 1" data-dur-hover="1.3">
+      <path d="M13.4 12.6 H20.6 V24 H13.4 Z" fill="#ffd08a" stroke="#1d1430" stroke-width="1.3"/><path d="M19 13 V24" stroke="#d98a3a" stroke-width="2"/>
+      <path d="M15.4 14.8 V15.6 M18.4 14.8 V15.6" stroke="#1d1430" stroke-width="1.5"/>
+      <path d="M12.6 12.8 C12 8.6 13.6 6.4 17 6.4 C20.4 6.4 22 8.6 21.4 12.8 Z" fill="#3a2a55" stroke="#1d1430" stroke-width="1.3"/><path d="M14.8 10.4 C14.8 9 15.4 8.4 16.2 8.2" stroke="#8a74b0" stroke-width="1.2"/>
+    </g></g>
+    <g data-hover="x: -1; rotate: 104" data-press="x: 0; rotate: 0" data-origin="25 14"><g data-loop="y: 0 0 -1.6 -1.4 0 0; rotate: 0 0 8 6 0 0" data-times="0 0.62 0.68 0.82 0.88 1" data-loop-hover="y: 0 0" data-dur="3" data-origin="25 14">
+      <path d="M9 14.4 L11.6 12 L14.4 14.8 L17 12.2 L19.6 14.8 L22.4 12 L25 14.4 C25 8 21.8 2.6 17 2.6 C12.2 2.6 9 8 9 14.4 Z" fill="#fff3dc"/>
+      <path d="M17.6 2.6 C21.8 2.8 25 8 25 14.4 L22.4 12 L21 13.4 C21.8 9 20.6 5 17.6 2.6 Z" fill="#e8bd86"/><path d="M12 9.6 C12.6 7.4 13.6 6.2 15 5.4" stroke="#ffffff" stroke-width="1.6"/>
+      <path d="M9 14.4 L11.6 12 L14.4 14.8 L17 12.2 L19.6 14.8 L22.4 12 L25 14.4 C25 8 21.8 2.6 17 2.6 C12.2 2.6 9 8 9 14.4 Z" stroke="#1d1430" stroke-width="1.3"/>
+    </g></g>
+    <path d="M9 14.4 L11.6 12 L14.4 14.8 L17 12.2 L19.6 14.8 L22.4 12 L25 14.4 C25.8 18 25.4 21 24 23.4 H10 C8.6 21 8.2 18 9 14.4 Z" fill="#fff3dc"/><path d="M21.4 13 L22.4 12 L25 14.4 C25.8 18 25.4 21 24 23.4 H20 Z" fill="#e8bd86"/>
+    <path d="M9 14.4 L11.6 12 L14.4 14.8 L17 12.2 L19.6 14.8 L22.4 12 L25 14.4 C25.8 18 25.4 21 24 23.4 H10 C8.6 21 8.2 18 9 14.4 Z" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <path d="M6.4 19.6 H27.6 C27.6 24.6 24 27.4 20 28.2 V29.2 C23.4 29.6 25.4 30.6 25.4 32.4 H8.6 C8.6 30.6 10.6 29.6 14 29.2 V28.2 C10 27.4 6.4 24.6 6.4 19.6 Z" fill="#2f6bff"/>
+  <path d="M27.6 19.6 C27.6 24.6 24 27.4 20 28.2 V29.2 C23.4 29.6 25.4 30.6 25.4 32.4 H17 V27.6 C21 26.6 22.6 23.6 22.6 19.6 Z" fill="#1c35a8"/>
+  <path d="M7 22 H27 C26.8 23 26.4 23.8 25.8 24.6 H8.2 C7.6 23.8 7.2 23 7 22 Z" fill="#fff3dc"/>
+  <path d="M6.4 19.6 H27.6 C27.6 24.6 24 27.4 20 28.2 V29.2 C23.4 29.6 25.4 30.6 25.4 32.4 H8.6 C8.6 30.6 10.6 29.6 14 29.2 V28.2 C10 27.4 6.4 24.6 6.4 19.6 Z" stroke="#1d1430" stroke-width="1.3"/></g>
+</svg>

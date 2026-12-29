@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="4 3">
+  <path d="M4.78 3.23 Q4 2.6 4 3.6 L4 17.28 Q4 18.28 4.76 17.63 L7.16 15.57 Q7.92 14.92 8.33 15.83 L10.17 19.89 Q10.58 20.8 11.49 20.38 L13.31 19.54 Q14.22 19.12 13.79 18.22 L11.99 14.42 Q11.56 13.52 12.56 13.44 L15.88 13.18 Q16.88 13.1 16.1 12.47 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.8" paint-order="stroke"/>
+  <path d="M6.06 6.73 Q5.9 6.6 5.9 6.8 L5.9 13.95 Q5.9 14.15 6.05 14.02 L8.46 11.96 Q8.61 11.83 8.69 12.01 L11.44 18.09 Q11.52 18.27 11.6 18.24 L11.6 18.24 Q11.68 18.2 11.59 18.02 L8.75 12.02 Q8.66 11.84 8.86 11.83 L11.81 11.59 Q12.01 11.58 11.85 11.45 Z" stroke="#fff1d0" stroke-width="1.15" stroke-dasharray="1.7 1.6"/>
+  <path d="M19.4 17.8 C19.4 13 28.2 13 28.2 18 C28.2 21.4 23.8 20.8 23.8 24.4" stroke="#16204a" stroke-width="6"/>
+  <path d="M19.4 17.8 C19.4 13 28.2 13 28.2 18 C28.2 21.4 23.8 20.8 23.8 24.4" stroke="#f4492f" stroke-width="3.2"/>
+  <path d="M19.4 17.8 C19.4 13 28.2 13 28.2 18 C28.2 21.4 23.8 20.8 23.8 24.4" stroke="#ff9a82" stroke-width="2.2" stroke-dasharray="0.8 1.5" stroke-linecap="butt"/>
+  <circle cx="23.8" cy="28.6" r="2" fill="#f4492f" stroke="#16204a" stroke-width="2.6" paint-order="stroke"/>
+</svg>

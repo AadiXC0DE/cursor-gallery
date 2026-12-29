@@ -1,58 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Butterfly" data-about="Opens and closes its wings, which turn from orange to blue over links" data-tags="animals" data-ground="sky" data-added="2026-01-12">
-  <defs>
-    <linearGradient id="fire" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffd166"/>
-      <stop offset="0.5" stop-color="#fb8b24"/>
-      <stop offset="1" stop-color="#d9480f"/>
-    </linearGradient>
-    <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffb347"/>
-      <stop offset="1" stop-color="#e8590c"/>
-    </linearGradient>
-    <linearGradient id="morpho" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a5f3fc"/>
-      <stop offset="0.5" stop-color="#2f7bff"/>
-      <stop offset="1" stop-color="#3b1fd6"/>
-    </linearGradient>
-    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#4338ca"/>
-    </linearGradient>
-    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7c4a2d"/>
-      <stop offset="1" stop-color="#27130a"/>
-    </linearGradient>
-  </defs>
-  <g data-loop="rotate: -4 4 -4; y: 0.4 -0.6 0.4" data-dur="3.2" data-dur-hover="1.2">
-    <g data-loop="scaleX: 1 0.55 1" data-dur="1.8" data-dur-hover="0.32">
-      <path d="M16.2 17 C11.6 16.8 6 19.2 5.4 23.8 C4.8 29.2 9.8 32.2 13 28.4 C15 25.8 16.2 21.6 16.2 17 Z" fill="url(#ember)"/>
-      <path d="M16.2 14.8 C14 7.6 6.6 1.6 2.6 3.4 C-0.4 4.8 2 14.6 6.8 17.2 C10 18.8 14 18 16.2 16.4 Z" fill="url(#fire)"/>
-      <g opacity="0" data-hover="opacity: 1">
-        <path d="M16.2 17 C11.6 16.8 6 19.2 5.4 23.8 C4.8 29.2 9.8 32.2 13 28.4 C15 25.8 16.2 21.6 16.2 17 Z" fill="url(#deep)"/>
-        <path d="M16.2 14.8 C14 7.6 6.6 1.6 2.6 3.4 C-0.4 4.8 2 14.6 6.8 17.2 C10 18.8 14 18 16.2 16.4 Z" fill="url(#morpho)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Butterfly"
+  data-about="Naps with its wing spots shut, then turns blue and stares over links"
+  data-tags="animals"
+  data-ground="sky"
+  data-added="2026-01-12">
+  <g data-press="scale: 0.86">
+    <g data-loop="y: 0 0 -1 0.4 0" data-times="0 0.4 0.58 0.8 1" data-dur="2.4" data-loop-hover="y: 0 1 -1.6 0 0" data-dur-hover="1.1">
+      <g data-loop="scaleX: 1 1 0.62 1.04 1" data-times="0 0.4 0.58 0.8 1" data-dur="2.4" data-loop-hover="scaleX: 1 0.3 1.08 1 1" data-dur-hover="1.1" data-origin="17 17">
+        <path d="M17.4 17 C11 17 5.6 19.8 5.2 25 C5 30.4 10 32.8 13.4 29.8 C16.2 27.2 17.2 22 17.4 17 Z" fill="#ffb52e"/><path d="M17.4 17 C17.2 22 16.2 27.2 13.4 29.8 C10.6 32.2 6.8 31.2 5.6 27.6 C11 28.8 15 24 17.4 17 Z" fill="#ee6a1f"/><path d="M17.4 15.4 C15 6.6 8.6 1.2 3.4 2.4 C0.4 3.4 1 12.4 4.8 16.4 C8 19.6 13.4 19.4 17.4 17.6 Z" fill="#ff7a2b"/><path d="M17.4 15.4 L17.4 17.6 C13.4 19.4 8 19.6 4.8 16.4 C3.6 15.2 2.8 13.6 2.2 12 C7 16 13 16.6 17.4 15.4 Z" fill="#d63a2e"/>
+        <g opacity="0" data-hover="opacity: 1"><path d="M17.4 17 C11 17 5.6 19.8 5.2 25 C5 30.4 10 32.8 13.4 29.8 C16.2 27.2 17.2 22 17.4 17 Z" fill="#4fd0ff"/><path d="M17.4 17 C17.2 22 16.2 27.2 13.4 29.8 C10.6 32.2 6.8 31.2 5.6 27.6 C11 28.8 15 24 17.4 17 Z" fill="#2f7cf0"/><path d="M17.4 15.4 C15 6.6 8.6 1.2 3.4 2.4 C0.4 3.4 1 12.4 4.8 16.4 C8 19.6 13.4 19.4 17.4 17.6 Z" fill="#4a6bff"/><path d="M17.4 15.4 L17.4 17.6 C13.4 19.4 8 19.6 4.8 16.4 C3.6 15.2 2.8 13.6 2.2 12 C7 16 13 16.6 17.4 15.4 Z" fill="#3a2fb8"/></g>
+        <path d="M17.4 17 C11 17 5.6 19.8 5.2 25 C5 30.4 10 32.8 13.4 29.8 C16.2 27.2 17.2 22 17.4 17 Z" stroke="#1d1430" stroke-width="1.3"/><path d="M17.4 15.4 C15 6.6 8.6 1.2 3.4 2.4 C0.4 3.4 1 12.4 4.8 16.4 C8 19.6 13.4 19.4 17.4 17.6 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M3.8 5.4 C4.8 4.8 6 5 7.2 5.4" stroke="#fff6e0" stroke-width="1.4"/>
+        <path d="M5.8 11 Q8.6 13.8 11.4 11" stroke="#1d1430" stroke-width="1.5" data-hover="opacity: 0"/>
+        <g opacity="0" data-hover="opacity: 1"><circle cx="8.6" cy="11" r="3.4" fill="#fff6e0" stroke="#1d1430" stroke-width="1.3"/><circle cx="9.4" cy="11.2" r="1.6" fill="#1d1430"/></g>
       </g>
-      <path d="M15.8 15.6 C12 12.6 7.6 8 4.6 5.4 M15.6 16 C12 15.4 8 14.8 5 12.8 M15.4 18.4 C12.6 20.6 9.4 23.4 7.8 27.4 M15.4 19 C14 22.4 12.6 26 11.4 29" stroke="#27130a" stroke-width="0.7" stroke-linecap="round"/>
-      <path d="M16.2 17 C11.6 16.8 6 19.2 5.4 23.8 C4.8 29.2 9.8 32.2 13 28.4 C15 25.8 16.2 21.6 16.2 17 Z" stroke="#27130a" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M16.2 14.8 C14 7.6 6.6 1.6 2.6 3.4 C-0.4 4.8 2 14.6 6.8 17.2 C10 18.8 14 18 16.2 16.4 Z" stroke="#27130a" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M2.9 6.4 H2.91 M3.9 10 H3.91 M5.9 13.8 H5.91 M6.2 3.9 H6.21 M6.3 25.6 H6.31 M8.6 29.2 H8.61" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
-      <g transform="translate(34 0) scale(-1 1)">
-        <path d="M16.2 17 C11.6 16.8 6 19.2 5.4 23.8 C4.8 29.2 9.8 32.2 13 28.4 C15 25.8 16.2 21.6 16.2 17 Z" fill="url(#ember)"/>
-        <path d="M16.2 14.8 C14 7.6 6.6 1.6 2.6 3.4 C-0.4 4.8 2 14.6 6.8 17.2 C10 18.8 14 18 16.2 16.4 Z" fill="url(#fire)"/>
-        <g opacity="0" data-hover="opacity: 1">
-          <path d="M16.2 17 C11.6 16.8 6 19.2 5.4 23.8 C4.8 29.2 9.8 32.2 13 28.4 C15 25.8 16.2 21.6 16.2 17 Z" fill="url(#deep)"/>
-          <path d="M16.2 14.8 C14 7.6 6.6 1.6 2.6 3.4 C-0.4 4.8 2 14.6 6.8 17.2 C10 18.8 14 18 16.2 16.4 Z" fill="url(#morpho)"/>
-        </g>
-        <path d="M15.8 15.6 C12 12.6 7.6 8 4.6 5.4 M15.6 16 C12 15.4 8 14.8 5 12.8 M15.4 18.4 C12.6 20.6 9.4 23.4 7.8 27.4 M15.4 19 C14 22.4 12.6 26 11.4 29" stroke="#27130a" stroke-width="0.7" stroke-linecap="round"/>
-        <path d="M16.2 17 C11.6 16.8 6 19.2 5.4 23.8 C4.8 29.2 9.8 32.2 13 28.4 C15 25.8 16.2 21.6 16.2 17 Z" stroke="#27130a" stroke-width="1.7" stroke-linejoin="round"/>
-        <path d="M16.2 14.8 C14 7.6 6.6 1.6 2.6 3.4 C-0.4 4.8 2 14.6 6.8 17.2 C10 18.8 14 18 16.2 16.4 Z" stroke="#27130a" stroke-width="1.7" stroke-linejoin="round"/>
-        <path d="M2.9 6.4 H2.91 M3.9 10 H3.91 M5.9 13.8 H5.91 M6.2 3.9 H6.21 M6.3 25.6 H6.31 M8.6 29.2 H8.61" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round"/>
+    <g transform="translate(34 0) scale(-1 1)">
+      <g data-loop="scaleX: 1 1 0.62 1.04 1" data-times="0 0.4 0.58 0.8 1" data-dur="2.4" data-loop-hover="scaleX: 1 0.3 1.08 1 1" data-dur-hover="1.1" data-origin="17 17">
+        <path d="M17.4 17 C11 17 5.6 19.8 5.2 25 C5 30.4 10 32.8 13.4 29.8 C16.2 27.2 17.2 22 17.4 17 Z" fill="#ffb52e"/><path d="M17.4 17 C17.2 22 16.2 27.2 13.4 29.8 C10.6 32.2 6.8 31.2 5.6 27.6 C11 28.8 15 24 17.4 17 Z" fill="#ee6a1f"/><path d="M17.4 15.4 C15 6.6 8.6 1.2 3.4 2.4 C0.4 3.4 1 12.4 4.8 16.4 C8 19.6 13.4 19.4 17.4 17.6 Z" fill="#ff7a2b"/><path d="M17.4 15.4 L17.4 17.6 C13.4 19.4 8 19.6 4.8 16.4 C3.6 15.2 2.8 13.6 2.2 12 C7 16 13 16.6 17.4 15.4 Z" fill="#d63a2e"/>
+        <g opacity="0" data-hover="opacity: 1"><path d="M17.4 17 C11 17 5.6 19.8 5.2 25 C5 30.4 10 32.8 13.4 29.8 C16.2 27.2 17.2 22 17.4 17 Z" fill="#4fd0ff"/><path d="M17.4 17 C17.2 22 16.2 27.2 13.4 29.8 C10.6 32.2 6.8 31.2 5.6 27.6 C11 28.8 15 24 17.4 17 Z" fill="#2f7cf0"/><path d="M17.4 15.4 C15 6.6 8.6 1.2 3.4 2.4 C0.4 3.4 1 12.4 4.8 16.4 C8 19.6 13.4 19.4 17.4 17.6 Z" fill="#4a6bff"/><path d="M17.4 15.4 L17.4 17.6 C13.4 19.4 8 19.6 4.8 16.4 C3.6 15.2 2.8 13.6 2.2 12 C7 16 13 16.6 17.4 15.4 Z" fill="#3a2fb8"/></g>
+        <path d="M17.4 17 C11 17 5.6 19.8 5.2 25 C5 30.4 10 32.8 13.4 29.8 C16.2 27.2 17.2 22 17.4 17 Z" stroke="#1d1430" stroke-width="1.3"/><path d="M17.4 15.4 C15 6.6 8.6 1.2 3.4 2.4 C0.4 3.4 1 12.4 4.8 16.4 C8 19.6 13.4 19.4 17.4 17.6 Z" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M3.8 5.4 C4.8 4.8 6 5 7.2 5.4" stroke="#fff6e0" stroke-width="1.4"/>
+        <path d="M5.8 11 Q8.6 13.8 11.4 11" stroke="#1d1430" stroke-width="1.5" data-hover="opacity: 0"/>
+        <g opacity="0" data-hover="opacity: 1"><circle cx="8.6" cy="11" r="3.4" fill="#fff6e0" stroke="#1d1430" stroke-width="1.3"/><circle cx="9.4" cy="11.2" r="1.6" fill="#1d1430"/></g>
       </g>
     </g>
-    <path d="M16.4 9.8 C15.8 7 14.4 5 12.4 4.2 M17.6 9.8 C18.2 7 19.6 5 21.6 4.2" stroke="#27130a" stroke-width="0.9" stroke-linecap="round"/>
-    <circle cx="12.2" cy="4.2" r="0.9" fill="#27130a"/>
-    <circle cx="21.8" cy="4.2" r="0.9" fill="#27130a"/>
-    <path d="M17 11.6 C18.7 11.6 19 14 18.6 16.4 C18.6 20 18 24.4 17 25.6 C16 24.4 15.4 20 15.4 16.4 C15 14 15.3 11.6 17 11.6 Z" fill="url(#body)" stroke="#27130a" stroke-width="0.6"/>
-    <circle cx="17" cy="10.6" r="1.9" fill="#4a2817" stroke="#27130a" stroke-width="0.5"/>
-    <path d="M16.3 13.6 V20" stroke="#e8b58d" stroke-width="0.7" stroke-linecap="round" opacity="0.8"/>
+      <path d="M16.4 10.4 C15.6 7 14.4 5 12.6 4.2 M17.6 10.4 C18.4 7 19.6 5 21.4 4.2" stroke="#1d1430" stroke-width="1.5"/>
+      <path d="M17 9.4 C19.6 9.4 19.8 13 19.2 15 C19.6 19 18.6 25 17 27.4 C15.4 25 14.4 19 14.8 15 C14.2 13 14.4 9.4 17 9.4 Z" fill="#8a5bff" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M15 15.4 H19 M15.2 19.4 H18.8" stroke="#1d1430" stroke-width="1.2"/>
+    </g>
   </g>
 </svg>

@@ -34,7 +34,7 @@ export async function Code({
       </figcaption>
       <div
         tabIndex={0}
-        className="max-h-[30rem] overflow-auto p-5 font-mono text-[13px] leading-relaxed text-white/80 [&_pre]:!bg-transparent"
+        className="max-h-[30rem] overflow-auto overscroll-x-contain p-5 font-mono text-[13px] leading-relaxed text-white/80 [&_pre]:!bg-transparent"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </figure>
@@ -45,7 +45,7 @@ export async function Code({
 export function Command({ children }: { children: string }) {
   return (
     <div className="flex items-center justify-between gap-4 bg-[#101010] pl-5 text-white">
-      <code className="overflow-x-auto whitespace-nowrap py-3.5 font-mono text-[13px]">
+      <code className="no-scrollbar overflow-x-auto whitespace-nowrap py-3.5 font-mono text-[13px]">
         {children}
       </code>
       <CopyButton text={children} className="shrink-0" />

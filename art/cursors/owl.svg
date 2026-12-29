@@ -1,46 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Owl" data-about="Blinks now and then, and stares at anything clickable" data-tags="animals calm" data-ground="lilac" data-added="2026-10-11">
-  <defs>
-    <radialGradient id="feathers" cx="40%" cy="30%" r="75%">
-      <stop offset="0" stop-color="#d6a77a"/>
-      <stop offset="0.5" stop-color="#a16207"/>
-      <stop offset="1" stop-color="#713f12"/>
-    </radialGradient>
-    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fef3c7"/>
-      <stop offset="1" stop-color="#fcd34d"/>
-    </linearGradient>
-    <radialGradient id="iris" cx="40%" cy="35%" r="65%">
-      <stop offset="0" stop-color="#fef08a"/>
-      <stop offset="1" stop-color="#f59e0b"/>
-    </radialGradient>
-    <linearGradient id="branch" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#a16207"/>
-      <stop offset="1" stop-color="#57340d"/>
-    </linearGradient>
-  </defs>
-  <path d="M1.6 29.6 C10 28.6 24 28.6 32.4 29.8" stroke="url(#branch)" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M27 29.2 C28.4 27 30.6 26.4 32 27 C31 28.6 29 29.4 27 29.2 Z" fill="#4ade80" stroke="#15803d" stroke-width="0.35"/>
-  <g data-loop="rotate: -4 4 -4" data-dur="3.2" data-dur-hover="1.4" data-origin="17 28">
-    <path d="M9.8 9.2 L8.4 3.8 L12.8 7 Z" fill="url(#feathers)" stroke="#451a03" stroke-width="0.5" stroke-linejoin="round"/>
-    <path d="M24.2 9.2 L25.6 3.8 L21.2 7 Z" fill="url(#feathers)" stroke="#451a03" stroke-width="0.5" stroke-linejoin="round"/>
-    <path d="M17 5.6 C23.6 5.6 26.6 10.6 26.6 17 C26.6 23.6 23 28.4 17 28.4 C11 28.4 7.4 23.6 7.4 17 C7.4 10.6 10.4 5.6 17 5.6 Z" fill="url(#feathers)" stroke="#451a03" stroke-width="0.6"/>
-    <path d="M8 15 C6.6 19 7.6 24 10.6 26.6 C10 22 10 18 11 15.4 Z" fill="#78350f" opacity="0.8"/>
-    <path d="M26 15C27.4 19 26.4 24 23.4 26.6C24 22 24 18 23 15.4Z" fill="#78350f" opacity="0.8"/>
-    <ellipse cx="17" cy="21.6" rx="5.6" ry="6" fill="url(#belly)"/>
-    <path d="M14.2 19.6 l0.9 0.8 l0.9 -0.8 M18 19.6 l0.9 0.8 l0.9 -0.8 M16.1 22.4 l0.9 0.8 l0.9 -0.8 M14.2 25 l0.9 0.8 l0.9 -0.8 M18 25 l0.9 0.8 l0.9 -0.8" stroke="#b45309" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="13.4" cy="12.6" r="3.9" fill="#fef3c7" stroke="#92400e" stroke-width="0.4"/>
-    <circle cx="20.6" cy="12.6" r="3.9" fill="#fef3c7" stroke="#92400e" stroke-width="0.4"/>
-    <g data-hover="scale: 1.15" data-origin="17 12.6">
-      <g data-loop="scaleY: 1 1 0.1 1 1" data-dur="4.5" data-times="0 0.9 0.93 0.96 1" data-origin="17 12.6">
-        <circle cx="13.4" cy="12.6" r="2.5" fill="url(#iris)"/>
-        <circle cx="20.6" cy="12.6" r="2.5" fill="url(#iris)"/>
-        <circle cx="13.6" cy="12.8" r="1.35" fill="#1c1917"/>
-        <circle cx="20.8" cy="12.8" r="1.35" fill="#1c1917"/>
-        <circle cx="14.1" cy="12.2" r="0.45" fill="#ffffff"/>
-        <circle cx="21.3" cy="12.2" r="0.45" fill="#ffffff"/>
-      </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Owl"
+  data-about="Naps with one eye open, then turns its whole head upside down at links"
+  data-tags="animals calm"
+  data-ground="lilac"
+  data-added="2026-10-11">
+  <g data-press="scaleX: 1.12; scaleY: 0.86" data-origin="17 32">
+  <path d="M2 30.6 H32" stroke="#1d1430" stroke-width="4.6"/>
+  <path d="M2.2 30.6 H31.8" stroke="#c9742c" stroke-width="2"/>
+  <g data-loop="scaleY: 1 0.975 1" data-dur="3" data-origin="17 30">
+    <clipPath id="bd"><path d="M17 5 C24.8 5 29 10 29 17.6 C29 25.6 24.6 30.4 17 30.4 C9.4 30.4 5 25.6 5 17.6 C5 10 9.2 5 17 5 Z"/></clipPath>
+    <path d="M17 5 C24.8 5 29 10 29 17.6 C29 25.6 24.6 30.4 17 30.4 C9.4 30.4 5 25.6 5 17.6 C5 10 9.2 5 17 5 Z" fill="#8a5a34"/>
+    <g clip-path="url(#bd)">
+      <path d="M12 18 H22 C24.6 22 23.6 31 17 31 C10.4 31 9.4 22 12 18 Z" fill="#ffe3ad"/>
+      <path d="M30 12 C29 24 24 28.6 14 29 V32 H30 Z" fill="#5a3040"/>
+      <path d="M13.6 24.2 L15.2 25.6 L16.8 24.2 L18.4 25.6 L20 24.2" stroke="#b06a34" stroke-width="1.2"/>
     </g>
-    <path d="M16 14.6 H18 L17 17 Z" fill="#f97316" stroke="#9a3412" stroke-width="0.3" stroke-linejoin="round"/>
-    <path d="M14.4 28.6 v1.4 M15.6 28.6 v1.4 M18.4 28.6 v1.4 M19.6 28.6 v1.4" stroke="#f97316" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M17 5 C24.8 5 29 10 29 17.6 C29 25.6 24.6 30.4 17 30.4 C9.4 30.4 5 25.6 5 17.6 C5 10 9.2 5 17 5 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M5.2 18 C2.4 21 2.6 25.6 5 28 C8 26.6 9.4 22.6 8.6 19.4 Z" fill="#a8703e" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M28.8 18 C31.6 21 31.4 25.6 29 28 C26 26.6 24.6 22.6 25.4 19.4 Z" fill="#5a3040" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+  <path d="M12.6 29 V31 M15 29 V31 M19 29 V31 M21.4 29 V31" stroke="#1d1430" stroke-width="2.9"/>
+  <path d="M12.6 29.2 V31 M15 29.2 V31 M19 29.2 V31 M21.4 29.2 V31" stroke="#ffb02e" stroke-width="1"/>
+  <g data-loop="rotate: 0 0 0 -9 -9 0" data-times="0 0.1 0.28 0.34 0.88 1" data-loop-hover="rotate: 0 -14 190 180 180 0" data-dur="4.4" data-dur-hover="2.4" data-origin="17 12.6">
+    <clipPath id="hd"><path d="M5 3 C8.4 4.6 11 5 13.6 4.6 H20.4 C23 5 25.6 4.6 29 3 C29.4 6.4 29.2 8.4 28.8 10 C31 18.4 25.4 21.6 17 21.6 C8.6 21.6 3 18.4 5.2 10 C4.8 8.4 4.6 6.4 5 3 Z"/></clipPath>
+    <path d="M5 3 C8.4 4.6 11 5 13.6 4.6 H20.4 C23 5 25.6 4.6 29 3 C29.4 6.4 29.2 8.4 28.8 10 C31 18.4 25.4 21.6 17 21.6 C8.6 21.6 3 18.4 5.2 10 C4.8 8.4 4.6 6.4 5 3 Z" fill="#a8703e"/>
+    <g clip-path="url(#hd)">
+      <path d="M31 8 C30 16 24 19.6 8 19.4 V23 H31 Z" fill="#7a4632"/>
+      <path d="M5 2 L10.6 7 L6 9.6 Z M29 2 L23.4 7 L28 9.6 Z" fill="#5a3040"/>
+    </g>
+    <path d="M5 3 C8.4 4.6 11 5 13.6 4.6 H20.4 C23 5 25.6 4.6 29 3 C29.4 6.4 29.2 8.4 28.8 10 C31 18.4 25.4 21.6 17 21.6 C8.6 21.6 3 18.4 5.2 10 C4.8 8.4 4.6 6.4 5 3 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <circle cx="11.2" cy="12.6" r="4.9" fill="#fff6e6" stroke="#1d1430" stroke-width="1.3"/>
+    <circle cx="22.8" cy="12.6" r="4.9" fill="#fff6e6" stroke="#1d1430" stroke-width="1.3"/>
+    <circle cx="22.6" cy="12.6" r="3" fill="#ffc91f"/>
+    <circle cx="22.6" cy="12.6" r="1.9" fill="#1d1430"/>
+    <circle cx="21.8" cy="11.7" r="0.7" fill="#ffffff"/>
+    <g data-hover="opacity: 0">
+      <path d="M6.3 12.6 A4.9 4.9 0 0 1 16.1 12.6 Q11.2 16 6.3 12.6 Z" fill="#c98a4c" stroke="#1d1430" stroke-width="1.1"/>
+    </g>
+    <g opacity="0" data-hover="opacity: 1">
+      <circle cx="11.4" cy="12.6" r="3" fill="#ffc91f"/>
+      <circle cx="11.4" cy="12.6" r="1.9" fill="#1d1430"/>
+      <circle cx="10.6" cy="11.7" r="0.7" fill="#ffffff"/>
+    </g>
+    <path d="M15 14.6 H19 L17 18.6 Z" fill="#ff8a2b" stroke="#1d1430" stroke-width="1.1"/>
+  </g>
   </g>
 </svg>

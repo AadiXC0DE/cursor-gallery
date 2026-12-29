@@ -51,7 +51,9 @@ function subscribe(listener: () => void) {
     restored = true;
     try {
       const saved = localStorage.getItem(KEY);
-      if (saved) queueMicrotask(() => update({ worn: JSON.parse(saved) }));
+      // Read here, so that a damaged save is caught and ignored.
+      const worn = saved && JSON.parse(saved);
+      if (worn) queueMicrotask(() => update({ worn }));
     } catch {}
   }
   return () => listeners.delete(listener);

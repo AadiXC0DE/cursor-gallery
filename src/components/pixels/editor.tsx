@@ -1,449 +1,806 @@
 "use client";
 
 import {
+  ChevronLeft,
+  ChevronRight,
+  ClipboardPaste,
   Copy,
-  Eraser,
+  CopyPlus,
   FlipHorizontal2,
+  FlipVertical2,
   Grid3x3,
   Layers,
-  PaintBucket,
-  Pencil,
-  Pipette,
+  Pause,
+  Play,
   Plus,
   Redo2,
-  Target,
+  RotateCw,
+  SquareSplitHorizontal,
+  SquareStack,
   Trash2,
   Undo2,
   type LucideIcon,
 } from "lucide-react";
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent,
-} from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { TileCursor } from "@/components/hand/tile";
+import { Range, Section } from "@/components/studio/fields";
+import { GROUNDS, type Ground } from "@/lib/art/grounds";
 import { parseSprite } from "@/lib/art/parse";
-import { svgFile } from "@/lib/art/render";
-import { fetchArt, save, windowsCursor } from "@/lib/download";
 import { pngUrl } from "@/lib/recolor";
+import { sheetCell, sheetUrl } from "@/lib/sheet";
+import { useSettled } from "@/lib/use-settled";
 import { cn } from "@/lib/utils";
+import { Board } from "./board";
+import { frameSvg, windowsFile } from "./export";
+import { useHistory } from "./history";
 import {
   blank,
+  colorsIn,
   empty,
-  fill,
   flip,
   fromArt,
-  line,
+  holdsOf,
+  isBlank,
   MAX_FRAMES,
+  MAX_HOLD,
   resize,
+  restore,
+  rotate,
   shift,
   SIZES,
+  swapColor,
   toSprite,
   type Drawing,
   type Frame,
 } from "./model";
-
-type Tool = "draw" | "erase" | "fill" | "pick" | "hotspot";
-
-const TOOLS: { id: Tool; label: string; key: string; Icon: LucideIcon }[] = [
-  { id: "draw", label: "Draw", key: "b", Icon: Pencil },
-  { id: "erase", label: "Erase", key: "e", Icon: Eraser },
-  { id: "fill", label: "Fill", key: "g", Icon: PaintBucket },
-  { id: "pick", label: "Pick a colour", key: "i", Icon: Pipette },
-  { id: "hotspot", label: "Set the hotspot", key: "h", Icon: Target },
-];
-
-const PALETTE = [
-  "#111111",
-  "#ffffff",
-  "#8c93a3",
-  "#5a3420",
-  "#e5344e",
-  "#ff8a2a",
-  "#ffd23f",
-  "#43b45c",
-  "#1f6f5c",
-  "#35b6f0",
-  "#2a4bff",
-  "#7b3fd1",
-  "#ff7ab8",
-  "#f7c9a3",
-  "#b0633b",
-  "#241536",
-];
+import { PALETTES } from "./palettes";
+import { Crowd, Preview } from "./playback";
+import { Strip } from "./strip";
+import { SHORTCUTS, TOOLS, type Tool } from "./tools";
+import { wiggle, WIGGLES } from "./wiggle";
 
 const KEY = "cursor-gallery:pixels";
+const GROUND_KEY = "cursor-gallery:pixels-ground";
+const STAGES: Ground[] = [
+  "sky",
+  "marigold",
+  "tomato",
+  "mint",
+  "lilac",
+  "cobalt",
+  "plum",
+  "ink",
+];
 
-/** The drawing as a data address, at any size, with hard edges. */
-const preview = (frame: Frame, size: number) => {
-  const cells = frame
-    .map((color, i) =>
-      color
-        ? `<path fill="${color}" d="M${i % size} ${Math.floor(i / size)}h1v1h-1z"/>`
-        : ""
-    )
-    .join("");
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${size * 8}" height="${size * 8}" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges">${cells}</svg>`
-  )}`;
-};
+/** Files are made when someone asks for one, so that code waits until then. */
+const files = () => import("@/lib/download");
 
-export function PixelEditor({ sprites }: { sprites: TileCursor[] }) {
-  const [drawing, setDrawing] = useState<Drawing>(() => empty());
-  const [at, setAt] = useState(0);
-  const [tool, setTool] = useState<Tool>("draw");
-  const [color, setColor] = useState(PALETTE[0]);
-  const [onion, setOnion] = useState(true);
-  const [grid, setGrid] = useState(true);
-  const [past, setPast] = useState<Drawing[]>([]);
-  const [future, setFuture] = useState<Drawing[]>([]);
-  const [loaded, setLoaded] = useState(false);
+const fromText = (source: string) => fromArt(parseSprite("sprite", source));
+
+export function PixelEditor({
+  sprites,
+  starter,
+}: {
+  sprites: TileCursor[];
+  starter: TileCursor & { source: string };
+}) {
+  const [{ past, now, future }, dispatch] = useHistory(() =>
+    fromText(starter.source)
+  );
+  const { drawing, at } = now;
   const { size, frames, fps, hotspot } = drawing;
-  const frame = frames[Math.min(at, frames.length - 1)];
+  const holds = holdsOf(drawing);
+  const frame = frames[at];
 
-  // Pick up where they left off, and never lose more than a moment.
+  const [tool, setTool] = useState<Tool>("draw");
+  const [color, setColor] = useState(PALETTES[0].colors[4]);
+  const [palette, setPalette] = useState(PALETTES[0].id);
+  const [swapping, setSwapping] = useState<string | null>(null);
+  const [ground, setGround] = useState<Ground>(starter.ground);
+  const [onion, setOnion] = useState(false);
+  const [grid, setGrid] = useState(true);
+  const [mirror, setMirror] = useState(false);
+  const [all, setAll] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const [loaded, setLoaded] = useState(false);
+  const [note, setNote] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [held, setHeld] = useState<{ size: number; frame: Frame } | null>(null);
+  const [wiggled, setWiggled] = useState<{
+    frames: Frame[];
+    source: Drawing;
+    kind: number;
+  } | null>(null);
+  const request = useRef(0);
+  const settled = useSettled();
+
+  // Pick up where they left off, unless that was an empty page.
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
-        const saved = localStorage.getItem(KEY);
-        if (saved) setDrawing(JSON.parse(saved));
+        const saved = restore(localStorage.getItem(KEY) ?? "");
+        if (saved && !isBlank(saved))
+          dispatch({ type: "load", drawing: saved });
+        const stage = localStorage.getItem(GROUND_KEY) as Ground | null;
+        if (stage && STAGES.includes(stage)) setGround(stage);
       } catch {
-        // Nothing saved, or nothing we can read. Start clean.
+        // Storage refused. The starter is already there.
       }
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+        setPlaying(false);
       setLoaded(true);
     });
     return () => clearTimeout(timer);
-  }, []);
+  }, [dispatch]);
   useEffect(() => {
     if (!loaded) return;
     try {
       localStorage.setItem(KEY, JSON.stringify(drawing));
+      localStorage.setItem(GROUND_KEY, ground);
     } catch {
       // Private windows can refuse. Exporting still works.
     }
-  }, [drawing, loaded]);
+  }, [drawing, ground, loaded]);
 
-  const change = (next: Drawing) => {
-    setPast([...past.slice(-60), drawing]);
-    setFuture([]);
-    setDrawing(next);
-  };
+  const change = (next: Partial<Drawing>, to?: number, tag?: string) =>
+    dispatch({
+      type: "change",
+      drawing: { ...drawing, ...next },
+      at: to,
+      tag,
+    });
   const setFrame = (next: Frame) =>
-    frames.map((old, i) => (i === at ? next : old));
+    change({ frames: frames.with(at, next) }, at);
+  /** Moves, flips and turns: this frame, or the lot. */
+  const transform = (work: (frame: Frame) => Frame) =>
+    change({
+      frames: all ? frames.map(work) : frames.with(at, work(frame)),
+    });
+  const look = (to: number) =>
+    dispatch({ type: "look", at: (to + frames.length) % frames.length });
 
-  const undo = useCallback(() => {
-    if (!past.length) return;
-    setFuture([drawing, ...future]);
-    setDrawing(past[past.length - 1]);
-    setPast(past.slice(0, -1));
-    setAt((i) => Math.min(i, past[past.length - 1].frames.length - 1));
-  }, [past, future, drawing]);
-  const redo = useCallback(() => {
-    if (!future.length) return;
-    setPast([...past, drawing]);
-    setDrawing(future[0]);
-    setFuture(future.slice(1));
-    setAt((i) => Math.min(i, future[0].frames.length - 1));
-  }, [past, future, drawing]);
+  const insert = (next: Frame) => {
+    if (frames.length >= MAX_FRAMES)
+      return setNote(`${MAX_FRAMES} frames is the limit.`);
+    change(
+      {
+        frames: frames.toSpliced(at + 1, 0, next),
+        holds: holds.toSpliced(at + 1, 0, 1),
+      },
+      at + 1
+    );
+  };
+  const copy = () => {
+    setHeld({ size, frame });
+    setNote("Frame copied.");
+  };
+  const paste = () => {
+    if (!held) return;
+    const { frames } = resize(
+      { ...empty(held.size), frames: [held.frame] },
+      size
+    );
+    insert(frames[0]);
+  };
+  const remove = () => {
+    if (frames.length < 2) return setFrame(blank(size));
+    change(
+      { frames: frames.toSpliced(at, 1), holds: holds.toSpliced(at, 1) },
+      at - 1
+    );
+  };
+  const reorder = (from: number, to: number) => {
+    if (to < 0 || to >= frames.length) return;
+    change(
+      {
+        frames: frames.toSpliced(from, 1).toSpliced(to, 0, frames[from]),
+        holds: holds.toSpliced(from, 1).toSpliced(to, 0, holds[from]),
+      },
+      to
+    );
+  };
+
+  const wiggleIt = () => {
+    // Pressing again tries the next move on the same drawing.
+    const again = wiggled?.frames === frames ? wiggled : null;
+    const source = again?.source ?? { ...drawing, frames: [frame], holds: [1] };
+    for (let i = 1; i <= WIGGLES.length; i++) {
+      const kind = ((again?.kind ?? -1) + i) % WIGGLES.length;
+      const next = wiggle(source, 0, WIGGLES[kind]);
+      if (!next) continue;
+      change(next, 0);
+      setWiggled({ frames: next.frames, source, kind });
+      setPlaying(true);
+      return setNote(
+        `That is a ${WIGGLES[kind]}. Press again for a different one.`
+      );
+    }
+    setNote("Draw something first, then wiggle it.");
+  };
+
+  const choose = (picked: string) => {
+    if (swapping && swapping !== picked) {
+      dispatch({
+        type: "change",
+        drawing: swapColor(drawing, swapping, picked),
+      });
+      setNote("Swapped in every frame.");
+    }
+    setSwapping(null);
+    setColor(picked);
+    if (tool === "erase" || tool === "pick" || tool === "hotspot")
+      setTool("draw");
+  };
+
+  const open = async ({ id, name, ground }: TileCursor) => {
+    const mine = ++request.current;
+    setNote(`Opening ${name}.`);
+    try {
+      const { fetchArt } = await files();
+      const next = fromArt(await fetchArt(id));
+      if (mine !== request.current) return;
+      change(next, 0);
+      if (STAGES.includes(ground)) setGround(ground);
+      setNote(`${name} is on the table. Undo brings yours back.`);
+    } catch {
+      setNote(`${name} did not open. Try once more.`);
+    }
+  };
+  const openFile = async (file?: File) => {
+    if (!file) return;
+    try {
+      const next = fromText(await file.text());
+      if (!next.frames.length) throw new Error("No frames");
+      change(next, 0);
+      setNote(`Opened ${file.name}.`);
+    } catch {
+      setNote("That is not a .pix file we can read.");
+    }
+  };
+
+  const attempt = async (work: () => Promise<string>) => {
+    setBusy(true);
+    try {
+      setNote(await work());
+    } catch {
+      setNote("That did not save. More than 62 colours is too many.");
+    }
+    setBusy(false);
+  };
+  const exportWindows = () =>
+    attempt(async () => {
+      const { type, bytes } = await windowsFile(drawing);
+      const { save } = await files();
+      save(`my-cursor.${type}`, bytes, "application/octet-stream");
+      return `Saved my-cursor.${type}. Browse to it in Mouse settings, under Pointers.`;
+    });
+  const exportPng = () =>
+    attempt(async () => {
+      const url = await pngUrl(frameSvg(frames[0], size), 32);
+      const data = await (await fetch(url)).arrayBuffer();
+      const { save } = await files();
+      save("my-cursor.png", new Uint8Array(data), "image/png");
+      return "Saved the first frame as my-cursor.png.";
+    });
+  const exportPix = () =>
+    attempt(async () => {
+      const { save } = await files();
+      save("my-cursor.pix", toSprite(drawing), "text/plain");
+      return "Saved my-cursor.pix, the text format this site draws from.";
+    });
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if ((event.target as Element).closest("input, select, textarea")) return;
+      if (event.defaultPrevented) return;
+      const target = event.target as Element;
+      if (
+        target.closest(
+          "select, textarea, input:not([type=range], [type=color], [type=checkbox])"
+        )
+      )
+        return;
       const key = event.key.toLowerCase();
+      const run = (work: () => void) => {
+        event.preventDefault();
+        work();
+      };
       if (event.ctrlKey || event.metaKey) {
-        if (key === "z") {
-          event.preventDefault();
-          (event.shiftKey ? redo : undo)();
-        } else if (key === "y") {
-          event.preventDefault();
-          redo();
-        }
+        if (key === "z")
+          run(() => dispatch({ type: event.shiftKey ? "redo" : "undo" }));
+        else if (key === "y") run(() => dispatch({ type: "redo" }));
+        else if (key === "d") run(() => insert([...frame]));
+        else if (key === "c" && !getSelection()?.toString()) run(copy);
+        else if (key === "v" && held) run(paste);
+        return;
+      }
+      if (event.altKey) {
+        if (key === "arrowleft") run(() => reorder(at, at - 1));
+        else if (key === "arrowright") run(() => reorder(at, at + 1));
         return;
       }
       const match = TOOLS.find((item) => item.key === key);
-      if (match) setTool(match.id);
+      if (match) return setTool(match.id);
+      const actions: Record<string, () => void> = {
+        f: () => transform((item) => flip(item, size)),
+        t: () => transform((item) => rotate(item, size)),
+        m: () => setMirror(!mirror),
+        o: () => setOnion(!onion),
+        "#": () => setGrid(!grid),
+        ",": () => look(at - 1),
+        ".": () => look(at + 1),
+        n: () => insert(blank(size)),
+        p: () => setPlaying(!playing),
+        w: wiggleIt,
+        delete: remove,
+        escape: () => setSwapping(null),
+      };
+      if (Object.hasOwn(actions, key)) actions[key]();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [undo, redo]);
+  });
 
-  const open = async (id: string) => {
-    change(fromArt(await fetchArt(id)));
-    setAt(0);
-  };
-
-  const sprite = () => parseSprite("my-cursor", toSprite(drawing));
+  const used = colorsIn(drawing);
+  const colors = PALETTES.find(({ id }) => id === palette)!.colors;
+  const swatch = (item: string) => (
+    <button
+      key={item}
+      type="button"
+      title={item}
+      aria-label={swapping ? `Swap to ${item}` : item}
+      aria-pressed={color === item}
+      onClick={() => choose(item)}
+      className={cn(
+        "h-11 lg:h-8",
+        color === item &&
+          "relative z-10 outline-[3px] outline-offset-[-3px] outline-foreground ring-2 ring-inset ring-background"
+      )}
+      style={{ background: item }}
+    />
+  );
 
   return (
-    <div className="shell grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-14">
-      <div className="flex min-w-0 flex-col gap-5">
-        <div className="flex flex-wrap items-center gap-1">
-          {TOOLS.map(({ id, label, key, Icon }) => (
-            <ToolButton
-              key={id}
-              label={`${label} (${key.toUpperCase()})`}
-              Icon={Icon}
-              pressed={tool === id}
-              onClick={() => setTool(id)}
-            />
-          ))}
-          <span className="mx-2 h-6 w-px bg-border" />
-          <ToolButton
-            label="Undo (Ctrl Z)"
-            Icon={Undo2}
-            disabled={!past.length}
-            onClick={undo}
-          />
-          <ToolButton
-            label="Redo (Ctrl Y)"
-            Icon={Redo2}
-            disabled={!future.length}
-            onClick={redo}
-          />
-          <ToolButton
-            label="Flip sideways"
-            Icon={FlipHorizontal2}
-            onClick={() =>
-              change({ ...drawing, frames: setFrame(flip(frame, size)) })
-            }
-          />
-          <span className="mx-2 h-6 w-px bg-border" />
-          <ToolButton
-            label="Show the grid"
-            Icon={Grid3x3}
-            pressed={grid}
-            onClick={() => setGrid(!grid)}
-          />
-          <ToolButton
-            label="Show the previous frame behind"
-            Icon={Layers}
-            pressed={onion}
-            onClick={() => setOnion(!onion)}
-          />
-        </div>
-
-        <Board
-          frame={frame}
-          ghost={onion && at > 0 ? frames[at - 1] : undefined}
-          size={size}
-          grid={grid}
-          hotspot={hotspot}
-          tool={tool}
-          color={color}
-          onStroke={(next) => change({ ...drawing, frames: setFrame(next) })}
-          onPick={(picked) => {
-            setColor(picked);
-            setTool("draw");
-          }}
-          onHotspot={(next) => change({ ...drawing, hotspot: next })}
-          onShift={(dx, dy) =>
-            change({ ...drawing, frames: setFrame(shift(frame, size, dx, dy)) })
-          }
-        />
-
-        <div className="flex flex-wrap items-end gap-2">
-          {frames.map((item, i) => (
-            <button
-              key={i}
-              type="button"
-              aria-label={`Frame ${i + 1}`}
-              aria-pressed={i === at}
-              onClick={() => setAt(i)}
-              className={cn(
-                "size-16 bg-[#efe8da] p-1.5",
-                i === at && "ring-[3px] ring-foreground"
-              )}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview(item, size)} alt="" className="size-full" />
-            </button>
-          ))}
-          {frames.length < MAX_FRAMES && (
-            <>
+    <div className="px-4 pb-16">
+      <div className="grid border border-border lg:h-[calc(100svh-10.5rem)] lg:min-h-[40rem] lg:grid-cols-[17rem_minmax(0,1fr)_20rem] lg:grid-rows-[minmax(0,1fr)_auto]">
+        <div className="min-h-0 min-w-0 border-border max-lg:contents lg:flex lg:flex-col lg:border-r">
+          <div
+            role="group"
+            aria-label="Tools"
+            className="order-1 grid shrink-0 grid-cols-5 border-b border-border"
+          >
+            {TOOLS.map(({ id, label, key, Icon }) => (
               <ToolButton
-                label="Copy this frame"
-                Icon={Copy}
-                onClick={() => {
-                  change({
-                    ...drawing,
-                    frames: frames.toSpliced(at + 1, 0, [...frame]),
-                  });
-                  setAt(at + 1);
-                }}
-              />
-              <ToolButton
-                label="Add an empty frame"
-                Icon={Plus}
-                onClick={() => {
-                  change({
-                    ...drawing,
-                    frames: frames.toSpliced(at + 1, 0, blank(size)),
-                  });
-                  setAt(at + 1);
-                }}
-              />
-            </>
-          )}
-          {frames.length > 1 && (
-            <ToolButton
-              label="Delete this frame"
-              Icon={Trash2}
-              onClick={() => {
-                change({ ...drawing, frames: frames.toSpliced(at, 1) });
-                setAt(Math.max(0, at - 1));
-              }}
-            />
-          )}
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-9">
-        <fieldset>
-          <legend className="mb-3 font-bold">Colour</legend>
-          <div className="grid grid-cols-8">
-            {PALETTE.map((item) => (
-              <button
-                key={item}
-                type="button"
-                aria-label={item}
-                aria-pressed={color === item}
-                onClick={() => {
-                  setColor(item);
-                  if (tool !== "fill") setTool("draw");
-                }}
-                className={cn(
-                  "aspect-square",
-                  color === item &&
-                    "relative z-10 scale-110 ring-[3px] ring-foreground"
-                )}
-                style={{ background: item }}
+                key={id}
+                label={`${label} (${key.toUpperCase()})`}
+                Icon={Icon}
+                pressed={tool === id}
+                onClick={() => setTool(id)}
               />
             ))}
-          </div>
-          <label className="mt-4 flex items-center gap-3 text-sm font-semibold">
-            <input
-              type="color"
-              value={color}
-              onChange={(event) => setColor(event.target.value)}
-              className="swatch"
+            <ToolButton
+              label="Flip sideways (F)"
+              Icon={FlipHorizontal2}
+              onClick={() => transform((item) => flip(item, size))}
             />
-            Any other
-          </label>
-        </fieldset>
-
-        <Preview drawing={drawing} />
-
-        <div className="flex gap-6">
-          <label className="flex flex-1 flex-col gap-2 text-sm font-semibold">
-            Canvas
-            <select
-              value={size}
-              onChange={(event) =>
-                change(resize(drawing, Number(event.target.value)))
+            <ToolButton
+              label="Flip upside down"
+              Icon={FlipVertical2}
+              onClick={() =>
+                transform((item) =>
+                  flip(rotate(rotate(item, size), size), size)
+                )
               }
-              className="h-11 border-2 border-foreground/25 bg-background px-3 font-normal"
+            />
+            <ToolButton
+              label="Quarter turn (T)"
+              Icon={RotateCw}
+              onClick={() => transform((item) => rotate(item, size))}
+            />
+            <ToolButton
+              label="Move, flip and turn every frame"
+              Icon={SquareStack}
+              pressed={all}
+              onClick={() => setAll(!all)}
+            />
+            <ToolButton
+              label="Draw both halves at once (M)"
+              Icon={SquareSplitHorizontal}
+              pressed={mirror}
+              onClick={() => setMirror(!mirror)}
+            />
+          </div>
+          <section
+            aria-labelledby="start"
+            className="order-6 flex min-h-0 flex-1 flex-col gap-3 border-border p-4 max-lg:border-t"
+          >
+            <h2 id="start" className="text-sm font-bold">
+              Start from one of ours
+            </h2>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+              <div
+                className="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-4"
+                style={
+                  settled
+                    ? ({
+                        "--sheet": `url("${sheetUrl("pixels")}")`,
+                      } as CSSProperties)
+                    : undefined
+                }
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    change(empty(size), 0);
+                    setNote("A clean sheet. Undo brings yours back.");
+                  }}
+                  className="flex aspect-square items-center justify-center bg-foreground text-xs font-black text-background hover:bg-foreground/85"
+                >
+                  Blank
+                </button>
+                {sprites.map((item, i) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    title={item.name}
+                    aria-label={`Open ${item.name}`}
+                    onClick={() => void open(item)}
+                    className="group flex aspect-square items-center justify-center outline-offset-[-4px]"
+                    style={{ background: GROUNDS[item.ground] }}
+                  >
+                    <span
+                      className="size-9 transition-transform group-hover:scale-[1.34]"
+                      style={sheetCell(i, sprites.length)}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+            <label className="link relative shrink-0 max-lg:py-3 self-start text-sm focus-within:decoration-foreground">
+              Open a .pix file
+              <input
+                type="file"
+                accept=".pix,.txt,text/plain"
+                className="absolute inset-0 w-full cursor-pointer opacity-0"
+                onChange={(event) => {
+                  void openFile(event.target.files?.[0]);
+                  event.target.value = "";
+                }}
+              />
+            </label>
+          </section>
+        </div>
+
+        <div
+          className="order-2 flex min-h-0 min-w-0 flex-col transition-colors duration-300"
+          style={{ background: GROUNDS[ground] }}
+        >
+          <div className="flex h-12 shrink-0 items-stretch bg-black text-white">
+            {(
+              [
+                ["Undo (Ctrl Z)", Undo2, "undo", past.length],
+                ["Redo (Ctrl Y)", Redo2, "redo", future.length],
+              ] as const
+            ).map(([label, Icon, type, count]) => (
+              <ToolButton
+                key={type}
+                dark
+                label={label}
+                Icon={Icon}
+                disabled={!count}
+                onClick={() => dispatch({ type })}
+              />
+            ))}
+            <ToolButton
+              dark
+              label="Show the grid (#)"
+              Icon={Grid3x3}
+              pressed={grid}
+              onClick={() => setGrid(!grid)}
+            />
+            <ToolButton
+              dark
+              label="Show the previous frame behind (O)"
+              Icon={Layers}
+              pressed={onion}
+              onClick={() => setOnion(!onion)}
+            />
+            <ToolButton
+              dark
+              label={playing ? "Pause (P)" : "Play (P)"}
+              Icon={playing ? Pause : Play}
+              onClick={() => setPlaying(!playing)}
+            />
+            <div
+              role="group"
+              aria-label="Background"
+              className="ml-auto hidden sm:flex"
             >
-              {SIZES.map((value) => (
-                <option key={value} value={value}>
-                  {value} by {value}
-                </option>
+              {STAGES.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-label={`${name} background`}
+                  aria-pressed={ground === name}
+                  onClick={() => setGround(name)}
+                  className={cn(
+                    "h-full w-7 transition-[width]",
+                    ground === name && "w-11"
+                  )}
+                  style={{ background: GROUNDS[name] }}
+                />
               ))}
-            </select>
-          </label>
-          <label className="flex flex-1 flex-col gap-2 text-sm font-semibold">
-            <span className="flex justify-between">
-              Speed
-              <span className="font-normal text-muted-foreground">
-                {fps} a second
-              </span>
-            </span>
-            <input
-              type="range"
+            </div>
+          </div>
+          <div className="flex min-h-0 flex-1 items-stretch">
+            <Crowd
+              drawing={drawing}
+              playing={playing}
+              at={at}
+              sizes={[96, 64, 96, 32]}
+            />
+            <div className="flex min-w-0 items-center justify-center [container-type:size] max-xl:flex-1 max-lg:aspect-square xl:aspect-square xl:h-full">
+              <Board
+                frame={frame}
+                ghost={
+                  onion && frames.length > 1
+                    ? frames[(at - 1 + frames.length) % frames.length]
+                    : undefined
+                }
+                size={size}
+                grid={grid}
+                mirror={mirror}
+                hotspot={hotspot}
+                tool={tool}
+                color={color}
+                onStroke={setFrame}
+                onPick={(picked) => {
+                  setColor(picked);
+                  setTool("draw");
+                }}
+                onHotspot={(next) => change({ hotspot: next })}
+                onMove={(dx, dy) =>
+                  transform((item) => shift(item, size, dx, dy))
+                }
+              />
+            </div>
+            <Crowd
+              flipped
+              drawing={drawing}
+              playing={playing}
+              at={at}
+              sizes={[32, 96, 64, 96]}
+            />
+          </div>
+        </div>
+
+        <div className="order-5 min-h-0 min-w-0 overflow-y-auto overscroll-contain border-border lg:order-3 lg:border-l">
+          <Section title="Colour">
+            <div role="group" aria-label="Palette" className="flex flex-wrap">
+              {PALETTES.map(({ id, name }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={palette === id}
+                  onClick={() => setPalette(id)}
+                  className={cn(
+                    "h-11 flex-auto px-2 lg:h-8 text-sm font-semibold transition-colors",
+                    palette === id
+                      ? "bg-foreground text-background"
+                      : "bg-muted hover:bg-foreground/20"
+                  )}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            <div className="grid grid-cols-6 sm:grid-cols-8">
+              {colors.map(swatch)}
+            </div>
+            <label className="flex items-center gap-3 text-sm">
+              <input
+                type="color"
+                value={color}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  // The picker reports every step, so keep following it.
+                  if (swapping) {
+                    change(swapColor(drawing, swapping, next), at, "swap");
+                    setSwapping(next);
+                  }
+                  setColor(next);
+                }}
+                className="swatch shrink-0"
+              />
+              Any other colour
+            </label>
+          </Section>
+          <Section title="In this drawing">
+            {used.length ? (
+              <div className="grid grid-cols-6 sm:grid-cols-8">
+                {used.map(swatch)}
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Nothing yet. Pick a colour and make a mark.
+              </p>
+            )}
+            <button
+              type="button"
+              disabled={!swapping && !used.includes(color)}
+              aria-pressed={!!swapping}
+              onClick={() => setSwapping(swapping ? null : color)}
+              className={cn(
+                "flex min-h-11 items-center gap-3 px-3 py-2 text-left text-sm font-semibold transition-colors disabled:opacity-40",
+                swapping
+                  ? "bg-foreground text-background"
+                  : "bg-muted hover:bg-foreground/20"
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className="size-5 shrink-0 border border-background"
+                style={{ background: swapping ?? color }}
+              />
+              {swapping
+                ? "Now choose what replaces it"
+                : "Swap this colour everywhere"}
+            </button>
+          </Section>
+          <Section title="Try it here">
+            <Preview drawing={drawing} playing={playing} at={at} />
+          </Section>
+          <Section title="Settings">
+            <div role="group" aria-label="Canvas" className="grid grid-cols-3">
+              {SIZES.map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={size === value}
+                  onClick={() => change(resize(drawing, value))}
+                  className={cn(
+                    "h-11 text-sm font-semibold lg:h-10 transition-colors",
+                    size === value
+                      ? "bg-foreground text-background"
+                      : "bg-muted hover:bg-foreground/20"
+                  )}
+                >
+                  {value} x {value}
+                </button>
+              ))}
+            </div>
+            <Range
+              label="Speed"
+              unit="/s"
               min={1}
               max={15}
               value={fps}
-              disabled={frames.length < 2}
-              onChange={(event) =>
-                setDrawing({ ...drawing, fps: Number(event.target.value) })
-              }
-              className="h-11 accent-foreground disabled:opacity-40"
+              onChange={(value) => change({ fps: value }, at, "fps")}
             />
-          </label>
+            <Range
+              label="Hold"
+              unit="x"
+              min={1}
+              max={MAX_HOLD}
+              value={holds[at]}
+              onChange={(value) =>
+                change({ holds: holds.with(at, value) }, at, "hold")
+              }
+            />
+            <p className="text-sm text-muted-foreground">
+              Frame {at + 1} stays up for {Math.round((holds[at] * 1000) / fps)}{" "}
+              ms.
+            </p>
+          </Section>
+          <details className="p-4 text-sm pointer-coarse:hidden">
+            <summary className="cursor-pointer font-bold max-lg:py-3">
+              Keyboard shortcuts
+            </summary>
+            <dl className="mt-3 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-2">
+              {SHORTCUTS.map(([keys, what]) => (
+                <div key={keys} className="contents">
+                  <dt className="font-semibold">{keys}</dt>
+                  <dd className="text-muted-foreground">{what}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <p className="font-bold">Take it with you</p>
-          <div className="flex flex-wrap gap-2 [&>*]:px-5">
+        <div className="order-4 flex min-w-0 flex-col border-border max-lg:border-b lg:order-4 lg:border-r lg:border-t">
+          <button
+            type="button"
+            onClick={wiggleIt}
+            className="display min-h-14 flex-1 bg-[#ff5436] px-4 text-2xl text-black transition-colors hover:bg-[#ff7a62]"
+          >
+            Wiggle it
+          </button>
+          <div
+            role="group"
+            aria-label="This frame"
+            className="grid grid-cols-7"
+          >
+            <ToolButton
+              label="New frame (N)"
+              Icon={Plus}
+              disabled={frames.length >= MAX_FRAMES}
+              onClick={() => insert(blank(size))}
+            />
+            <ToolButton
+              label="Duplicate (Ctrl D)"
+              Icon={CopyPlus}
+              disabled={frames.length >= MAX_FRAMES}
+              onClick={() => insert([...frame])}
+            />
+            <ToolButton label="Copy (Ctrl C)" Icon={Copy} onClick={copy} />
+            <ToolButton
+              label="Paste (Ctrl V)"
+              Icon={ClipboardPaste}
+              disabled={!held || frames.length >= MAX_FRAMES}
+              onClick={paste}
+            />
+            <ToolButton
+              label="Move earlier (Alt Left)"
+              Icon={ChevronLeft}
+              disabled={at === 0}
+              onClick={() => reorder(at, at - 1)}
+            />
+            <ToolButton
+              label="Move later (Alt Right)"
+              Icon={ChevronRight}
+              disabled={at === frames.length - 1}
+              onClick={() => reorder(at, at + 1)}
+            />
+            <ToolButton
+              label="Delete this frame (Delete)"
+              Icon={Trash2}
+              onClick={remove}
+            />
+          </div>
+        </div>
+        <div className="order-3 min-w-0 border-border lg:order-5 lg:border-t">
+          <Strip
+            drawing={drawing}
+            at={at}
+            onLook={look}
+            onReorder={reorder}
+            onAdd={() => insert(blank(size))}
+          />
+        </div>
+        <div className="order-7 flex min-w-0 flex-col justify-between gap-2 border-border p-3 max-lg:border-t lg:order-6 lg:border-l lg:border-t">
+          <p
+            role="status"
+            className="line-clamp-2 min-h-10 text-sm leading-5 text-muted-foreground"
+          >
+            {note || "It saves itself in this browser as you go."}
+          </p>
+          <div className="grid grid-cols-[1.7fr_1fr_1fr] gap-2 [&>*]:px-2">
             <button
               type="button"
               className="btn"
-              onClick={async () => {
-                const { type, bytes } = await windowsCursor(sprite());
-                save(`my-cursor.${type}`, bytes, "application/octet-stream");
-              }}
+              disabled={busy}
+              onClick={exportWindows}
             >
-              Windows .{frames.length > 1 ? "ani" : "cur"}
+              Save .{frames.length > 1 ? "ani" : "cur"}
             </button>
             <button
               type="button"
               className="btn-line"
-              onClick={async () => {
-                const url = await pngUrl(svgFile(sprite(), { size: 32 }), 32);
-                const data = await (await fetch(url)).arrayBuffer();
-                save("my-cursor.png", new Uint8Array(data), "image/png");
-              }}
+              disabled={busy}
+              onClick={exportPng}
             >
               PNG
             </button>
             <button
               type="button"
               className="btn-line"
-              title="The text format this site draws from, ready for a pull request"
-              onClick={() =>
-                save("my-cursor.pix", toSprite(drawing), "text/plain")
-              }
+              disabled={busy}
+              onClick={exportPix}
             >
               .pix
             </button>
           </div>
         </div>
       </div>
-
-      <section
-        aria-labelledby="start"
-        className="flex flex-col gap-5 lg:col-span-2"
-      >
-        <h2 id="start" className="display text-3xl md:text-4xl">
-          Or start from one of ours
-        </h2>
-        <div className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-12">
-          {sprites.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              title={item.name}
-              aria-label={`Open ${item.name}`}
-              onClick={() => void open(item.id)}
-              className="flex aspect-square items-center justify-center bg-muted transition-colors hover:bg-foreground/20"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/art/${item.id}.svg`} alt="" className="w-3/5" />
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          className="link self-start text-sm"
-          onClick={() => {
-            change(empty(size));
-            setAt(0);
-          }}
-        >
-          Clear everything
-        </button>
-      </section>
     </div>
   );
 }
@@ -452,11 +809,14 @@ function ToolButton({
   label,
   Icon,
   pressed,
+  dark,
   ...props
 }: {
   label: string;
   Icon: LucideIcon;
   pressed?: boolean;
+  /** Sits on the black bar in either theme. */
+  dark?: boolean;
   disabled?: boolean;
   onClick: () => void;
 }) {
@@ -467,231 +827,19 @@ function ToolButton({
       aria-label={label}
       aria-pressed={pressed}
       className={cn(
-        "flex size-11 items-center justify-center transition-colors disabled:opacity-30",
-        pressed ? "bg-foreground text-background" : "hover:bg-muted"
+        "flex h-11 min-w-0 items-center justify-center transition-colors disabled:opacity-30",
+        dark
+          ? cn(
+              "h-full w-12",
+              pressed ? "bg-white text-black" : "hover:bg-white/20"
+            )
+          : pressed
+            ? "bg-foreground text-background"
+            : "hover:bg-muted"
       )}
       {...props}
     >
       <Icon className="size-5" aria-hidden="true" />
     </button>
-  );
-}
-
-/** The canvas itself. One stroke is one step to undo. */
-function Board({
-  frame,
-  ghost,
-  size,
-  grid,
-  hotspot,
-  tool,
-  color,
-  onStroke,
-  onPick,
-  onHotspot,
-  onShift,
-}: {
-  frame: Frame;
-  ghost?: Frame;
-  size: number;
-  grid: boolean;
-  hotspot: [number, number];
-  tool: Tool;
-  color: string;
-  onStroke: (frame: Frame) => void;
-  onPick: (color: string) => void;
-  onHotspot: (hotspot: [number, number]) => void;
-  onShift: (dx: number, dy: number) => void;
-}) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [stroke, setStroke] = useState<Frame | null>(null);
-  const last = useRef(-1);
-  const shown = stroke ?? frame;
-
-  useEffect(() => {
-    const context = canvas.current!.getContext("2d")!;
-    const cell = canvas.current!.width / size;
-    const paint = (cells: Frame) =>
-      cells.forEach((value, i) => {
-        if (!value) return;
-        context.fillStyle = value;
-        context.fillRect(
-          (i % size) * cell,
-          Math.floor(i / size) * cell,
-          cell,
-          cell
-        );
-      });
-    // Paper with a faint check, so white and nothing look different.
-    for (let i = 0; i < size * size; i++) {
-      context.fillStyle =
-        ((i % size) + Math.floor(i / size)) % 2 ? "#efe8da" : "#e4dbc9";
-      context.fillRect(
-        (i % size) * cell,
-        Math.floor(i / size) * cell,
-        cell,
-        cell
-      );
-    }
-    if (ghost) {
-      context.globalAlpha = 0.22;
-      paint(ghost);
-      context.globalAlpha = 1;
-    }
-    paint(shown);
-    if (grid) {
-      context.strokeStyle = "rgba(0,0,0,0.1)";
-      context.beginPath();
-      for (let i = 1; i < size; i++) {
-        context.moveTo(i * cell, 0);
-        context.lineTo(i * cell, size * cell);
-        context.moveTo(0, i * cell);
-        context.lineTo(size * cell, i * cell);
-      }
-      context.stroke();
-    }
-    context.lineWidth = 6;
-    context.strokeStyle = "#ffffff";
-    context.strokeRect(hotspot[0] * cell, hotspot[1] * cell, cell, cell);
-    context.lineWidth = 3;
-    context.strokeStyle = "#2a4bff";
-    context.strokeRect(hotspot[0] * cell, hotspot[1] * cell, cell, cell);
-    context.lineWidth = 1;
-  }, [shown, ghost, size, grid, hotspot]);
-
-  const cellAt = (event: PointerEvent) => {
-    const box = canvas.current!.getBoundingClientRect();
-    const clamp = (value: number) => Math.min(size - 1, Math.max(0, value));
-    const x = clamp(
-      Math.floor(((event.clientX - box.left) / box.width) * size)
-    );
-    const y = clamp(
-      Math.floor(((event.clientY - box.top) / box.height) * size)
-    );
-    return y * size + x;
-  };
-  // The right button always rubs out, whichever tool is up.
-  const ink = (event: PointerEvent) =>
-    tool === "erase" || event.buttons === 2 ? null : color;
-
-  return (
-    <canvas
-      ref={canvas}
-      width={960}
-      height={960}
-      tabIndex={0}
-      role="application"
-      aria-label={`Drawing area, ${size} by ${size}. Arrow keys move the drawing.`}
-      onContextMenu={(event) => event.preventDefault()}
-      onKeyDown={(event) => {
-        const step = {
-          ArrowLeft: [-1, 0],
-          ArrowRight: [1, 0],
-          ArrowUp: [0, -1],
-          ArrowDown: [0, 1],
-        }[event.key];
-        if (!step) return;
-        event.preventDefault();
-        onShift(step[0], step[1]);
-      }}
-      onPointerDown={(event) => {
-        const cell = cellAt(event);
-        if (tool === "hotspot")
-          return onHotspot([cell % size, Math.floor(cell / size)]);
-        if (tool === "pick") {
-          const picked = frame[cell];
-          return picked ? onPick(picked) : undefined;
-        }
-        if (tool === "fill")
-          return onStroke(fill(frame, size, cell, ink(event)));
-        event.currentTarget.setPointerCapture(event.pointerId);
-        last.current = cell;
-        setStroke(frame.with(cell, ink(event)));
-      }}
-      onPointerMove={(event) => {
-        if (!stroke) return;
-        const cell = cellAt(event);
-        if (cell === last.current) return;
-        const next = [...stroke];
-        for (const step of line(size, last.current, cell))
-          next[step] = ink(event);
-        last.current = cell;
-        setStroke(next);
-      }}
-      onPointerUp={() => {
-        if (stroke) onStroke(stroke);
-        setStroke(null);
-      }}
-      onPointerCancel={() => setStroke(null)}
-      className={cn(
-        "aspect-square w-full max-w-[44rem] touch-none",
-        tool === "hotspot" ? "cursor-crosshair" : "cursor-cell"
-      )}
-    />
-  );
-}
-
-/** At its real size, moving, as the actual cursor, on light and dark. */
-function Preview({ drawing }: { drawing: Drawing }) {
-  const { size, frames, fps, hotspot } = drawing;
-  const [tick, setTick] = useState(0);
-  const [cursor, setCursor] = useState<string>();
-  const now = tick % frames.length;
-
-  useEffect(() => {
-    if (frames.length < 2) return;
-    const timer = setInterval(() => setTick((value) => value + 1), 1000 / fps);
-    return () => clearInterval(timer);
-  }, [frames.length, fps]);
-
-  useEffect(() => {
-    let current = true;
-    const timer = setTimeout(async () => {
-      const source = decodeURIComponent(
-        preview(frames[0], size).replace(
-          "data:image/svg+xml;charset=utf-8,",
-          ""
-        )
-      );
-      const [one, two] = await Promise.all([
-        pngUrl(source, 32),
-        pngUrl(source, 64),
-      ]);
-      const [x, y] = hotspot.map((v) => Math.floor(((v + 0.5) / size) * 32));
-      if (current)
-        setCursor(
-          `image-set(url("${one}") 1x, url("${two}") 2x) ${x} ${y}, auto`
-        );
-    }, 120);
-    return () => {
-      current = false;
-      clearTimeout(timer);
-    };
-  }, [frames, size, hotspot]);
-
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="font-bold">Try it here</p>
-      <div className="grid grid-cols-2">
-        {["bg-white", "bg-black"].map((tone) => (
-          <div
-            key={tone}
-            style={{ cursor }}
-            className={cn(
-              "flex h-32 items-center justify-center border border-border",
-              tone
-            )}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={preview(frames[now], size)}
-              alt=""
-              draggable={false}
-              className="size-8 [image-rendering:pixelated]"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }

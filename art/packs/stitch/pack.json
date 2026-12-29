@@ -1,0 +1,13 @@
+{
+  "name": "Stitch",
+  "about": "Denim offcuts, cream thread and one good red button. A needle writes, a zip resizes, and a hem gets sewn while you wait.",
+  "tags": ["handmade", "textile", "warm"],
+  "ground": "marigold",
+  "colors": {
+    "Denim": "#3a6fe0",
+    "Thread": "#fff1d0",
+    "Button": "#f4492f",
+    "Edge": "#16204a"
+  },
+  "added": "2026-12-29"
+}

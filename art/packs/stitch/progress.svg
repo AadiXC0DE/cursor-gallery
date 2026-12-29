@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" data-hotspot="4 3">
+  <path d="M4.78 3.23 Q4 2.6 4 3.6 L4 18.18 Q4 19.18 4.76 18.53 L7.38 16.27 Q8.14 15.62 8.56 16.54 L10.54 20.93 Q10.96 21.84 11.86 21.42 L13.9 20.48 Q14.8 20.06 14.37 19.16 L12.42 15.05 Q11.99 14.14 12.99 14.07 L16.62 13.78 Q17.62 13.7 16.84 13.07 Z" fill="#3a6fe0" stroke="#16204a" stroke-width="2.8" paint-order="stroke"/>
+  <path d="M6.06 6.73 Q5.9 6.6 5.9 6.8 L5.9 14.84 Q5.9 15.04 6.05 14.91 L8.68 12.66 Q8.83 12.53 8.91 12.71 L11.82 19.13 Q11.9 19.31 12.08 19.23 L12.08 19.23 Q12.26 19.14 12.18 18.96 L9.18 12.65 Q9.09 12.47 9.29 12.45 L12.54 12.19 Q12.74 12.18 12.59 12.05 Z" stroke="#fff1d0" stroke-width="1.15" stroke-dasharray="1.7 1.6"/>
+  <g data-loop="rotate: 0 200 180 360" data-times="0 0.42 0.5 1" data-dur="1.6" data-origin="23.4 23.4">
+    <circle cx="23.4" cy="23.4" r="6.6" fill="#f4492f" stroke="#16204a" stroke-width="2.6" paint-order="stroke"/>
+    <circle cx="23.4" cy="23.4" r="4.62" stroke="#ff8d74" stroke-width="1.06"/>
+    <circle cx="21.4" cy="21.4" r="1.2" fill="#16204a"/>
+    <circle cx="25.4" cy="21.4" r="1.2" fill="#16204a"/>
+    <circle cx="25.4" cy="25.4" r="1.2" fill="#16204a"/>
+    <circle cx="21.4" cy="25.4" r="1.2" fill="#16204a"/>
+    <path d="M21.4 21.4 L25.4 25.4 M25.4 21.4 L21.4 25.4" stroke="#fff1d0" stroke-width="1.3"/>
+  </g>
+</svg>

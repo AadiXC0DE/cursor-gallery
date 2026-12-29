@@ -25,6 +25,9 @@ interface Piece {
   flip: number;
   turning: number;
   flipping: number;
+  /** Seconds left lying on the floor. */
+  rest: number;
+  landed: boolean;
 }
 
 const MOST = 420;
@@ -64,6 +67,8 @@ export function confetti({
       flip: Math.random() * Math.PI * 2,
       turning: (Math.random() - 0.5) * 7,
       flipping: (4 + Math.random() * 9) * (Math.random() < 0.5 ? -1 : 1),
+      rest: 0,
+      landed: false,
     });
   };
 
@@ -104,19 +109,47 @@ export function confetti({
       const paths = sides.map(() => new Path2D());
       // Thrown paper stops almost at once, then only drifts.
       const slow = 1 - Math.exp(-2.6 * dt);
+      const calm = 1 - Math.exp(-12 * dt);
       live = live.filter((piece) => {
-        piece.turn += piece.turning * dt;
-        piece.flip += piece.flipping * dt;
+        if (piece.landed) {
+          const near = Math.abs(piece.x - pointer.x) + stage.height - pointer.y;
+          if (pointer.inside && speed > 200 && near < 130) {
+            // Swept up again.
+            piece.landed = false;
+            piece.vx = (pointer.dx / dt) * 0.5 + (Math.random() - 0.5) * 200;
+            piece.vy = -260 - Math.random() * 320;
+          }
+          piece.rest -= dt;
+        }
+        if (piece.landed) {
+          // Lies down flat, and after a while slips off the bottom.
+          const lie = Math.round(piece.turn / Math.PI) * Math.PI;
+          const show = Math.round(piece.flip / Math.PI) * Math.PI + 1.05;
+          piece.turn += (lie - piece.turn) * calm;
+          piece.flip += (show - piece.flip) * calm;
+          piece.vx *= 1 - calm;
+          piece.vy = piece.rest < 0 ? 70 : 0;
+        } else {
+          piece.turn += piece.turning * dt;
+          piece.flip += piece.flipping * dt;
+        }
         const flat = Math.cos(piece.flip);
         const ux = Math.cos(piece.turn);
         const uy = Math.sin(piece.turn);
         // Edge-on it drops. Tilted it catches the air and slides sideways.
-        const slide = Math.sin(piece.flip) * flat * 170;
-        piece.vx += (-uy * slide - piece.vx) * slow;
-        piece.vy += (fall * (1.25 - 0.6 * Math.abs(flat)) - piece.vy) * slow;
+        if (!piece.landed) {
+          const slide = Math.sin(piece.flip) * flat * 170;
+          piece.vx += (-uy * slide - piece.vx) * slow;
+          piece.vy += (fall * (1.25 - 0.6 * Math.abs(flat)) - piece.vy) * slow;
+        }
         piece.x += piece.vx * dt;
         piece.y += piece.vy * dt;
         if (piece.y > stage.height + size) return false;
+        const floor = stage.height - size * 0.3 - Math.abs(piece.turning) * 2;
+        if (!piece.landed && piece.vy > 0 && piece.y > floor) {
+          piece.landed = true;
+          piece.rest = 0.8 + Math.abs(piece.flipping) * 0.16;
+        }
 
         // Flipping about its long axis squeezes only the short one.
         const { x, y, long, wide } = piece;

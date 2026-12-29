@@ -73,7 +73,7 @@ export default function SearchDialog({
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed left-1/2 top-[12vh] z-50 w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 bg-background shadow-2xl ring-1 ring-border"
+          className="fixed left-1/2 top-[12vh] z-50 w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 border-2 border-foreground bg-background"
         >
           <Dialog.Title className="sr-only">Search the gallery</Dialog.Title>
           <input

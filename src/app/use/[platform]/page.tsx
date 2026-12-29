@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Code } from "@/components/code/code";
 import { Breadcrumbs, JsonLd } from "@/components/seo/json-ld";
+import { arrange, wall } from "@/components/site/arrange";
+import { Scene } from "@/components/site/scene";
+import { SceneHeader } from "@/components/site/scene-header";
 import { SnippetPicker } from "@/components/site/snippet-picker";
 import { PLATFORMS } from "@/content/platforms";
-import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
+import { GROUNDS, type Ground } from "@/lib/art/grounds";
+import { getPacks } from "@/lib/art/load";
 import { tilesFor } from "@/lib/summary";
-import { cn } from "@/lib/utils";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
@@ -18,6 +21,30 @@ const PICKS =
   "quiet-arrow pencil quiet-petals pixel-arrow penguin hand-point quiet-stack rocket cat pixel-ghost match rubber-duck".split(
     " "
   );
+
+/** For the guides that end at a download: what to say, and on which ground. */
+const DESKTOPS: Record<string, { ground: Ground; text: string } | undefined> = {
+  windows: {
+    ground: "sky",
+    text: "Choose a pack, or build one from several.",
+  },
+  mac: {
+    ground: "marigold",
+    text: "Every pack has a .cape file, and so does one you mix yourself.",
+  },
+  linux: {
+    ground: "lilac",
+    text: "Every pack has a Linux download, and so does one you mix yourself.",
+  },
+  obs: {
+    ground: "lemon",
+    text: "OBS records the pointer you use. Choose one people can follow.",
+  },
+  chromebook: {
+    ground: "sky",
+    text: "These won’t install on a Chromebook, but their CSS works on any website.",
+  },
+};
 
 type Props = { params: Promise<{ platform: string }> };
 
@@ -45,8 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PlatformPage({ params }: Props) {
   const platform = await find(params);
   if (!platform) notFound();
-  const dark = DARK_GROUNDS.includes(platform.ground);
-  const desktop = platform.id === "windows" || platform.id === "mac";
+  const desktop = DESKTOPS[platform.id];
 
   return (
     <>
@@ -69,33 +95,13 @@ export default async function PlatformPage({ params }: Props) {
           })),
         }}
       />
-      <header
-        className={cn("pt-16", dark ? "text-white" : "text-black")}
-        style={{ background: GROUNDS[platform.ground] }}
+      <SceneHeader
+        ground={platform.ground}
+        actors={arrange(platform.art, PLATFORMS.indexOf(platform) + 4)}
       >
-        <div className="shell grid gap-10 py-14 md:py-20 lg:grid-cols-[1.6fr_1fr] lg:items-center">
-          <div className="flex flex-col gap-6">
-            <h1 className="display text-5xl md:text-7xl">{platform.title}</h1>
-            <p className="max-w-2xl text-lg leading-relaxed">
-              {platform.answer}
-            </p>
-          </div>
-          <div
-            className="flex items-center gap-[6%] lg:justify-end"
-            aria-hidden="true"
-          >
-            {platform.art.map((art) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={art}
-                src={`/art/${art}.svg`}
-                alt=""
-                className="w-24 md:w-28"
-              />
-            ))}
-          </div>
-        </div>
-      </header>
+        <h1 className="display text-5xl md:text-7xl">{platform.title}</h1>
+        <p className="max-w-2xl text-lg leading-relaxed">{platform.answer}</p>
+      </SceneHeader>
 
       <div className="shell grid gap-14 pt-14 md:pt-20 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
         <section aria-labelledby="steps" className="flex flex-col gap-8">
@@ -117,6 +123,17 @@ export default async function PlatformPage({ params }: Props) {
               </li>
             ))}
           </ol>
+          {platform.links && (
+            <ul className="flex flex-wrap gap-x-7 gap-y-3 font-semibold">
+              {platform.links.map(({ label, href }) => (
+                <li key={href}>
+                  <Link href={href} className="link">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
           {platform.notes && (
             <div className="flex flex-col gap-3 border-t-2 border-border pt-7">
               <h2 className="text-lg font-bold">Good to know</h2>
@@ -147,17 +164,28 @@ export default async function PlatformPage({ params }: Props) {
             <Code key={block.title} {...block} />
           ))}
           {desktop && (
-            <div className="flex flex-col items-start gap-6 bg-muted p-7">
-              <p className="text-lg leading-relaxed">
-                {platform.id === "windows"
-                  ? "Choose a pack, or build one from several."
-                  : "The same packs work once they are imported."}
+            <div
+              className="relative flex min-h-[26rem] flex-col items-start justify-end gap-5 overflow-hidden p-6 text-black md:p-8"
+              style={{ background: GROUNDS[desktop.ground] }}
+            >
+              <Scene
+                actors={wall(
+                  getPacks().map(({ id }) => `${id}~arrow`),
+                  { cols: 7, rows: 3, size: 17 }
+                )}
+                className="bottom-48"
+              />
+              <p className="relative z-10 max-w-md text-lg leading-relaxed">
+                {desktop.text}
               </p>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/packs" className="btn">
+              <div className="relative z-10 flex flex-wrap gap-3">
+                <Link href="/packs" className="btn-ink">
                   Pointer packs
                 </Link>
-                <Link href="/mix" className="btn-line">
+                <Link
+                  href="/mix"
+                  className="btn-line border-black/40 hover:border-black"
+                >
                   Mix your own
                 </Link>
               </div>

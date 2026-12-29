@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none"
+  data-name="Quarter Past"
+  data-about="A quarter that ticks round the dial and fills the lot over links"
+  data-tags="minimal"
+  data-ground="sky"
+  data-hotspot="17 17"
+  data-added="2026-12-29">
+  <circle cx="17" cy="17" r="15.4" fill="#ffffff"/>
+  <circle cx="17" cy="17" r="13" fill="#ffffff" stroke="#131316" stroke-width="2.4"/>
+  <g transform="rotate(-90 17 17)">
+    <g data-loop="rotate: 0 0 98 90 90 188 180 180 278 270 270 368 360" data-times="0 0.17 0.21 0.25 0.42 0.46 0.5 0.67 0.71 0.75 0.92 0.96 1" data-dur="4.4">
+      <circle cx="17" cy="17" r="5" stroke="#ff4b2b" stroke-width="10" stroke-dasharray="31.416 31.416" stroke-dashoffset="23.562" data-hover="strokeDashoffset: 0" data-press="strokeDashoffset: 15.708"/>
+    </g>
+  </g>
+</svg>

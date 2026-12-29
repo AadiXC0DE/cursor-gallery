@@ -23,7 +23,7 @@ export const TAGS: Record<string, { title: string; about: string }> = {
   animals: {
     title: "Cute animal cursors",
     about:
-      "Cats, dogs, ducks and a woodpecker with a purpose. Each one does something when it finds a link.",
+      "Cats, dogs, a sloth and a woodpecker with a purpose. Each one does something when it finds a link.",
   },
   magic: {
     title: "Magic and fantasy cursors",
@@ -32,12 +32,12 @@ export const TAGS: Record<string, { title: string; about: string }> = {
   toys: {
     title: "Fun cursors to play with",
     about:
-      "Yo-yos, slinkies and a disco ball. Entirely unnecessary, which is the point.",
+      "Yo-yos, slinkies and a very nervous bowling pin. Entirely unnecessary, which is the point.",
   },
   tools: {
     title: "Tool cursors",
     about:
-      "Pencils, screwdrivers and scissors, for portfolios of people who make things.",
+      "Pencils, screwdrivers and a stapler that bites, for portfolios of people who make things.",
   },
   retro: {
     title: "Retro cursors",
@@ -60,7 +60,8 @@ export const TAGS: Record<string, { title: string; about: string }> = {
   },
   food: {
     title: "Food cursors",
-    about: "Pizza, bubble tea and a chilli you should be careful with.",
+    about:
+      "Pizza, ramen, a pancake in mid air and a chilli you should be careful with.",
   },
   travel: {
     title: "Travel cursors",
@@ -68,14 +69,17 @@ export const TAGS: Record<string, { title: string; about: string }> = {
   },
   space: {
     title: "Space cursors",
-    about: "Rockets, moons and a UFO with an interest in cows.",
+    about:
+      "Rockets, moons and two flying saucers, one after cows and one after gnomes.",
   },
   weather: {
     title: "Weather cursors",
-    about: "Clouds, snow and lightning, with an umbrella just in case.",
+    about:
+      "Clouds, snow and one storm with a temper, with an umbrella just in case.",
   },
   music: {
     title: "Music cursors",
-    about: "A record, a tape, a metronome and one hand at a concert.",
+    about:
+      "A trumpet, a violin that smokes, a metronome and one hand at a concert.",
   },
 };

@@ -1,12 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { GameFrame, type Round } from "./frame";
+import { burst, onReshape, play } from "./feel";
+import { GameFrame, useCoarse, type Round } from "./frame";
 
 const FLOCKS = [5, 9, 14];
 const SIZE = 46;
 /** How close the dog gets before a duckling runs. */
 const FEAR = 150;
+/** Shares of the field's short side. Every pond is a tighter fit. */
+const PONDS = [0.21, 0.185, 0.165];
+/** When the light starts to go, and when it is gone. */
+const DUSK = 130_000;
+const NIGHT = 180_000;
+const DOG = 84;
 
 /** Grass here and there, as shares of the field. */
 const TUFTS = [
@@ -38,7 +45,7 @@ interface Duck {
 
 export function Herd() {
   return (
-    <GameFrame id="herd" pointer="dog">
+    <GameFrame id="herd" pointer="dog" countdown>
       {(round) => <Meadow round={round} />}
     </GameFrame>
   );
@@ -49,18 +56,30 @@ function Meadow({ round: { field, setStatus, finish } }: { round: Round }) {
   const [pond, setPond] = useState<{ x: number; y: number; r: number }>();
   const flock = useRef<HTMLDivElement>(null);
   const started = useRef(0);
+  const dark = useRef<HTMLDivElement>(null);
+  const paw = useRef<HTMLImageElement>(null);
+  const water = useRef<SVGSVGElement>(null);
+  const finger = useCoarse();
   const count = FLOCKS[level];
 
   // The pond moves: right, left, then the middle.
   useEffect(() => {
-    const { clientWidth: w, clientHeight: h } = field.current!;
-    const next = {
-      x: [w * 0.8, w * 0.2, w * 0.5][level],
-      y: [h * 0.58, h * 0.4, h * 0.54][level],
-      r: Math.min(w, h) * 0.19,
+    const box = field.current!;
+    const dig = () => {
+      const { clientWidth: w, clientHeight: h } = box;
+      setPond({
+        x: [w * 0.8, w * 0.2, w * 0.5][level],
+        y: [h * 0.58, h * 0.4, h * 0.54][level],
+        r: Math.max(Math.min(w, h) * PONDS[level], 74),
+      });
     };
-    const timer = setTimeout(() => setPond(next));
-    return () => clearTimeout(timer);
+    const timer = setTimeout(dig);
+    // A turned phone would leave the pond off the screen.
+    const stop = onReshape(box, dig);
+    return () => {
+      clearTimeout(timer);
+      stop();
+    };
   }, [level, field]);
 
   useEffect(() => {
@@ -117,7 +136,15 @@ function Meadow({ round: { field, setStatus, finish } }: { round: Round }) {
         ax -= Math.max(0, duck.x - w + edge) * 16;
         ay += Math.max(0, edge + 40 - duck.y) * 16;
         ay -= Math.max(0, duck.y - h + edge) * 16;
-        duck.home = toPond < pond.r * 0.84;
+        if (toPond < pond.r * 0.84) {
+          duck.home = true;
+          play("splash");
+          burst(box, duck.x, duck.y, ["extras~drop"], 5, 18);
+          water.current?.animate(
+            [{ transform: "scale(1.05)" }, { transform: "scale(1)" }],
+            { duration: 220, easing: "ease-out" }
+          );
+        }
       }
       for (const other of ducks) {
         if (other === duck || other.home !== duck.home) continue;
@@ -134,6 +161,7 @@ function Meadow({ round: { field, setStatus, finish } }: { round: Round }) {
     };
 
     const step = (time: number) => {
+      if (!dark.current) return;
       frame = requestAnimationFrame(step);
       const dt = Math.min((time - last) / 1000, 1 / 30);
       last = time;
@@ -156,14 +184,33 @@ function Meadow({ round: { field, setStatus, finish } }: { round: Round }) {
 
       if (nextLevel) return;
       const left = ducks.filter(({ home }) => !home).length;
-      const seconds = Math.floor((time - started.current) / 1000);
+      const age = time - started.current;
+      const night = Math.ceil((NIGHT - age) / 1000);
+      dark.current!.style.opacity = String(
+        Math.max(0, Math.min(1, (age - DUSK) / (NIGHT - DUSK))) * 0.72
+      );
+      if (left && age > NIGHT) {
+        nextLevel = window.setTimeout(
+          () =>
+            finish(0, {
+              lost: true,
+              note: `${left} still dry at pond ${level + 1} of ${FLOCKS.length}.`,
+            }),
+          700
+        );
+        return;
+      }
       setStatus(
-        `Pond ${level + 1} of ${FLOCKS.length}, ${left} to go, ${seconds} s`
+        `Pond ${level + 1} of ${FLOCKS.length}, ${left} to go, ${age > DUSK ? `dark in ${night} s` : `${Math.floor(age / 1000)} s`}`
       );
       if (left) return;
       if (level + 1 === FLOCKS.length) finish(time - started.current);
       // A moment to enjoy it before the next lot.
-      else nextLevel = window.setTimeout(() => setLevel(level + 1), 900);
+      else {
+        play("pop");
+        burst(box, pond.x, pond.y, ["extras~drop", "extras~duckling"], 10, 40);
+        nextLevel = window.setTimeout(() => setLevel(level + 1), 900);
+      }
     };
     frame = requestAnimationFrame(step);
 
@@ -171,16 +218,20 @@ function Meadow({ round: { field, setStatus, finish } }: { round: Round }) {
       const rect = box.getBoundingClientRect();
       dog.x = event.clientX - rect.left;
       dog.y = event.clientY - rect.top;
+      if (event.pointerType !== "mouse" && paw.current)
+        paw.current.style.transform = `translate(${dog.x - DOG / 2}px, ${dog.y - DOG / 2}px)`;
     };
     const leave = () => {
       dog.x = dog.y = -999;
     };
     box.addEventListener("pointermove", move);
+    box.addEventListener("pointerdown", move);
     box.addEventListener("pointerleave", leave);
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(nextLevel);
       box.removeEventListener("pointermove", move);
+      box.removeEventListener("pointerdown", move);
       box.removeEventListener("pointerleave", leave);
     };
   }, [pond, level, field, finish, setStatus]);
@@ -206,6 +257,7 @@ function Meadow({ round: { field, setStatus, finish } }: { round: Round }) {
       ))}
       {pond && (
         <svg
+          ref={water}
           className="absolute overflow-visible"
           style={{
             left: pond.x - pond.r,
@@ -244,6 +296,23 @@ function Meadow({ round: { field, setStatus, finish } }: { round: Round }) {
           />
         ))}
       </div>
+      {finger && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          ref={paw}
+          src="/art/dog.svg"
+          alt=""
+          width={DOG}
+          height={DOG}
+          draggable={false}
+          className="pointer-events-none absolute left-0 top-0 z-[998]"
+          style={{ transform: "translate(-200px, 0)" }}
+        />
+      )}
+      <div
+        ref={dark}
+        className="pointer-events-none absolute inset-0 z-[997] bg-[#07122e] opacity-0"
+      />
     </div>
   );
 }

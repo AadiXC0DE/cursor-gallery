@@ -1,75 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Wand" data-about="Twinkles at the tip, then produces a bunch of flowers over links" data-tags="magic pointing" data-ground="lilac" data-hotspot="7 7" data-added="2026-01-12">
-  <defs>
-    <linearGradient id="black" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a796f2"/>
-      <stop offset="0.4" stop-color="#4a35a8"/>
-      <stop offset="1" stop-color="#1f1358"/>
-    </linearGradient>
-    <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.5" stop-color="#f4eee0"/>
-      <stop offset="1" stop-color="#b9ac94"/>
-    </linearGradient>
-  </defs>
-  <path d="M17.4 1.6 Q18.01 4.79 21.2 5.4 Q18.01 6.01 17.4 9.2 Q16.79 6.01 13.6 5.4 Q16.79 4.79 17.4 1.6 Z" fill="#ffe14a" stroke="#5b2a00" stroke-width="0.5" stroke-linejoin="round" data-loop="scale: 0.35 1 0.35; rotate: 0 30 0" data-dur="1.8" data-delay="0" data-dur-hover="0.6" data-rest="scale: 1" data-origin="17.4 5.4"/>
-  <path d="M5.4 14.8 Q5.91 17.49 8.6 18 Q5.91 18.51 5.4 21.2 Q4.89 18.51 2.2 18 Q4.89 17.49 5.4 14.8 Z" fill="#ffffff" stroke="#5b2a00" stroke-width="0.5" stroke-linejoin="round" data-loop="scale: 0.35 1 0.35; rotate: 0 30 0" data-dur="2.2" data-delay="-0.9" data-dur-hover="0.6" data-rest="scale: 1" data-origin="5.4 18"/>
-  <path d="M23.4 10.5 Q23.8 12.6 25.9 13 Q23.8 13.4 23.4 15.5 Q23 13.4 20.9 13 Q23 12.6 23.4 10.5 Z" fill="#ffffff" stroke="#5b2a00" stroke-width="0.5" stroke-linejoin="round" data-loop="scale: 0.35 1 0.35; rotate: 0 30 0" data-dur="1.6" data-delay="-0.5" data-dur-hover="0.6" data-rest="scale: 1" data-origin="23.4 13"/>
-  <path d="M13 23.1 Q13.37 25.03 15.3 25.4 Q13.37 25.77 13 27.7 Q12.63 25.77 10.7 25.4 Q12.63 25.03 13 23.1 Z" fill="#ffe14a" stroke="#5b2a00" stroke-width="0.5" stroke-linejoin="round" data-loop="scale: 0.35 1 0.35; rotate: 0 30 0" data-dur="2" data-delay="-1.3" data-dur-hover="0.6" data-rest="scale: 1" data-origin="13 25.4"/>
-  <g transform="rotate(-45 17 17)">
-    <g data-loop="rotate: -2 2 -2" data-loop-hover="rotate: -4 4 -4" data-dur="2.4" data-dur-hover="0.7" data-origin="17 2.9">
-      <rect x="14.6" y="2.6" width="4.8" height="34.6" rx="1.3" fill="url(#black)" stroke="#150c3d" stroke-width="1"/>
-      <path d="M14.6 9.6 V3.9 C14.6 3.2 15.2 2.6 15.9 2.6 H18.1 C18.8 2.6 19.4 3.2 19.4 3.9 V9.6 Z M14.6 31.4 H19.4 V35.9 C19.4 36.6 18.8 37.2 18.1 37.2 H15.9 C15.2 37.2 14.6 36.6 14.6 35.9 Z" fill="url(#ivory)" stroke="#150c3d" stroke-width="1" stroke-linejoin="round"/>
-      <path d="M16 11.6 V29.6" stroke="#e2dbff" stroke-width="0.9" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Wand"
+  data-about="Went floppy years ago, and answers links with a bunch of flowers"
+  data-tags="magic pointing"
+  data-ground="lilac"
+  data-hotspot="7 7"
+  data-added="2026-01-12">
+  <g data-press="rotate: -24" data-origin="26 26">
+  <g transform="translate(1.2 1.2) scale(0.95)">
+    <g data-loop="rotate: -3 2 4 1 -3" data-loop-hover="rotate: 0 9 -5 2 0" data-dur="2.2" data-dur-hover="1.6" data-origin="30 30">
+      <path d="M9 9 C19 11.4 14.6 22.4 28.6 28.4" stroke="#1d1430" stroke-width="8.4"/>
+      <path d="M9 9 C19 11.4 14.6 22.4 28.6 28.4" stroke="#5b3df0" stroke-width="5.8"/>
+      <path d="M11 10.9 C16.6 12.6 15 24.6 26.6 29.4" stroke="#3420a0" stroke-width="1.7"/>
+      <path d="M14.6 9.6 C19 12.4 18.6 20.4 24 24.2" stroke="#a99aff" stroke-width="1.3"/>
+      <path d="M12 6.6 L10.5 12.1 M26.9 23.9 L24.1 29.1" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M9 9 L9.8 9.2 M28 28.2 L28.6 28.4" stroke="#fff6e6" stroke-width="5.8"/>
+      <g data-loop="scale: 0 0" data-loop-hover="scale: 0 1.2 0.92 1 0" data-times="0 0.14 0.24 0.86 1" data-dur-hover="1.6" data-dur="2" data-rest="scale: 0" data-origin="9 9">
+        <path d="M9.6 9.6 C5 12 2.6 15.6 3.8 19.6 C8 19 10 15 9.6 9.6 Z M9.6 9.6 C12 5 15.6 2.6 19.6 3.8 C19 8 15 10 9.6 9.6 Z" fill="#3fbf5e" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M12.4 2.6 h0.01 M14.5 4.1 h0.01 M13.7 6.6 h0.01 M11.1 6.6 h0.01 M10.3 4.1 h0.01" stroke="#1d1430" stroke-width="5.2"/>
+        <path d="M12.4 2.6 h0.01 M14.5 4.1 h0.01 M13.7 6.6 h0.01 M11.1 6.6 h0.01 M10.3 4.1 h0.01" stroke="#ffffff" stroke-width="2.8"/>
+        <circle cx="12.4" cy="4.8" r="1.5" fill="#ffcf3f"/>
+        <path d="M4.8 10.2 h0.01 M6.9 11.7 h0.01 M6.1 14.2 h0.01 M3.5 14.2 h0.01 M2.7 11.7 h0.01" stroke="#1d1430" stroke-width="5.2"/>
+        <path d="M4.8 10.2 h0.01 M6.9 11.7 h0.01 M6.1 14.2 h0.01 M3.5 14.2 h0.01 M2.7 11.7 h0.01" stroke="#ffcf3f" stroke-width="2.8"/>
+        <circle cx="4.8" cy="12.4" r="1.5" fill="#ff5a4e"/>
+        <path d="M6.0 3.8 h0.01 M8.1 5.3 h0.01 M7.3 7.8 h0.01 M4.7 7.8 h0.01 M3.9 5.3 h0.01" stroke="#1d1430" stroke-width="5.2"/>
+        <path d="M6.0 3.8 h0.01 M8.1 5.3 h0.01 M7.3 7.8 h0.01 M4.7 7.8 h0.01 M3.9 5.3 h0.01" stroke="#ff4f8b" stroke-width="2.8"/>
+        <circle cx="6" cy="6" r="1.5" fill="#ffcf3f"/>
+      </g>
+    </g>
+    <g data-hover="scale: 0" data-origin="24.6 9">
+      <path d="M24.4 3.4000000000000004 Q26.3 7.9 30.799999999999997 9.8 Q26.3 11.7 24.4 16.200000000000003 Q22.5 11.7 18.0 9.8 Q22.5 7.9 24.4 3.4000000000000004 Z" fill="#ffcf3f" stroke="#1d1430" stroke-width="1.3" data-loop="scale: 1 0.7 1.1 1; rotate: 0 0 12 0" data-times="0 0.4 0.6 1" data-dur="1.8"/>
+    </g>
+    <g data-hover="scale: 0" data-origin="8 25">
+      <path d="M8 19.6 Q9.7 23.5 13.6 25.2 Q9.7 26.9 8 30.799999999999997 Q6.3 26.9 2.4000000000000004 25.2 Q6.3 23.5 8 19.6 Z" fill="#ffffff" stroke="#1d1430" stroke-width="1.3" data-loop="scale: 0.8 1.1 0.6 0.8; rotate: 0 12 0 0" data-times="0 0.3 0.7 1" data-dur="1.8"/>
     </g>
   </g>
-  <g opacity="0" data-hover="opacity: 1; scale: 5" data-origin="7 7">
-    <g transform="translate(5.6 5.6) scale(0.2)">
-      <path d="M7 7 C12 9 16 8 18.4 10.6 C14.6 13 9.6 11.6 7 7 Z M7 7 C9 12 8 16 10.6 18.4 C13 14.6 11.6 9.6 7 7 Z" fill="#43b85a" stroke="#0f4a28" stroke-width="0.8" stroke-linejoin="round"/>
-      <g>
-        <g data-loop="scale: 1 1.08 1; rotate: -10 10 -10" data-dur="0.9" data-delay="-0.3" data-origin="13.4 5">
-          <circle cx="13.4" cy="2.7" r="1.84" fill="#ff9a3c" stroke="#7a2c06" stroke-width="0.8"/>
-          <circle cx="15.59" cy="4.29" r="1.84" fill="#ff9a3c" stroke="#7a2c06" stroke-width="0.8"/>
-          <circle cx="14.75" cy="6.86" r="1.84" fill="#ff9a3c" stroke="#7a2c06" stroke-width="0.8"/>
-          <circle cx="12.05" cy="6.86" r="1.84" fill="#ff9a3c" stroke="#7a2c06" stroke-width="0.8"/>
-          <circle cx="11.21" cy="4.29" r="1.84" fill="#ff9a3c" stroke="#7a2c06" stroke-width="0.8"/>
-          <circle cx="13.4" cy="3.16" r="1.43" fill="#ff9a3c"/>
-          <circle cx="15.15" cy="4.43" r="1.43" fill="#ff9a3c"/>
-          <circle cx="14.48" cy="6.49" r="1.43" fill="#ff9a3c"/>
-          <circle cx="12.32" cy="6.49" r="1.43" fill="#ff9a3c"/>
-          <circle cx="11.65" cy="4.43" r="1.43" fill="#ff9a3c"/>
-          <circle cx="13.4" cy="5" r="1.26" fill="#ffd93b" stroke="#7a2c06" stroke-width="0.6"/>
-        </g>
-      </g>
-      <g>
-        <g data-loop="scale: 1 1.08 1; rotate: -10 10 -10" data-dur="0.9" data-delay="-0.6" data-origin="5 13.4">
-          <circle cx="5" cy="11.1" r="1.84" fill="#6fb7ff" stroke="#17307a" stroke-width="0.8"/>
-          <circle cx="7.19" cy="12.69" r="1.84" fill="#6fb7ff" stroke="#17307a" stroke-width="0.8"/>
-          <circle cx="6.35" cy="15.26" r="1.84" fill="#6fb7ff" stroke="#17307a" stroke-width="0.8"/>
-          <circle cx="3.65" cy="15.26" r="1.84" fill="#6fb7ff" stroke="#17307a" stroke-width="0.8"/>
-          <circle cx="2.81" cy="12.69" r="1.84" fill="#6fb7ff" stroke="#17307a" stroke-width="0.8"/>
-          <circle cx="5" cy="11.56" r="1.43" fill="#6fb7ff"/>
-          <circle cx="6.75" cy="12.83" r="1.43" fill="#6fb7ff"/>
-          <circle cx="6.08" cy="14.89" r="1.43" fill="#6fb7ff"/>
-          <circle cx="3.92" cy="14.89" r="1.43" fill="#6fb7ff"/>
-          <circle cx="3.25" cy="12.83" r="1.43" fill="#6fb7ff"/>
-          <circle cx="5" cy="13.4" r="1.26" fill="#ffd93b" stroke="#17307a" stroke-width="0.6"/>
-        </g>
-      </g>
-      <g>
-        <g data-loop="scale: 1 1.08 1; rotate: -12 12 -12" data-dur="0.9" data-delay="0" data-origin="6.6 6.6">
-          <circle cx="6.6" cy="3.3" r="2.64" fill="#ff6fa8" stroke="#7d1244" stroke-width="0.8"/>
-          <circle cx="9.74" cy="5.58" r="2.64" fill="#ff6fa8" stroke="#7d1244" stroke-width="0.8"/>
-          <circle cx="8.54" cy="9.27" r="2.64" fill="#ff6fa8" stroke="#7d1244" stroke-width="0.8"/>
-          <circle cx="4.66" cy="9.27" r="2.64" fill="#ff6fa8" stroke="#7d1244" stroke-width="0.8"/>
-          <circle cx="3.46" cy="5.58" r="2.64" fill="#ff6fa8" stroke="#7d1244" stroke-width="0.8"/>
-          <circle cx="6.6" cy="3.96" r="2.05" fill="#ff6fa8"/>
-          <circle cx="9.11" cy="5.78" r="2.05" fill="#ff6fa8"/>
-          <circle cx="8.15" cy="8.74" r="2.05" fill="#ff6fa8"/>
-          <circle cx="5.05" cy="8.74" r="2.05" fill="#ff6fa8"/>
-          <circle cx="4.09" cy="5.78" r="2.05" fill="#ff6fa8"/>
-          <circle cx="6.6" cy="6.6" r="1.81" fill="#ffd93b" stroke="#7d1244" stroke-width="0.6"/>
-        </g>
-      </g>
-    </g>
   </g>
 </svg>

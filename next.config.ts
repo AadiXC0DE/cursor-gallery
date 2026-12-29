@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // Marks files that must match the page that asks for them.
+  env: {
+    BUILD: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 8) ?? "local",
+  },
   pageExtensions: ["ts", "tsx", "mdx"],
   serverExternalPackages: ["esbuild", "sharp"],
   async headers() {

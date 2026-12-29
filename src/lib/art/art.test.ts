@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { COLLECTIONS } from "@/content/collections";
 import { PLATFORMS } from "@/content/platforms";
 import { TAGS } from "@/content/tags";
-import { WALL } from "@/lib/featured";
+import { PILE, WALL } from "@/lib/featured";
 import { getPosts } from "@/lib/journal";
 import { GROUNDS } from "./grounds";
 import { htmlSource } from "./html";
@@ -25,7 +25,7 @@ import {
   walk,
 } from "./render";
 import { ROLE_IDS } from "./roles";
-import type { Art } from "./types";
+import type { Art, ArtNode } from "./types";
 import { ani, cur } from "./windows";
 
 const cursors = getCursors();
@@ -78,7 +78,7 @@ describe("the collection", () => {
         Object.keys(roles).map((role) => `${id}~${role}`)
       ),
     ];
-    expect(WALL.filter((id) => !ids.includes(id))).toEqual([]);
+    expect([...WALL, ...PILE].filter((id) => !ids.includes(id))).toEqual([]);
     for (const { id, cursors: set } of COLLECTIONS)
       expect(
         set.filter((name) => !ids.includes(name)),
@@ -179,6 +179,26 @@ describe("generated code", () => {
       expect(html.match(shapes)?.length).toBe(
         htmlSource(cursor).match(shapes)?.length
       );
+    }
+  );
+});
+
+describe("the house style", () => {
+  it.each(cursors.map((cursor) => [cursor.id, cursor] as const))(
+    "%s reacts to a press",
+    (_, cursor) => {
+      expect(motions(cursor).some(({ press }) => press)).toBe(true);
+    }
+  );
+
+  it.each(cursors.map((cursor) => [cursor.id, cursor] as const))(
+    "%s is flat",
+    (_, cursor) => {
+      const tags = (nodes: ArtNode[]): string[] =>
+        nodes.flatMap((node) => [node.tag, ...tags(node.children)]);
+      expect(
+        tags(cursor.nodes).filter((tag) => /gradient|^filter$/i.test(tag))
+      ).toEqual([]);
     }
   );
 });

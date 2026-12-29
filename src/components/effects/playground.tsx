@@ -61,23 +61,33 @@ export function Playground({
         fn={effect.fn}
         ground={ground}
         options={values}
+        middle={0.36}
         className={cn(
-          "flex h-[34rem] items-end pt-16 lg:h-[44rem]",
+          "flex touch-pan-y items-end pt-[24rem] lg:h-[44rem] lg:pt-16",
           dark ? "text-white" : "text-black"
         )}
       >
-        <div className="shell relative z-10 flex flex-col gap-5 pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="shell relative z-10 flex flex-col items-start gap-5 pb-8 md:flex-row md:items-end md:justify-between">
           <div
-            className="flex flex-col gap-4 pr-6 pt-6"
+            className="-ml-4 flex flex-col gap-4 pl-4 pr-6 pt-6 md:-mb-6 md:-ml-6 md:pb-6 md:pl-6"
             style={{ background: GROUNDS[ground] }}
           >
             <h1 className="display text-6xl md:text-8xl">{effect.name}</h1>
             <p className="max-w-md text-lg leading-relaxed">{effect.about}</p>
           </div>
-          <WearButton
-            item={{ kind: "effect", id: effect.id, name: effect.name }}
-            className={dark ? "btn-paper" : "btn-ink"}
-          />
+          {effect.covers ? (
+            <p
+              className="max-w-60 p-4 font-semibold leading-snug"
+              style={{ background: GROUNDS[ground] }}
+            >
+              This one covers what is under it, so give it a section of its own.
+            </p>
+          ) : (
+            <WearButton
+              item={{ kind: "effect", id: effect.id, name: effect.name }}
+              className={dark ? "btn-paper" : "btn-ink"}
+            />
+          )}
         </div>
       </RunEffect>
 
@@ -98,7 +108,7 @@ export function Playground({
           ))}
           <fieldset>
             <legend className="mb-3 text-sm font-semibold">Ground</legend>
-            <div className="flex h-11 flex-wrap items-center">
+            <div className="flex min-h-11 flex-wrap items-center">
               {(Object.keys(GROUNDS) as Ground[]).map((name) => (
                 <button
                   key={name}
@@ -107,7 +117,7 @@ export function Playground({
                   aria-pressed={ground === name}
                   onClick={() => setGround(name)}
                   className={cn(
-                    "size-7",
+                    "size-7 pointer-coarse:size-11",
                     ground === name &&
                       "relative z-10 ring-[3px] ring-foreground"
                   )}

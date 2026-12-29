@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="DNA" data-bleed="2" data-about="Turns slowly, then spins up and rewrites its base pairs" data-tags="tech" data-ground="mint" data-added="2026-01-12">
+  <g data-press="scaleX: 0.7; rotate: 14" data-origin="17 17">
   <defs>
     <clipPath id="frame">
       <rect x="4" y="0.6" width="26" height="32.8" rx="3"/>
@@ -29,5 +30,6 @@
         <path d="M8.6 -33.75 C8.6 -28.83 25.4 -25.17 25.4 -20.25 M8.6 -6.75 C8.6 -1.83 25.4 1.83 25.4 6.75 M8.6 20.25 C8.6 25.17 25.4 28.83 25.4 33.75 M8.6 47.25 C8.6 52.17 25.4 55.83 25.4 60.75 M8.6 -20.25 C8.6 -15.33 25.4 -11.67 25.4 -6.75 M8.6 6.75 C8.6 11.67 25.4 15.33 25.4 20.25 M8.6 33.75 C8.6 38.67 25.4 42.33 25.4 47.25" stroke="#ffffff" stroke-width="0.8" opacity="0.55" transform="translate(-0.6 -0.5)"/>
       </g>
     </g>
+  </g>
   </g>
 </svg>

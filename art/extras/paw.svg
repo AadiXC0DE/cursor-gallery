@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Paw" data-hotspot="17 17">
+  <path d="M10 32.6 V17 C6.6 14 6.4 9.6 9.4 7.6 C10.6 3.4 15 2.2 17 4.4 C19.4 2.2 23.6 3.4 24.6 7.6 C27.6 9.6 27.4 14 24 17 V32.6 Z" fill="#8fa0bf" stroke="#1c1830" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M10.6 24 H15 M23.4 27.6 H19" stroke="#52617f" stroke-width="2" stroke-linecap="round"/>
+  <path d="M17 11.4 C19.4 11.4 21.4 13.4 21 15.2 C20.4 17 18.4 16.4 17 16.4 C15.6 16.4 13.6 17 13 15.2 C12.6 13.4 14.6 11.4 17 11.4 Z" fill="#ff9db0"/>
+  <circle cx="11.6" cy="10.6" r="1.5" fill="#ff9db0"/><circle cx="15" cy="7.8" r="1.5" fill="#ff9db0"/><circle cx="19" cy="7.8" r="1.5" fill="#ff9db0"/><circle cx="22.4" cy="10.6" r="1.5" fill="#ff9db0"/>
+</svg>

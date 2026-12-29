@@ -1,67 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Octopus" data-about="Curls its arms, blinks, and gets excited about links" data-tags="animals" data-ground="lemon" data-added="2026-10-11">
-  <defs>
-    <radialGradient id="head" cx="38%" cy="30%" r="75%">
-      <stop offset="0" stop-color="#fae8ff"/>
-      <stop offset="0.45" stop-color="#d8b4fe"/>
-      <stop offset="1" stop-color="#7e22ce"/>
-    </radialGradient>
-    <linearGradient id="arm" x1="0" y1="18" x2="0" y2="31" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#c084fc"/>
-      <stop offset="1" stop-color="#9333ea"/>
-    </linearGradient>
-    <radialGradient id="eye" cx="45%" cy="40%" r="60%">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#e2e8f0"/>
-    </radialGradient>
-  </defs>
-  <circle cx="28" cy="8" r="0.9" stroke="#a5f3fc" stroke-width="0.5" data-loop="y: 0 -4 -8; opacity: 0 0.9 0" data-dur="2.6" data-ease="linear" data-rest="y: -3; opacity: 0.9" data-origin="28 8"/>
-  <circle cx="5.6" cy="10" r="0.7" stroke="#a5f3fc" stroke-width="0.5" data-loop="y: 0 -4 -8; opacity: 0 0.9 0" data-dur="2.6" data-ease="linear" data-delay="1.3" data-rest="y: -3; opacity: 0.9" data-origin="5.6 10"/>
-  <g data-loop="y: 0 -1.4 0" data-dur="2.4" data-dur-hover="1">
-    <g data-loop="rotate: -8 8 -8" data-loop-hover="rotate: -18 18 -18" data-dur="1.8" data-dur-hover="0.7" data-origin="10 18.6">
-      <path d="M10 18.6 C8.6 21.6 9.8 24.4 8 26.6 C7 27.8 7.6 29.4 9 29" stroke="#581c87" stroke-width="3" stroke-linecap="round"/>
-      <path d="M10 18.6 C8.6 21.6 9.8 24.4 8 26.6 C7 27.8 7.6 29.4 9 29" stroke="url(#arm)" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M10 18.6 C8.6 21.6 9.8 24.4 8 26.6 C7 27.8 7.6 29.4 9 29" stroke="#f5d0fe" stroke-width="0.6" stroke-linecap="round" stroke-dasharray="0.1 1.6" opacity="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Octopus"
+  data-about="Drums its arms like bored fingers, then throws them all up over links"
+  data-tags="animals"
+  data-ground="lemon"
+  data-added="2026-10-11">
+  <g transform="translate(17 17) scale(0.95) translate(-17 -17)">
+  <g data-press="y: 1.4">
+    <g data-hover="opacity: 0">
+      <g data-loop="rotate: 0 15 0 0 0 0" data-loop-hover="rotate: 0 12 -8 12 -8 0" data-times="0 0.1 0.18 0.3 0.6 1" data-dur="1.9" data-dur-hover="0.7" data-origin="10 21">
+        <path d="M10 21 C5.4 21 2.8 24 3.4 27.8 C3.8 30.4 6.6 30.6 7.4 28.8" stroke="#1d1430" stroke-width="6"/><path d="M10 21 C5.4 21 2.8 24 3.4 27.8 C3.8 30.4 6.6 30.6 7.4 28.8" stroke="#8f5bff" stroke-width="3.4"/>
+      </g>
     </g>
-    <g data-loop="rotate: 8 -8 8" data-loop-hover="rotate: 18 -18 18" data-dur="1.8" data-dur-hover="0.7" data-delay="0.12" data-origin="12.8 19.4">
-      <path d="M12.8 19.4 C12 22.6 13.4 25.4 12 28 C11.4 29.4 12.6 30.6 13.6 29.6" stroke="#581c87" stroke-width="3" stroke-linecap="round"/>
-      <path d="M12.8 19.4 C12 22.6 13.4 25.4 12 28 C11.4 29.4 12.6 30.6 13.6 29.6" stroke="url(#arm)" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M12.8 19.4 C12 22.6 13.4 25.4 12 28 C11.4 29.4 12.6 30.6 13.6 29.6" stroke="#f5d0fe" stroke-width="0.6" stroke-linecap="round" stroke-dasharray="0.1 1.6" opacity="0.9"/>
+    <g data-hover="opacity: 0">
+      <g data-loop="rotate: 0 0 0 0 -15 0" data-loop-hover="rotate: 0 -12 8 -12 8 0" data-times="0 0.2 0.3 0.42 0.52 1" data-dur="1.9" data-dur-hover="0.7" data-origin="24 21">
+        <path d="M24 21 C28.6 21 31.2 24 30.6 27.8 C30.2 30.4 27.4 30.6 26.6 28.8" stroke="#1d1430" stroke-width="6"/><path d="M24 21 C28.6 21 31.2 24 30.6 27.8 C30.2 30.4 27.4 30.6 26.6 28.8" stroke="#6236d6" stroke-width="3.4"/>
+      </g>
     </g>
-    <g data-loop="rotate: -8 8 -8" data-loop-hover="rotate: -18 18 -18" data-dur="1.8" data-dur-hover="0.7" data-delay="0.24" data-origin="15.8 19.8">
-      <path d="M15.8 19.8 C15.6 23 16.6 26 15.8 29.2 C15.6 30.4 16.8 31 17.4 30" stroke="#581c87" stroke-width="3" stroke-linecap="round"/>
-      <path d="M15.8 19.8 C15.6 23 16.6 26 15.8 29.2 C15.6 30.4 16.8 31 17.4 30" stroke="url(#arm)" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M15.8 19.8 C15.6 23 16.6 26 15.8 29.2 C15.6 30.4 16.8 31 17.4 30" stroke="#f5d0fe" stroke-width="0.6" stroke-linecap="round" stroke-dasharray="0.1 1.6" opacity="0.9"/>
+    <g opacity="0" data-hover="opacity: 1">
+      <g data-loop="rotate: 0 0 0" data-loop-hover="rotate: -7 6 -7" data-dur="1.9" data-dur-hover="0.36" data-origin="10 23"><path d="M10 23 C4.6 22.4 2.6 18 4 13.4 C5 10 3.6 7.6 1.8 8.6" stroke="#1d1430" stroke-width="6"/><path d="M10 23 C4.6 22.4 2.6 18 4 13.4 C5 10 3.6 7.6 1.8 8.6" stroke="#8f5bff" stroke-width="3.4"/></g>
+      <g data-loop="rotate: 0 0 0" data-loop-hover="rotate: -6 7 -6" data-dur="1.9" data-dur-hover="0.36" data-origin="24 23"><g transform="translate(34 0) scale(-1 1)"><path d="M10 23 C4.6 22.4 2.6 18 4 13.4 C5 10 3.6 7.6 1.8 8.6" stroke="#1d1430" stroke-width="6"/><path d="M10 23 C4.6 22.4 2.6 18 4 13.4 C5 10 3.6 7.6 1.8 8.6" stroke="#6236d6" stroke-width="3.4"/></g></g>
     </g>
-    <g data-loop="rotate: 8 -8 8" data-loop-hover="rotate: 18 -18 18" data-dur="1.8" data-dur-hover="0.7" data-delay="0.36" data-origin="18.2 19.8">
-      <path d="M18.2 19.8 C18.4 23 17.4 26 18.2 29.2 C18.4 30.4 17.2 31 16.6 30" stroke="#581c87" stroke-width="3" stroke-linecap="round"/>
-      <path d="M18.2 19.8 C18.4 23 17.4 26 18.2 29.2 C18.4 30.4 17.2 31 16.6 30" stroke="url(#arm)" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M18.2 19.8 C18.4 23 17.4 26 18.2 29.2 C18.4 30.4 17.2 31 16.6 30" stroke="#f5d0fe" stroke-width="0.6" stroke-linecap="round" stroke-dasharray="0.1 1.6" opacity="0.9"/>
+    <g data-loop="y: 0 0 -3 0 0 0" data-loop-hover="y: 0 -1 0 -1 0 0" data-times="0 0.12 0.22 0.3 0.6 1" data-dur="1.9" data-dur-hover="0.7">
+      <path d="M13.4 22 C13.6 26 11.4 27 12 29.6" stroke="#1d1430" stroke-width="6"/><path d="M13.4 22 C13.6 26 11.4 27 12 29.6" stroke="#8f5bff" stroke-width="3.4"/>
     </g>
-    <g data-loop="rotate: -8 8 -8" data-loop-hover="rotate: -18 18 -18" data-dur="1.8" data-dur-hover="0.7" data-delay="0.48" data-origin="21.2 19.4">
-      <path d="M21.2 19.4 C22 22.6 20.6 25.4 22 28 C22.6 29.4 21.4 30.6 20.4 29.6" stroke="#581c87" stroke-width="3" stroke-linecap="round"/>
-      <path d="M21.2 19.4 C22 22.6 20.6 25.4 22 28 C22.6 29.4 21.4 30.6 20.4 29.6" stroke="url(#arm)" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M21.2 19.4 C22 22.6 20.6 25.4 22 28 C22.6 29.4 21.4 30.6 20.4 29.6" stroke="#f5d0fe" stroke-width="0.6" stroke-linecap="round" stroke-dasharray="0.1 1.6" opacity="0.9"/>
+    <g data-loop="y: 0 0 0 -3 0 0" data-loop-hover="y: 0 0 -1 0 -1 0" data-times="0 0.12 0.24 0.34 0.42 1" data-dur="1.9" data-dur-hover="0.7">
+      <path d="M20.6 22 C20.4 26 22.6 27 22 29.6" stroke="#1d1430" stroke-width="6"/><path d="M20.6 22 C20.4 26 22.6 27 22 29.6" stroke="#6236d6" stroke-width="3.4"/>
     </g>
-    <g data-loop="rotate: 8 -8 8" data-loop-hover="rotate: 18 -18 18" data-dur="1.8" data-dur-hover="0.7" data-delay="0.6" data-origin="24 18.6">
-      <path d="M24 18.6 C25.4 21.6 24.2 24.4 26 26.6 C27 27.8 26.4 29.4 25 29" stroke="#581c87" stroke-width="3" stroke-linecap="round"/>
-      <path d="M24 18.6 C25.4 21.6 24.2 24.4 26 26.6 C27 27.8 26.4 29.4 25 29" stroke="url(#arm)" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M24 18.6 C25.4 21.6 24.2 24.4 26 26.6 C27 27.8 26.4 29.4 25 29" stroke="#f5d0fe" stroke-width="0.6" stroke-linecap="round" stroke-dasharray="0.1 1.6" opacity="0.9"/>
+    <g data-hover="scale: 0.86; y: 0.6" data-origin="17 24">
+    <g data-loop="rotate: -5 -5 -3 -5" data-loop-hover="rotate: 2 -3 3 2" data-times="0 0.5 0.75 1" data-dur="3.8" data-dur-hover="0.5" data-origin="17 24">
+      <path d="M6.4 15.6 C3.8 7 9.4 1.8 17.4 1.8 C25.6 1.8 30.6 7.4 27.8 15.6 C26.6 19 27 20.4 26 22.4 C24.4 25.4 9.8 25.4 8.2 22.4 C7.2 20.4 7.4 19 6.4 15.6 Z" fill="#8f5bff"/>
+      <path d="M24.4 4 C29 6.6 30 10.4 27.8 15.6 C26.6 19 27 20.4 26 22.4 C24.6 25 14 25.4 10.2 23.8 C20 23.6 26 17 24.4 4 Z" fill="#6236d6"/>
+      <path d="M9 10.4 C9.4 7.6 11 5.8 13.4 5" stroke="#dcc8ff" stroke-width="1.9"/>
+      <path d="M6.4 15.6 C3.8 7 9.4 1.8 17.4 1.8 C25.6 1.8 30.6 7.4 27.8 15.6 C26.6 19 27 20.4 26 22.4 C24.4 25.4 9.8 25.4 8.2 22.4 C7.2 20.4 7.4 19 6.4 15.6 Z" stroke="#1d1430" stroke-width="1.3"/>
+      <circle cx="12" cy="14.6" r="3.7" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/>
+      <circle cx="21.4" cy="14.6" r="3.7" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/>
+      <g data-loop="x: 0 0 -2.6 -2.6 0" data-loop-hover="x: -0.8 -0.8 -0.8 -0.8 -0.8" data-times="0 0.5 0.56 0.92 1" data-dur="3.8">
+        <circle cx="13" cy="15.2" r="1.6" fill="#1d1430"/>
+        <circle cx="22.4" cy="15.2" r="1.6" fill="#1d1430"/>
+      </g>
+      <g data-hover="opacity: 0">
+        <path d="M8.3 14.4 C8.3 9.6 15.7 9.6 15.7 14.4 Z M17.7 14.4 C17.7 9.6 25.1 9.6 25.1 14.4 Z" fill="#b08aff" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+      <path d="M14.8 20.6 H18.8" stroke="#1d1430" stroke-width="1.5" data-hover="opacity: 0"/>
+      <ellipse cx="16.8" cy="20.6" rx="1.9" ry="2" fill="#ff7fb0" stroke="#1d1430" stroke-width="1.2" opacity="0" data-hover="opacity: 1"/>
     </g>
-    <path d="M8 16 C8 9.6 12 5 17 5 C22 5 26 9.6 26 16 C26 18.6 24.6 20.2 22.6 20.4 C19 20.8 15 20.8 11.4 20.4 C9.4 20.2 8 18.6 8 16 Z" fill="url(#head)" stroke="#581c87" stroke-width="0.7"/>
-    <circle cx="14.2" cy="8.4" r="0.8" fill="#f5d0fe" opacity="0.8"/>
-    <circle cx="19.8" cy="7.6" r="0.6" fill="#f5d0fe" opacity="0.8"/>
-    <circle cx="21.8" cy="10.2" r="0.5" fill="#f5d0fe" opacity="0.7"/>
-    <path d="M10.4 11.8 C11 8.8 13 6.8 15.4 6.2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
-    <g data-loop="scaleY: 1 1 0.1 1 1" data-dur="4" data-times="0 0.9 0.93 0.96 1" data-origin="17 14.2">
-      <ellipse cx="13.6" cy="14.2" rx="1.9" ry="2.2" fill="url(#eye)" stroke="#581c87" stroke-width="0.4"/>
-      <ellipse cx="20.4" cy="14.2" rx="1.9" ry="2.2" fill="url(#eye)" stroke="#581c87" stroke-width="0.4"/>
-      <circle cx="14" cy="14.6" r="1.05" fill="#1e1b4b"/>
-      <circle cx="20.8" cy="14.6" r="1.05" fill="#1e1b4b"/>
-      <circle cx="14.4" cy="14.1" r="0.38" fill="#ffffff"/>
-      <circle cx="21.2" cy="14.1" r="0.38" fill="#ffffff"/>
     </g>
-    <ellipse cx="11.6" cy="17" rx="1" ry="0.6" fill="#f472b6" opacity="0.6"/>
-    <ellipse cx="22.4" cy="17" rx="1" ry="0.6" fill="#f472b6" opacity="0.6"/>
-    <path d="M16 17.4 Q17 18.4 18 17.4" stroke="#581c87" stroke-width="0.6" stroke-linecap="round"/>
+  </g>
   </g>
 </svg>

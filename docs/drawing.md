@@ -23,7 +23,7 @@ The sheet shows each drawing large on its ground, and at its real 32px on white 
   data-ground="sky"
   data-hotspot="17 17"
   data-added="2026-12-29">
-  <defs>…gradients, clip paths…</defs>
+  <defs>…clip paths…</defs>
   <g data-loop="rotate: -6 6 -6" data-dur="1.2" data-dur-hover="0.6" data-origin="17 29.4">…</g>
 </svg>
 ```
@@ -57,15 +57,21 @@ Rules that keep every output working:
 - Tracks in one `data-loop` have the same number of values, or never change.
 - Loops start and end on the same value unless the jump is hidden.
 - No `<text>`, `<image>`, `<style>`, `<filter>`, `<foreignObject>` or scripts. Attributes only, double quoted.
-- Give gradients short ids (`body`, `belly`). They are scoped per cursor for you.
+- Give clip paths short ids (`glass`, `lens`). They are scoped per cursor for you.
 
 ### What good looks like
 
-- It reads at 32px on white and on black. Big shapes, one clear silhouette, a darker edge or a light keyline. Details under 0.6 units vanish.
-- It fills the box: aim for 26 to 32 of the 34 units on the long side.
-- The idle loop is small and slow. Hover is the payoff, and it is about the object: a match lights, a snail pokes its eyes out.
-- Something that points should click where it points. Put the tip near the top left and set the hotspot on it.
-- Draw your own. No logos, no characters from games or films, nothing traced.
+Everything here should look like one person drew it.
+
+- **One big shape.** It fills most of the box and you would know it as a black blob at 32px. Tilt it, squash it, give it a posture.
+- **A dark outline.** `#1d1430`, about 1.3 wide outside and never under 0.9 inside, with round joins.
+- **Flat colour.** A fill, one darker shape on the lower right, one small highlight on the upper left. No gradients, filters, glow or haze. A test checks for them.
+- **Few parts.** Anything that disappears at 32px was never there. Four bold details beat twelve fine ones.
+- **An idea.** One specific, slightly odd thought. Not everything needs a face.
+- **Timing.** A pause, a quick move, an overshoot, a rest. An even wobble looks like a screensaver. Use uneven `data-times`.
+- **An honest tip.** Something that points should click where it points. Put the tip near the top left and set the hotspot on it.
+- **A reaction.** Hover and press should each cause something, and a change of size alone doesn't count.
+- **Your own work.** No logos, no characters from games or films, nothing traced.
 
 ## Sprites
 

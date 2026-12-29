@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Crowd } from "@/components/packs/crowd";
 import { Faq } from "@/components/seo/faq";
 import { arrange } from "@/components/site/arrange";
-import { PageTitle } from "@/components/site/page-title";
 import { Scene } from "@/components/site/scene";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { getPacks } from "@/lib/art/load";
@@ -31,14 +31,34 @@ const FACES: Role[] = [
 ];
 
 export default function PacksPage() {
+  const packs = getPacks();
   return (
     <>
-      <PageTitle title="Pointer packs">
-        Seventeen pointers per set, drawn to match. Install one on Windows, or
-        add a single CSS file and your whole site changes hands.
-      </PageTitle>
+      <Crowd
+        arrows={packs.map(({ id }) => `/art/${id}~arrow.svg`)}
+        stars={["rubber-duck", "penguin", "snail", "cat"].map(
+          (id) => `/art/${id}.live.svg`
+        )}
+      >
+        <div className="flex flex-col items-center gap-7 text-center">
+          <h1
+            data-clear
+            className="display text-[clamp(3rem,10vw,9.5rem)] select-none"
+          >
+            <span className="block">Pointer</span>
+            <span className="block">packs</span>
+          </h1>
+          <p
+            data-clear
+            className="max-w-xl text-balance text-lg leading-relaxed text-muted-foreground"
+          >
+            Seventeen pointers per set, drawn to match. Install one on Windows,
+            or add a single CSS file and your whole site changes hands.
+          </p>
+        </div>
+      </Crowd>
       <div className="grid md:grid-cols-2">
-        {getPacks().map((pack, i) => (
+        {packs.map((pack, i) => (
           <Link
             key={pack.id}
             href={`/packs/${pack.id}`}

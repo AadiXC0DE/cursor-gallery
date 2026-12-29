@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { HeroCopy } from "./copy";
-import { useLoop } from "./use-loop";
+import { useRef, type ReactNode } from "react";
+import { useLoop } from "@/components/hero/use-loop";
 
 /** Arrows are drawn leaning 22.5 degrees left of straight up. */
 const LEAN = (-112.5 * Math.PI) / 180;
@@ -28,15 +27,14 @@ interface Head {
 export function Crowd({
   arrows,
   stars,
-  ...facts
+  children,
 }: {
   /** Drawings of arrows. */
   arrows: string[];
   /** Cursors that take turns walking through. */
   stars: string[];
-  cursors: number;
-  packs: number;
-  effects: number;
+  /** Anything marked `data-clear` is given room. */
+  children: ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -217,7 +215,7 @@ export function Crowd({
   return (
     <section
       ref={root}
-      className="relative flex min-h-[max(100svh,46rem)] items-center justify-center overflow-hidden px-4 pb-14 pt-28"
+      className="relative flex min-h-[36rem] items-center justify-center overflow-hidden px-4 pb-10 pt-24 md:min-h-[42rem]"
     >
       <canvas
         ref={canvas}
@@ -231,7 +229,7 @@ export function Crowd({
         alt=""
         className="pointer-events-none absolute left-0 top-0 z-[5] size-20 opacity-0 max-sm:hidden transition-opacity duration-300"
       />
-      <HeroCopy {...facts} />
+      <div className="pointer-events-none relative z-10">{children}</div>
     </section>
   );
 }

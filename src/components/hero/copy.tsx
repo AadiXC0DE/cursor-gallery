@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { GitHubMark } from "@/components/brand-marks";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -8,20 +7,18 @@ import { cn } from "@/lib/utils";
 const TITLE =
   "display text-[clamp(2.6rem,min(11.2vw,16.5svh),12rem)] !leading-[0.84] select-none";
 
-export const HEADLINE = ["Cursors that", "Command", "Attention"];
+const HEADLINE = ["Cursors that", "Command", "Attention"];
 
-/** What the hero says. Each hero decides what happens around it. */
+/** What the hero says. */
 export function HeroCopy({
   cursors,
   packs,
   effects,
-  headline,
   className,
 }: {
   cursors: number;
   packs: number;
   effects: number;
-  headline?: ReactNode;
   className?: string;
 }) {
   return (
@@ -32,12 +29,11 @@ export function HeroCopy({
       )}
     >
       <h1 data-clear className={cn("hero-slide", TITLE)}>
-        {headline ??
-          HEADLINE.map((line) => (
-            <span key={line} className="block whitespace-nowrap">
-              {line}
-            </span>
-          ))}
+        {HEADLINE.map((line) => (
+          <span key={line} className="block whitespace-nowrap">
+            {line}
+          </span>
+        ))}
       </h1>
       <p
         data-clear

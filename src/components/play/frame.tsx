@@ -137,8 +137,9 @@ export function GameFrame({
         score,
         best: record ? score : before,
         record,
-        daily:
-          day.current && !more.lost ? saveDaily(id, day.current, score) : null,
+        daily: day.current
+          ? saveDaily(id, day.current, more.lost ? null : score)
+          : null,
         ending,
         ...more,
       });
@@ -305,7 +306,9 @@ export function GameFrame({
               </p>
               {phase.daily && (
                 <p className="leading-relaxed">
-                  {`Your first go today counts, and it was ${withUnit(phase.daily.score)}. ${days(phase.daily.streak)}`}
+                  {phase.daily.score === null
+                    ? "Your first go today counts, and you lost it. The streak starts again tomorrow."
+                    : `Your first go today counts, and it was ${withUnit(phase.daily.score)}. ${days(phase.daily.streak)}`}
                 </p>
               )}
             </div>
@@ -409,7 +412,9 @@ function DailyNote({
   return (
     <p className="max-w-lg leading-relaxed">
       {daily && daily.day === date
-        ? `Today you got ${print(daily.score)}. ${days(daily.streak)}`
+        ? daily.score === null
+          ? "You lost today’s round. There is another at midnight UTC."
+          : `Today you got ${print(daily.score)}. ${days(daily.streak)}`
         : `Today’s round has ${what} for everyone, and changes at midnight UTC. Your streak is kept in this browser only.`}
     </p>
   );

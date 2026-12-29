@@ -181,10 +181,12 @@ export function Converter() {
       ),
       "application/octet-stream"
     );
+  // The PNGs are saved under the name that the CSS asks for.
+  const plain = (work?.name ?? "cursor").replace(/["\\\s]+/g, "-");
   const savePng = async () => {
     const files: Record<string, Uint8Array> = {};
     for (const size of picked)
-      files[`${work!.name}-${size}.png`] = await pngBytes(
+      files[`${plain}-${size}.png`] = await pngBytes(
         toCanvas(render(at, size))
       );
     const [only, ...more] = Object.entries(files);
@@ -213,7 +215,7 @@ export function Converter() {
   };
 
   const spot32 = work ? render(at, 32).hotspot : [0, 0];
-  const css = `cursor: url("/${(work?.name ?? "cursor").replace(/["\\\s]+/g, "-")}-32.png") ${spot32.join(" ")}, auto;`;
+  const css = `cursor: url("/${plain}-32.png") ${spot32.join(" ")}, auto;`;
 
   return (
     <div

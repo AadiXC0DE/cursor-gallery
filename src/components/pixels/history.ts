@@ -1,4 +1,4 @@
-import { useReducer } from "react";
+import { useCallback, useReducer } from "react";
 import { MAX_FRAMES, type Drawing } from "./model";
 
 interface Step {
@@ -10,9 +10,17 @@ interface State {
   now: Step;
   future: Step[];
   tag?: string;
+  time?: number;
 }
 type Action =
-  | { type: "change"; drawing: Drawing; at?: number; tag?: string }
+  | {
+      type: "change";
+      drawing: Drawing;
+      at?: number;
+      tag?: string;
+      /** Set by `useHistory`. */
+      time?: number;
+    }
   | { type: "load"; drawing: Drawing }
   | { type: "look"; at: number }
   | { type: "undo" | "redo" };
@@ -24,15 +32,19 @@ function reduce(state: State, action: Action): State {
   const { past, now, future } = state;
   switch (action.type) {
     case "change": {
-      const { drawing, tag } = action;
+      const { drawing, tag, time = 0 } = action;
       const next = { drawing, at: within(action.at ?? now.at, drawing) };
       // Dragging a slider is one step to undo, not fifty.
-      const same = tag !== undefined && tag === state.tag;
+      const same =
+        tag !== undefined &&
+        tag === state.tag &&
+        time - (state.time ?? 0) < 700;
       return {
         past: same ? past : [...past.slice(-80), now],
         now: next,
         future: [],
         tag,
+        time,
       };
     }
     case "load":
@@ -60,9 +72,18 @@ function reduce(state: State, action: Action): State {
   }
 }
 
-export const useHistory = (start: () => Drawing) =>
-  useReducer(reduce, null, () => ({
+export function useHistory(start: () => Drawing) {
+  const [state, dispatch] = useReducer(reduce, null, () => ({
     past: [],
     now: { drawing: start(), at: 0 },
     future: [],
   }));
+  const act = useCallback(
+    (action: Action) =>
+      dispatch(
+        action.type === "change" ? { ...action, time: Date.now() } : action
+      ),
+    []
+  );
+  return [state, act] as const;
+}

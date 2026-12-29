@@ -196,7 +196,8 @@ export interface Daily {
   day: string;
   streak: number;
   /** Your first go that day, the one that counts. */
-  score: number;
+  /** Null for a round that was lost. It still used up the day. */
+  score: number | null;
 }
 
 const dailyKey = (id: string) => `cursor-gallery:daily:${id}`;
@@ -210,11 +211,16 @@ export function readDaily(id: string): Daily | null {
 }
 
 /** Only the first go of a day is written down. */
-export function saveDaily(id: string, day: string, score: number): Daily {
+export function saveDaily(
+  id: string,
+  day: string,
+  score: number | null
+): Daily {
   const before = readDaily(id);
   if (before?.day === day) return before;
   const yesterday = today(Date.parse(day) - 86_400_000);
-  const streak = before?.day === yesterday ? before.streak + 1 : 1;
+  const kept = before?.day === yesterday ? before.streak : 0;
+  const streak = score === null ? 0 : kept + 1;
   const daily = { day, streak, score };
   try {
     localStorage.setItem(dailyKey(id), JSON.stringify(daily));

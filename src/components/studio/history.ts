@@ -20,8 +20,11 @@ function reduce(state: State, action: Action): State {
   const { past, now, future } = state;
   switch (action.type) {
     case "set": {
-      const key = Object.keys(action.next).join();
-      const same = key === state.key && action.time - state.time < 700;
+      const keys = Object.keys(action.next);
+      const key = keys.join();
+      // A new design changes many things at once and is always its own step.
+      const same =
+        keys.length < 3 && key === state.key && action.time - state.time < 700;
       return {
         past: same ? past : [...past.slice(-99), now],
         now: { ...now, ...action.next },

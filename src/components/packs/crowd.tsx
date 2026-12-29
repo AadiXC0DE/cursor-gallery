@@ -40,7 +40,7 @@ export function Crowd({
   const canvas = useRef<HTMLCanvasElement>(null);
   const star = useRef<HTMLImageElement>(null);
 
-  useLoop(root, (box, still) => {
+  useLoop(root, (box, still, wake) => {
     const board = canvas.current!;
     const walker = star.current!;
     const pen = board.getContext("2d")!;
@@ -60,6 +60,7 @@ export function Crowd({
           .getContext("2d")!
           .drawImage(image, 0, 0, sprite.width, sprite.height);
         sprites[i] = sprite;
+        wake();
       };
       image.src = src;
     });
@@ -115,6 +116,7 @@ export function Crowd({
         }
       }
       heads = next;
+      wake();
     };
     layout();
     const resize = new ResizeObserver(layout);
@@ -139,14 +141,16 @@ export function Crowd({
       move(event);
       wave = { ...mouse!, at: performance.now() };
     };
-    box.addEventListener("pointermove", move, { passive: true });
-    box.addEventListener("pointerleave", leave);
-    box.addEventListener("pointerdown", down);
+    if (!still) {
+      box.addEventListener("pointermove", move, { passive: true });
+      box.addEventListener("pointerleave", leave);
+      box.addEventListener("pointerdown", down);
+    }
 
     const step = (time: number, dt: number) => {
       const yours = mouse && time - quietSince < 3500;
       // It walks round the headline, so the crowd is always between them.
-      const t = time / 6500;
+      const t = still ? 5.5 : time / 6500;
       const path = {
         x: width / 2 + Math.cos(t) * width * 0.42,
         y: height * 0.54 + Math.sin(t) * height * 0.36,
@@ -159,7 +163,7 @@ export function Crowd({
         walker.style.opacity = away ? "0" : "1";
         if (!away) walker.src = stars[turn++ % stars.length];
       }
-      walker.style.transform = `translate(${path.x - 40}px, ${path.y - 40}px) rotate(${Math.sin(time / 130) * 5}deg)`;
+      walker.style.transform = `translate(${path.x - 40}px, ${path.y - 40}px) rotate(${still ? 0 : Math.sin(time / 130) * 5}deg)`;
 
       pen.setTransform(ratio, 0, 0, ratio, 0, 0);
       pen.clearRect(0, 0, width, height);
@@ -179,7 +183,7 @@ export function Crowd({
         }
         // Step back to make room.
         const room = Math.max(0, 1 - far / 130);
-        const ease = Math.min(1, dt * 12);
+        const ease = still ? 1 : Math.min(1, dt * 12);
         head.dx += ((-dx / far) * room * 46 - head.dx) * ease;
         head.dy += ((-dy / far) * room * 46 - head.dy) * ease;
 
@@ -199,6 +203,8 @@ export function Crowd({
         pen.drawImage(sprite, -size / 2, -size / 2, size, size);
         pen.restore();
       }
+      // Without motion it is a photograph: one pose, looking at the walker.
+      return still;
     };
 
     return {

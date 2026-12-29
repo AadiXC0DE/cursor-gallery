@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pack = getPack((await params).id);
   if (!pack) return {};
   const title = `${pack.name} pointer pack`;
-  const description = `${pack.about.replace(/\.$/, "")}. ${Object.keys(pack.roles).length} matching cursors for Windows, Mac, Linux and CSS, free.`;
+  const description = `${pack.about.replace(/\.$/, "")}. ${Object.keys(pack.roles).length} free cursors for Windows, Mac, Linux and CSS.`;
   const url = `/packs/${pack.id}`;
   return {
     title,

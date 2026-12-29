@@ -329,7 +329,7 @@ export function Converter() {
                   <li key={i} className="shrink-0">
                     <button
                       type="button"
-                      aria-label={`Frame ${i + 1}, ${Math.round(frame.ms / speed)} milliseconds`}
+                      aria-label={`Frame ${i + 1}, ${Math.round(frame.ms / speed)} ms`}
                       aria-pressed={i === at}
                       onClick={() => {
                         setPlaying(false);

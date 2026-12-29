@@ -54,7 +54,6 @@ export function Strip({
             <button
               type="button"
               draggable
-              aria-label={`Frame ${i + 1} of ${drawing.frames.length}, held for ${holds[i]}`}
               aria-pressed={i === at}
               onClick={() => onLook(i)}
               onDragStart={(event) => {
@@ -94,11 +93,11 @@ export function Strip({
                 draggable={false}
                 className="size-16"
               />
-              <span
-                aria-hidden="true"
-                className="flex w-full justify-between px-0.5 text-xs font-black leading-none text-black"
-              >
-                {i + 1}
+              <span className="flex w-full justify-between px-0.5 text-xs font-black leading-none text-black">
+                <span>
+                  <span className="sr-only">Frame </span>
+                  {i + 1}
+                </span>
                 {holds[i] > 1 && <span>x{holds[i]}</span>}
               </span>
             </button>

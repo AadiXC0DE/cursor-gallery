@@ -8,7 +8,7 @@ import { summarizeCursor } from "@/lib/summary";
 export const metadata: Metadata = {
   title: "Cursor maker",
   description:
-    "Make a custom cursor in your browser. Start from any cursor in the gallery, a shape, a letter or your own image, make it move, and export PNG, SVG, CSS or a Windows .cur or .ani file. Nothing is uploaded.",
+    "Make a custom cursor in your browser. Start from a gallery cursor or your own image, make it move, and export PNG, SVG, CSS, .cur or .ani. Nothing is uploaded.",
   alternates: { canonical: "/studio" },
 };
 

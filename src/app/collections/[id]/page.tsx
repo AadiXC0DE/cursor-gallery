@@ -39,7 +39,7 @@ export default async function CollectionPage({ params }: Props) {
   return (
     <>
       <SceneHeader ground={collection.ground} actors={sceneFor(collection)}>
-        <h1 className="display text-6xl md:text-8xl">{collection.name}</h1>
+        <h1 className="display text-[clamp(2.75rem,13vw,3.75rem)] md:text-8xl">{collection.name}</h1>
         <p className="max-w-lg text-lg leading-relaxed">{collection.about}</p>
         <DownloadSet
           file={`${collection.id}-cursors`}

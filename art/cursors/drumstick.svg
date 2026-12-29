@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Drumstick"
+  data-about="Taps along on a snare and saves the drum roll for links"
+  data-tags="music pointing"
+  data-ground="mint"
+  data-hotspot="6 15"
+  data-added="2026-12-29">
+  <g data-press="y: 1"><g data-loop="scaleY: 1 1 0.97 1 1" data-times="0 0.44 0.52 0.62 1" data-loop-hover="scaleY: 1 0.95 1.02 0.95 1" data-dur="1.2" data-dur-hover="0.22" data-origin="15 31">
+    <path d="M2.6 18.4 V27.6 C2.6 33 27.4 33 27.4 27.6 V18.4 Z" fill="#ff4f5e"/>
+    <path d="M20.6 22 C25 21 27.4 19.6 27.4 18.4 V27.6 C27.4 29.6 24.4 31 20.6 31.4 Z" fill="#b81f45"/>
+    <path d="M4 23 L9.4 29.6 L15 23.4 L20.6 29.6 L26 23" stroke="#fff3dc" stroke-width="1.5"/>
+    <path d="M2.6 26.6 C2.6 32.6 27.4 32.6 27.4 26.6" stroke="#1d1430" stroke-width="3.6"/><path d="M2.8 27 C3.4 32 26.6 32 27.2 27" stroke="#dfe6f2" stroke-width="1.3"/>
+    <path d="M2.6 18.4 V27.6 M27.4 18.4 V27.6" stroke="#1d1430" stroke-width="1.3"/>
+    <ellipse cx="15" cy="18.4" rx="12.4" ry="4.4" fill="#dfe6f2" stroke="#1d1430" stroke-width="1.3"/><ellipse cx="15" cy="18" rx="9.8" ry="2.9" fill="#ffffff"/>
+  </g></g>
+  <path d="M1.6 12.4 L3.4 13.6 M3.4 8.8 L4.8 11 M8 7.8 L7.6 10.4" stroke="#1d1430" stroke-width="1.8" data-loop="opacity: 0 0" data-loop-hover="opacity: 0 1 0; scale: 0.7 1.1 0.7" data-dur-hover="0.22" data-origin="6 15"/>
+  <g data-loop="rotate: 0 14 0 0 5 0" data-times="0 0.3 0.46 0.7 0.84 1" data-loop-hover="rotate: 0 9 0 0 9 0" data-dur="1.2" data-dur-hover="0.22" data-origin="31 6">
+    <path d="M8.6 14.2 L30.6 4.4" stroke="#1d1430" stroke-width="5"/><path d="M8.6 14.2 L30.6 4.4" stroke="#ffcf8a" stroke-width="2.4"/><path d="M22 9 L30.4 5.2" stroke="#c9742c" stroke-width="1.6"/>
+    <ellipse cx="7.8" cy="14.4" rx="3" ry="2.2" transform="rotate(-24 7.8 14.4)" fill="#ffe9c4" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
+</svg>

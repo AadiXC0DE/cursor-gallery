@@ -167,6 +167,7 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
 
   return (
     <div className="absolute inset-0">
+      <Furniture />
       {marks && (
         <>
           <Spot at={marks.from} art="extras~machine" label="Pick up here" />
@@ -240,6 +241,40 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** An office from above. None of it is in the way, it only looks like it. */
+function Furniture() {
+  return (
+    <>
+      <span className="absolute left-[22%] top-[16%] h-[68%] w-[56%] border-[10px] border-double border-[#ff5436]/45 bg-[#ff5436]/20" />
+      {[
+        ["cactus", 91, 92, 16],
+        ["pixel-plant", 19, 93, -8],
+        ["lava-lamp", 37, 95, 0],
+        ["zen", 63, 9, 0],
+        ["paper-plane", 48, 52, 24],
+        ["stapler", 30, 27, -30],
+        ["pencil", 69, 74, 40],
+        ["paperclip", 57, 30, 70],
+        ["rubber-stamp", 40, 73, 12],
+      ].map(([art, x, y, turn]) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={art}
+          src={`/art/${art}.svg`}
+          alt=""
+          draggable={false}
+          className="pointer-events-none absolute w-16 opacity-90 max-sm:w-10 md:w-20"
+          style={{
+            left: `${x}%`,
+            top: `${y}%`,
+            transform: `translate(-50%, -50%) rotate(${turn}deg)`,
+          }}
+        />
+      ))}
+    </>
   );
 }
 

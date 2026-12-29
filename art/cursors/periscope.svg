@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Periscope"
+  data-about="Has a discreet look round and a very indiscreet one at links"
+  data-tags="travel tools pointing"
+  data-ground="marigold"
+  data-hotspot="7 7.4"
+  data-added="2026-12-29">
+  <clipPath id="sea"><path d="M-2 -4 H36 V30 H-2 Z"/></clipPath>
+  <g clip-path="url(#sea)"><g data-press="y: 5"><g data-loop="y: 5 3.6 5; scaleX: 1 1 1" data-loop-hover="y: 1 0 0.6 0 1; scaleX: 1 1 1 1 1" data-dur="3" data-dur-hover="1.2">
+    <path d="M15 33 V12 C15 4 11 3 7 3 V11.8 H8" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M8 3 H17 C21 3 23 5.6 23 9 V34 H14.6 V12.6 C14.6 12 14 11.8 13.4 11.8 H8 Z" fill="#2fa36b"/><path d="M19.6 3.6 C21.8 4.6 23 6.6 23 9 V34 H19.4 V9 C19.4 7 19.4 5 19.6 3.6 Z" fill="#1c6b4a"/><path d="M8 3 H17 C21 3 23 5.6 23 9 V34 H14.6 V12.6 C14.6 12 14 11.8 13.4 11.8 H8 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M13.6 19 H24" stroke="#1d1430" stroke-width="3.4"/><path d="M14 19 H23.6" stroke="#5fd39a" stroke-width="1.2"/>
+    <ellipse cx="7.6" cy="7.4" rx="4.4" ry="6" fill="#1c6b4a" stroke="#1d1430" stroke-width="1.3"/><ellipse cx="7" cy="7.4" rx="3.2" ry="4.6" fill="#dff4ff" stroke="#1d1430" stroke-width="1.2"/>
+    <g data-loop="y: 0 0 1 -1 0; x: 0 0 0 0 0" data-loop-hover="y: 0 0; x: -0.4 -0.4; scale: 1.35 1.35" data-dur="3" data-origin="6.8 7.4"><ellipse cx="6.6" cy="7.4" rx="1.6" ry="2" fill="#1d1430"/><circle cx="6.2" cy="6.6" r="0.6" fill="#ffffff"/></g>
+  </g></g></g>
+  <g data-loop="x: 0.6 -1 0.6" data-dur="2.4" data-dur-hover="1"><path d="M1.4 27 C4 23.4 7 23.4 9.4 26 C12 28.6 15 28 17 25.4 C20 22.6 23 23.4 25.4 26 C27.6 28 30 27.4 32.6 25 V32.8 H1.4 Z" fill="#2f7bff" stroke="#1d1430" stroke-width="1.3"/><path d="M3.6 30.4 C6 28.6 8 29 10 30.4 M19 30 C21.4 28 24 28.6 26 30.2" stroke="#bfe3ff" stroke-width="1.5"/></g>
+</svg>

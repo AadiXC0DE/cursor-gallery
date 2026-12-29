@@ -44,7 +44,7 @@ export const COLLECTIONS: Collection[] = [
     about: "Things that float, swim or would rather be left alone.",
     ground: "cobalt",
     cursors: list(
-      "jellyfish octopus pufferfish narwhal koi axolotl swordfish pixel-fish pixel-crab rubber-duck heron lighthouse soap-bubble"
+      "jellyfish anglerfish seahorse hermit-crab octopus pufferfish narwhal axolotl swordfish periscope message-bottle pixel-fish pixel-crab lighthouse"
     ),
     also: [
       { label: "Bubbles", href: "/effects/bubbles" },
@@ -168,5 +168,43 @@ export const COLLECTIONS: Collection[] = [
       "pixel-campfire pixel-lantern metal-detector pixel-storm pixel-map compass tree owl hedgehog moon match pixel-ufo"
     ),
     also: [{ label: "Spotlight", href: "/effects/spotlight" }],
+  },
+  {
+    id: "band-practice",
+    name: "Band practice",
+    about: "Everyone turned up. Nobody agreed on the song.",
+    ground: "blush",
+    cursors: list(
+      "trumpet violin drumstick maracas hand-rock metronome vinyl cassette record-needle disco-ball pixel-parrot quiet-bars"
+    ),
+  },
+  {
+    id: "allotment",
+    name: "The allotment",
+    about: "Something is eating the carrots, and the gnome isn’t talking.",
+    ground: "sky",
+    cursors: list(
+      "sunflower garden-gnome mole watering-can venus-flytrap trowel carrot asparagus dandelion bee ladybug snail pixel-plant"
+    ),
+    also: [{ label: "Grass", href: "/effects/grass" }],
+  },
+  {
+    id: "high-street",
+    name: "The high street",
+    about: "Ten minutes on the meter and a pigeon that wants your lunch.",
+    ground: "lilac",
+    cursors: list(
+      "taxi pigeon parking-meter street-lamp pixel-tram traffic-light ice-cream umbrella coffee pizza arrow-sign hand-wave pixel-slots"
+    ),
+  },
+  {
+    id: "castle",
+    name: "Trouble at the castle",
+    about: "Two knights, one egg and a pumpkin on its way over the wall.",
+    ground: "plum",
+    cursors: list(
+      "jousting-knight dragon-egg trebuchet pixel-knight genie-lamp pixel-cannon pixel-bubble-dragon pixel-dragon pixel-portal wand crown sword key"
+    ),
+    also: [{ label: "The Arcade pack", href: "/packs/arcade" }],
   },
 ];

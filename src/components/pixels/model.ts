@@ -8,8 +8,11 @@ export interface Drawing {
   frames: Frame[];
   fps: number;
   hotspot: [number, number];
+  /** How many beats each frame stays up. Missing means one. */
+  holds?: number[];
 }
 
+export const MAX_HOLD = 8;
 export const SIZES = [16, 24, 32];
 export const MAX_FRAMES = 12;
 
@@ -80,6 +83,87 @@ export const flip = (frame: Frame, size: number): Frame =>
     return frame[i - x + (size - 1 - x)];
   });
 
+/** A quarter turn clockwise. */
+export const rotate = (frame: Frame, size: number): Frame =>
+  frame.map(
+    (_, i) => frame[(size - 1 - (i % size)) * size + Math.floor(i / size)]
+  );
+
+/** The outline of a box between two corners, or all of it. */
+export function rectangle(
+  size: number,
+  from: number,
+  to: number,
+  solid = false
+): number[] {
+  const [left, right] = [from % size, to % size].sort((a, b) => a - b);
+  const [top, bottom] = [from, to]
+    .map((cell) => Math.floor(cell / size))
+    .sort((a, b) => a - b);
+  const cells = [];
+  for (let y = top; y <= bottom; y++)
+    for (let x = left; x <= right; x++)
+      if (solid || y === top || y === bottom || x === left || x === right)
+        cells.push(y * size + x);
+  return cells;
+}
+
+/** Lighter leans warm and darker leans blue, so shading stays colourful. */
+export function shade(color: string, lighter: boolean): string {
+  const target = lighter ? [255, 246, 205] : [24, 14, 62];
+  return `#${target
+    .map((goal, i) => {
+      const from = parseInt(color.slice(1 + i * 2, 3 + i * 2), 16);
+      return Math.round(from + (goal - from) * 0.2)
+        .toString(16)
+        .padStart(2, "0");
+    })
+    .join("")}`;
+}
+
+/** Swaps one colour for another in every frame. */
+export const swapColor = (
+  drawing: Drawing,
+  from: string,
+  to: string
+): Drawing => ({
+  ...drawing,
+  frames: drawing.frames.map((frame) =>
+    frame.map((color) => (color === from ? to : color))
+  ),
+});
+
+/** Every colour in use, most used first. */
+export function colorsIn(drawing: Drawing): string[] {
+  const count = new Map<string, number>();
+  for (const color of drawing.frames.flat())
+    if (color) count.set(color, (count.get(color) ?? 0) + 1);
+  return [...count].sort((a, b) => b[1] - a[1]).map(([color]) => color);
+}
+
+export const isBlank = (drawing: Drawing) =>
+  drawing.frames.every((frame) => frame.every((color) => !color));
+
+export const holdsOf = ({ frames, holds }: Drawing): number[] =>
+  frames.map((_, i) => holds?.[i] ?? 1);
+
+/** Reads a saved drawing, or nothing if it isn't one. */
+export function restore(json: string): Drawing | null {
+  try {
+    const saved = JSON.parse(json) as Drawing;
+    const cells = saved.size * saved.size;
+    const fine =
+      SIZES.includes(saved.size) &&
+      saved.frames.length > 0 &&
+      saved.frames.every((frame) => frame.length === cells) &&
+      saved.fps > 0 &&
+      saved.hotspot.length === 2;
+    return fine ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Moves everything one step. Whatever leaves one side returns on the other. */
 export const shift = (
   frame: Frame,
@@ -131,12 +215,16 @@ export function toSprite(drawing: Drawing, name = "My cursor") {
         .map((color) => (color ? letter.get(color) : "."))
         .join("")
     ).join("\n");
+  const holds = holdsOf(drawing);
   return [
     `name: ${name}`,
     `hotspot: ${drawing.hotspot.join(" ")}`,
     `fps: ${drawing.fps}`,
     ...colors.map((color) => `${letter.get(color)}: ${color}`),
-    ...drawing.frames.map((frame) => `---\n${rows(frame)}`),
+    // The format has no durations, so a held frame is written out again.
+    ...drawing.frames.flatMap((frame, i) =>
+      Array.from({ length: holds[i] }, () => `---\n${rows(frame)}`)
+    ),
     "",
   ].join("\n");
 }
@@ -158,9 +246,25 @@ export function fromArt(art: Art): Drawing {
             frame[Number(y) * size + Number(x) + i] = attrs.fill;
       return frame;
     });
+  // The same frame twice in a row is one frame, held.
+  const kept: Frame[] = [];
+  const holds: number[] = [];
+  for (const frame of frames) {
+    const last = kept.at(-1);
+    if (
+      last?.every((color, i) => color === frame[i]) &&
+      holds[holds.length - 1] < MAX_HOLD
+    )
+      holds[holds.length - 1]++;
+    else {
+      kept.push(frame);
+      holds.push(1);
+    }
+  }
   return {
     size,
-    frames: frames.slice(0, MAX_FRAMES),
+    frames: kept.slice(0, MAX_FRAMES),
+    holds: holds.slice(0, MAX_FRAMES),
     fps: Number(art.meta.fps ?? 4),
     hotspot: art.hotspot,
   };

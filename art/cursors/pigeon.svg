@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Pigeon"
+  data-about="Struts about like it owns the pavement and pecks at links"
+  data-tags="animals pointing"
+  data-ground="marigold"
+  data-hotspot="3.4 12"
+  data-added="2026-12-29">
+  <path d="M4 31.6 H5 M9 32.4 H9.8 M1.8 29.6 H2.4" stroke="#fff3dc" stroke-width="1.8"/>
+  <g data-press="scaleY: 0.92" data-origin="18 32">
+    <path d="M17 26 V31.4 H14 M22 26 V31.4 H19" stroke="#1d1430" stroke-width="3.4"/><path d="M17 26 V31.2 H14.2 M22 26 V31.2 H19.2" stroke="#ff7a5a" stroke-width="1.4"/>
+    <path d="M26 19 L33 23.4 L32 27 L23 26 Z" fill="#4a5470" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M10 14 C15 14 27 15 29 22 C28.4 27 22 28.6 17 28 C11 27.4 8 23 8.6 17 Z" fill="#a9b6d6" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M15 18.6 C20 16 28 18.6 30.6 24.4 C25 27 17 26 15 18.6 Z" fill="#7f8db3" stroke="#1d1430" stroke-width="1.3"/><path d="M20 24.8 L22.4 19.4 M24.2 25.4 L26 20.8" stroke="#1d1430" stroke-width="1.5"/>
+    <g data-loop="x: 0 -1.6 0; rotate: 0 0 0; y: 0 0 0" data-loop-hover="x: 0 1 0; rotate: 0 -58 0; y: 0 6 0" data-dur="0.9" data-dur-hover="0.4" data-origin="13 19">
+      <path d="M8 21 C8.6 16 7 14 7 9.6 C7 5.4 9.6 3 12.6 3 C16 3 18.2 5.6 18 9.4 C17.8 14 19.4 17 19 21.4 C16 24.4 11 24.4 8 21 Z" fill="#7f8db3"/>
+      <path d="M7.8 14 C11 15.6 15 15.6 18.2 13.6 L18.8 17.4 C15 19.6 11 19.6 8 18 Z" fill="#2fb08a"/><path d="M8 18 C11 19.6 15 19.6 18.8 17.4 L19 21.4 C16 24.4 11 24.4 8 21 Z" fill="#a05ad0"/>
+      <path d="M8 21 C8.6 16 7 14 7 9.6 C7 5.4 9.6 3 12.6 3 C16 3 18.2 5.6 18 9.4 C17.8 14 19.4 17 19 21.4" stroke="#1d1430" stroke-width="1.3"/>
+      <path d="M8 8.6 L3 12 L8 12.4 Z" fill="#4a5470" stroke="#1d1430" stroke-width="1.3"/><circle cx="8" cy="9" r="1.4" fill="#ffffff" stroke="#1d1430" stroke-width="1"/>
+      <circle cx="12.4" cy="8.4" r="2.5" fill="#ff7a1f" stroke="#1d1430" stroke-width="1.2"/><circle cx="12" cy="8.4" r="1" fill="#1d1430"/>
+    </g>
+  </g>
+</svg>

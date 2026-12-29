@@ -1,0 +1,156 @@
+name: Pixel tram
+about: Trundles down the hill and rings its bell at anyone on a link
+tags: pixel travel
+ground: marigold
+hotspot: 8 9
+added: 2026-12-29
+fps: 3
+hover-fps: 7
+k: #1d1430
+r: #ff4f5e
+R: #b81f45
+c: #fff3dc
+b: #8fd8ff
+y: #ffe23d
+s: #8b98b8
+w: #ffffff
+---
+.kkkkkkkkkkkkkk.
+......kk........
+.....kk.........
+...kkkkkkkkkk...
+..krrryyyyrrRk..
+..kkkkkkkkkkkk..
+..kcccccccccck..
+..kkkkkkkkkkkk..
+..kbbbbkkbbbbk..
+..kbwbbkkbwbbk..
+..kbbbbkkbbbbk..
+..kkkkkkkkkkkk..
+..krrrrrrrrrRk..
+..krcrrrrrrcRk..
+..kkkkkkkkkkkk..
+...kssk..kssk...
+---
+.kkkkkkkkkkkkkk.
+......kk........
+.....kk.........
+...kkkkkkkkkk...
+..krrryyyyrrRk..
+..kkkkkkkkkkkk..
+..kcccccccccck..
+..kkkkkkkkkkkk..
+..kbbbbkkbbbbk..
+..kbwbbkkbwbbk..
+..kbbbbkkbbbbk..
+..kkkkkkkkkkkk..
+..krrrrrrrrrRk..
+..krcrrrrrrcRk..
+..kkkkkkkkkkkk..
+...kssk..kssk...
+---
+.kkkkkkkkkkkkkk.
+.....kk.........
+......kk........
+...kkkkkkkkkk...
+..krrryyyyrrRk..
+..kkkkkkkkkkkk..
+..kcccccccccck..
+..kkkkkkkkkkkk..
+..kbbbbkkbbbbk..
+..kbwbbkkbwbbk..
+..kbbbbkkbbbbk..
+..kkkkkkkkkkkk..
+..krrrrrrrrrRk..
+..krcrrrrrrcRk..
+..kkkkkkkkkkkk..
+...kssk..kssk...
+---
+.kkkkkkkkkkkkkk.
+.....kk.........
+......kk........
+...kkkkkkkkkk...
+..krrryyyyrrRk..
+..kkkkkkkkkkkk..
+..kcccccccccck..
+..kkkkkkkkkkkk..
+..kbbbbkkbbbbk..
+..kbwbbkkbwbbk..
+..kbbbbkkbbbbk..
+..kkkkkkkkkkkk..
+..krrrrrrrrrRk..
+..krcrrrrrrcRk..
+..kkkkkkkkkkkk..
+...kssk..kssk...
+---
+hover
+.kkkkkkkkkkkkkk.
+......kk.y.y....
+.....kk...y.....
+...kkkkkkkkkk...
+..krrryyyyrrRk..
+..kkkkkkkkkkkk..
+..kcccccccccck..
+..kkkkkkkkkkkk..
+..kbbbbkkbbbbk..
+..kbkkbkkbkkbk..
+..kbbbbkkbbbbk..
+..kkkkkkkkkkkk..
+..krrrrrrrrrRk..
+..kryrrrrrryRk..
+..kkkkkkkkkkkk..
+...kssk..kssk...
+---
+hover
+.kkkkkkkkkkkkkk.
+...y.yk.........
+....y.kk........
+..kkkkkkkkkk....
+.krrryyyyrrRk...
+.kkkkkkkkkkkk...
+.kcccccccccck...
+.kkkkkkkkkkkk...
+.kbbbbkkbbbbk...
+.kbkkbkkbkkbk...
+.kbbbbkkbbbbk...
+.kkkkkkkkkkkk...
+.krrrrrrrrrRk...
+.kryrrrrrryRk...
+..kkkkkkkkkkkk..
+...kssk..kssk...
+---
+hover
+.kkkkkkkkkkkkkk.
+......kk.y.y....
+.....kk...y.....
+...kkkkkkkkkk...
+..krrryyyyrrRk..
+..kkkkkkkkkkkk..
+..kcccccccccck..
+..kkkkkkkkkkkk..
+..kbbbbkkbbbbk..
+..kbkkbkkbkkbk..
+..kbbbbkkbbbbk..
+..kkkkkkkkkkkk..
+..krrrrrrrrrRk..
+..kryrrrrrryRk..
+..kkkkkkkkkkkk..
+...kssk..kssk...
+---
+hover
+.kkkkkkkkkkkkkk.
+...y.yk.........
+....y.kk........
+....kkkkkkkkkk..
+...krrryyyyrrRk.
+...kkkkkkkkkkkk.
+...kcccccccccck.
+...kkkkkkkkkkkk.
+...kbbbbkkbbbbk.
+...kbkkbkkbkkbk.
+...kbbbbkkbbbbk.
+...kkkkkkkkkkkk.
+...krrrrrrrrrRk.
+...kryrrrrrryRk.
+..kkkkkkkkkkkk..
+...kssk..kssk...

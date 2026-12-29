@@ -42,7 +42,7 @@ export function Pile({
         (last.getBoundingClientRect().bottom -
           box.getBoundingClientRect().top)) *
       width;
-    const each = Math.PI * (60 * scale) ** 2;
+    const each = Math.PI * (66 * scale) ** 2;
     const shown = elements.slice(0, Math.max(12, Math.floor(floor / each)));
     const items: Thing[] = shown.map((element, i) => {
       const r = (46 + ((i * 13) % 5) * 7) * scale;
@@ -79,6 +79,7 @@ export function Pile({
     const mouse = { x: -999, y: -999, vx: 0, vy: 0 };
     let held = -1;
     let age = 0;
+    let owed = 0;
     let grip = { x: 0, y: 0 };
 
     const solve = (h: number) => {
@@ -115,7 +116,7 @@ export function Pile({
           }
           if (!a.landed)
             a.landed =
-              age > 4 ||
+              age > 2.5 ||
               a.y > words[words.length - 1].bottom + a.r ||
               words.every(
                 ({ left, right }) => a.x + a.r < left || a.x - a.r > right
@@ -127,9 +128,9 @@ export function Pile({
               const toRight = right + a.r - a.x;
               if (down <= 0 || toLeft <= 0 || toRight <= 0) continue;
               // Out by the shortest way.
-              if (down < toLeft && down < toRight) a.y += down * 0.5;
-              else if (toLeft < toRight) a.x -= toLeft * 0.3;
-              else a.x += toRight * 0.3;
+              if (down < toLeft && down < toRight) a.y += down;
+              else if (toLeft < toRight) a.x -= toLeft * 0.5;
+              else a.x += toRight * 0.5;
             }
           // The pointer is a solid thing down here.
           if (held < 0) {
@@ -160,6 +161,7 @@ export function Pile({
     };
     const down = (event: PointerEvent) => {
       at(event);
+      if ((event.target as Element).closest("a")) return;
       held = items.findIndex(
         ({ x, y, r }) => Math.hypot(x - mouse.x, y - mouse.y) < r * 1.05
       );
@@ -179,6 +181,7 @@ export function Pile({
     box.addEventListener("pointermove", at, { passive: true });
     box.addEventListener("pointerdown", down);
     window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", leave);
     box.addEventListener("pointerleave", leave);
 
     if (still) for (let i = 0; i < 400; i++) solve(1 / 120);
@@ -186,10 +189,9 @@ export function Pile({
     return {
       step: (_, dt) => {
         age += dt;
-        if (!still) {
-          solve(1 / 120);
-          solve(1 / 120);
-        }
+        // The same speed on every screen, however often it refreshes.
+        owed = still ? 0 : owed + dt;
+        for (; owed >= 1 / 120; owed -= 1 / 120) solve(1 / 120);
         items.forEach((item, i) => {
           const roll = (item.x - item.px) / item.r;
           item.spin += (roll * 0.8 - item.spin) * 0.2;
@@ -203,6 +205,7 @@ export function Pile({
         box.removeEventListener("pointermove", at);
         box.removeEventListener("pointerdown", down);
         window.removeEventListener("pointerup", up);
+        window.removeEventListener("pointercancel", leave);
         box.removeEventListener("pointerleave", leave);
       },
     };

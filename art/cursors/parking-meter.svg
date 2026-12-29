@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Parking meter"
+  data-about="Counts down kindly, then turns on you the second time's up"
+  data-tags="travel retro"
+  data-ground="sky"
+  data-hotspot="17 11"
+  data-added="2026-12-29">
+  <path d="M17 20 V32" stroke="#1d1430" stroke-width="5.4"/><path d="M17 20 V32" stroke="#8b98b8" stroke-width="2.6"/><path d="M11.6 32 H22.4" stroke="#1d1430" stroke-width="3.6"/>
+  <g data-press="y: 2"><g data-loop="rotate: 0 0" data-loop-hover="rotate: 0 -5 5 -5 5 0" data-dur-hover="0.5" data-origin="17 26">
+    <path d="M6 11.6 C6 4.6 11 1.4 17 1.4 C23 1.4 28 4.6 28 11.6 V22 C28 24 27 25 25 25 H9 C7 25 6 24 6 22 Z" fill="#4a6cf0"/><path d="M23 2.8 C26.4 4.4 28 7.6 28 11.6 V22 C28 24 27 25 25 25 H22 C24.4 19 25 9 23 2.8 Z" fill="#2338b8"/><path d="M6 11.6 C6 4.6 11 1.4 17 1.4 C23 1.4 28 4.6 28 11.6 V22 C28 24 27 25 25 25 H9 C7 25 6 24 6 22 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M9 13.4 C9 7 12.4 4.4 17 4.4 C21.6 4.4 25 7 25 13.4 Z" fill="#fff6e0" stroke="#1d1430" stroke-width="1.3"/>
+    <g data-loop="opacity: 0 0" data-loop-hover="opacity: 1 1"><path d="M9 13.4 C9 7 12.4 4.4 17 4.4 C21.6 4.4 25 7 25 13.4 Z" fill="#ff4f5e" stroke="#1d1430" stroke-width="1.3"/></g>
+    <g data-loop="rotate: 40 -30 40" data-times="0 0.9 1" data-loop-hover="rotate: -58 -52 -58" data-dur="6" data-dur-hover="0.2" data-origin="17 13"><path d="M17 13 V7" stroke="#1d1430" stroke-width="1.7"/></g>
+    <path d="M11.6 17 H12 M22 17 H22.4" stroke="#1d1430" stroke-width="2.6"/>
+    <path d="M10 14.8 L13.4 16 M24 14.8 L20.6 16" stroke="#1d1430" stroke-width="1.5" data-loop="opacity: 0 0" data-loop-hover="opacity: 1 1"/>
+    <path d="M13.6 20 Q17 23 20.4 20" stroke="#1d1430" stroke-width="1.5" data-hover="scaleY: -1" data-origin="17 20.8"/>
+  </g></g>
+</svg>

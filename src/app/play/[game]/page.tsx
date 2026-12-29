@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!game) return {};
   return {
     title: `${game.name}${game.name.endsWith("?") ? "" : ","} a game for your mouse`,
-    description: `${game.about} ${game.rules}`,
+    description: `${game.about} A free mouse game that runs in your browser, with nothing to install.`,
     alternates: { canonical: `/play/${game.id}` },
   };
 }

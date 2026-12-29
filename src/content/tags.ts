@@ -79,6 +79,7 @@ export const TAGS: Record<string, { title: string; about: string }> = {
   },
   music: {
     title: "Music cursors",
-    about: "A record, a tape, a metronome and one hand at a concert.",
+    about:
+      "A trumpet, a violin that smokes, a metronome and one hand at a concert.",
   },
 };

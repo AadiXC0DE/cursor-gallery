@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Sunflower"
+  data-about="Follows the sun, then puts its shades on over links"
+  data-tags="plants weather"
+  data-ground="sky"
+  data-hotspot="17 13"
+  data-added="2026-12-29">
+  <path d="M17 20 V32.4" stroke="#1d1430" stroke-width="4.8"/><path d="M17 26 C11 21 5 23 4 26.4 C8 30.4 14 29.6 17 28 Z M17 29 C22 24 28 25 30 28.4 C26 32 20 32 17 31 Z" fill="#2fb05a" stroke="#1d1430" stroke-width="1.3"/><path d="M17 20 V32" stroke="#2fb05a" stroke-width="2.2"/>
+  <g data-press="scale: 0.9" data-origin="17 13"><g data-loop="rotate: -8 8 -8; x: -1 1 -1" data-loop-hover="rotate: -10 10 -10; x: 0 0 0" data-dur="4" data-dur-hover="0.8" data-origin="17 22">
+    <path d="M17 0.8 L20 3.6 L24 2.4 L25 6.4 L29 7.4 L27.8 11.2 L30.4 14.4 L27.2 17 L27.2 21 L23.2 21.4 L20.8 24.8 L17 23 L13.2 24.8 L10.8 21.4 L6.8 21 L6.8 17 L3.6 14.4 L6.2 11.2 L5 7.4 L9 6.4 L10 2.4 L14 3.6 Z" fill="#ffc21f" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M27.2 17 V21 L23.2 21.4 L20.8 24.8 L17 23 L13.2 24.8 L10.8 21.4 Z" fill="#f08a12"/>
+    <circle cx="17" cy="13" r="7.4" fill="#8a4516" stroke="#1d1430" stroke-width="1.3"/>
+    <circle cx="14.2" cy="12" r="1.3" fill="#1d1430"/><circle cx="19.8" cy="12" r="1.3" fill="#1d1430"/><path d="M13.6 15.6 Q17 19 20.4 15.6 Z" fill="#ffffff" stroke="#1d1430" stroke-width="1.1"/>
+    <g data-loop="opacity: 0 0; y: -14 -14" data-loop-hover="opacity: 1 1 1; y: 0 0.5 0" data-dur-hover="0.8"><path d="M9.6 10 H24.4 L23.6 13.4 C23 15.4 18.6 15.2 18 11.8 H16 C15.4 15.2 11 15.4 10.4 13.4 Z" fill="#1d1430" stroke="#1d1430" stroke-width="1.4"/><path d="M12 11.6 L13.4 13 M20 11.6 L21.4 13" stroke="#8fd8ff" stroke-width="1.1"/></g>
+  </g></g>
+</svg>

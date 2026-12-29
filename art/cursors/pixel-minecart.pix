@@ -1,0 +1,157 @@
+name: Pixel minecart
+about: Trundles along the rails and takes the corner too fast at links
+tags: pixel tools
+ground: slate
+hotspot: 8 8
+added: 2026-12-29
+fps: 5
+hover-fps: 10
+k: #1d1430
+s: #8b98b8
+S: #59658a
+y: #ffcf3f
+o: #e08a12
+b: #5fe0ff
+w: #ffffff
+t: #a8622e
+r: #ff4f5e
+---
+................
+................
+................
+.....kk..kk.....
+...kkyykkbbkk...
+..kyywyybbwbyk..
+.kyyyyyybbyyyok.
+kkkkkkkkkkkkkkkk
+ksssssssssssssSk
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+..kkkksssskkkk..
+..kswkkkkkswkk..
+..kskwk..kskwk..
+kttkktttkktttkkt
+---
+................
+................
+................
+................
+.....kk..kk.....
+...kkyykkbbkk...
+..kyywyybbwbyk..
+.kyyyyyybbyyyok.
+kkkkkkkkkkkkkkkk
+ksssssssssssssSk
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+.kskkksssskkkSk.
+..kkskksskkskk..
+..kswskkkkswsk..
+tkktttkktttkkttt
+---
+................
+................
+................
+.....kk..kk.....
+...kkyykkbbkk...
+..kyywyybbwbyk..
+.kyyyyyybbyyyok.
+kkkkkkkkkkkkkkkk
+ksssssssssssssSk
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+..kkkksssskkkk..
+..kswkkkkkswkk..
+..kskwk..kskwk..
+kttkktttkktttkkt
+---
+................
+................
+................
+.....kk..kk.....
+...kkyykkbbkk...
+..kyywyybbwbyk..
+.kyyyyyybbyyyok.
+kkkkkkkkkkkkkkkk
+ksssssssssssssSk
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+..kkkksssskkkk..
+..kkskkkkkkskk..
+..kswsk..kswsk..
+tkktttkktttkkttt
+---
+hover
+................
+................
+.....kk..kk.....
+...kkyykkbbkk...
+..kyywyybbwbyk..
+.kyyyyyybbyyyok.
+kkkkkkkkkkkkkkkk
+ksssssssssssssSk
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+..kssssssssSSk..
+..kkkkkkkkkkkk..
+y.kswkk..kswkk..
+..kskwk..kskwk..
+kttkktttkktttkkt
+---
+hover
+................
+.....kk..kk.....
+...kkyykkbbkk...
+..kyywyybbwbyk..
+.kyyyyyybbyyyok.
+kkkkkkkkkkkkkkkk
+ksssssssssssssSk
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+..kssssssssSSk..
+..kkkkkkkkkkkk..
+...kkk....kkky.y
+..kkskk..kkskky.
+..kswsk..kswsk..
+tkktttkktttkkttt
+---
+hover
+.....kk..kk.....
+...kkyykkbbkk...
+..kyywyybbwbyk..
+.kyyyyyybbyyyok.
+kkkkkkkkkkkkkkkk
+ksssssssssssssSk
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+..kssssssssSSk..
+..kkkkkkkkkkkk..
+.y..............
+y..kkk....kkk...
+.ykswkk..kswkk..
+..kskwk..kskwk..
+kttkktttkktttkkt
+---
+hover
+................
+................
+.....kk..kk.....
+...kkyykkbbkk...
+..kyywyybbwbyk..
+.kyyyyyybbyyyok.
+kkkkkkkkkkkkkkkk
+ksssssssssssssSk
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+.kssSsssssSssSk.
+..kssssssssSSk..
+..kkkkkkkkkkkk..
+..kkskk..kkskky.
+..kswsk..kswsy..
+tkktttkktttkkttt

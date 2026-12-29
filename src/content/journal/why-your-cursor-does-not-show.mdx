@@ -1,0 +1,73 @@
+export const meta = {
+  title: "Why your cursor doesn’t show",
+  summary:
+    "Custom CSS cursors fail without an error. Here are the usual reasons, in the order worth checking them.",
+  date: "2026-12-29",
+  order: 12,
+  cover: ["ghost", "pixel-ghost", "hand-ghost"],
+  ground: "slate",
+};
+
+You wrote the line, reloaded the page, and there is the same old arrow. Nothing in the console and nothing in red. Browsers treat a cursor they can't use as a small matter of taste and quietly show the next one.
+
+Paste your line into the [CSS checker](/tools/css) and it will tell you which of these it is. Or work down the list.
+
+## 1. No keyword at the end
+
+This is wrong:
+
+```css
+cursor: url("/sword.png");
+```
+
+This is right:
+
+```css
+cursor: url("/sword.png"), auto;
+```
+
+The keyword is required. Without it the whole line is invalid, and the browser throws it away.
+
+## 2. The image is too big
+
+Browsers refuse cursor images above 128 by 128 pixels. A 512 pixel PNG from an icon site won't be scaled down for you. It will be ignored. Aim for 32.
+
+Chrome adds a second rule. A cursor over 32 pixels gets swapped for the normal one whenever it would overlap the browser's own interface, so it seems to vanish near the edges of the window.
+
+## 3. The address is wrong
+
+An address inside a stylesheet starts from the stylesheet and not from the page. If `styles.css` sits in `/css/`, then `url("sword.png")` looks for `/css/sword.png`. Start the address with a slash and the question goes away. Then open it in a tab. If you can't see the picture, neither can the cursor.
+
+## 4. The hotspot is off
+
+Two plain numbers, no units, no comma between them:
+
+```css
+cursor:
+  url("/sword.png") 4 3,
+  auto;
+```
+
+Writing `4px 3px` breaks the line. So does a single number.
+
+## 5. Something else is winning
+
+Links, buttons and text fields bring their own cursor. Setting one on `body` leaves the hand on every link, because the browser's own rule for links is more specific than something they inherit. Name them:
+
+```css
+body,
+a,
+button {
+  cursor:
+    url("/sword.png") 4 3,
+    auto;
+}
+```
+
+## 6. It is an SVG without a size
+
+An SVG needs a `width` and a `height` on its root element to be used here. Many exported files only have a `viewBox`. Add both, or save a PNG and stop worrying.
+
+## 7. You are on a phone
+
+There is no pointer to change. It works fine. Go and find a mouse.

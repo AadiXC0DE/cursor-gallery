@@ -72,7 +72,7 @@ export const FAQ: Record<FaqPage, { q: string; a: string }[]> = {
     },
     {
       q: "Will it drain the battery?",
-      a: "Not when nothing is moving. Every effect stops asking for frames once it has settled, and starts again on the next movement. While running, each takes around 2 milliseconds of a frame or less.",
+      a: "Not when nothing is moving. Every effect stops asking for frames once it has settled, and starts again on the next movement. While running, most take around 2 milliseconds of a frame or less. The bead curtain is the heaviest.",
     },
     {
       q: "What about people who get motion sick?",

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Trebuchet"
+  data-about="Creaks under the strain, then lets the pumpkin go over links"
+  data-tags="toys magic"
+  data-ground="mint"
+  data-hotspot="6 6"
+  data-added="2026-12-29">
+  <path d="M12.6 21 L8 30 M12.6 21 L19 30" stroke="#1d1430" stroke-width="4.4"/><path d="M12.6 21 L8 30 M12.6 21 L19 30" stroke="#8a4516" stroke-width="1.8"/>
+  <g data-press="rotate: -10" data-origin="19 14"><g data-loop="rotate: 0 1 2 2 1 0" data-loop-hover="rotate: 0 -4 96 86 90 0" data-times="0 0.2 0.38 0.46 0.66 1" data-dur="2" data-dur-hover="1.7" data-origin="19 14">
+    <path d="M6 7 L27.4 18.6" stroke="#1d1430" stroke-width="4.6"/><path d="M6 7 L27.4 18.6" stroke="#ffb347" stroke-width="2"/>
+    <path d="M1.6 5.4 C1.6 10.4 9 12 10.4 7.6 Z" fill="#8a4516" stroke="#1d1430" stroke-width="1.3"/>
+    <g data-loop="opacity: 1 1" data-loop-hover="opacity: 1 1 0 0 0 1" data-times="0 0.32 0.34 0.6 0.96 1" data-dur-hover="1.7" data-ease="step"><circle cx="6" cy="4.6" r="3.6" fill="#ff7a1f" stroke="#1d1430" stroke-width="1.3"/><path d="M5 1.8 V7 M7.6 2 V7" stroke="#b8450c" stroke-width="1.1"/></g>
+    <path d="M24 18 L32 22.4 L29 28 L21 23.6 Z" fill="#5b6472" stroke="#1d1430" stroke-width="1.3"/><path d="M29.4 21 L32 22.4 L29 28 L26.4 26.6 Z" fill="#343a4a"/>
+  </g></g>
+  <g data-loop="opacity: 0 0" data-loop-hover="opacity: 0 0 1 1 0 0; x: 12 12 14 24 26 26; y: 0 0 0 2 6 6; rotate: 0 0 0 200 260 260" data-times="0 0.33 0.35 0.56 0.62 1" data-dur-hover="1.7" data-origin="6 4.6"><circle cx="6" cy="4.6" r="3.6" fill="#ff7a1f" stroke="#1d1430" stroke-width="1.3"/><path d="M5 1.8 V7 M7.6 2 V7" stroke="#b8450c" stroke-width="1.1"/></g>
+  <path d="M19 14 L13 30 M19 14 L26 30" stroke="#1d1430" stroke-width="4.8"/><path d="M19 14 L13 30 M19 14 L26 30" stroke="#d9833a" stroke-width="2.2"/><path d="M5 29.6 H29.4" stroke="#1d1430" stroke-width="5"/><path d="M5 29.6 H29.4" stroke="#c9742c" stroke-width="2.4"/>
+  <circle cx="19" cy="14" r="2.2" fill="#ffcf3f" stroke="#1d1430" stroke-width="1.3"/><circle cx="8.4" cy="30.6" r="2.4" fill="#ffb347" stroke="#1d1430" stroke-width="1.3"/><circle cx="26" cy="30.6" r="2.4" fill="#ffb347" stroke="#1d1430" stroke-width="1.3"/>
+</svg>

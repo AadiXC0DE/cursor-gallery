@@ -1,9 +1,10 @@
 name: Pixel enter key
-about: Waits to be pressed, then enjoys it far too much over links
+about: Waits all day to be pressed and enjoys it far too much
 tags: pixel tech
 ground: tomato
 hotspot: 8 7
 added: 2026-12-29
+press: y: 1; scaleY: 0.86
 fps: 2
 hover-fps: 7
 k: #1d1430

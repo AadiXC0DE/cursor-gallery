@@ -1,9 +1,10 @@
 name: Pixel parrot
-about: Sits quietly until a link comes up, then repeats everything
+about: Says nothing until a link comes up, then says it twice
 tags: pixel animals
 ground: mint
 hotspot: 2 6
 added: 2026-12-29
+press: y: -2; rotate: -8
 fps: 3
 hover-fps: 7
 k: #1d1430

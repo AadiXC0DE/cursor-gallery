@@ -1,9 +1,10 @@
 name: Pixel claw
-about: Nearly gets the bear all day, and finally does over links
+about: Drops the bear all day and only keeps hold of it over a link
 tags: pixel toys retro
 ground: blush
 hotspot: 8 9
 added: 2026-12-29
+press: y: 2
 fps: 3
 hover-fps: 5
 k: #1d1430

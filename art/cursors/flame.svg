@@ -4,6 +4,7 @@
   data-tags="weather"
   data-ground="ink"
   data-added="2026-01-12">
+  <g data-press="scaleX: 0.86; scaleY: 1.18" data-origin="17 32">
   <g data-loop="rotate: 0 5 -2 3 0; scaleY: 1 0.96 1.03 0.98 1" data-loop-hover="rotate: 0 -5 5 -3 0; scaleY: 1 0.86 1.06 1.02 1" data-times="0 0.24 0.5 0.74 1" data-dur="1.8" data-dur-hover="0.8" data-origin="17 32">
     <clipPath id="hot"><path d="M15.6 1.8 C16.4 6.4 22.6 8.4 24 13.4 C25 12.4 25.2 10.8 24.8 9 C28.6 12 30.4 16.4 30.4 20.6 C30.4 28 24.8 32.4 17 32.4 C9.2 32.4 3.6 28 3.6 20.8 C3.6 16.6 5.2 13.8 7.4 11 C7.8 13.2 8.4 14.4 9.8 15.2 C11.8 11 15.8 8 15.6 1.8 Z"/></clipPath>
     <path d="M15.6 1.8 C16.4 6.4 22.6 8.4 24 13.4 C25 12.4 25.2 10.8 24.8 9 C28.6 12 30.4 16.4 30.4 20.6 C30.4 28 24.8 32.4 17 32.4 C9.2 32.4 3.6 28 3.6 20.8 C3.6 16.6 5.2 13.8 7.4 11 C7.8 13.2 8.4 14.4 9.8 15.2 C11.8 11 15.8 8 15.6 1.8 Z" fill="#ff5a2e"/>
@@ -32,5 +33,6 @@
   </g>
   <g data-loop="y: 5 0 -1.4 -4 5; scale: 0 1 0.9 0 0" data-times="0 0.3 0.6 0.9 1" data-dur="1.5" data-dur-hover="0.7" data-origin="6.6 6" data-rest="y: 0; scale: 1">
     <path d="M7.6 1.8 C7.8 4 9.6 5 9.2 7 C8.8 9 5 9.2 4.4 7 C4 5 6.8 4.2 7.6 1.8 Z" fill="#ffc91f" stroke="#1d1430" stroke-width="1.3"/>
+  </g>
   </g>
 </svg>

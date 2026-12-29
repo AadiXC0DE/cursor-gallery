@@ -4,6 +4,7 @@ tags: animals pixel
 ground: lemon
 hotspot: 8 8
 added: 2026-12-29
+press: scaleX: 0.8
 fps: 3
 hover-fps: 9
 k: #152352

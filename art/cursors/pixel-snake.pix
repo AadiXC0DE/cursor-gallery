@@ -1,9 +1,10 @@
 name: Pixel snake
-about: Sways on its coils and flicks its tongue over links
+about: Sways on its coils and sticks its tongue out at links
 tags: animals pixel
 ground: lemon
 hotspot: 2 4
 added: 2026-12-29
+press: x: -2; scaleX: 1.1
 fps: 3
 hover-fps: 8
 k: #12302e

@@ -1,9 +1,10 @@
 name: Pixel jellybean
-about: Bounces in place and can't resist a somersault over links
+about: Bounces on the spot and can't pass a link without a somersault
 tags: pixel food
 ground: lemon
 hotspot: 8 8
 added: 2026-12-29
+press: y: -2; rotate: 10
 fps: 4
 hover-fps: 7
 k: #1d1430

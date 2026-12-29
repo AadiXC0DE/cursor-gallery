@@ -185,6 +185,13 @@ describe("generated code", () => {
 
 describe("the house style", () => {
   it.each(cursors.map((cursor) => [cursor.id, cursor] as const))(
+    "%s reacts to a press",
+    (_, cursor) => {
+      expect(motions(cursor).some(({ press }) => press)).toBe(true);
+    }
+  );
+
+  it.each(cursors.map((cursor) => [cursor.id, cursor] as const))(
     "%s is flat",
     (_, cursor) => {
       const tags = (nodes: ArtNode[]): string[] =>

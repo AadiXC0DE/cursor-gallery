@@ -102,6 +102,8 @@ hover
 
 A single character with a colour is a palette entry. Every block after the header is a frame, `.` is transparent, and all rows are the same length. Frames that start with `hover` play while over a link; leave them out and hovering just runs the idle frames at `hover-fps`.
 
+Pressing moves the whole sprite. Say how with a `press` line, such as `press: rotate: -20` for a sword or `press: scaleX: 0.2` for a coin that spins. Without one it squashes a little.
+
 ## Pointer packs
 
 A pack is a folder in `art/packs/` with a `pack.json` and one drawing per role, named after it: `arrow`, `hand`, `text`, `wait`, `progress`, `help`, `crosshair`, `not-allowed`, `move`, `ns-resize`, `ew-resize`, `nwse-resize`, `nesw-resize`, `grab`, `grabbing`, `pen`, `up`. Use a 32 by 32 view box (or 16 by 16 sprites). Only `data-hotspot` is needed on the root; the rest lives in `pack.json`:

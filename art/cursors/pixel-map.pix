@@ -1,9 +1,10 @@
 name: Pixel treasure map
-about: Marks the spot, and plots a route there over links
+about: Marks the spot with a cross and walks the dotted line there for links
 tags: travel pixel
 ground: cobalt
 hotspot: 10 6
 added: 2026-12-29
+press: scaleY: 0.5
 fps: 2
 hover-fps: 6
 k: #3a1c14

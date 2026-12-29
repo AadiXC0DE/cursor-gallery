@@ -4,6 +4,7 @@ tags: plants pixel
 ground: grass
 hotspot: 8 8
 added: 2026-12-29
+press: scaleY: 0.7; scaleX: 1.16
 fps: 2
 hover-fps: 6
 k: #24123f

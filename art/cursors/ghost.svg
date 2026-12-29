@@ -4,6 +4,7 @@
   data-tags="magic"
   data-ground="plum"
   data-added="2026-01-12">
+  <g data-press="scaleX: 1.16; scaleY: 0.76" data-origin="17 33">
   <g data-loop="y: 0 -1.6 0 0 0" data-times="0 0.12 0.24 0.6 1" data-dur="2.2" data-dur-hover="0.5">
     <path d="M11.6 25 V29" stroke="#1d1430" stroke-width="4.2"/>
     <path d="M11.6 25 V29.6" stroke="#ffb98a" stroke-width="1.8"/>
@@ -31,5 +32,6 @@
     <g transform="rotate(-14 21.4 21.4)">
       <path d="M19.4 19.4 H23.6 V23.6 H19.4 Z" fill="#ff5fa0" stroke="#1d1430" stroke-width="1.1"/>
     </g>
+  </g>
   </g>
 </svg>

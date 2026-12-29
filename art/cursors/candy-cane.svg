@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
   data-name="Candy cane"
-  data-about="Turns like a barber's pole and gives links a hook round the neck"
+  data-about="Turns like a barber's pole and hooks links round the neck"
   data-tags="food pointing"
   data-ground="grass"
   data-hotspot="5 12"
   data-added="2026-12-29">
-  <g data-press="scale: 0.93" data-origin="10 8"><g data-loop="rotate: 0 3 0" data-loop-hover="rotate: 0 -16 5 0" data-dur="2.6" data-dur-hover="0.8" data-origin="24 30">
+  <g data-press="rotate: -13" data-origin="24 30"><g data-loop="rotate: 0 0 5 -2 1 0" data-times="0 0.55 0.66 0.78 0.88 1" data-loop-hover="rotate: 0 -16 5 0" data-dur="2.6" data-dur-hover="0.8" data-origin="24 30">
     <path d="M25 30 L17 9 C15 3 5 5.4 6.4 12" stroke="#1d1430" stroke-width="8.4"/><path d="M25 30 L17 9 C15 3 5 5.4 6.4 12" stroke="#ffffff" stroke-width="5.8"/>
     <path d="M25 30 L17 9 C15 3 5 5.4 6.4 12" stroke="#ff3f52" stroke-width="5.8" stroke-linecap="butt" stroke-dasharray="3.4 3.4" data-loop="strokeDashoffset: 6.8 0" data-dur="1.6" data-dur-hover="0.4" data-ease="linear"/>
     <path d="M26.2 27 L18.8 7.8" stroke="#1d1430" stroke-width="1" opacity="0.35"/>

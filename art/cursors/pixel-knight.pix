@@ -1,9 +1,10 @@
 name: Pixel knight
-about: Stands guard, and lifts the visor to see who's at the link
+about: Guards nothing in particular, and lifts the visor to look at links
 tags: pixel magic
 ground: grass
 hotspot: 1 3
 added: 2026-12-29
+press: rotate: -14
 fps: 3
 hover-fps: 5
 k: #1d1430

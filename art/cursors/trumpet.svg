@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
   data-name="Trumpet"
-  data-about="Warms up quietly and goes for the high note over links"
+  data-about="Clears its valves quietly and goes for the high note at links"
   data-tags="music pointing"
   data-ground="cobalt"
   data-hotspot="5 10"
   data-added="2026-12-29">
   <g transform="rotate(30 17 17)">
-    <g data-press="scale: 0.93" data-origin="26 17">
-      <g data-loop="rotate: 0 2 0; scaleX: 1 1 1" data-loop-hover="rotate: 0 4 -2 3 0; scaleX: 1 1.05 0.97 1.05 1" data-dur="2" data-dur-hover="0.7" data-origin="28 17">
-        <g data-hover="y: 2.4"><path d="M17 9 V15" stroke="#1d1430" stroke-width="3.4"/><path d="M15.4 8.6 H18.6" stroke="#1d1430" stroke-width="3.2"/><path d="M15.6 8.6 H18.4" stroke="#fff3c4" stroke-width="1.2"/></g>
+    <g data-press="scale: 0.92; rotate: 6" data-origin="26 17">
+      <g data-loop="rotate: 0 0 2.6 2 -0.4 0; scaleX: 1 0.92 1 0.99 0.98 1" data-times="0 0.55 0.66 0.78 0.88 1" data-loop-hover="rotate: 0 4 -2 3 0; scaleX: 1 1.05 0.97 1.05 1" data-dur="2" data-dur-hover="0.7" data-origin="28 17">
+        <g data-hover="y: 2.4" data-press="y: 2.4"><path d="M17 9 V15" stroke="#1d1430" stroke-width="3.4"/><path d="M15.4 8.6 H18.6" stroke="#1d1430" stroke-width="3.2"/><path d="M15.6 8.6 H18.4" stroke="#fff3c4" stroke-width="1.2"/></g>
         <path d="M21 9 V15" stroke="#1d1430" stroke-width="3.4"/><path d="M19.6 8.6 H22.4" stroke="#1d1430" stroke-width="3.2"/><path d="M19.6 8.6 H22.4" stroke="#fff3c4" stroke-width="1.2"/>
-        <g data-hover="y: 2.4"><path d="M25 9 V15" stroke="#1d1430" stroke-width="3.4"/><path d="M23.6 8.6 H26.4" stroke="#1d1430" stroke-width="3.2"/><path d="M23.6 8.6 H26.4" stroke="#fff3c4" stroke-width="1.2"/></g>
+        <g data-hover="y: 2.4" data-press="y: 2.4"><path d="M25 9 V15" stroke="#1d1430" stroke-width="3.4"/><path d="M23.6 8.6 H26.4" stroke="#1d1430" stroke-width="3.2"/><path d="M23.6 8.6 H26.4" stroke="#fff3c4" stroke-width="1.2"/></g>
         <path d="M12 17 H26 C30 17 30 24.4 26 24.4 H16 C12.4 24.4 12.4 17 16 17 H31.4" stroke="#1d1430" stroke-width="5"/>
         <path d="M12 17 H26 C30 17 30 24.4 26 24.4 H16 C12.4 24.4 12.4 17 16 17 H31.4" stroke="#ffc21f" stroke-width="2.4"/>
         <path d="M31.6 15.4 V18.6" stroke="#1d1430" stroke-width="3.2"/>

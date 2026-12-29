@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
   data-name="Tennis racket"
-  data-about="Keeps a ball warm, and plays keepy-uppy over links"
+  data-about="Bounces a ball twice before serving, and plays keepy-uppy with links"
   data-tags="toys pointing"
   data-ground="grass"
   data-hotspot="11 11"
   data-added="2026-12-29">
-  <g data-loop="rotate: -1.2 1.2 -1.2" data-loop-hover="rotate: 0 -7 2 0" data-dur="2.2" data-dur-hover="0.6" data-press="scale: 0.92" data-origin="29 29">
+  <g data-press="rotate: 9; scale: 0.94" data-origin="29 29"><g data-loop="rotate: -1.2 1.2 -1.2" data-loop-hover="rotate: 0 -7 2 0" data-dur="2.2" data-dur-hover="0.6" data-origin="29 29">
     <g transform="translate(3.6 3.6) rotate(-45)">
       <path d="M0 25 V36" stroke="#1d1430" stroke-width="6"/><path d="M0 25 V36" stroke="#2f6bff" stroke-width="3.4"/><path d="M-1.4 28.4 L1.4 27 M-1.4 31.6 L1.4 30.2 M-1.4 34.8 L1.4 33.4" stroke="#ffffff" stroke-width="1"/>
       <path d="M-4.6 18.6 L0 25 L4.6 18.6" stroke="#1d1430" stroke-width="4.6"/><path d="M-4.6 18.6 L0 25 L4.6 18.6" stroke="#ff5a4e" stroke-width="2"/>
@@ -13,6 +13,6 @@
       <path d="M-3.6 2.6 V19.4 M0 1.4 V20.6 M3.6 2.6 V19.4 M-6.6 7 H6.6 M-7 11 H7 M-6.6 15 H6.6" stroke="#1d1430" stroke-width="1.9"/><path d="M-3.6 2.6 V19.4 M0 1.4 V20.6 M3.6 2.6 V19.4 M-6.6 7 H6.6 M-7 11 H7 M-6.6 15 H6.6" stroke="#fffaf0" stroke-width="0.9"/>
       <ellipse cx="0" cy="11" rx="7.4" ry="10" stroke="#1d1430" stroke-width="4.8"/><ellipse cx="0" cy="11" rx="7.4" ry="10" stroke="#ff5a4e" stroke-width="2.2"/>
     </g>
-  </g>
-  <g data-loop="x: 0 0.5 0 -0.5 0; y: 0 -0.5 0 0.5 0" data-loop-hover="x: 0 9 0; y: 0 -7 0; rotate: 0 180 360" data-dur="2.2" data-dur-hover="0.6" data-ease="easeOut easeIn" data-origin="11 11"><circle cx="11" cy="11" r="4.4" fill="#d9f53a" stroke="#1d1430" stroke-width="1.3"/><path d="M8 8.4 C10 9.6 10 12.6 8 13.8 M14 8.4 C12 9.6 12 12.6 14 13.8" stroke="#ffffff" stroke-width="1.1"/></g>
+  </g></g>
+  <g data-press="scaleX: 1.2; scaleY: 0.72" data-origin="11 13"><g data-loop="x: 0 0; y: 0 -5.4 0 -1.8 0 0" data-loop-hover="x: 0 9 0; y: 0 -7 0; rotate: 0 180 360" data-dur="2.2" data-dur-hover="0.6" data-ease="easeOut easeIn easeOut easeIn" data-times="0 0.24 0.48 0.6 0.72 1" data-origin="11 11"><circle cx="11" cy="11" r="4.4" fill="#d9f53a" stroke="#1d1430" stroke-width="1.3"/><path d="M8 8.4 C10 9.6 10 12.6 8 13.8 M14 8.4 C12 9.6 12 12.6 14 13.8" stroke="#ffffff" stroke-width="1.1"/></g></g>
 </svg>

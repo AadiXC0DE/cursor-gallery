@@ -4,6 +4,7 @@
   data-tags="animals calm"
   data-ground="lilac"
   data-added="2026-10-11">
+  <g data-press="scaleX: 1.12; scaleY: 0.86" data-origin="17 32">
   <path d="M2 30.6 H32" stroke="#1d1430" stroke-width="4.6"/>
   <path d="M2.2 30.6 H31.8" stroke="#c9742c" stroke-width="2"/>
   <g data-loop="scaleY: 1 0.975 1" data-dur="3" data-origin="17 30">
@@ -42,5 +43,6 @@
       <circle cx="10.6" cy="11.7" r="0.7" fill="#ffffff"/>
     </g>
     <path d="M15 14.6 H19 L17 18.6 Z" fill="#ff8a2b" stroke="#1d1430" stroke-width="1.1"/>
+  </g>
   </g>
 </svg>

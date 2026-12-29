@@ -1,9 +1,10 @@
 name: Pixel turtle
-about: Plods along until it meets a link, then hides and peeks out
+about: Plods along until it meets a link, then waits indoors for it to leave
 tags: animals pixel
 ground: sky
 hotspot: 1 9
 added: 2026-12-29
+press: y: 1; scaleY: 0.74
 fps: 3
 hover-fps: 4
 k: #173029

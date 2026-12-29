@@ -1,9 +1,10 @@
 name: Pixel bubble dragon
-about: Never got the hang of fire, so links get bubbles instead
+about: Never got the hang of fire, so links get a bubble instead
 tags: pixel magic animals
 ground: lemon
 hotspot: 3 7
 added: 2026-12-29
+press: y: -2
 fps: 3
 hover-fps: 6
 k: #1d1430

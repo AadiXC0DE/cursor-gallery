@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
   data-name="Garden gnome"
-  data-about="Minds his own business and the bird he keeps under his hat"
+  data-about="Lifts his hat to links, which is how you find out about the bird"
   data-tags="plants magic"
   data-ground="sky"
   data-hotspot="17 2"
@@ -12,7 +12,7 @@
   <path d="M10 15 H24 V17.6 C22 19.4 12 19.4 10 17.6 Z" fill="#ffc9a3" stroke="#1d1430" stroke-width="1.3"/>
   <circle cx="13.6" cy="16.4" r="1.1" fill="#1d1430"/><circle cx="20.4" cy="16.4" r="1.1" fill="#1d1430"/><path d="M12.4 20.8 C14 19 16 19.4 17 20.8 C18 19.4 20 19 21.6 20.8" stroke="#1d1430" stroke-width="1.3"/>
   <ellipse cx="17" cy="18.4" rx="2.3" ry="1.9" fill="#ff8a6a" stroke="#1d1430" stroke-width="1.2"/>
-  <g data-press="y: 3"><g data-loop="rotate: -2 2 -2; y: 0 0 0" data-loop-hover="rotate: 0 9 0; y: -2 -8 -2" data-dur="2.6" data-dur-hover="0.9" data-origin="24 15">
+  <g data-press="y: 3"><g data-loop="rotate: 0 0 6 -2 0 0; y: 0 0 -0.9 0.4 0 0" data-times="0 0.55 0.66 0.78 0.88 1" data-loop-hover="rotate: 0 9 0; y: -2 -8 -2" data-dur="2.6" data-dur-hover="0.9" data-origin="24 15">
     <path d="M7.6 15.4 C10 11 13 3 17 2 C21 3 24 11 26.4 15.4 C21 17.2 13 17.2 7.6 15.4 Z" fill="#ff4a3d"/><path d="M17 2 C21 3 24 11 26.4 15.4 C24.6 16 22.4 16.4 20.4 16.6 C21.4 12 20 6 17 2 Z" fill="#b81f35"/><path d="M7.6 15.4 C10 11 13 3 17 2 C21 3 24 11 26.4 15.4 C21 17.2 13 17.2 7.6 15.4 Z" stroke="#1d1430" stroke-width="1.3"/>
   </g></g>
 </svg>

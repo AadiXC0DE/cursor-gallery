@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Cat" data-about="Blinks slowly, then flicks its ears and narrows its pupils at links" data-tags="animals" data-ground="coral" data-added="2026-01-12">
+  <g data-press="scaleX: 1.08; scaleY: 0.88" data-origin="17 32">
   <g data-loop="rotate: -1.5 1.5 -1.5" data-dur="3.6" data-dur-hover="1.8" data-origin="17 31">
     <g data-loop="rotate: 0 0 -9 3 0 0" data-loop-hover="rotate: 0 -14 6 -12 0 0" data-times="0 0.7 0.75 0.8 0.85 1" data-dur="3.6" data-dur-hover="0.8" data-origin="10 13">
       <path d="M4.8 18 C3.4 12.6 3.4 6.6 4.8 2.4 C9 3.8 13 6.8 15.6 10.6 Z" fill="#8fa3d6" stroke="#1d1430" stroke-width="1.3" stroke-linejoin="round"/>
@@ -36,5 +37,6 @@
       </g>
     </g>
     <path d="M6 18 C6.4 15 8 12.8 10.4 11.4" stroke="#dbe5ff" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
   </g>
 </svg>

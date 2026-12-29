@@ -4,6 +4,7 @@ tags: magic pixel
 ground: cobalt
 hotspot: 8 8
 added: 2026-12-29
+press: scaleX: 0.2
 fps: 6
 hover-fps: 14
 k: #5a2410

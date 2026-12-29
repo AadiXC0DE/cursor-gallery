@@ -4,6 +4,7 @@
   data-tags="animals calm"
   data-ground="cobalt"
   data-added="2026-10-11">
+  <g data-press="scaleX: 0.84; scaleY: 1.16" data-origin="17 6">
   <g transform="translate(0.4 0.2) rotate(-12 17 17) translate(17 17) scale(0.96) translate(-17 -17)">
     <g data-loop="y: 0.8 -1.6 -1 0.8; rotate: 0 0 0 0" data-loop-hover="y: -1 -1.6 -0.6 -1; rotate: 0 3 -3 0" data-times="0 0.3 0.5 1" data-dur="3" data-dur-hover="0.24" data-origin="17 17">
       <g data-hover="opacity: 0">
@@ -31,5 +32,6 @@
         </g>
       </g>
     </g>
+  </g>
   </g>
 </svg>

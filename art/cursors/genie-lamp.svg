@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
   data-name="Genie lamp"
-  data-about="Lets off a little steam and one overworked genie over links"
+  data-about="Holds one overworked genie, who comes out with his arms folded"
   data-tags="magic"
   data-ground="lilac"
   data-hotspot="3 18"
@@ -11,7 +11,7 @@
     <path d="M11 11.4 C13 13 19 13 22 10.4" stroke="#1d1430" stroke-width="3.8"/><path d="M11 11.4 C13 13 19 13 22 10.4" stroke="#9bd6ff" stroke-width="1.5"/>
     <circle cx="16.8" cy="4.8" r="3.8" fill="#4aa8ff" stroke="#1d1430" stroke-width="1.3"/><path d="M13 3.6 C13.4 0.4 20.2 0.4 20.6 3.6 Z" fill="#ffcf3f" stroke="#1d1430" stroke-width="1.2"/><circle cx="15.4" cy="5.2" r="0.8" fill="#1d1430"/><circle cx="18.2" cy="5.2" r="0.8" fill="#1d1430"/>
   </g>
-  <g data-press="scaleY: 0.92" data-origin="18 32"><g data-loop="rotate: 0 -1.4 0" data-loop-hover="rotate: -4 3 -4" data-dur="2.6" data-dur-hover="0.4" data-origin="18 32">
+  <g data-press="scaleY: 0.92" data-origin="18 32"><g data-loop="rotate: 0 0 -5 4 -2 0" data-times="0 0.55 0.66 0.78 0.88 1" data-loop-hover="rotate: -4 3 -4" data-dur="2.6" data-dur-hover="0.4" data-origin="18 32">
     <path d="M25 19.4 C33.4 14 34 26 25 26" stroke="#1d1430" stroke-width="4.6"/><path d="M25 19.4 C33.4 14 34 26 25 26" stroke="#ffc21f" stroke-width="2"/>
     <path d="M12 31.8 H24 M18 27 V31" stroke="#1d1430" stroke-width="4.8"/><path d="M12.4 31.6 H23.6 M18 27 V31" stroke="#e08a12" stroke-width="2.2"/>
     <path d="M1.8 17.4 C6 17 8 19.6 11.4 19.4 H26.4 C27.4 25 23.6 28.6 18 28.6 C11.4 28.6 8 25 6.6 22.4 C5.4 20.4 3.6 20 1.8 19.4 Z" fill="#ffc21f"/><path d="M26.4 19.4 C27.4 25 23.6 28.6 18 28.6 C14 28.6 11 27.2 9 25.4 C16 26.6 21.4 25 22.6 19.4 Z" fill="#e08a12"/><path d="M1.8 17.4 C6 17 8 19.6 11.4 19.4 H26.4 C27.4 25 23.6 28.6 18 28.6 C11.4 28.6 8 25 6.6 22.4 C5.4 20.4 3.6 20 1.8 19.4 Z" stroke="#1d1430" stroke-width="1.3"/>

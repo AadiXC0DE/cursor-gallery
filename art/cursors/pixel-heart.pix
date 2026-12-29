@@ -4,6 +4,7 @@ tags: magic pixel
 ground: blush
 hotspot: 8 8
 added: 2026-12-29
+press: scale: 1.2
 fps: 5
 hover-fps: 7
 k: #4a0f3a

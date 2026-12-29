@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
   data-name="Whisk"
-  data-about="Dips in the cream and whips it everywhere over links"
+  data-about="Taps the bowl twice, then gets cream on every link in reach"
   data-tags="food tools pointing"
   data-ground="blush"
   data-hotspot="3 3"
   data-added="2026-12-29">
   <circle cx="15" cy="4" r="1.5" fill="#fffaf0" stroke="#1d1430" stroke-width="1.3" data-loop="opacity: 0 0" data-loop-hover="opacity: 1 1 0; x: -3 4 9; y: 2 -1 5" data-dur-hover="0.6" data-ease="linear"/>
   <circle cx="4" cy="15" r="1.3" fill="#fffaf0" stroke="#1d1430" stroke-width="1.3" data-loop="opacity: 0 0" data-loop-hover="opacity: 1 1 0; x: 2 -1 0; y: -3 4 10" data-dur-hover="0.7" data-delay="-0.3" data-ease="linear"/>
-  <g data-loop="rotate: -2 2 -2" data-loop-hover="rotate: -4 4 -4" data-dur="2" data-dur-hover="0.26" data-origin="3 3">
+  <g data-press="scale: 0.86; rotate: 9" data-origin="3 3"><g data-loop="rotate: 0 0 -4 3.4 -2 0" data-times="0 0.55 0.66 0.78 0.88 1" data-loop-hover="rotate: -4 4 -4" data-dur="2" data-dur-hover="0.26" data-origin="3 3">
     <g transform="translate(2.8 2.8) rotate(-45)">
       <path d="M0 20 V34.6" stroke="#1d1430" stroke-width="6.6"/>
       <path d="M0 20 V34.6" stroke="#ff5a4e" stroke-width="4"/>
@@ -19,5 +19,5 @@
       <path d="M-6 6.6 C-6.6 2 -3.6 0 0 0 C3.6 0 6.6 2 6 6.6 C4.8 8.6 3 6 1.6 7.6 C0 10 -2 7 -3 7.4 C-4 8.6 -5.2 8.4 -6 6.6 Z" fill="#fffaf0" stroke="#1d1430" stroke-width="1.3"/>
       <path d="M-2.6 19.6 H2.6 V23 H-2.6 Z" fill="#ffcf3f" stroke="#1d1430" stroke-width="1.3"/>
     </g>
-  </g>
+  </g></g>
 </svg>

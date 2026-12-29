@@ -4,6 +4,7 @@
   data-tags="tech"
   data-ground="coral"
   data-added="2026-01-12">
+  <g data-press="scaleY: 0.8; scaleX: 1.08" data-origin="17 33">
   <g data-loop="scaleY: 1 0.2 1" data-dur="1.6" data-dur-hover="0.35" data-origin="29 28">
     <path d="M25 28 H28.4" stroke="#1d1430" stroke-width="3.8"/>
     <path d="M25 28 H28.4" stroke="#ffcf3f" stroke-width="1.2"/>
@@ -40,5 +41,6 @@
     </g>
     <path d="M10 17.6 H22.6 V20 H10 Z" fill="#fff6e6" stroke="#1d1430" stroke-width="1.1"/>
     <path d="M13.2 17.6 V20 M16.4 17.6 V20 M19.6 17.6 V20" stroke="#1d1430" stroke-width="1"/>
+  </g>
   </g>
 </svg>

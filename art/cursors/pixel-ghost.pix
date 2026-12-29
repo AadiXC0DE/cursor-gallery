@@ -4,6 +4,7 @@ tags: magic pixel
 ground: plum
 hotspot: 8 8
 added: 2026-12-29
+press: opacity: 0.35; y: -2
 fps: 4
 hover-fps: 6
 k: #2a1f5c

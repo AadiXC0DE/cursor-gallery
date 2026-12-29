@@ -4,6 +4,7 @@
   data-tags="toys retro calm"
   data-ground="lemon"
   data-added="2026-10-11">
+  <g data-press="rotate: 14" data-origin="17 32">
   <g transform="translate(-1.4 .2) rotate(6 17 32)">
     <clipPath id="glass"><path d="M10.4 7.6 C9.6 11.4 4 14.6 4 20 C4 22 4.8 23.8 6 25 H28 C29.2 23.8 30 22 30 20 C30 14.6 24.4 11.4 23.6 7.6 Z"/></clipPath>
     <path d="M10.4 7.6 C9.6 11.4 4 14.6 4 20 C4 22 4.8 23.8 6 25 H28 C29.2 23.8 30 22 30 20 C30 14.6 24.4 11.4 23.6 7.6 Z" fill="#8a4dff"/>
@@ -42,5 +43,6 @@
       <path d="M13.6 3.8 L12.8 5.8" stroke="#b8fff0" stroke-width="1.2"/>
       <path d="M13 1.4 H21 Q22 1.4 22.4 2.4 L25 8.2 H9 L11.6 2.4 Q12 1.4 13 1.4 Z" stroke="#1d1430" stroke-width="1.3"/>
     </g>
+  </g>
   </g>
 </svg>

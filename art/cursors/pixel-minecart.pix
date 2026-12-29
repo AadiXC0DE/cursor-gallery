@@ -1,9 +1,10 @@
 name: Pixel minecart
-about: Trundles along the rails and takes the corner too fast at links
+about: Trundles along with the gold and takes links far too fast
 tags: pixel tools
 ground: slate
 hotspot: 8 8
 added: 2026-12-29
+press: x: -3
 fps: 5
 hover-fps: 10
 k: #1d1430

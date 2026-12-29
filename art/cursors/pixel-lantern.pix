@@ -1,9 +1,10 @@
 name: Pixel lantern
-about: Keeps a small flame going, and brightens up for a moth over links
+about: Keeps a small flame in, and gains one moth per link
 tags: calm pixel
 ground: plum
 hotspot: 8 8
 added: 2026-12-29
+press: rotate: 12
 fps: 4
 hover-fps: 7
 k: #1f1023

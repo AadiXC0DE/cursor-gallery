@@ -1,9 +1,10 @@
 name: Pixel dino
-about: Stands around being extinct, then roars and stamps over links
+about: Stands about being extinct, then roars at links and stamps one foot
 tags: animals pixel
 ground: coral
 hotspot: 1 3
 added: 2026-12-29
+press: y: -3
 fps: 3
 hover-fps: 7
 k: #17263b

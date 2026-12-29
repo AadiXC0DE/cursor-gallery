@@ -4,6 +4,7 @@
   data-tags="animals"
   data-ground="mint"
   data-added="2026-10-11">
+  <g data-press="scaleX: 1.14; scaleY: 0.82" data-origin="17 32">
   <g transform="translate(0.9 0.6) scale(0.95)">
     <g data-loop="y: 0 1.4 -1.4 -1 0; rotate: 0 4 -4 -3 0" data-loop-hover="y: 0 2.4 -2.2 -1.8 0; rotate: 0 8 -10 -7 0" data-times="0 0.5 0.66 0.8 1" data-dur="1.8" data-dur-hover="0.9" data-origin="17 20">
       <g data-loop="rotate: 0 -26 0" data-dur="0.22" data-dur-hover="0.12" data-origin="16 11">
@@ -33,5 +34,6 @@
       <path d="M22.6 14.8 L26.8 16" stroke="#1d1430" stroke-width="1.4"/>
       <path d="M24.6 24.2 Q26.2 23 27.8 24.2" stroke="#1d1430" stroke-width="1.3"/>
     </g>
+  </g>
   </g>
 </svg>

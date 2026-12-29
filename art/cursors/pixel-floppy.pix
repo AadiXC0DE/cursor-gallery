@@ -4,6 +4,7 @@ tags: tech retro pixel
 ground: bone
 hotspot: 8 8
 added: 2026-12-29
+press: y: 2; scaleY: 0.9
 fps: 3
 hover-fps: 7
 k: #141a44

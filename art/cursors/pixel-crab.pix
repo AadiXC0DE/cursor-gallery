@@ -4,6 +4,7 @@ tags: animals pixel
 ground: sky
 hotspot: 8 8
 added: 2026-12-29
+press: x: -2
 fps: 3
 hover-fps: 8
 k: #3a1030

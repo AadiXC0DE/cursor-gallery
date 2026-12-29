@@ -1,9 +1,10 @@
 name: Pixel dragon
-about: Practises flapping, and sneezes fire on its own toes over links
+about: Practises flapping, then sneezes fire on its own toes at a link
 tags: magic pixel
 ground: mint
 hotspot: 1 6
 added: 2026-12-29
+press: x: 1; scaleX: 0.9
 fps: 4
 hover-fps: 8
 k: #2a1038

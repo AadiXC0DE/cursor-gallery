@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Dog" data-about="Waits politely, then its ears fly up and the tongue comes out" data-tags="animals" data-ground="sky" data-added="2026-01-12">
+  <g data-press="y: 2; rotate: -8" data-origin="17 32">
   <defs>
     <clipPath id="headClip">
       <path d="M17 3 C24.4 3 27.4 7.6 27.4 13.6 C27.4 17 26.8 19 26 21.6 C24.8 27.6 21.6 31 17 31 C12.4 31 9.2 27.6 8 21.6 C7.2 19 6.6 17 6.6 13.6 C6.6 7.6 9.6 3 17 3 Z"/>
@@ -45,5 +46,6 @@
         </g>
       </g>
     </g>
+  </g>
   </g>
 </svg>

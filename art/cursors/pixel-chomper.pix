@@ -1,9 +1,10 @@
 name: Pixel chomper
-about: Eats whatever is in front of it, faster when it's a link
+about: Eats the dot in front of it, and eats faster when that dot is a link
 tags: pixel retro
 ground: plum
 hotspot: 4 8
 added: 2026-12-29
+press: x: -2
 fps: 5
 hover-fps: 10
 k: #1d1430

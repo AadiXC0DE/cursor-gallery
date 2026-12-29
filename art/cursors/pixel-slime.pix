@@ -4,6 +4,7 @@ tags: magic pixel
 ground: lilac
 hotspot: 8 8
 added: 2026-12-29
+press: scaleY: 0.55; scaleX: 1.24
 fps: 4
 hover-fps: 7
 k: #0f3a3a

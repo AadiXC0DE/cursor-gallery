@@ -1,9 +1,10 @@
 name: Pixel cannon
-about: Has a very long fuse, except when there's a link about
+about: Has a very long fuse until there is a link to aim at
 tags: pixel toys magic
 ground: sky
 hotspot: 2 4
 added: 2026-12-29
+press: x: 2
 fps: 4
 hover-fps: 8
 k: #1d1430

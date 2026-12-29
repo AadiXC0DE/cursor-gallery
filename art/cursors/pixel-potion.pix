@@ -4,6 +4,7 @@ tags: magic pixel
 ground: marigold
 hotspot: 8 8
 added: 2026-12-29
+press: rotate: 18
 fps: 4
 hover-fps: 8
 k: #1b1433

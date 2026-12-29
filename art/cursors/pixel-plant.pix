@@ -4,6 +4,7 @@ tags: plants pixel
 ground: sky
 hotspot: 8 8
 added: 2026-12-29
+press: scaleY: 1.14
 fps: 2
 hover-fps: 6
 k: #1f2140

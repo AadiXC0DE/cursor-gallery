@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
   data-name="Hermit crab"
-  data-about="Has moved into a teacup and goes indoors over links"
+  data-about="Rents a teacup, and goes indoors when a link comes to the door"
   data-tags="animals"
   data-ground="coral"
   data-hotspot="5 22"
   data-added="2026-12-29">
-  <g data-press="x: 5"><g data-loop="x: 0 0.4 0.8 0" data-loop-hover="x: 0 10 10 0" data-times="0 0.2 0.75 1" data-dur="1.8" data-dur-hover="1.5" data-ease="easeInOut">
+  <g data-press="scale: 0.62; x: 2" data-origin="22 24"><g data-loop="x: 0 0.4 0.8 0" data-loop-hover="x: 0 10 10 0" data-times="0 0.2 0.75 1" data-dur="1.8" data-dur-hover="1.5" data-ease="easeInOut">
     <path d="M12 27 L9.6 32 M16 28 L15 32.4" stroke="#1d1430" stroke-width="3.6"/><path d="M12 27 L9.8 31.6 M16 28 L15.1 32" stroke="#ff5a4e" stroke-width="1.6"/>
     <path d="M11.6 19 L9.4 11.4 M15 18 L15 10.4" stroke="#1d1430" stroke-width="3.2"/><path d="M11.6 19 L9.4 11.8 M15 18 L15 10.8" stroke="#ff5a4e" stroke-width="1.3"/>
     <circle cx="9" cy="10.4" r="2.6" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/><circle cx="15" cy="9.4" r="2.6" fill="#ffffff" stroke="#1d1430" stroke-width="1.3"/><circle cx="8.4" cy="10.6" r="1.1" fill="#1d1430"/><circle cx="14.4" cy="9.6" r="1.1" fill="#1d1430"/>
     <ellipse cx="15" cy="23" rx="7.4" ry="5.8" fill="#ff5a4e" stroke="#1d1430" stroke-width="1.3"/>
     <g data-loop="rotate: 0 -8 0" data-dur="0.9" data-origin="10 25"><path d="M10 25 L6 25" stroke="#1d1430" stroke-width="4"/><path d="M1.6 22.4 C1 18 5 16 7.6 18 L4.8 21.4 L9 20.6 C10 25 6.6 28 4 27.4 C2.4 26.6 1.8 24.6 1.6 22.4 Z" fill="#ff5a4e" stroke="#1d1430" stroke-width="1.3"/></g>
   </g></g>
-  <g data-loop="rotate: 0 1.5 0" data-loop-hover="rotate: 0 5 -4 4 -3 0" data-dur="1.8" data-dur-hover="1.5" data-origin="22 30">
+  <g data-press="scaleY: 0.9" data-origin="22 32"><g data-loop="rotate: 0 1.5 0" data-loop-hover="rotate: 0 5 -4 4 -3 0" data-dur="1.8" data-dur-hover="1.5" data-origin="22 30">
     <path d="M25 11 C29 7 34 11 31.4 15 C30 17 27.6 17.4 26 17" stroke="#1d1430" stroke-width="4.4"/><path d="M25 11 C29 7 34 11 31.4 15 C30 17 27.6 17.4 26 17" stroke="#dff0ff" stroke-width="1.9"/>
     <path d="M13.6 12.4 C16 9 25 6.6 29.4 9.4 C33.6 17 32.4 26 27.4 31.6 C24 32.6 20.4 32 18.4 30.6 C13.6 26.6 12.4 19 13.6 12.4 Z" fill="#ffffff"/><path d="M29.4 9.4 C33.6 17 32.4 26 27.4 31.6 C25 32.4 22.4 32.2 20.4 31.6 C27 27 29.6 18 26.4 8.4 Z" fill="#b9cde6"/>
     <path d="M13.2 17 C19 17.6 27 15.6 32 13.6 M14.6 24 C20 24.8 26.6 23.4 31.2 21.6" stroke="#2f6bff" stroke-width="1.7"/><circle cx="22.4" cy="20" r="1.6" fill="#ff5a8a"/>
     <path d="M13.6 12.4 C16 9 25 6.6 29.4 9.4 C33.6 17 32.4 26 27.4 31.6 C24 32.6 20.4 32 18.4 30.6 C13.6 26.6 12.4 19 13.6 12.4 Z" stroke="#1d1430" stroke-width="1.3"/>
-  </g>
+  </g></g>
 </svg>

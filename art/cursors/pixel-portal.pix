@@ -1,9 +1,10 @@
 name: Pixel portal
-about: Swirls away, and someone leans out to wave at links
+about: Swirls until somebody green leans out to see who found a link
 tags: pixel magic space
 ground: cobalt
 hotspot: 8 8
 added: 2026-12-29
+press: scaleX: 0.5
 fps: 4
 hover-fps: 6
 k: #1d1430

@@ -233,6 +233,8 @@ export function toSprite(drawing: Drawing, name = "My cursor") {
 export function fromArt(art: Art): Drawing {
   const size = SIZES.find((value) => value >= art.box) ?? 32;
   const frames = art.nodes
+    // The gallery wraps a sprite so that it can be pressed.
+    .flatMap((node) => (node.motion?.press ? node.children : node))
     .filter(({ motion }) =>
       motion?.loop
         ? motion.loop.values.opacity?.some((value) => value > 0)

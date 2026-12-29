@@ -1,9 +1,10 @@
 name: Pixel robot vacuum
-about: Patrols for crumbs, and gives the cat a lift over links
+about: Hunts crumbs round the carpet and gives the cat a lift over links
 tags: tech pixel
 ground: blush
 hotspot: 8 12
 added: 2026-12-29
+press: x: -2
 fps: 4
 hover-fps: 6
 k: #1d1b3a

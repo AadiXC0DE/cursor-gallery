@@ -1,9 +1,10 @@
 name: Pixel campfire
-about: Crackles away, and toasts a marshmallow slightly too long over links
+about: Crackles away and burns the same marshmallow at every link
 tags: calm pixel
 ground: slate
 hotspot: 8 5
 added: 2026-12-29
+press: scaleY: 1.18; scaleX: 0.92
 fps: 5
 hover-fps: 5
 k: #24102a

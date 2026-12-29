@@ -4,6 +4,7 @@ tags: magic pixel
 ground: mint
 hotspot: 8 8
 added: 2026-12-29
+press: scaleY: 0.2
 fps: 3
 hover-fps: 5
 k: #241238

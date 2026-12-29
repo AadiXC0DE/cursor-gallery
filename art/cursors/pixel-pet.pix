@@ -1,9 +1,10 @@
 name: Pixel pocket pet
-about: Paces about hungry, and is fed and adored over links
+about: Paces its little screen hungry until a link feeds it
 tags: pixel retro toys
 ground: lemon
 hotspot: 8 7
 added: 2026-12-29
+press: rotate: 8
 fps: 2
 hover-fps: 5
 k: #1d1430

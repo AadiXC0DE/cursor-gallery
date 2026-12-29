@@ -1,46 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Newton's Cradle" data-bleed="5" data-about="Passes one swing back and forth for ever" data-tags="toys" data-ground="marigold" data-added="2026-10-11">
-  <defs>
-    <radialGradient id="ball" cx="35%" cy="30%" r="70%">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.35" stop-color="#e2e8f0"/>
-      <stop offset="0.75" stop-color="#64748b"/>
-      <stop offset="1" stop-color="#1e293b"/>
-    </radialGradient>
-    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e2e8f0"/>
-      <stop offset="1" stop-color="#475569"/>
-    </linearGradient>
-    <linearGradient id="post" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#94a3b8"/>
-      <stop offset="1" stop-color="#334155"/>
-    </linearGradient>
-    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#334155"/>
-      <stop offset="1" stop-color="#0f172a"/>
-    </linearGradient>
-  </defs>
-  <rect x="1.5" y="27.4" width="31" height="3.4" rx="1.7" fill="url(#base)" stroke="#020617" stroke-width="0.5"/>
-  <path d="M3.2 28.4 H30.8" stroke="#ffffff" stroke-width="0.6" stroke-linecap="round" opacity="0.25"/>
-  <rect x="3" y="5" width="1.8" height="22.8" rx="0.9" fill="url(#post)"/>
-  <rect x="29.2" y="5" width="1.8" height="22.8" rx="0.9" fill="url(#post)"/>
-  <rect x="2.4" y="4.4" width="29.2" height="2.2" rx="1.1" fill="url(#bar)" stroke="#1e293b" stroke-width="0.4"/>
-  <g data-loop="rotate: 26 0 0 0 26" data-loop-hover="rotate: 38 0 0 0 38" data-dur="1.5" data-dur-hover="1.1" data-ease="easeIn linear linear easeOut" data-times="0 0.25 0.5 0.75 1" data-origin="6.6 6.6">
-    <path d="M5 6.6 L6.6 20 L8.2 6.6" stroke="#94a3b8" stroke-width="0.45" stroke-linejoin="round"/>
-    <circle cx="6.6" cy="22.4" r="2.55" fill="url(#ball)" stroke="#1e293b" stroke-width="0.35"/>
-    <circle cx="5.8" cy="21.5" r="0.55" fill="#ffffff" opacity="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Newton's Cradle"
+  data-about="Two steel balls and an egg, which cracks when the pace picks up over links"
+  data-tags="toys"
+  data-ground="marigold"
+  data-bleed="6"
+  data-added="2026-10-11">
+  <path d="M4 30.6 V8 C4 4.6 5.6 3 9 3 H25 C28.4 3 30 4.6 30 8 V30.6" stroke="#1d1430" stroke-width="4.6"/>
+  <path d="M4 30.6 V8 C4 4.6 5.6 3 9 3 H25 C28.4 3 30 4.6 30 8 V30.6" stroke="#e8384f" stroke-width="2"/>
+  <path d="M16.7 4.4 V21" stroke="#1d1430" stroke-width="1.3"/>
+  <circle cx="16.7" cy="24.6" r="4.1" fill="#dfe6ff"/>
+  <path d="M19.6 21.7 A4.1 4.1 0 1 1 13.8 27.5 C17.1 28 19.5 25.4 19.6 21.7 Z" fill="#8f97d6"/>
+  <path d="M14.7 23.8 Q14.9 22.8 15.9 22.4" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="16.7" cy="24.6" r="4.1" fill="none" stroke="#1d1430" stroke-width="1.3"/>
+  <g data-loop="rotate: 30 0 0 0 0 0 30" data-times="0 0.22 0.25 0.5 0.75 0.78 1" data-dur="1.7" data-dur-hover="0.8" data-rest="rotate: 30" data-origin="8.5 4">
+    <path d="M8.5 4.4 V21" stroke="#1d1430" stroke-width="1.3"/>
+    <circle cx="8.5" cy="24.6" r="4.1" fill="#dfe6ff"/>
+    <path d="M11.4 21.7 A4.1 4.1 0 1 1 5.6 27.5 C8.9 28 11.3 25.4 11.4 21.7 Z" fill="#8f97d6"/>
+    <path d="M6.5 23.8 Q6.7 22.8 7.7 22.4" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="8.5" cy="24.6" r="4.1" fill="none" stroke="#1d1430" stroke-width="1.3"/>
   </g>
-  <path d="M10.2 6.6 L11.8 20 L13.4 6.6" stroke="#94a3b8" stroke-width="0.45" stroke-linejoin="round"/>
-  <circle cx="11.8" cy="22.4" r="2.55" fill="url(#ball)" stroke="#1e293b" stroke-width="0.35"/>
-  <circle cx="11" cy="21.5" r="0.55" fill="#ffffff" opacity="0.9"/>
-  <path d="M15.4 6.6 L17 20 L18.6 6.6" stroke="#94a3b8" stroke-width="0.45" stroke-linejoin="round"/>
-  <circle cx="17" cy="22.4" r="2.55" fill="url(#ball)" stroke="#1e293b" stroke-width="0.35"/>
-  <circle cx="16.2" cy="21.5" r="0.55" fill="#ffffff" opacity="0.9"/>
-  <path d="M20.6 6.6 L22.2 20 L23.8 6.6" stroke="#94a3b8" stroke-width="0.45" stroke-linejoin="round"/>
-  <circle cx="22.2" cy="22.4" r="2.55" fill="url(#ball)" stroke="#1e293b" stroke-width="0.35"/>
-  <circle cx="21.4" cy="21.5" r="0.55" fill="#ffffff" opacity="0.9"/>
-  <g data-loop="rotate: 0 0 -26 0 0" data-loop-hover="rotate: 0 0 -38 0 0" data-dur="1.5" data-dur-hover="1.1" data-ease="linear easeOut easeIn linear" data-times="0 0.25 0.5 0.75 1" data-origin="27.4 6.6">
-    <path d="M25.8 6.6 L27.4 20 L29 6.6" stroke="#94a3b8" stroke-width="0.45" stroke-linejoin="round"/>
-    <circle cx="27.4" cy="22.4" r="2.55" fill="url(#ball)" stroke="#1e293b" stroke-width="0.35"/>
-    <circle cx="26.6" cy="21.5" r="0.55" fill="#ffffff" opacity="0.9"/>
+  <g data-loop="rotate: 0 0 0 -28 0 0 0" data-times="0 0.22 0.25 0.5 0.75 0.78 1" data-dur="1.7" data-dur-hover="0.8" data-rest="rotate: 0" data-origin="24.9 4">
+    <path d="M24.9 4.4 V18" stroke="#1d1430" stroke-width="1.3"/>
+    <clipPath id="egg"><path d="M24.9 17.8 C27.6 17.8 29.6 21.4 29.6 24.4 C29.6 27.2 27.6 29 24.9 29 C22.2 29 20.2 27.2 20.2 24.4 C20.2 21.4 22.2 17.8 24.9 17.8 Z"/></clipPath>
+    <path d="M24.9 17.8 C27.6 17.8 29.6 21.4 29.6 24.4 C29.6 27.2 27.6 29 24.9 29 C22.2 29 20.2 27.2 20.2 24.4 C20.2 21.4 22.2 17.8 24.9 17.8 Z" fill="#fff3dc"/>
+    <g clip-path="url(#egg)">
+      <path d="M27.6 17 C28 24 25.6 27.4 20 27.4 V30 H31 V17 Z" fill="#f0b78e"/>
+    </g>
+    <path d="M24.9 17.8 C27.6 17.8 29.6 21.4 29.6 24.4 C29.6 27.2 27.6 29 24.9 29 C22.2 29 20.2 27.2 20.2 24.4 C20.2 21.4 22.2 17.8 24.9 17.8 Z" stroke="#1d1430" stroke-width="1.3"/>
+    <path d="M22.4 22.4 Q22.8 21 23.6 20.4" stroke="#ffffff" stroke-width="1.2"/>
+    <path d="M25.2 17.9 L24 20.6 L26.4 22.2 L24.6 24.6 L26 26.6" stroke="#1d1430" stroke-width="1.2" opacity="0" data-hover="opacity: 1"/>
   </g>
+  <path d="M2.2 31.6 H31.8" stroke="#1d1430" stroke-width="3.8"/>
+  <path d="M2.4 31.6 H31.6" stroke="#e8384f" stroke-width="1.3"/>
 </svg>

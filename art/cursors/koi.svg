@@ -1,42 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Koi" data-about="Swims on the spot with a lazy tail, and hurries over links" data-tags="animals calm" data-ground="sky" data-added="2026-10-11">
-  <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.6" stop-color="#fff7ed"/>
-      <stop offset="1" stop-color="#fed7aa"/>
-    </linearGradient>
-    <linearGradient id="patch" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fb923c"/>
-      <stop offset="1" stop-color="#dc2626"/>
-    </linearGradient>
-    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fb923c" stop-opacity="0.85"/>
-      <stop offset="1" stop-color="#ffedd5" stop-opacity="0.95"/>
-    </linearGradient>
-    <clipPath id="koiBody">
-      <path d="M7.6 17 C10 12.6 15.6 11.4 21 12 C25.4 12.6 28.8 14.6 29.4 17 C28.8 19.4 25.4 21.4 21 22 C15.6 22.6 10 21.4 7.6 17 Z"/>
-    </clipPath>
-  </defs>
-  <circle cx="17" cy="17" r="13" stroke="#7dd3fc" stroke-width="0.6" data-loop="scale: 0.55 1.05; opacity: 0.6 0" data-dur="2.6" data-ease="easeOut" data-rest="scale: 0.85; opacity: 0.22"/>
-  <circle cx="17" cy="17" r="13" stroke="#7dd3fc" stroke-width="0.6" data-loop="scale: 0.55 1.05; opacity: 0.6 0" data-dur="2.6" data-ease="easeOut" data-delay="1.3" data-rest="scale: 0.55; opacity: 0"/>
-  <g data-loop="rotate: -6 6 -6" data-dur="2.2" data-dur-hover="1.1">
-    <path d="M21.4 13 C20.4 9.6 17.6 8.4 15.8 9 C17.4 10.4 18.4 12 18.8 13.4 Z" fill="url(#fin)" stroke="#ea580c" stroke-width="0.5" stroke-linejoin="round" data-loop="rotate: 0 -14 0" data-dur="1.1" data-dur-hover="0.5" data-origin="20.5 13.2"/>
-    <path d="M21.4 21 C20.4 24.4 17.6 25.6 15.8 25 C17.4 23.6 18.4 22 18.8 20.6 Z" fill="url(#fin)" stroke="#ea580c" stroke-width="0.5" stroke-linejoin="round" data-loop="rotate: 0 14 0" data-dur="1.1" data-dur-hover="0.5" data-origin="20.5 20.8"/>
-    <g data-loop="rotate: -16 16 -16" data-loop-hover="rotate: -28 28 -28" data-dur="1.1" data-dur-hover="0.45" data-origin="8 17">
-      <path d="M8.6 17 C6.6 14.2 4.2 11.8 1.8 11.4 C3 14 3.2 15.6 3 17 C3.2 18.4 3 20 1.8 22.6 C4.2 22.2 6.6 19.8 8.6 17 Z" fill="url(#fin)" stroke="#ea580c" stroke-width="0.6" stroke-linejoin="round"/>
-      <path d="M7 16.4 L3.2 13.4 M7 17.6 L3.2 20.6 M7 17 L2.8 17" stroke="#f97316" stroke-width="0.45" stroke-linecap="round" opacity="0.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Koi"
+  data-about="Has been following its own tail for years, and nearly catches it over links"
+  data-tags="animals calm"
+  data-ground="sky"
+  data-added="2026-10-11">
+  <g transform="translate(1.2 1) scale(0.94)">
+    <g data-loop="rotate: 0 -6 -7 -2 0" data-loop-hover="rotate: 0 24 -190 -372 -360" data-times="0 0.18 0.55 0.88 1" data-dur="3.4" data-dur-hover="1.5" data-origin="17 17">
+      <g data-loop="rotate: 0 16 -10 0" data-dur="1.7" data-dur-hover="0.4" data-times="0 0.3 0.75 1" data-origin="20 28">
+        <path d="M21.6 25.6 C16.8 25.6 12.4 22 5.4 22.8 C8.2 24.8 8.8 26.6 7.4 28.2 C6.2 29.6 5.6 31 5.8 32.6 C12 33 17.6 32.4 21.8 29.6 Z" fill="#ff6a2e" stroke="#1d1430" stroke-width="1.3"/>
+        <path d="M10.4 25.4 L15.4 27.2 M10 30 L15.4 29.4" stroke="#c22a3e" stroke-width="1.3"/>
+      </g>
+      <g data-loop="rotate: 0 -20 0" data-dur="1.7" data-dur-hover="0.4" data-origin="24 5.6">
+        <path d="M18.6 4.4 C20 1 24.6 0.6 28.6 2 C28.6 5.4 27 8.4 24 9 Z" fill="#ff6a2e" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+      <g data-loop="rotate: 0 20 0" data-dur="1.7" data-dur-hover="0.4" data-origin="14 15">
+        <path d="M10.4 15 C9.6 18.4 11.4 21.2 14.8 22 C17 20 17.4 17.4 16.6 14.6 Z" fill="#ff6a2e" stroke="#1d1430" stroke-width="1.3"/>
+      </g>
+      <path d="M4.6 10.6 Q2.4 9.8 1.6 7.6 M5.2 14.8 Q2.8 15.4 1.8 17.6" stroke="#1d1430" stroke-width="1.3"/>
+      <clipPath id="koi"><path d="M4.4 12.4 C3.6 6.4 8.4 2.4 14.4 2.6 C23.6 2.8 30.4 9.4 29.8 18.4 C29.4 24.6 25 28.6 19.4 29.4 C18.6 28.6 18.8 27.4 19.6 26.2 C21.6 23 21.4 19.4 19.4 17.4 C17 15 14.2 17 11 17.2 C7.4 17.4 4.8 15.6 4.4 12.4 Z"/></clipPath>
+      <path d="M4.4 12.4 C3.6 6.4 8.4 2.4 14.4 2.6 C23.6 2.8 30.4 9.4 29.8 18.4 C29.4 24.6 25 28.6 19.4 29.4 C18.6 28.6 18.8 27.4 19.6 26.2 C21.6 23 21.4 19.4 19.4 17.4 C17 15 14.2 17 11 17.2 C7.4 17.4 4.8 15.6 4.4 12.4 Z" fill="#fff6e6"/>
+      <g clip-path="url(#koi)">
+        <path d="M17.4 32 C24.6 27 26.6 18 22.4 11.4 C19 6.6 14 9 11 13.2 C9 15.4 6 14.6 3 12 V20 H20 V32 Z M30 14 H34 V32 H18 C26 28 29.4 21 28.6 12 Z" fill="#f2c3b0"/>
+        <path d="M11.4 1 C10.4 5 11.6 8 14.6 9.6 C18.4 11.4 20.8 8.6 21 1 Z" fill="#ff6a2e"/>
+        <path d="M31 12.4 C26.6 12 22.6 14.6 23.2 18.4 C23.8 21.4 28 21.8 31 20.6 Z" fill="#ff6a2e"/>
+        <path d="M18 25.4 C21 23.6 25 24.6 27 28 L20 31 Z" fill="#ff6a2e"/>
+        <path d="M17 12.6 C18.4 11.4 20.4 12.2 20.6 13.8 C20.6 15.6 18.4 16 17.2 14.8 C16.6 14.2 16.4 13.2 17 12.6 Z" fill="#1d1430"/>
+      </g>
+      <path d="M4.4 12.4 C3.6 6.4 8.4 2.4 14.4 2.6 C23.6 2.8 30.4 9.4 29.8 18.4 C29.4 24.6 25 28.6 19.4 29.4 C18.6 28.6 18.8 27.4 19.6 26.2 C21.6 23 21.4 19.4 19.4 17.4 C17 15 14.2 17 11 17.2 C7.4 17.4 4.8 15.6 4.4 12.4 Z" stroke="#1d1430" stroke-width="1.3"/>
+      <circle cx="9" cy="7.2" r="1.5" fill="#1d1430"/>
+      <circle cx="8.8" cy="13.4" r="1.5" fill="#1d1430"/>
+      <circle cx="8.6" cy="6.8" r="0.6" fill="#ffffff"/>
+      <circle cx="8.4" cy="13" r="0.6" fill="#ffffff"/>
     </g>
-    <path d="M7.6 17 C10 12.6 15.6 11.4 21 12 C25.4 12.6 28.8 14.6 29.4 17 C28.8 19.4 25.4 21.4 21 22 C15.6 22.6 10 21.4 7.6 17 Z" fill="url(#body)" stroke="#ea580c" stroke-width="0.7"/>
-    <g clip-path="url(#koiBody)">
-      <ellipse cx="25.4" cy="16.4" rx="3.4" ry="2.7" fill="url(#patch)"/>
-      <path d="M12.8 13.4 C15 12.2 18.6 12.6 19.6 14.6 C20.4 16.4 18.4 17.6 16.4 17.2 C14.6 16.8 13.6 18.8 11.8 18.2 C10.4 17.6 11 14.4 12.8 13.4 Z" fill="url(#patch)"/>
-      <ellipse cx="14.8" cy="20.8" rx="2.4" ry="1.4" fill="url(#patch)"/>
-      <circle cx="19" cy="19.4" r="0.9" fill="#1f2937" opacity="0.85"/>
-    </g>
-    <path d="M11 15.2 C15 13.4 21 13.2 25.6 14.6" stroke="#ffffff" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
-    <circle cx="27" cy="15.4" r="0.8" fill="#1f2937"/>
-    <circle cx="27" cy="18.6" r="0.8" fill="#1f2937"/>
-    <circle cx="27.25" cy="15.15" r="0.28" fill="#ffffff"/>
-    <circle cx="27.25" cy="18.35" r="0.28" fill="#ffffff"/>
   </g>
 </svg>

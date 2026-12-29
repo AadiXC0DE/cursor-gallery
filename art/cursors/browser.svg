@@ -1,48 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Globe" data-about="A desk globe that spins up while a tiny plane laps the world" data-tags="tech travel" data-ground="bone" data-added="2026-01-12">
-  <defs>
-    <radialGradient id="sea" cx="38%" cy="32%" r="72%">
-      <stop offset="0" stop-color="#b5ecff"/>
-      <stop offset="0.45" stop-color="#2f9bf5"/>
-      <stop offset="0.8" stop-color="#1546b8"/>
-      <stop offset="1" stop-color="#0b2470"/>
-    </radialGradient>
-    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffe28a"/>
-      <stop offset="0.5" stop-color="#e39d1c"/>
-      <stop offset="1" stop-color="#8f5606"/>
-    </linearGradient>
-    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#c9763a"/>
-      <stop offset="1" stop-color="#7a3b14"/>
-    </linearGradient>
-    <clipPath id="ball">
-      <circle cx="17" cy="14.8" r="10.6"/>
-    </clipPath>
-  </defs>
-  <path d="M17 26 V29" stroke="#4a2408" stroke-width="4"/>
-  <path d="M17 26 V29.4" stroke="#e39d1c" stroke-width="2.2"/>
-  <path d="M9.4 32.8 C9.4 30 12.6 28.8 17 28.8 C21.4 28.8 24.6 30 24.6 32.8 Z" fill="url(#wood)" stroke="#3d1c06" stroke-width="0.9" stroke-linejoin="round"/>
-  <path d="M12.4 30.8 C13.6 30 15.2 29.9 16.6 29.9" stroke="#f2b482" stroke-width="0.8" stroke-linecap="round"/>
-  <path d="M11.6 2.2 A13.4 13.4 0 1 0 28.6 21.4" stroke="#4a2408" stroke-width="3" stroke-linecap="round"/>
-  <path d="M11.6 2.2 A13.4 13.4 0 1 0 28.6 21.4" stroke="url(#brass)" stroke-width="1.6" stroke-linecap="round"/>
-  <circle cx="17" cy="14.8" r="10.6" fill="url(#sea)"/>
-  <g clip-path="url(#ball)">
-    <g transform="rotate(20 17 14.8)">
-      <g fill="#5fd068" stroke="#14653a" stroke-width="0.7" stroke-linejoin="round" data-loop="x: 0 -44" data-dur="9" data-dur-hover="1.6" data-ease="linear">
-        <path d="M4 7 C7 4.6 12 5 13 7.4 C13 9.6 10.4 10 10 12 C10 13.4 12 14 13.4 15.4 C15.4 17 13.8 20 12.2 22.8 C11 24.8 9.6 23.2 9.8 20.6 C9.8 18 8.2 16.6 8.4 14.6 C6.6 13 4 11.4 4 7 Z M15.4 4.6 C17.6 3.4 19.4 4.4 18.8 6.2 C18 7.8 16 7.4 15.4 4.6 Z M21.6 9 C22.6 6.4 26 6.6 27 5.4 C31 4.2 38 4.6 40.4 7.6 C41.6 9.8 38.8 12.2 36.6 12.8 C36.2 15.4 34 15.6 33.2 13.4 C32 12 30.6 12.4 30.2 13.6 C31.2 15 29.6 17 28.8 18.8 C28.2 21.6 25.6 22 25.2 18.8 C25 16.8 22 15.8 21.4 13.4 C21 11.6 23 10.8 21.6 9 Z M35.6 17.8 C37.8 16.2 41.4 16.8 41.4 19.2 C41.4 21.6 37.4 21.8 35.6 20.6 Z" transform="translate(-1 0)"/>
-        <path d="M4 7 C7 4.6 12 5 13 7.4 C13 9.6 10.4 10 10 12 C10 13.4 12 14 13.4 15.4 C15.4 17 13.8 20 12.2 22.8 C11 24.8 9.6 23.2 9.8 20.6 C9.8 18 8.2 16.6 8.4 14.6 C6.6 13 4 11.4 4 7 Z M15.4 4.6 C17.6 3.4 19.4 4.4 18.8 6.2 C18 7.8 16 7.4 15.4 4.6 Z M21.6 9 C22.6 6.4 26 6.6 27 5.4 C31 4.2 38 4.6 40.4 7.6 C41.6 9.8 38.8 12.2 36.6 12.8 C36.2 15.4 34 15.6 33.2 13.4 C32 12 30.6 12.4 30.2 13.6 C31.2 15 29.6 17 28.8 18.8 C28.2 21.6 25.6 22 25.2 18.8 C25 16.8 22 15.8 21.4 13.4 C21 11.6 23 10.8 21.6 9 Z M35.6 17.8 C37.8 16.2 41.4 16.8 41.4 19.2 C41.4 21.6 37.4 21.8 35.6 20.6 Z" transform="translate(43 0)"/>
-      </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Globe"
+  data-about="A desk globe with a plaster on it, spun much too fast over links"
+  data-tags="tech travel"
+  data-ground="bone"
+  data-added="2026-01-12">
+  <g data-press="rotate: -8" data-origin="17 32">
+  <g data-loop="rotate: 0 0 0" data-loop-hover="rotate: 0 -4 5 -3 0" data-dur="2" data-dur-hover="0.5" data-origin="17 32">
+    <path d="M17 27 V30" stroke="#1d1430" stroke-width="5"/>
+    <path d="M9 32.6 C9 29.6 12 28.8 17 28.8 C22 28.8 25 29.6 25 32.6 Z" fill="#ff5a4e" stroke="#1d1430" stroke-width="1.3"/><path d="M20 29.6 C23 29.9 24 30.8 24.2 32 H18 C19.6 31.6 20.2 30.8 20 29.6 Z" fill="#b8244f"/>
+    <path d="M8 2.8 C-1.6 9.6 1.4 24 12.6 27.6 C19 29.6 25.6 27.6 29 23.4" stroke="#1d1430" stroke-width="4.6"/><path d="M8 2.8 C-1.6 9.6 1.4 24 12.6 27.6 C19 29.6 25.6 27.6 29 23.4" stroke="#ffb81f" stroke-width="2"/>
+    <clipPath id="g"><circle cx="18.4" cy="14" r="11.4"/></clipPath>
+    <circle cx="18.4" cy="14" r="11.4" fill="#2f8bff"/>
+    <g clip-path="url(#g)">
+      <g transform="rotate(-24 18.4 14)"><g data-loop="x: 0 30" data-ease="linear" data-dur="9" data-dur-hover="0.9"><path d="M6 6 C12 3 16 6 14 10 C12 12 14 14 11 15 C8 14 9 11 5 11 Z M11 17 C16 16 18 19 15 22 L13 27 C10 26 10 20 11 17 Z M22 8 C27 5 31 8 30 12 C27 13 29 18 25 20 C22 18 23 14 20 13 Z" fill="#5fd04a" stroke="#1d1430" stroke-width="1.1"/><path d="M-24 6 C-18 3 -14 6 -16 10 C-18 12 -16 14 -19 15 C-22 14 -21 11 -25 11 Z M-19 17 C-14 16 -12 19 -15 22 L-17 27 C-20 26 -20 20 -19 17 Z M-8 8 C-3 5 1 8 0 12 C-3 13 -1 18 -5 20 C-8 18 -7 14 -10 13 Z" fill="#5fd04a" stroke="#1d1430" stroke-width="1.1"/>
+        <g transform="translate(14.6 14.6) rotate(52)"><path d="M-5 -1.9 H5 V1.9 H-5 Z" fill="#ffc9a0" stroke="#1d1430" stroke-width="1.1"/><path d="M-1.6 -1.6 V1.6 M1.6 -1.6 V1.6" stroke="#d9743a" stroke-width="1"/></g>
+        <g transform="translate(-15.4 14.6) rotate(52)"><path d="M-5 -1.9 H5 V1.9 H-5 Z" fill="#ffc9a0" stroke="#1d1430" stroke-width="1.1"/><path d="M-1.6 -1.6 V1.6 M1.6 -1.6 V1.6" stroke="#d9743a" stroke-width="1"/></g>
+      </g></g>
     </g>
-    <path d="M17 2 C30 4 31 24 15 27 L32 30 V0 Z" fill="#08164f" opacity="0.28"/>
-  </g>
-  <circle cx="17" cy="14.8" r="10.6" stroke="#0a1f5c" stroke-width="1"/>
-  <path d="M9 12.4 C9.6 9.6 11.4 7.4 14 6.6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
-  <circle cx="12.6" cy="3.2" r="1.3" fill="#e39d1c" stroke="#4a2408" stroke-width="0.7"/>
-  <circle cx="27.4" cy="21" r="1.3" fill="#e39d1c" stroke="#4a2408" stroke-width="0.7"/>
-  <g opacity="0" data-hover="opacity: 1">
-    <g data-loop="rotate: 0 360" data-dur="1.8" data-ease="linear" data-origin="17 14.8">
-      <path d="M6.4 6.4 A13.4 13.4 0 0 1 14 1.8" stroke="#ff5436" stroke-width="1" stroke-linecap="round" stroke-dasharray="1.4 1.8"/>
-      <path d="M21.6 1.6 L16.8 0.9 L15.2 -1.6 L13.8 -1.4 L14.6 0.9 L12.6 0.9 L11.8 -0.1 L10.9 0 L11.6 1.6 L10.9 3.2 L11.8 3.3 L12.6 2.3 L14.6 2.3 L13.8 4.6 L15.2 4.8 L16.8 2.3 Z" fill="#ffffff" stroke="#7a1c0c" stroke-width="0.8" stroke-linejoin="round"/>
-    </g>
-  </g>
+    <path d="M29.2 14 A10.8 10.8 0 0 1 10 20.8 C19 23.4 26.4 18 26.6 7 C28.2 8.8 29.2 11.2 29.2 14 Z" fill="#2438c4"/>
+    <path d="M10 13 C10.2 9.8 12 7.4 14.4 6.2" stroke="#cfe9ff" stroke-width="1.7"/>
+    <circle cx="18.4" cy="14" r="11.4" stroke="#1d1430" stroke-width="1.3"/>
+  </g></g>
 </svg>

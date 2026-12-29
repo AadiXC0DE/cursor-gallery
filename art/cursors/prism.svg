@@ -1,46 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" data-name="Prism" data-bleed="3" data-about="Splits a thread of white light, and throws the rainbow wide over links" data-tags="toys" data-ground="plum" data-added="2026-01-12">
-  <defs>
-    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
-      <stop offset="0.45" stop-color="#9fc2ff" stop-opacity="0.4"/>
-      <stop offset="1" stop-color="#5a6cff" stop-opacity="0.6"/>
-    </linearGradient>
-    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#7f9cff" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#2b2f9c" stop-opacity="0.95"/>
-    </linearGradient>
-    <clipPath id="lens">
-      <path d="M13.6 3.4 L25 26.6 H2.2 Z"/>
-    </clipPath>
-  </defs>
-  <g data-loop="opacity: 0.85 1 0.85" data-dur="2.2" data-dur-hover="0.5" data-rest="opacity: 1">
-    <path d="M-0.4 19 L8.6 15.2" stroke="#7c8fd6" stroke-width="3" stroke-linecap="round"/>
-    <path d="M-0.4 19 L8.6 15.2" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"
+  data-name="Prism"
+  data-bleed="3"
+  data-about="Holds a rainbow in like a sneeze, and does not manage it over links"
+  data-tags="toys"
+  data-ground="plum"
+  data-added="2026-01-12">
+  <path d="M0.8 22.8 L12 18.4" stroke="#1d1430" stroke-width="4.4"/>
+  <path d="M0.8 22.8 L12 18.4" stroke="#ffffff" stroke-width="1.9"/>
+  <g data-loop="scaleX: 1 0.8 0.76 1.08 1 1; scaleY: 1 0.8 0.76 1.08 1 1" data-loop-hover="scaleX: 1.1 0.5 0.44 1.2 1.12 1.1; scaleY: 1 0.4 0.3 1.5 1.3 1" data-times="0 0.4 0.56 0.66 0.78 1" data-dur="3" data-dur-hover="1.1" data-origin="17 15.6">
+    <path d="M17 13.4 L33 11.2 V28.8 L17 17.8 Z" fill="#ffd93b"/>
+    <path d="M17 13.4 L33 11.2 V15.6 L17 14.5 Z" fill="#ff3b5c"/>
+    <path d="M17 15.6 L33 20 V24.4 L17 16.7 Z" fill="#1fd0a8"/>
+    <path d="M17 16.7 L33 24.4 V28.8 L17 17.8 Z" fill="#4aa8ff"/>
+    <path d="M17 13.4 L33 11.2 V28.8 L17 17.8 Z" stroke="#1d1430" stroke-width="1.3"/>
   </g>
-  <path d="M13.6 3.4 L18 1.8 L29.6 23.6 L25 26.6 Z" fill="url(#side)" stroke="#dfe7ff" stroke-width="0.9" stroke-linejoin="round"/>
-  <path d="M13.6 3.4 L25 26.6 H2.2 Z" fill="#23306e"/>
-  <g clip-path="url(#lens)">
-    <path d="M8.4 15.2 L20.6 13.2 V13.75 Z" fill="#ff3b4e"/>
-    <path d="M8.4 15.2 L20.6 13.75 V14.3 Z" fill="#ff9a1f"/>
-    <path d="M8.4 15.2 L20.6 14.3 V14.85 Z" fill="#ffe23d"/>
-    <path d="M8.4 15.2 L20.6 14.85 V15.4 Z" fill="#3ddc6b"/>
-    <path d="M8.4 15.2 L20.6 15.4 V15.95 Z" fill="#38a8ff"/>
-    <path d="M8.4 15.2 L20.6 15.95 V16.5 Z" fill="#9b5cff"/>
-    <path d="M13.6 3.4 L25 26.6 H2.2 Z" fill="url(#front)" opacity="0.8"/>
-    <g opacity="0" data-hover="opacity: 1">
-      <path d="M-6 0 H-1 L6 30 H1 Z" fill="#ffffff" opacity="0.7" data-loop="x: 0 32" data-dur="0.9" data-ease="linear"/>
-    </g>
-  </g>
-  <path d="M13.6 3.4 L25 26.6 H2.2 Z" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/>
-  <path d="M12.8 8 L6 22" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
-  <g data-hover="scaleY: 1.5; rotate: 2" data-origin="20.6 15">
-    <g data-loop="scaleY: 0.72 0.82 0.72" data-loop-hover="scaleY: 0.94 1.06 0.94" data-dur="2.2" data-dur-hover="0.4" data-origin="20.6 15">
-      <path d="M20.6 14.6 L34 12.4 V15.1 Z" fill="#ff3b4e" stroke="#ff3b4e" stroke-width="0.3" stroke-linejoin="round"/>
-      <path d="M20.6 14.6 L34 15.1 V17.8 Z" fill="#ff9a1f" stroke="#ff9a1f" stroke-width="0.3" stroke-linejoin="round"/>
-      <path d="M20.6 14.6 L34 17.8 V20.5 Z" fill="#ffe23d" stroke="#ffe23d" stroke-width="0.3" stroke-linejoin="round"/>
-      <path d="M20.6 14.6 L34 20.5 V23.2 Z" fill="#3ddc6b" stroke="#3ddc6b" stroke-width="0.3" stroke-linejoin="round"/>
-      <path d="M20.6 14.6 L34 23.2 V25.9 Z" fill="#38a8ff" stroke="#38a8ff" stroke-width="0.3" stroke-linejoin="round"/>
-      <path d="M20.6 14.6 L34 25.9 V28.6 Z" fill="#9b5cff" stroke="#9b5cff" stroke-width="0.3" stroke-linejoin="round"/>
-    </g>
+  <g data-loop="scaleX: 1 1.05 1.07 0.96 1.02 1; scaleY: 1 1.02 1.03 0.95 1.01 1; rotate: 0 -3 -4 3 0 0" data-loop-hover="scaleX: 1 1.08 1.1 0.86 1.04 1; scaleY: 1 1.04 1.05 0.9 1.02 1; rotate: 0 -8 -10 9 -2 0" data-times="0 0.4 0.56 0.66 0.78 1" data-dur="3" data-dur-hover="1.1" data-press="y: 1.4" data-origin="13.6 31">
+    <path d="M12.2 3.8 C12.8 2.6 14.6 2.6 15.2 3.8 L26.2 28.6 C26.8 30 26 31.2 24.6 31.2 H3 C1.6 31.2 0.8 30 1.4 28.6 Z" fill="#c4eeff"/>
+    <path d="M13.7 2.9 C14.4 2.9 15 3.3 15.2 3.8 L26.2 28.6 C26.8 30 26 31.2 24.6 31.2 H3 C2.2 31.2 1.6 30.8 1.3 30.2 L17.6 25.4 Z" fill="#5f9bff"/>
+    <path d="M10.6 10.6 L5.4 22.6" stroke="#ffffff" stroke-width="1.9"/>
+    <path d="M13.7 3.4 L17.6 25.4 L1.8 30.2 M17.6 25.4 L25.8 30.4" stroke="#1d1430" stroke-width="1.2"/>
+    <path d="M12.2 3.8 C12.8 2.6 14.6 2.6 15.2 3.8 L26.2 28.6 C26.8 30 26 31.2 24.6 31.2 H3 C1.6 31.2 0.8 30 1.4 28.6 Z" stroke="#1d1430" stroke-width="1.3"/>
   </g>
 </svg>

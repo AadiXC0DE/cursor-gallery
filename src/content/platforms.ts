@@ -490,7 +490,7 @@ import Cursor from "../components/Cursor.astro";
     steps: [
       {
         title: "Download a pack and unzip it",
-        text: "Every pack here has a “Get it for Windows” button. Windows can’t install from inside the zip.",
+        text: "Every pack here has a “Get it for Windows” button. If yours says Linux or Mac, change it with the arrow beside it. Windows can’t install from inside the zip.",
       },
       {
         title: "Right-click install.inf and choose Install",
@@ -515,7 +515,7 @@ import Cursor from "../components/Cursor.astro";
     name: "Mac",
     title: "How to change your mouse cursor on a Mac",
     answer:
-      "macOS can change the pointer’s size and colours in System Settings, Accessibility, Display, Pointer. It has no way to change its shape. For that you need an app such as Mousecape-swiftUI, which imports the same .cur and .ani files Windows uses.",
+      "macOS can change the pointer’s size and colours in System Settings, Accessibility, Display, Pointer. It has no way to change its shape. For that, install the free app Mousecape, then download any pack here for Mac and open the .cape file.",
     ground: "slate",
     art: ["chrome~arrow", "bubblegum~arrow", "papercut~arrow"],
     snippet: false,
@@ -525,20 +525,74 @@ import Cursor from "../components/Cursor.astro";
         text: "Accessibility, Display, then Pointer. This is built in and safe.",
       },
       {
-        title: "For a new shape, get Mousecape-swiftUI",
-        text: "It is free and open source, and needs macOS 14 or later.",
+        title: "For a new shape, install Mousecape",
+        text: "Mousecape-swiftUI is the rewrite that is still looked after. It is free and needs macOS 14 or later.",
       },
       {
-        title: "Import the cursors",
-        text: "Download a pack here, unzip it, and import the .cur and .ani files into a new cape.",
+        title: "Download a pack for Mac and open it",
+        text: "Choose Mac beside the download button. You get one .cape file. Double-click it, or drag it onto the Mousecape window.",
+      },
+      {
+        title: "Select it and press Apply",
+        text: "A single cursor works the same way, and only changes the arrow.",
       },
     ],
     notes: [
       "The app isn’t signed by Apple and uses private parts of the system, so macOS will warn you and an update could break it. Read its notes first.",
+      "We build the .cape to match Mousecape’s source code and test that it reads back, but we haven’t opened one on a real Mac yet.",
+      "Mousecape has no slot for the handwriting and alternate pointers, so those two are left out.",
     ],
     source: {
       label: "Mousecape-swiftUI on GitHub",
       url: "https://github.com/sdmj76/Mousecape-swiftUI",
+    },
+  },
+  {
+    id: "linux",
+    name: "Linux",
+    title: "How to change your mouse cursor on Linux",
+    answer:
+      "Download a pack for Linux, unpack it into the .icons folder in your home folder, and choose it in GNOME Tweaks or in Plasma’s System Settings. It is an ordinary Xcursor theme, so there is nothing to convert.",
+    ground: "marigold",
+    art: ["onebit~arrow", "tentacle~hand", "crayon~wait"],
+    snippet: false,
+    steps: [
+      {
+        title: "Download a pack for Linux",
+        text: "Choose Linux beside the download button. You get a .tar.gz with one theme folder inside.",
+      },
+      {
+        title: "Unpack it into ~/.icons",
+        text: "Use the command below, or your file manager. The folder is hidden, so press Ctrl and H to see it.",
+      },
+      {
+        title: "Choose the theme",
+        text: "In GNOME, use Tweaks, under Appearance. In Plasma, use System Settings, under Cursors.",
+      },
+      {
+        title: "Sign out and back in",
+        text: "Apps that were already open can hold on to the old pointer until then.",
+      },
+    ],
+    code: [
+      {
+        title: "Terminal",
+        language: "bash",
+        code: `mkdir -p ~/.icons
+tar -xzf ~/Downloads/arcade-cursors.tar.gz -C ~/.icons
+
+# On GNOME, this chooses it too
+gsettings set org.gnome.desktop.interface cursor-theme 'Arcade'`,
+      },
+    ],
+    notes: [
+      "To go back, choose the theme you had before. GNOME’s is called Adwaita.",
+      "A single cursor downloads as a theme that only changes the arrow. The rest come from Adwaita, if you have it.",
+      "We test the files against the Xcursor format, but haven’t tried them on a real Linux desktop yet.",
+    ],
+    source: {
+      label: "ArchWiki: cursor themes",
+      url: "https://wiki.archlinux.org/title/Cursor_themes",
     },
   },
 ];

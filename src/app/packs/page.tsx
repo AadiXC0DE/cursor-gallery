@@ -10,9 +10,9 @@ import type { Role } from "@/lib/art/roles";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Pointer packs for Windows and the web",
+  title: "Pointer packs for Windows, Mac, Linux and the web",
   description:
-    "Complete cursor sets with every pointer redrawn: arrow, link, text, busy, resize and more. Install on Windows or use on a site with one CSS file.",
+    "Complete cursor sets with every pointer redrawn: arrow, link, text, busy, resize and more. Install on Windows, Mac or Linux, or use one on a site with a CSS file.",
   alternates: { canonical: "/packs" },
 };
 
@@ -52,8 +52,9 @@ export default function PacksPage() {
             data-clear
             className="max-w-xl text-balance text-lg leading-relaxed text-muted-foreground"
           >
-            Seventeen pointers per set, drawn to match. Install one on Windows,
-            or add a single CSS file and your whole site changes hands.
+            Seventeen pointers per set, drawn to match. Install one on your
+            computer, or add a single CSS file and your whole site changes
+            hands.
           </p>
         </div>
       </Crowd>

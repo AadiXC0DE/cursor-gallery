@@ -18,6 +18,11 @@ export interface AniFile {
   author?: string;
 }
 
+/** Real files hold a handful of sizes. Thousands is a trap, not a cursor. */
+const MOST_SIZES = 64;
+/** Longer than anyone waits, and short enough for a browser timer. */
+const LONGEST_STEP = 60_000;
+
 const PNG = [0x89, 0x50, 0x4e, 0x47];
 const viewOf = (bytes: Uint8Array) =>
   new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -45,6 +50,7 @@ function readDib(bytes: Uint8Array): {
   height: number;
   data: Uint8ClampedArray;
 } {
+  if (bytes.length < 40) throw new Error("This file is cut short.");
   const view = viewOf(bytes);
   const header = view.getUint32(0, true);
   if (header < 40) throw new Error("This bitmap header is too old to read.");
@@ -125,11 +131,17 @@ export function readCur(bytes: Uint8Array): Entry[] {
   const count = view.getUint16(4, true);
   if (!count || 6 + count * 16 > bytes.length)
     throw new Error("This file is cut short.");
+  if (count > MOST_SIZES)
+    throw new Error("There are far too many pictures in this file.");
   return Array.from({ length: count }, (_, i) => {
     const at = 6 + i * 16;
-    const hotspot: [number, number] =
+    // A hotspot off the edge would make browsers drop the whole cursor.
+    const hotspotIn = (size: number): [number, number] =>
       kind === "cur"
-        ? [view.getUint16(at + 4, true), view.getUint16(at + 6, true)]
+        ? [
+            Math.min(size - 1, view.getUint16(at + 4, true)),
+            Math.min(size - 1, view.getUint16(at + 6, true)),
+          ]
         : [0, 0];
     const length = view.getUint32(at + 8, true);
     const offset = view.getUint32(at + 12, true);
@@ -137,15 +149,16 @@ export function readCur(bytes: Uint8Array): Entry[] {
       throw new Error("This file is cut short.");
     const body = bytes.subarray(offset, offset + length);
     if (PNG.every((byte, n) => body[n] === byte)) {
+      if (body.length < 24) throw new Error("This file is cut short.");
       const head = viewOf(body);
-      return {
-        size: Math.max(head.getUint32(16), head.getUint32(20)),
-        hotspot,
-        png: body.slice(),
-      };
+      const size = Math.max(head.getUint32(16), head.getUint32(20));
+      if (size < 1 || size > 1024)
+        throw new Error("The size in this file makes no sense.");
+      return { size, hotspot: hotspotIn(size), png: body.slice() };
     }
     const { width, height, data } = readDib(body);
-    return { ...square(width, height, data), hotspot };
+    const picture = square(width, height, data);
+    return { ...picture, hotspot: hotspotIn(picture.size) };
   });
 }
 
@@ -172,14 +185,15 @@ export function readAni(bytes: Uint8Array): AniFile {
       .split(String.fromCharCode(0))[0]
       .trim() || undefined;
 
-  const walk = (from: number, to: number) => {
+  const walk = (from: number, to: number, depth = 0) => {
+    if (depth > 8) throw new Error("This .ani is folded in on itself.");
     let at = from;
     while (at + 8 <= to) {
       const id = tag(bytes, at);
       const length = view.getUint32(at + 4, true);
       const body = at + 8;
       const end = Math.min(body + length, to);
-      if (id === "LIST") walk(body + 4, end);
+      if (id === "LIST") walk(body + 4, end, depth + 1);
       else if (id === "anih" && end - body >= 36) {
         count = view.getUint32(body + 8, true);
         rate = view.getUint32(body + 28, true) || rate;
@@ -201,7 +215,7 @@ export function readAni(bytes: Uint8Array): AniFile {
   const length = order.length || count || frames.length;
   const steps = Array.from({ length: Math.min(length, 2000) }, (_, i) => ({
     frame: Math.min(order[i] ?? i % frames.length, frames.length - 1),
-    ms: (rates[i] || rate) * JIFFY,
+    ms: Math.min(LONGEST_STEP, (rates[i] || rate) * JIFFY),
   }));
   return { frames, steps, title, author };
 }

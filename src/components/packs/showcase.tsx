@@ -45,7 +45,7 @@ export function PackShowcase({ packs }: { packs: PackSummary[] }) {
           <p className="max-w-sm leading-relaxed text-muted-foreground">
             {pack.about}
           </p>
-          <div className="flex shrink-0 flex-wrap gap-2 [&>*]:px-5">
+          <div className="flex shrink-0 flex-wrap items-start gap-2 [&>a]:px-5 [&>button]:px-5">
             <WearButton
               item={{ kind: "pack", id: pack.id, name: pack.name }}
               className="btn-line bg-transparent text-foreground hover:bg-transparent"

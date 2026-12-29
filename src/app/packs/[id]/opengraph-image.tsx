@@ -14,7 +14,7 @@ export default async function Image({
   const { arrow, hand, wait, grab } = pack.roles;
   return ogImage({
     title: pack.name,
-    line: "Pointer pack for Windows and CSS",
+    line: "Pointer pack for Windows, Mac, Linux and CSS",
     ground: pack.ground,
     art: [arrow, hand, wait, grab].flatMap((art) => art ?? []),
   });

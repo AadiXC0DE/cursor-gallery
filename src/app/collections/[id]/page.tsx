@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!collection) return {};
   return {
     title: `${collection.name}: ${collection.cursors.length} cursors`,
-    description: `${collection.about} Free for React, HTML and Windows.`,
+    description: `${collection.about} Free for React, HTML, Windows, Mac and Linux.`,
     alternates: { canonical: `/collections/${collection.id}` },
   };
 }

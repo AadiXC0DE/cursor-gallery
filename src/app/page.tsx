@@ -146,7 +146,7 @@ export default function Home() {
           <p className="max-w-md leading-relaxed text-muted-foreground md:justify-self-end">
             Each pack redraws every pointer your computer has: links, text,
             busy, resize, all of it. Use one on a site with a single CSS file,
-            or install it on Windows and keep it all day.
+            or install it on Windows, Mac or Linux and keep it all day.
           </p>
         </div>
         <PackShowcase packs={packs.map(summarizePack)} />
@@ -374,7 +374,7 @@ import PenguinCursor from "@/components/cursor/penguin";
             },
             {
               id: "windows",
-              label: "Windows",
+              label: "Your desktop",
               content: (
                 <p className="max-w-2xl leading-relaxed text-muted-foreground">
                   Every cursor page has an animated{" "}
@@ -387,7 +387,15 @@ import PenguinCursor from "@/components/cursor/penguin";
                   <Link href="/docs#windows" className="link text-foreground">
                     docs
                   </Link>{" "}
-                  have the steps for macOS and Linux.
+                  have every step. There is a theme for{" "}
+                  <Link href="/use/linux" className="link text-foreground">
+                    Linux
+                  </Link>{" "}
+                  and a cape for{" "}
+                  <Link href="/use/mac" className="link text-foreground">
+                    Mac
+                  </Link>{" "}
+                  as well.
                 </p>
               ),
             },

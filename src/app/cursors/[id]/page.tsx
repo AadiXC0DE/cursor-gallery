@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cursor = getCursor((await params).id);
   if (!cursor) return {};
   const title = `${cursor.name} cursor`;
-  const description = `${cursor.about}. Free animated cursor for React, HTML and Windows.`;
+  const description = `${cursor.about}. Free animated cursor for React, HTML and your desktop.`;
   const url = `/cursors/${cursor.id}`;
   return {
     title,
@@ -99,14 +99,14 @@ export default async function CursorPage({ params }: Props) {
             {cursor.name}
           </h1>
           <p className="max-w-md text-lg leading-relaxed">{cursor.about}.</p>
-          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold pointer-coarse:gap-y-0">
             {cursor.tags
               .filter((tag) => tag in TAGS)
               .map((tag) => (
                 <Link
                   key={tag}
                   href={`/cursors/tag/${tag}`}
-                  className="capitalize underline decoration-current/40 decoration-2 underline-offset-4 hover:decoration-current"
+                  className="capitalize pointer-coarse:py-3 underline decoration-current/40 decoration-2 underline-offset-4 hover:decoration-current"
                 >
                   {tag}
                 </Link>
@@ -221,7 +221,10 @@ import ${component} from "@/components/cursor/${id}";
           <h2 id="related" className="display text-4xl md:text-5xl">
             Goes well with
           </h2>
-          <Link href="/cursors" className="link pb-1 text-sm font-semibold">
+          <Link
+            href="/cursors"
+            className="link pb-1 text-sm font-semibold pointer-coarse:py-3"
+          >
             All cursors
           </Link>
         </div>

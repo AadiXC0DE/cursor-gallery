@@ -6,7 +6,7 @@ import { EFFECTS } from "@/registry/effects";
 
 const intro = () => `# Cursor Gallery
 
-> ${getCursors().length} animated cursors, ${getPacks().length} pointer packs and ${EFFECTS.length} cursor effects. Free, MIT licensed, no runtime dependencies. For React, plain HTML, CSS and Windows.
+> ${getCursors().length} animated cursors, ${getPacks().length} pointer packs and ${EFFECTS.length} cursor effects. Free, MIT licensed, no runtime dependencies. For React, plain HTML, CSS, Windows, macOS (through Mousecape) and Linux.
 
 ## How to install
 

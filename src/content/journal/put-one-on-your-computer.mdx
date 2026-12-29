@@ -14,7 +14,7 @@ Your operating system draws around fifteen different pointers, and on most deskt
 
 This is the easy one. Windows has let you swap pointers since the nineties and the settings window has barely changed.
 
-1. Open a pack, change the colours if you want to, and press "Get it for Windows".
+1. Open a pack, change the colours if you want to, and press "Get it for Windows". If the button names another system, change it with the arrow beside it.
 2. Unzip the file. Don't skip this, because Windows can't install from inside the zip.
 3. Right-click `install.inf` and choose Install. On Windows 11 it is behind "Show more options". Windows asks for permission, because the files go in the Windows folder.
 4. Open Settings, then Bluetooth & devices, Mouse, Additional mouse settings. On the Pointers tab, pick the pack under Scheme and press OK.
@@ -32,30 +32,38 @@ To use a single cursor instead, stay on that Pointers tab, choose the role you w
 
 macOS lets you change the pointer's size and colours, under System Settings, Accessibility, Display, Pointer. It has no way to change the shape.
 
-Mousecape was the tool that did it for years, though its last release was in 2020. [Mousecape-swiftUI](https://github.com/sdmj76/Mousecape-swiftUI) is a newer rewrite for macOS 14 and up, and it can import the same `.cur` and `.ani` files you would use on Windows. It isn't signed by Apple, so macOS will warn you, and it relies on private system features that an update could break. Read its notes before you install it.
+For that you need an app. Mousecape did it for years, though its last release was in 2020. [Mousecape-swiftUI](https://github.com/sdmj76/Mousecape-swiftUI) is a newer rewrite for macOS 14 and up. It isn't signed by Apple, so macOS will warn you, and it relies on private system features that an update could break. Read its notes before you install it.
+
+1. Install Mousecape-swiftUI.
+2. Open a pack here, choose Mac beside the download button, and download it. You get one `.cape` file.
+3. Double-click the file, or drag it onto the Mousecape window.
+4. Select it and press Apply.
+
+A single cursor comes as a `.cape` too, and only changes the arrow. macOS has no handwriting or alternate pointer, so a pack leaves those two out.
 
 ## Linux
 
-Linux desktops use a format called Xcursor, with its own names for each pointer. [win2xcur](https://github.com/quantum5/win2xcur) converts a whole Windows pack in one go. It reads `install.inf` to work out which file is which, and keeps the hotspots and the frame timing:
+Linux desktops use a format called Xcursor, with its own names for each pointer. Choose Linux beside the download button and you get a theme in that format, with all the names in place. Unpack it into the `.icons` folder in your home folder:
 
 ```bash
-pip install win2xcur
-
-mkdir -p ~/.local/share/icons/Arcade/cursors
-win2xcurtheme arcade-cursors/install.inf -o ~/.local/share/icons/Arcade/cursors
+mkdir -p ~/.icons
+tar -xzf ~/Downloads/arcade-cursors.tar.gz -C ~/.icons
 ```
 
-Next to that `cursors` folder, add a file called `index.theme`:
+Then choose the theme in GNOME Tweaks or in Plasma's System Settings. On GNOME, one command does it too:
 
-```ini
-[Icon Theme]
-Name = Arcade
+```bash
+gsettings set org.gnome.desktop.interface cursor-theme 'Arcade'
 ```
 
-Then choose the theme in GNOME Tweaks or in Plasma's System Settings. The [ArchWiki page on cursor themes](https://wiki.archlinux.org/title/Cursor_themes) covers the rest and applies well beyond Arch.
+Sign out and back in if some apps keep the old pointer. A single cursor comes as a theme that only changes the arrow. The [ArchWiki page on cursor themes](https://wiki.archlinux.org/title/Cursor_themes) covers the rest and applies well beyond Arch.
 
-If you would rather not convert anything, [Bibata](https://github.com/ful1e5/Bibata_Cursor) and [Phinger](https://github.com/phisch/phinger-cursors) are excellent sets made for Linux first. There are more on the [resources page](/resources#theme).
+If nothing here suits you, [Bibata](https://github.com/ful1e5/Bibata_Cursor) and [Phinger](https://github.com/phisch/phinger-cursors) are excellent sets made for Linux first. There are more on the [resources page](/resources#theme).
+
+## What we haven't tested
+
+The Linux and Mac files are built from the published formats, and tests read them back to check every size, hotspot and frame. Nobody has tried them on a real Linux desktop or a real Mac yet. If one goes wrong for you, [tell us](https://github.com/AadiXC0DE/cursor-gallery/issues).
 
 ## A word about downloads
 
-Search for free cursors and you will find sites wrapped in download buttons that aren't. A cursor is a `.cur`, an `.ani`, or a zip with an `.inf` file. It is never an `.exe`. If a site gives you an installer, close the tab.
+Search for free cursors and you will find sites wrapped in download buttons that aren't. A cursor is a `.cur`, an `.ani`, a `.cape`, or an archive with a theme inside. It is never an `.exe`. If a site gives you an installer, close the tab.

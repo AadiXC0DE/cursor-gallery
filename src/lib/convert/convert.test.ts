@@ -110,6 +110,31 @@ describe("reading .cur", () => {
   it("says so when a file is broken", () => {
     expect(() => readCur(new Uint8Array(30))).toThrow();
     expect(() => readCur(cur([picture(32)]).subarray(0, 900))).toThrow(/short/);
+    expect(() => readCur(wrap(new Uint8Array(10), 32))).toThrow(/short/);
+    const png = new Uint8Array(10);
+    png.set([0x89, 0x50, 0x4e, 0x47]);
+    expect(() => readCur(wrap(png, 32))).toThrow(/short/);
+  });
+
+  it("refuses a PNG that claims to be enormous", () => {
+    const png = new Uint8Array(40);
+    png.set([0x89, 0x50, 0x4e, 0x47]);
+    new DataView(png.buffer).setUint32(16, 60_000);
+    expect(() => readCur(wrap(png, 32))).toThrow(/no sense/);
+  });
+
+  it("refuses thousands of entries sharing one picture", () => {
+    const file = new Uint8Array(6 + 16 * 5000);
+    const view = new DataView(file.buffer);
+    view.setUint16(2, 2, true);
+    view.setUint16(4, 5000, true);
+    expect(() => readCur(file)).toThrow(/too many/);
+  });
+
+  it("keeps a wild hotspot inside the picture", () => {
+    const file = cur([picture(32)]);
+    new DataView(file.buffer).setUint16(10, 999, true);
+    expect(readCur(file)[0].hotspot).toEqual([31, 30]);
   });
 });
 
@@ -130,6 +155,23 @@ describe("reading .ani", () => {
     const file = readAni(aniWithRates(steps, [50, 500, 100]));
     expect(file.steps.map(({ ms }) => Math.round(ms))).toEqual([50, 500, 100]);
     same(file.frames[2][0], steps[2][0]);
+  });
+
+  it("survives endless waits and endless nesting", () => {
+    const slow = ani(steps, 10);
+    new DataView(slow.buffer).setUint32(48, 0xffffffff, true);
+    expect(readAni(slow).steps[0].ms).toBe(60_000);
+    const deep = new Uint8Array(12 + 12 * 50_000);
+    const view = new DataView(deep.buffer);
+    const write = (text: string, at: number) =>
+      deep.set(new TextEncoder().encode(text), at);
+    write("RIFF", 0);
+    write("ACON", 8);
+    for (let at = 12; at < deep.length; at += 12) {
+      write("LIST", at);
+      view.setUint32(at + 4, deep.length - at - 8, true);
+    }
+    expect(() => readAni(deep)).toThrow(/folded/);
   });
 
   it("plays frames in seq order", () => {

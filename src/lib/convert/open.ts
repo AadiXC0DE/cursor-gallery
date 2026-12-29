@@ -69,9 +69,13 @@ async function solid(entries: Entry[]): Promise<Bitmap[]> {
       const image = await loadImage(
         new Blob([entry.png as BlobPart], { type: "image/png" })
       );
+      // From the top left, where the hotspot is measured from.
+      const [, context] = canvasOf(entry.size);
+      context.drawImage(image, 0, 0);
       return {
-        ...toBitmap(image, entry.size, entry.size, entry.size),
+        size: entry.size,
         hotspot: entry.hotspot,
+        data: context.getImageData(0, 0, entry.size, entry.size).data,
       };
     })
   );
@@ -186,12 +190,17 @@ export async function openFiles(files: File[]): Promise<Opened> {
   };
 }
 
-/** The frame at any size: the stored one if there is one, or a clean resize. */
+/**
+ * The frame at any size: the stored one if there is one, or a clean resize.
+ * A `hotspot` counts in pixels of a picture `grid` wide, because the frames of
+ * one cursor don't have to be the same size.
+ */
 export function atSize(
   frame: Frame,
   size: number,
   crisp: boolean,
-  hotspot?: [number, number]
+  hotspot?: [number, number],
+  grid = frame.bitmaps[0].size
 ): Bitmap {
   const largest = frame.bitmaps[0];
   const exact = frame.bitmaps.find((bitmap) => bitmap.size === size);
@@ -200,8 +209,8 @@ export function atSize(
     exact ?? frame.bitmaps.findLast((bitmap) => bitmap.size > size) ?? largest;
   const spot: [number, number] = hotspot
     ? [
-        Math.floor(((hotspot[0] + 0.5) / largest.size) * size),
-        Math.floor(((hotspot[1] + 0.5) / largest.size) * size),
+        Math.floor(((hotspot[0] + 0.5) / grid) * size),
+        Math.floor(((hotspot[1] + 0.5) / grid) * size),
       ]
     : [
         Math.floor((from.hotspot[0] / from.size) * size),

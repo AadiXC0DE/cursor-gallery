@@ -76,7 +76,13 @@ npx shadcn@latest add https://cursor-gallery.vercel.app/registry/effect-silk
 
 **No build step?** Every cursor and effect page has an HTML tab with one snippet to paste. There is also a bookmarklet for each cursor, to try it on any website.
 
-**Windows.** Every cursor downloads as `.ani` or `.cur`, and every pack as a zip with an `install.inf`. [The guide](https://cursor-gallery.vercel.app/journal/put-one-on-your-computer) covers macOS and Linux too.
+**On your desktop.** Every pack, mix and cursor downloads for three systems, and each file is made in the browser:
+
+- **Windows:** `.ani` or `.cur`, and packs as a zip with an `install.inf`.
+- **Linux:** an Xcursor theme in a `.tar.gz`, to unpack into `~/.icons`.
+- **macOS:** a `.cape` for [Mousecape](https://github.com/sdmj76/Mousecape-swiftUI), a free app. macOS can't change the pointer's shape without one.
+
+The Linux and Mac files are tested against the published formats, but nobody has yet tried them on a real Linux desktop or a real Mac. If one misbehaves, please open an issue. [The guide](https://cursor-gallery.vercel.app/journal/put-one-on-your-computer) has the steps.
 
 ![Pointer packs](docs/packs.png)
 

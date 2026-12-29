@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Code, Command } from "@/components/code/code";
 import { CodeTabs } from "@/components/code/tabs";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pack = getPack((await params).id);
   if (!pack) return {};
   const title = `${pack.name} pointer pack`;
-  const description = `${pack.about.replace(/\.$/, "")}. ${Object.keys(pack.roles).length} matching cursors for Windows and CSS, free.`;
+  const description = `${pack.about.replace(/\.$/, "")}. ${Object.keys(pack.roles).length} matching cursors for Windows, Mac, Linux and CSS, free.`;
   const url = `/packs/${pack.id}`;
   return {
     title,
@@ -91,6 +92,46 @@ export default async function PackPage({ params }: Props) {
                     Pointers. Pick “{pack.name}” and press OK.
                   </li>
                 </ol>
+              ),
+            },
+            {
+              id: "mac",
+              label: "Mac",
+              content: (
+                <p className="max-w-2xl leading-relaxed text-muted-foreground">
+                  macOS can’t change the shape of its pointer by itself, so this
+                  takes a free app called Mousecape. Choose Mac beside the
+                  download button and open the{" "}
+                  <code className="font-mono text-foreground">.cape</code> file
+                  with it.{" "}
+                  <Link href="/use/mac" className="link text-foreground">
+                    The Mac guide
+                  </Link>{" "}
+                  has the steps, and what to know before you install it.
+                </p>
+              ),
+            },
+            {
+              id: "linux",
+              label: "Linux",
+              content: (
+                <>
+                  <p className="max-w-2xl leading-relaxed text-muted-foreground">
+                    Choose Linux beside the download button, unpack the theme,
+                    then pick “{pack.name}” in GNOME Tweaks or Plasma’s System
+                    Settings.{" "}
+                    <Link href="/use/linux" className="link text-foreground">
+                      The Linux guide
+                    </Link>{" "}
+                    covers the rest.
+                  </p>
+                  <Code
+                    title="Terminal"
+                    language="bash"
+                    code={`mkdir -p ~/.icons
+tar -xzf ~/Downloads/${pack.id}-cursors.tar.gz -C ~/.icons`}
+                  />
+                </>
               ),
             },
             {

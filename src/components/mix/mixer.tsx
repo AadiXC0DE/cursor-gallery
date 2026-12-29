@@ -103,9 +103,9 @@ export function Mixer({ packs }: { packs: PackSummary[] }) {
         aria-label="Every pointer in every pack"
       >
         <div
-          className="grid min-w-[62rem]"
+          className="grid min-w-[62rem] [--labels:6rem] sm:[--labels:9rem]"
           style={{
-            gridTemplateColumns: `9rem repeat(${packs.length}, minmax(4.4rem, 1fr))`,
+            gridTemplateColumns: `var(--labels) repeat(${packs.length}, minmax(4.4rem, 1fr))`,
           }}
         >
           <span className="sticky left-0 z-10 bg-background" />
@@ -122,7 +122,7 @@ export function Mixer({ packs }: { packs: PackSummary[] }) {
                 )
               }
               className={cn(
-                "px-1 pb-2 pt-4 text-center text-xs font-bold leading-tight hover:underline",
+                "min-h-11 px-1 pb-2 pt-4 text-center text-xs font-bold leading-tight hover:underline",
                 DARK_GROUNDS.includes(pack.ground) ? "text-white" : "text-black"
               )}
               style={{ background: GROUNDS[pack.ground] }}
@@ -133,7 +133,7 @@ export function Mixer({ packs }: { packs: PackSummary[] }) {
 
           {ROLE_IDS.map((role) => (
             <Fragment key={role}>
-              <span className="sticky left-0 z-10 flex items-center bg-background pl-4 pr-3 text-sm font-semibold leading-tight">
+              <span className="sticky left-0 z-10 flex items-center bg-background pl-4 pr-2 text-sm sm:pr-3 font-semibold leading-tight">
                 {ROLES[role].label}
               </span>
               {packs.map((pack) => {
@@ -181,7 +181,7 @@ export function Mixer({ packs }: { packs: PackSummary[] }) {
 
       <div
         data-bottom-bar
-        className="sticky bottom-0 z-30 border-t border-border bg-background"
+        className="bottom-0 z-30 border-t sm:sticky border-border bg-background"
       >
         <div className="shell flex flex-wrap items-center gap-x-6 gap-y-3 py-3">
           <div className="hidden items-center gap-1 xl:flex" aria-hidden="true">
@@ -195,7 +195,7 @@ export function Mixer({ packs }: { packs: PackSummary[] }) {
               />
             ))}
           </div>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-start gap-2 sm:ml-auto">
             <button type="button" className="btn-line px-4" onClick={shuffle}>
               <Shuffle className="size-4" aria-hidden="true" />
               Shuffle
@@ -207,7 +207,7 @@ export function Mixer({ packs }: { packs: PackSummary[] }) {
             />
             <WearButton
               item={{ kind: "mix", id: encodeMix(mix), name: "your mix" }}
-              className="btn-line bg-transparent text-foreground hover:bg-transparent"
+              className="btn-line bg-transparent px-4 sm:px-7 text-foreground hover:bg-transparent"
             />
             <DownloadPack
               file="my-mix-cursors"

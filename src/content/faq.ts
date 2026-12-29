@@ -20,7 +20,7 @@ export const FAQ: Record<FaqPage, { q: string; a: string }[]> = {
     },
     {
       q: "Can I use them as my computer’s mouse pointer?",
-      a: "Yes. Every cursor downloads as a Windows .ani or .cur file. In Mouse settings, open Pointers, press Browse and pick it. On a Mac you need a free app such as Mousecape-swiftUI.",
+      a: "Yes. Choose Windows, Linux or Mac beside the download button. Windows gets an .ani or .cur file to pick in Mouse settings, under Pointers. Linux gets a small theme that changes the arrow. A Mac gets a .cape file, which needs the free app Mousecape.",
     },
     {
       q: "Do they slow a page down?",
@@ -46,7 +46,7 @@ export const FAQ: Record<FaqPage, { q: string; a: string }[]> = {
     },
     {
       q: "Are the downloads safe?",
-      a: "They contain pictures and one text file. The .cur and .ani files are images, and install.inf is a short script you can open in Notepad. There is no .exe, and the zip is made in your own browser.",
+      a: "They contain pictures and a few lines of text. On Windows, install.inf is a short script you can open in Notepad. The Linux theme and the Mac .cape have no script at all. There is never an .exe, and every file is made in your own browser.",
     },
     {
       q: "Can I use a pack on a website?",
@@ -58,7 +58,7 @@ export const FAQ: Record<FaqPage, { q: string; a: string }[]> = {
     },
     {
       q: "Do packs work on a Mac or on Linux?",
-      a: "On Linux, win2xcur turns a pack into a theme with one command. macOS has no built-in way to change the pointer’s shape, but the free app Mousecape-swiftUI imports the same files.",
+      a: "Yes, both have their own download. Linux gets an Xcursor theme to unpack into ~/.icons. A Mac gets a .cape file, which opens in the free app Mousecape, because macOS can’t change the pointer’s shape by itself. We check both files against the published formats, but haven’t tried them on a real Linux desktop or a real Mac yet.",
     },
   ],
   effects: [

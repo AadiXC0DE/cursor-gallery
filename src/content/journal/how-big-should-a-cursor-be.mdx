@@ -10,8 +10,6 @@ export const meta = {
 
 Make it 32 by 32 pixels, and add a 64 by 64 copy for screens with twice the density. Keep the drawing a little smaller than the box. That is right for nearly every website and for Windows at its normal scale.
 
-The rest of this page is why, and the few places where the answer is different.
-
 ## Where 32 comes from
 
 In 16-bit Windows, the standard cursors came from the display driver, and [they were all the same size](https://devblogs.microsoft.com/oldnewthing/20210819-00/?p=105572/). One number was enough for everybody. Windows 95 let people swap in their own, of any size, and the number stayed behind as a sort of official guess.
@@ -26,17 +24,17 @@ It is still there. Raymond Chen of Microsoft published the current values in 202
 | 300% to under 400%    | 96 × 96        |
 | 400% and up           | 128 × 128      |
 
-Browsers inherited it. In 2010 Microsoft's Internet Explorer team [compared them](https://learn.microsoft.com/en-us/archive/blogs/ieinternals/custom-cursors-in-css): Internet Explorer 8 stretched or shrank every cursor to 32 by 32, and Firefox 3.6 ignored anything that wasn't 16 or 32. If you wanted a cursor that worked everywhere, there was one size to pick.
+Browsers inherited it. In 2010 Microsoft's Internet Explorer team [compared them](https://learn.microsoft.com/en-us/archive/blogs/ieinternals/custom-cursors-in-css): Internet Explorer 8 stretched or shrank every cursor to 32 by 32, and Firefox 3.6 ignored anything that wasn't 16 or 32. That left one safe size to pick.
 
 ## What browsers do now
 
-There are two limits, and people often mix them up.
+There are two limits, one at 128 pixels and one at 32.
 
 **Over 128 pixels, nothing happens.** Chrome and Firefox [ignore the image](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/cursor) and show the next cursor in your list. They don't scale it down.
 
 **Over 32 pixels, it disappears near the edges.** Since version 75, Chrome [drops a cursor larger than 32 by 32](https://chromestatus.com/feature/5825971391299584) whenever part of it would leave the page. Large cursors had been used to cover the browser's own buttons with a fake picture. A Firefox engineer [describes the same rule there](https://bugzilla.mozilla.org/show_bug.cgi?id=1866300): the clicking point can never leave the page, and if the cursor is over 32 by 32, no part of it can.
 
-So a 48 pixel cursor works in the middle of the window and turns back into an arrow at the sides. It looks like a bug in your site. It is the browser doing its job.
+So a 48 pixel cursor works in the middle of the window and turns back into an arrow at the sides. It looks like a bug in your site, but the browser is doing it on purpose.
 
 These are CSS pixels. A 64 pixel file marked as `2x` counts as 32, which is how you get a sharp cursor without crossing the line:
 
@@ -55,7 +53,7 @@ The hotspot stays the same in both lines, because it is counted at 1x.
 
 ## The box is not the drawing
 
-A cursor that fills its box looks enormous. We measured the arrows in our twenty packs, all drawn on a 32 pixel square. The middle one is 23 pixels wide and 29 tall. The narrowest is 17 wide, and one fills the whole box because it was meant to.
+A cursor that fills its box looks enormous. We measured the arrows in our twenty packs, all drawn on a 32 pixel square. The middle one is 23 pixels wide and 29 tall. The narrowest is 17 wide, and one, a sword, fills the whole box.
 
 <Drawings
   art="blocks~arrow gallery~arrow arcade~arrow"
@@ -64,7 +62,7 @@ A cursor that fills its box looks enormous. We measured the arrows in our twenty
   caption="Three arrows on the same 32 pixel square, and how much of it each one uses."
 />
 
-The empty part isn't wasted. It is where a shadow goes, or the hourglass beside a busy arrow, and it lets seventeen pointers of different shapes share one size.
+The empty part leaves room for a shadow, or for the hourglass beside a busy arrow. It also lets seventeen pointers of different shapes share one size.
 
 ## Other places, other numbers
 

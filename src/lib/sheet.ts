@@ -8,7 +8,9 @@ export type SheetName = "all" | "pixels" | "packs";
 /** On the packs' sheet: a column for each role and a row for each pack. */
 export const PACK_CELL = 64;
 
-export const sheetUrl = (name: SheetName) => `/sheets/${name}.webp`;
+/** Named after the build, so a cached sheet never meets newer positions. */
+export const sheetUrl = (name: SheetName) =>
+  `/sheets/${name}.webp?v=${process.env.BUILD}`;
 
 /** Where picture `at` of `count` sits, as a CSS background. */
 export function sheetCell(at: number, count: number) {

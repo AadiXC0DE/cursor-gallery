@@ -24,9 +24,9 @@ Milliseconds of work per mouse move, in Chrome with the processor slowed down fo
 | [Silk](/effects/silk), canvas        | 3.5 to 5.0   | 7.3 to 12.5          | 2.8 KB        |
 | [Bead curtain](/effects/curtain)     | 10.4 to 17.2 | 24.3 to 38.3         | 3.3 KB        |
 
-A screen that refreshes 60 times a second gives a page 16.7 ms for each frame. On this slow setting the CSS pack is lost in the noise, the penguin and the ribbon fit, and the bead curtain doesn't. On a processor running at full speed all of them should take roughly a quarter as long.
+A screen that refreshes 60 times a second gives a page 16.7 ms for each frame. On this slow setting the CSS pack is lost in the noise, the ribbon fits, the penguin only just fits, and the bead curtain doesn't. On a processor running at full speed all of them should take roughly a quarter as long.
 
-The penguin is the surprise. Its script does almost nothing: it moves a box and checks whether you are over a link. Most of its time goes to the browser, which has to work out styles and paint a drawing that has moved. That is the price of any element that follows the mouse, however well it is written.
+The penguin’s script does almost nothing. It moves a box and checks whether you are over a link. Nearly all of its time is the browser’s own work after that, such as updating styles and drawing the next frame. Any element that follows the mouse pays some of that, however well it is written.
 
 ## What happens when you stop
 

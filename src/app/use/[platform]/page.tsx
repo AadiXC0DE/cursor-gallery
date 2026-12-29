@@ -30,11 +30,19 @@ const DESKTOPS: Record<string, { ground: Ground; text: string } | undefined> = {
   },
   mac: {
     ground: "marigold",
-    text: "The same packs work once they are imported.",
+    text: "Every pack has a .cape file, and so does one you mix yourself.",
   },
   linux: {
     ground: "lilac",
     text: "Every pack has a Linux download, and so does one you mix yourself.",
+  },
+  obs: {
+    ground: "lemon",
+    text: "OBS records the pointer you use. Choose one people can follow.",
+  },
+  chromebook: {
+    ground: "sky",
+    text: "These won’t install on a Chromebook, but their CSS works on any website.",
   },
 };
 
@@ -115,6 +123,17 @@ export default async function PlatformPage({ params }: Props) {
               </li>
             ))}
           </ol>
+          {platform.links && (
+            <ul className="flex flex-wrap gap-x-7 gap-y-3 font-semibold">
+              {platform.links.map(({ label, href }) => (
+                <li key={href}>
+                  <Link href={href} className="link">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
           {platform.notes && (
             <div className="flex flex-col gap-3 border-t-2 border-border pt-7">
               <h2 className="text-lg font-bold">Good to know</h2>

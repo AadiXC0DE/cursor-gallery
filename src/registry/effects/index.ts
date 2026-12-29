@@ -34,6 +34,8 @@ export interface EffectMeta {
   tags: string[];
   ground: Ground;
   added: string;
+  /** Hides what is under it, so it belongs in one section and not on a whole page. */
+  covers?: true;
   /** What the detail page lets people change. Defaults match the source. */
   options: EffectOption[];
 }
@@ -1328,6 +1330,7 @@ export const EFFECTS: EffectMeta[] = [
     tags: ["grid", "color"],
     ground: "marigold",
     added: "2026-12-29",
+    covers: true,
     options: [
       { key: "color", label: "Walls", type: "color", value: "#18181b" },
       { key: "exit", label: "Way out", type: "color", value: "#ff5436" },
@@ -1463,6 +1466,7 @@ export const EFFECTS: EffectMeta[] = [
     tags: ["physics", "grid"],
     ground: "grass",
     added: "2026-12-29",
+    covers: true,
     options: [
       {
         key: "colors",
@@ -1623,6 +1627,7 @@ export const EFFECTS: EffectMeta[] = [
     tags: ["physics", "color"],
     ground: "blush",
     added: "2026-12-29",
+    covers: true,
     options: [
       {
         key: "colors",
@@ -1712,6 +1717,7 @@ export const EFFECTS: EffectMeta[] = [
     tags: ["grid"],
     ground: "tomato",
     added: "2026-12-29",
+    covers: true,
     options: [
       { key: "color", label: "Pegs", type: "color", value: "#ffffff" },
       { key: "shade", label: "Shadows", type: "color", value: "#18181b" },
@@ -1940,6 +1946,7 @@ export const EFFECTS: EffectMeta[] = [
     tags: ["grid", "spring", "press"],
     ground: "coral",
     added: "2026-12-29",
+    covers: true,
     options: [
       {
         key: "colors",
@@ -1985,6 +1992,7 @@ export const EFFECTS: EffectMeta[] = [
     tags: ["text", "grid", "press"],
     ground: "ink",
     added: "2026-12-29",
+    covers: true,
     options: [
       {
         key: "text",
@@ -2036,6 +2044,7 @@ export const EFFECTS: EffectMeta[] = [
     tags: ["press"],
     ground: "marigold",
     added: "2026-12-29",
+    covers: true,
     options: [
       {
         key: "water",

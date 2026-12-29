@@ -63,7 +63,7 @@ export function Playground({
         options={values}
         middle={0.36}
         className={cn(
-          "flex h-[34rem] items-end pt-16 lg:h-[44rem]",
+          "flex touch-pan-y items-end pt-[24rem] lg:h-[44rem] lg:pt-16",
           dark ? "text-white" : "text-black"
         )}
       >
@@ -75,10 +75,19 @@ export function Playground({
             <h1 className="display text-6xl md:text-8xl">{effect.name}</h1>
             <p className="max-w-md text-lg leading-relaxed">{effect.about}</p>
           </div>
-          <WearButton
-            item={{ kind: "effect", id: effect.id, name: effect.name }}
-            className={dark ? "btn-paper" : "btn-ink"}
-          />
+          {effect.covers ? (
+            <p
+              className="max-w-60 p-4 font-semibold leading-snug"
+              style={{ background: GROUNDS[ground] }}
+            >
+              This one covers what is under it, so give it a section of its own.
+            </p>
+          ) : (
+            <WearButton
+              item={{ kind: "effect", id: effect.id, name: effect.name }}
+              className={dark ? "btn-paper" : "btn-ink"}
+            />
+          )}
         </div>
       </RunEffect>
 

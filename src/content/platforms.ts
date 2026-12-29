@@ -588,7 +588,7 @@ gsettings set org.gnome.desktop.interface cursor-theme 'Arcade'`,
     notes: [
       "To go back, choose the theme you had before. GNOME’s is called Adwaita.",
       "A single cursor downloads as a theme that only changes the arrow. The rest come from Adwaita, if you have it.",
-      "We test the files against the Xcursor format, but haven’t tried them on a real Linux desktop yet.",
+      "The files load correctly in libXcursor, the library most Linux desktops use, but we haven’t tried them on a full desktop yet.",
     ],
     source: {
       label: "ArchWiki: cursor themes",

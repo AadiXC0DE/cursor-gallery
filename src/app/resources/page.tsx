@@ -1,8 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageTitle } from "@/components/site/page-title";
+import { Filter } from "@/components/resources/filter";
+import {
+  host,
+  KINDS,
+  PICKS,
+  PLATFORMS,
+  script,
+  terms,
+  type Resource,
+} from "@/components/resources/kinds";
+import { JsonLd } from "@/components/seo/json-ld";
+import { giant } from "@/components/site/arrange";
+import { Scene } from "@/components/site/scene";
+import { SceneHeader } from "@/components/site/scene-header";
 import data from "@/content/resources.json";
+import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
+import { getPacks } from "@/lib/art/load";
 import { SITE } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Cursor resources: libraries, themes, tools and reading",
@@ -10,97 +26,179 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resources" },
 };
 
-const KINDS = [
-  ["library", "Libraries", "Cursors and trails you can add to a site today."],
-  ["effect", "Effects", "Single demos worth taking apart."],
-  ["theme", "Desktop themes", "Full sets for Windows, macOS and Linux."],
-  ["tool", "Tools", "Draw, convert and install cursor files."],
-  ["read", "Reading", "Specs, bug reports, history and good arguments."],
-  ["inspiration", "Sites", "Places that did something with the pointer."],
-] as const;
+const jsonLd = {
+  "@type": "CollectionPage",
+  name: "Cursor resources",
+  url: `${SITE.url}/resources`,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: data.length,
+    itemListElement: data.map(({ name, url }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      url,
+    })),
+  },
+};
 
-const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
-const known = (license: string) =>
-  !/^(not stated|proprietary)/i.test(license) && license;
+function Entry({ entry }: { entry: Resource }) {
+  const { name, url, author, license, platforms, note } = entry;
+  const where = platforms.map((platform) => PLATFORMS[platform]);
+  return (
+    <li
+      data-find={[name, host(url), author, license, note, ...where]
+        .join(" ")
+        .toLowerCase()}
+      data-licence={terms(entry)}
+      data-script={script(entry)}
+      data-platforms={platforms.join(" ")}
+      className="group relative flex flex-col gap-1.5 border-b border-border px-4 py-5 transition-colors hover:bg-muted md:px-8"
+    >
+      <h3 className="text-lg font-bold leading-snug">
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener"
+          className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4"
+        >
+          {name}
+        </a>
+      </h3>
+      <p className="text-[15px] leading-relaxed text-muted-foreground">
+        {note}
+      </p>
+      <p className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">
+        <span className="font-semibold">{host(url)}</span>
+        <span className="text-muted-foreground">
+          {/^not stated/i.test(license) ? "No licence stated" : license}
+        </span>
+        <span className="text-muted-foreground">{where.join(", ")}</span>
+      </p>
+    </li>
+  );
+}
 
 export default function ResourcesPage() {
   const checked = data.map(({ verified }) => verified).sort()[0];
+  const arrows = getPacks().map(({ id }) => `${id}~arrow`);
   return (
     <>
-      <PageTitle title="Elsewhere">
-        The rest of the internet’s good cursor work. Every link was opened and
-        read before it went on this page, most recently on{" "}
-        {new Date(checked).toLocaleDateString("en-GB", {
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-          timeZone: "UTC",
-        })}
-        .
-      </PageTitle>
-      <nav
-        aria-label="Kinds"
-        className="sticky top-16 z-30 border-y border-border bg-background"
+      <JsonLd data={jsonLd} />
+      <SceneHeader
+        ground="grass"
+        actors={giant([
+          "message-bottle",
+          "paper-plane",
+          "hot-air-balloon",
+          "pigeon",
+          "compass",
+          "packet",
+        ])}
       >
-        <ul className="shell no-scrollbar flex gap-7 overflow-x-auto text-sm font-semibold">
-          {KINDS.map(([kind, title]) => (
-            <li key={kind} className="shrink-0">
-              <a
-                href={`#${kind}`}
-                className="flex h-14 items-center text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      {KINDS.map(([kind, title, about]) => (
-        <section
-          key={kind}
-          id={kind}
-          className="shell grid scroll-mt-20 gap-8 pt-20 lg:grid-cols-[18rem_1fr] lg:gap-16"
-        >
-          <div className="flex flex-col gap-4 self-start lg:sticky lg:top-40">
-            <h2 className="display text-4xl md:text-5xl">{title}</h2>
-            <p className="max-w-xs leading-relaxed text-muted-foreground">
-              {about}
-            </p>
-          </div>
-          <ul className="grid gap-x-10 sm:grid-cols-2">
-            {data
-              .filter((entry) => entry.kind === kind)
-              .map((entry) => (
-                <li
-                  key={entry.url}
-                  className="group relative flex flex-col gap-2 border-t border-border py-6"
+        <h1 className="display text-[clamp(2.75rem,14.5vw,3.75rem)] md:text-8xl">
+          Elsewhere
+        </h1>
+        <p className="max-w-md text-lg leading-relaxed">
+          The rest of the internet’s good cursor work. Every link was opened and
+          read before it went on this page, most recently on{" "}
+          {new Date(checked).toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC",
+          })}
+          .
+        </p>
+        <nav aria-label="Kinds">
+          <ul className="flex max-w-lg flex-wrap gap-x-6 gap-y-1 text-lg font-bold">
+            {KINDS.map(({ id, title }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className="inline-block py-1.5 underline decoration-current/40 decoration-2 underline-offset-4 hover:decoration-current"
                 >
-                  <h3 className="text-lg font-bold leading-snug">
-                    <a
-                      href={entry.url}
-                      target="_blank"
-                      rel="noopener"
-                      className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4"
-                    >
-                      {entry.name}
-                    </a>
-                  </h3>
-                  <p className="text-[15px] leading-relaxed text-muted-foreground">
-                    {entry.note}
-                  </p>
-                  <p className="mt-auto flex flex-wrap gap-x-4 pt-1 text-sm">
-                    <span>{host(entry.url)}</span>
-                    {known(entry.license) && (
-                      <span className="text-muted-foreground">
-                        {entry.license}
-                      </span>
-                    )}
-                  </p>
-                </li>
-              ))}
+                  {title}
+                </a>
+              </li>
+            ))}
           </ul>
-        </section>
-      ))}
+        </nav>
+      </SceneHeader>
+
+      <section aria-labelledby="picks">
+        <h2 id="picks" className="display shell py-12 text-4xl md:text-6xl">
+          Open these first
+        </h2>
+        <div className="grid md:grid-cols-2">
+          {PICKS.map(({ url, why, ground, actors }) => {
+            const entry = data.find((other) => other.url === url)!;
+            return (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noopener"
+                className={cn(
+                  "group relative flex min-h-[30rem] flex-col gap-3 overflow-hidden p-6 -outline-offset-8 md:min-h-[34rem] md:p-10",
+                  DARK_GROUNDS.includes(ground) ? "text-white" : "text-black"
+                )}
+                style={{ background: GROUNDS[ground] }}
+              >
+                <h3 className="display relative z-10 max-w-lg text-3xl text-balance group-hover:underline group-hover:decoration-4 group-hover:underline-offset-4 md:text-5xl">
+                  {entry.name}
+                </h3>
+                <p className="relative z-10 max-w-md text-lg leading-relaxed">
+                  {why}
+                </p>
+                <Scene actors={actors} className="top-52 md:top-56" />
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="pt-20">
+        <Filter total={data.length}>
+          {KINDS.map(({ id, title, about, ground, actors }) => {
+            const entries = data.filter((entry) => entry.kind === id);
+            return (
+              <section
+                key={id}
+                id={id}
+                data-kind={id}
+                aria-labelledby={`${id}-title`}
+                className="scroll-mt-16 md:scroll-mt-36 lg:grid lg:grid-cols-[minmax(20rem,32%)_1fr] [&[hidden]]:hidden"
+              >
+                <div
+                  className={cn(
+                    "relative h-80 overflow-hidden p-6 group-data-[filtered]/list:h-56 md:p-8 lg:sticky lg:top-36 lg:h-[min(calc(100dvh-9rem),44rem)] lg:self-start lg:group-data-[filtered]/list:h-72",
+                    DARK_GROUNDS.includes(ground) ? "text-white" : "text-black"
+                  )}
+                  style={{ background: GROUNDS[ground] }}
+                >
+                  <h2
+                    id={`${id}-title`}
+                    className="display relative z-10 text-4xl md:text-5xl"
+                  >
+                    {title}
+                  </h2>
+                  <p className="relative z-10 max-w-xs pt-3 leading-relaxed">
+                    {about}
+                  </p>
+                  <Scene actors={actors(arrows)} className="top-32 md:top-36" />
+                </div>
+                <ul className="grid content-start xl:grid-cols-2">
+                  {entries.map((entry) => (
+                    <Entry key={entry.url} entry={entry} />
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </Filter>
+      </div>
+
       <div className="shell pt-20">
         <p className="max-w-lg leading-relaxed text-muted-foreground">
           Made something that belongs here, or found a dead link?{" "}

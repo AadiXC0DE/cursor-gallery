@@ -19,7 +19,13 @@ export default function CursorsPage() {
     <>
       <PageTitle title="Cursors">
         {cursors.length} of them, each drawn by hand and each with something to
-        do when it meets a link. Hover to pick one up, click to take it.
+        do when it meets a link.{" "}
+        <span className="pointer-coarse:hidden">
+          Hover to pick one up, click to take it.
+        </span>
+        <span className="hidden pointer-coarse:inline">
+          They stir as they pass the middle of the screen. Tap one to take it.
+        </span>
       </PageTitle>
       <Browser cursors={browserEntries()} />
       <Faq page="cursors" />

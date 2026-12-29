@@ -84,12 +84,12 @@ export function Footer() {
           {COLUMNS.map(({ title, links }) => (
             <nav key={title} aria-label={title}>
               <p className="mb-4 text-sm font-bold">{title}</p>
-              <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground">
+              <ul className="flex flex-col gap-2.5 text-sm text-muted-foreground pointer-coarse:gap-0">
                 {links.map(([label, href]) => (
                   <li key={href}>
                     <Link
                       href={href}
-                      className="transition-colors hover:text-foreground"
+                      className="transition-colors hover:text-foreground pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
                     >
                       {label}
                     </Link>

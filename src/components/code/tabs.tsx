@@ -22,7 +22,7 @@ export function CodeTabs({
           <Tabs.Trigger
             key={id}
             value={id}
-            className="display -mb-0.5 border-b-2 border-transparent pb-3 pr-1 text-xl whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground md:text-2xl"
+            className="display -mb-0.5 border-b-2 border-transparent pb-3 min-w-11 pr-1 pt-3 text-xl md:pt-0 whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground data-[state=active]:border-foreground data-[state=active]:text-foreground md:text-2xl"
           >
             {label}
           </Tabs.Trigger>

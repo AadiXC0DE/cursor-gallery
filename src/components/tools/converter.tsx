@@ -43,11 +43,15 @@ interface Work extends Opened {
   crisp: boolean;
 }
 
-const setUp = (file: Opened): Work => ({
-  ...file,
-  picked: file.sizes.length ? file.sizes : [32, 48, 64],
-  crisp: file.frames[0].bitmaps[0].size <= 32,
-});
+const setUp = (file: Opened): Work => {
+  // A .cur can't say it holds anything over 256.
+  const sizes = file.sizes.filter((size) => size <= 256);
+  return {
+    ...file,
+    picked: sizes.length ? sizes : [32, 48, 64],
+    crisp: file.frames[0].bitmaps[0].size <= 32,
+  };
+};
 
 export function Converter() {
   const [work, setWork] = useState<Work>();
@@ -115,17 +119,32 @@ export function Converter() {
       return url;
     });
   }, [frames]);
-  const cursors = useMemo(() => {
-    if (!work) return [];
-    return work.frames.map((frame) => {
-      const small = atSize(frame, 32, work.crisp, work.hotspot);
-      const big = atSize(frame, 64, work.crisp, work.hotspot);
-      return `image-set(url("${toCanvas(small).toDataURL()}") 1x, url("${toCanvas(big).toDataURL()}") 2x) ${small.hotspot.join(" ")}, auto`;
-    });
-  }, [work]);
-
   const largest = work?.frames[0].bitmaps[0];
   const grid = largest?.size ?? 32;
+  // Moving the hotspot must not redraw every frame, so the pictures come first.
+  const crisp = work?.crisp ?? false;
+  const worn = useMemo(() => {
+    const seen = new Map<unknown, { image: string; spot: [number, number] }>();
+    return (frames ?? []).map((frame) => {
+      let made = seen.get(frame.bitmaps);
+      if (!made) {
+        const [small, big] = [32, 64].map((size) => atSize(frame, size, crisp));
+        made = {
+          image: `image-set(url("${toCanvas(small).toDataURL()}") 1x, url("${toCanvas(big).toDataURL()}") 2x)`,
+          spot: small.hotspot,
+        };
+        seen.set(frame.bitmaps, made);
+      }
+      return made;
+    });
+  }, [frames, crisp]);
+  const cursors = worn.map(({ image, spot }) => {
+    const [x, y] = work?.hotspot
+      ? work.hotspot.map((v) => Math.floor(((v + 0.5) / grid) * 32))
+      : spot;
+    return `${image} ${x} ${y}, auto`;
+  });
+
   const hotspot = work?.hotspot ?? largest?.hotspot ?? [0, 0];
   const change = (next: Partial<Work>) =>
     setWork((now) => now && { ...now, ...next });
@@ -136,7 +155,7 @@ export function Converter() {
   const top = picked.at(-1) ?? 32;
 
   const render = (index: number, size: number) =>
-    atSize(work!.frames[index], size, work!.crisp, work!.hotspot);
+    atSize(work!.frames[index], size, work!.crisp, work!.hotspot, grid);
   const attempt = async (job: () => void | Promise<void>) => {
     try {
       await job();
@@ -304,7 +323,7 @@ export function Converter() {
                       step={0.25}
                       value={speed}
                       onChange={(event) => setSpeed(Number(event.target.value))}
-                      className="h-6 w-32 accent-foreground"
+                      className="h-11 w-32 accent-foreground"
                     />
                     <span className="w-12 tabular-nums">{speed}×</span>
                   </label>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { articleParts } from "@/components/journal/article";
+import { Block } from "@/components/journal/banner";
 import { PostCard } from "@/components/journal/post-card";
 import { coverScene } from "@/components/journal/covers";
 import { Breadcrumbs } from "@/components/seo/json-ld";
@@ -41,8 +43,14 @@ export default async function PostPage({ params }: Props) {
   const post = find(slug);
   if (!post) notFound();
   const { default: Body } = await import(`@/content/journal/${slug}.mdx`);
-  const more = getPosts()
-    .filter((other) => other.slug !== slug)
+  const posts = getPosts();
+  const at = posts.findIndex((other) => other.slug === slug);
+  const previous = posts[at - 1];
+  const next = posts[at + 1];
+  const more = posts
+    .filter(
+      (other) => ![post.slug, previous?.slug, next?.slug].includes(other.slug)
+    )
     .slice(0, 3);
 
   const jsonLd = {
@@ -83,12 +91,19 @@ export default async function PostPage({ params }: Props) {
             , {post.minutes} minute read
           </p>
         </SceneHeader>
-        <div className="mx-auto flex max-w-[43rem] flex-col gap-6 px-4 pt-14 text-lg leading-[1.75] text-foreground/85 md:pt-20">
-          <Body />
+        <div className="mx-auto flex max-w-[43rem] flex-col gap-6 px-4 pt-14 text-lg leading-[1.75] text-foreground/85 md:pt-20 lg:[&>:nth-child(1_of_[data-figure])]:-mx-36 xl:[&>:nth-child(1_of_[data-figure])]:-mx-52">
+          <Body components={articleParts} />
         </div>
       </article>
-      <section aria-label="More from the journal" className="shell pt-28">
-        <div className="grid gap-x-6 gap-y-12 border-t border-border pt-12 md:grid-cols-3">
+      <nav
+        aria-label="Next and previous"
+        className="grid pt-24 md:auto-cols-fr md:grid-flow-col"
+      >
+        {previous && <Block post={previous} label="Previous" heading="h3" />}
+        {next && <Block post={next} label="Next" heading="h3" />}
+      </nav>
+      <section aria-label="More from the journal" className="shell pt-16">
+        <div className="grid gap-x-6 gap-y-12 md:grid-cols-3">
           {more.map((other) => (
             <PostCard key={other.slug} post={other} />
           ))}

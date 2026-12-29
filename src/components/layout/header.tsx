@@ -14,7 +14,7 @@ import { SITE } from "@/lib/site";
 const MobileMenu = dynamic(() => import("./mobile-menu"), { ssr: false });
 
 const iconButton =
-  "inline-flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground";
+  "inline-flex size-11 items-center xl:size-9 justify-center text-muted-foreground transition-colors hover:text-foreground";
 
 export function Header() {
   const path = usePathname();
@@ -68,7 +68,7 @@ export function Header() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1 xl:hidden">
+        <div className="-mr-3 flex items-center xl:hidden">
           <Search className={iconButton} />
           <ThemeToggle className={iconButton} />
           <button

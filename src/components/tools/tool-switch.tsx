@@ -12,7 +12,7 @@ export function ToolSwitch({ current }: { current: string }) {
   return (
     <nav
       aria-label="Tools"
-      className="shell flex flex-wrap gap-x-7 gap-y-3 pb-10 text-xl md:text-2xl"
+      className="shell flex flex-wrap gap-x-7 pb-10 md:gap-y-3 text-xl md:text-2xl"
     >
       {TOOLS.map(([href, label]) => (
         <Link
@@ -20,7 +20,7 @@ export function ToolSwitch({ current }: { current: string }) {
           href={href}
           aria-current={href === current ? "page" : undefined}
           className={cn(
-            "display border-b-2 pb-2 pr-1 transition-colors",
+            "display border-b-2 pb-2 pr-1 pt-4 md:pt-0 transition-colors",
             href === current
               ? "border-foreground"
               : "border-transparent text-muted-foreground hover:text-foreground"

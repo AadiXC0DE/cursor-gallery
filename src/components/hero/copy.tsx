@@ -37,7 +37,7 @@ export function HeroCopy({
       </h1>
       <p
         data-clear
-        className="hero-rise max-w-xl text-base font-medium leading-relaxed text-muted-foreground md:text-lg"
+        className="hero-slide max-w-xl text-base font-medium leading-relaxed text-muted-foreground md:text-lg"
       >
         {cursors} animated cursors, {packs} full pointer packs and {effects}{" "}
         effects for React, plain HTML and{" "}

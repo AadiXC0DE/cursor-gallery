@@ -18,7 +18,28 @@ const arts = Object.fromEntries(
   cursors.map((art) => [art.id, JSON.stringify(art)])
 );
 
+const link = (design: object) =>
+  unpack(Buffer.from(JSON.stringify(design)).toString("base64url"))!;
+
 describe("studio designs", () => {
+  it("draws whatever a hostile link asks for", () => {
+    for (const source of [
+      { kind: "text", text: "\ud800" },
+      { kind: "text", text: "\u0001" },
+      { kind: "art", id: "constructor" },
+      { kind: "image", url: "javascript:alert(1)" },
+    ]) {
+      const design = link({ source });
+      expect(design.source).toEqual(START.source);
+      expect(() => encodeURIComponent(draw(design, {}))).not.toThrow();
+    }
+    const image = link({
+      source: { kind: "image", url: 'data:image/png,"/><script>' },
+    });
+    expect(draw(image, {})).not.toContain("<script");
+    const { source } = link({ source: { kind: "text", text: "a\ud800b!" } });
+    expect(source).toEqual({ kind: "text", text: "ab!" });
+  });
   it("draws every cursor with every decoration", () => {
     for (const { id } of cursors) {
       const source = { kind: "art", id } as const;

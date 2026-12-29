@@ -27,9 +27,12 @@ function row(art: string, year: string): Actor[] {
 export function Exhibit({
   exhibit,
   name,
+  flip = false,
 }: {
   exhibit: ExhibitData;
   name: string;
+  /** Hangs the exhibit on the right instead. */
+  flip?: boolean;
 }) {
   const image = useRef<HTMLImageElement>(null);
   const shaking = useShake();
@@ -44,30 +47,41 @@ export function Exhibit({
       onPointerLeave={letGo}
       onPointerMove={exhibit.shake ? shaking : undefined}
       className={cn(
-        "relative overflow-hidden",
+        "relative flex scroll-mt-32 flex-col overflow-hidden md:min-h-[calc(100svh-8rem)]",
         DARK_GROUNDS.includes(exhibit.ground) ? "text-white" : "text-black"
       )}
       style={{ background: GROUNDS[exhibit.ground] }}
     >
-      <div className="shell grid items-center gap-8 pb-40 pt-16 md:grid-cols-[1fr_1fr] md:gap-16 md:pb-52 md:pt-20">
-        <div className="flex flex-col gap-10">
-          <p
-            className="display -ml-1 text-[27vw] leading-[0.8] !tracking-[-0.025em] md:text-[13rem]"
-            aria-hidden="true"
-          >
-            {exhibit.year}
-          </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            ref={image}
-            src={`/art/${exhibit.art}.live.svg`}
-            alt=""
-            loading="lazy"
-            className="tile-art !mb-0 !w-56 md:!w-80"
-          />
-        </div>
-        <div className="flex max-w-md flex-col items-start gap-5">
-          <h2 id={`${name}-title`} className="display text-4xl md:text-5xl">
+      <p
+        className={cn(
+          "display absolute top-6 text-[31vw] leading-[0.8] !tracking-[-0.025em] md:text-[23vw]",
+          flip ? "left-2 md:left-6" : "left-2 md:left-auto md:right-10"
+        )}
+        aria-hidden="true"
+      >
+        {exhibit.year}
+      </p>
+      <div className="shell relative grid flex-1 items-end gap-6 pb-36 pt-[31vw] md:grid-cols-12 md:pb-48 md:pt-24">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          ref={image}
+          src={`/art/${exhibit.art}.live.svg`}
+          alt=""
+          fetchPriority="low"
+          className={cn(
+            "tile-art !mb-0 !w-[min(82vw,26rem)] md:col-span-7 md:!w-[min(46vw,72svh)]",
+            flip
+              ? "justify-self-end md:order-2 md:-mr-6"
+              : "justify-self-center md:-ml-6 md:justify-self-start"
+          )}
+        />
+        <div
+          className={cn(
+            "flex max-w-md flex-col items-start gap-5 md:col-span-5 md:pt-[17vw]",
+            flip && "md:order-1"
+          )}
+        >
+          <h2 id={`${name}-title`} className="display text-5xl md:text-6xl">
             <span className="sr-only">{exhibit.year}: </span>
             {exhibit.title}
           </h2>

@@ -99,7 +99,7 @@ export function Playground({
           ))}
           <fieldset>
             <legend className="mb-3 text-sm font-semibold">Ground</legend>
-            <div className="flex h-11 flex-wrap items-center">
+            <div className="flex min-h-11 flex-wrap items-center">
               {(Object.keys(GROUNDS) as Ground[]).map((name) => (
                 <button
                   key={name}
@@ -108,7 +108,7 @@ export function Playground({
                   aria-pressed={ground === name}
                   onClick={() => setGround(name)}
                   className={cn(
-                    "size-7",
+                    "size-7 pointer-coarse:size-11",
                     ground === name &&
                       "relative z-10 ring-[3px] ring-foreground"
                   )}

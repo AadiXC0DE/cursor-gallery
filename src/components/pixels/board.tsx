@@ -17,6 +17,8 @@ interface Stroke {
   start: number;
   last: number;
   rub: boolean;
+  /** What was there when it began, and what it looks like now. */
+  base: Frame;
   frame: Frame;
   /** Cells the shading brush has already been over. */
   done: Set<number>;
@@ -162,7 +164,9 @@ export function Board({
     const { current } = stroke;
     stroke.current = null;
     setDraft(null);
-    if (!current || !keep) return;
+    // Undo or another frame in the middle of a stroke calls the stroke off, or
+    // it would land on a drawing it was never made on.
+    if (!current || !keep || current.base !== frame) return;
     if (tool === "move") {
       if (current.dx || current.dy) onMove(current.dx, current.dy);
     } else onStroke(current.frame);
@@ -220,6 +224,7 @@ export function Board({
           start: cell,
           last: cell,
           rub,
+          base: frame,
           frame: first,
           done,
           dx: 0,

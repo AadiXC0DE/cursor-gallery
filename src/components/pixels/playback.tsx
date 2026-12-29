@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { pngUrl } from "@/lib/recolor";
+import { FINE_POINTER, useMedia } from "@/lib/use-media";
 import { cn } from "@/lib/utils";
 import { frameSvg, frameUrl } from "./export";
 import { holdsOf, type Drawing } from "./model";
@@ -34,23 +35,26 @@ export function Crowd({
   ...props
 }: Props & { flipped?: boolean; sizes: number[] }) {
   const { drawing } = props;
-  const now = useFrame(drawing, props.playing, props.at);
+  // They only fit beside the canvas on a wide screen.
+  const wide = useMedia("(min-width: 80rem)");
+  const now = useFrame(drawing, props.playing && wide, props.at);
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none hidden min-w-0 flex-1 flex-col items-center justify-around overflow-hidden xl:flex"
     >
-      {sizes.map((size, i) => (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img
-          key={i}
-          src={frameUrl(drawing.frames[now], drawing.size)}
-          alt=""
-          width={size}
-          height={size}
-          className={cn("max-w-none", flipped && "-scale-x-100")}
-        />
-      ))}
+      {wide &&
+        sizes.map((size, i) => (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            key={i}
+            src={frameUrl(drawing.frames[now], drawing.size)}
+            alt=""
+            width={size}
+            height={size}
+            className={cn("max-w-none", flipped && "-scale-x-100")}
+          />
+        ))}
     </div>
   );
 }
@@ -61,7 +65,10 @@ export function Preview(props: Props) {
   const now = useFrame(props.drawing, props.playing, props.at);
   const [cursors, setCursors] = useState<string[]>([]);
 
+  // A finger can't wear a cursor, so don't make it one.
+  const fine = useMedia(FINE_POINTER);
   useEffect(() => {
+    if (!fine) return;
     let current = true;
     const timer = setTimeout(async () => {
       const [x, y] = hotspot.map((v) => Math.floor(((v + 0.5) / size) * 32));
@@ -79,7 +86,7 @@ export function Preview(props: Props) {
       current = false;
       clearTimeout(timer);
     };
-  }, [frames, size, hotspot]);
+  }, [fine, frames, size, hotspot]);
 
   return (
     <div className="grid grid-cols-2">

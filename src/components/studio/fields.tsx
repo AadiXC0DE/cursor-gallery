@@ -43,7 +43,7 @@ export function Range({
         step={step}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="h-6 w-full min-w-0 accent-foreground"
+        className="h-6 w-full min-w-0 accent-foreground max-lg:h-11"
         {...limits}
       />
       <span className="text-right tabular-nums text-muted-foreground">
@@ -99,7 +99,7 @@ export function Choice<T extends string>({
           aria-pressed={id === value}
           onClick={() => onChange(id)}
           className={cn(
-            "h-10 px-1 text-sm font-semibold transition-colors",
+            "h-11 px-1 text-sm font-semibold transition-colors",
             id === value
               ? "bg-foreground text-background"
               : "bg-muted hover:bg-foreground/20"
@@ -122,7 +122,7 @@ export function Toggle({
   onChange: (checked: boolean) => void;
 }) {
   return (
-    <label className="flex h-8 items-center gap-3 text-sm">
+    <label className="flex h-8 items-center gap-3 text-sm max-lg:h-11">
       <input
         type="checkbox"
         checked={checked}

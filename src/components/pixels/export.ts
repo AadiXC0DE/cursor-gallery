@@ -1,8 +1,5 @@
-import { parseSprite } from "@/lib/art/parse";
-import { svgFile } from "@/lib/art/render";
 import { ani, cur } from "@/lib/art/windows";
-import { rasterize } from "@/lib/download";
-import { holdsOf, toSprite, type Drawing, type Frame } from "./model";
+import { holdsOf, type Drawing, type Frame } from "./model";
 
 const known = new WeakMap<Frame, string>();
 
@@ -25,9 +22,6 @@ export function frameUrl(frame: Frame, size: number) {
   return url;
 }
 
-export const stillSvg = (drawing: Drawing, size: number) =>
-  svgFile(parseSprite("my-cursor", toSprite(drawing)), { size });
-
 /** Adds the chunk that lets each frame of an .ani last as long as it likes. */
 export function withRates(bytes: Uint8Array, rates: number[]) {
   // RIFF, size and ACON take 12 bytes, and the anih chunk the next 44.
@@ -49,6 +43,7 @@ export async function windowsFile(drawing: Drawing) {
   const { size: box, frames, fps, hotspot } = drawing;
   const moves = frames.length > 1;
   const sizes = moves ? [32, 48, 64] : [32, 48, 64, 96];
+  const { rasterize } = await import("@/lib/download");
   const steps = await Promise.all(
     frames.map((frame) =>
       Promise.all(

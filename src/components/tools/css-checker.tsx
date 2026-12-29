@@ -46,6 +46,10 @@ export function CssChecker() {
   /** A local file standing in for an address this site can't reach. */
   const [stand, setStand] = useState<{ for: string; url: string }>();
   const parsed = useMemo(() => parseCursor(text), [text]);
+  const standUrl = stand?.url;
+  useEffect(() => {
+    if (standUrl) return () => URL.revokeObjectURL(standUrl);
+  }, [standUrl]);
 
   const wanted = parsed.images.map(({ url }) => url).join("\n");
   useEffect(() => {
@@ -187,9 +191,9 @@ export function CssChecker() {
               : "Ship it"}
         </h2>
         <ul className="flex flex-col font-semibold leading-relaxed">
-          {sorted.map(([level, words]) => (
+          {sorted.map(([level, words], i) => (
             <li
-              key={words}
+              key={i}
               className="grid grid-cols-[5.5rem_1fr] gap-4 border-t-2 border-black py-3"
             >
               <span className="font-black">{TONES[level][1]}</span>
@@ -255,6 +259,7 @@ export function CssChecker() {
                       for: missing.url,
                       url: URL.createObjectURL(file),
                     });
+                  event.target.value = "";
                 }}
               />
             </label>

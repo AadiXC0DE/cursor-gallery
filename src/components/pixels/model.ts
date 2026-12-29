@@ -15,6 +15,7 @@ export interface Drawing {
 export const MAX_HOLD = 8;
 export const SIZES = [16, 24, 32];
 export const MAX_FRAMES = 12;
+export const MAX_FPS = 15;
 
 export const blank = (size: number): Frame =>
   Array.from({ length: size * size }, () => null);
@@ -144,6 +145,10 @@ export function colorsIn(drawing: Drawing): string[] {
 export const isBlank = (drawing: Drawing) =>
   drawing.frames.every((frame) => frame.every((color) => !color));
 
+const HEX = /^#[0-9a-f]{6}$/i;
+const whole = (value: unknown, low: number, high: number) =>
+  Math.min(high, Math.max(low, Math.floor(Number(value)) || 0));
+
 export const holdsOf = ({ frames, holds }: Drawing): number[] =>
   frames.map((_, i) => holds?.[i] ?? 1);
 
@@ -155,10 +160,26 @@ export function restore(json: string): Drawing | null {
     const fine =
       SIZES.includes(saved.size) &&
       saved.frames.length > 0 &&
-      saved.frames.every((frame) => frame.length === cells) &&
+      saved.frames.every(
+        (frame) =>
+          frame.length === cells &&
+          frame.every((color) => color === null || HEX.test(color))
+      ) &&
       saved.fps > 0 &&
       saved.hotspot.length === 2;
-    return fine ? saved : null;
+    if (!fine) return null;
+    return {
+      size: saved.size,
+      frames: saved.frames.slice(0, MAX_FRAMES),
+      fps: whole(saved.fps, 1, MAX_FPS),
+      hotspot: [
+        whole(saved.hotspot[0], 0, saved.size - 1),
+        whole(saved.hotspot[1], 0, saved.size - 1),
+      ],
+      holds: saved.frames
+        .slice(0, MAX_FRAMES)
+        .map((_, i) => whole(saved.holds?.[i] ?? 1, 1, MAX_HOLD)),
+    };
   } catch {
     return null;
   }
@@ -231,7 +252,8 @@ export function toSprite(drawing: Drawing, name = "My cursor") {
 
 /** Opens one of our sprites for editing. Hover frames are left behind. */
 export function fromArt(art: Art): Drawing {
-  const size = SIZES.find((value) => value >= art.box) ?? 32;
+  const size = SIZES.find((value) => value >= art.box);
+  if (!size) throw new Error("Too big for the canvas");
   const frames = art.nodes
     // The gallery wraps a sprite so that it can be pressed.
     .flatMap((node) => (node.motion?.press ? node.children : node))
@@ -242,10 +264,12 @@ export function fromArt(art: Art): Drawing {
     )
     .map((group) => {
       const frame = blank(size);
-      for (const { attrs } of group.children)
+      for (const { attrs } of group.children) {
+        if (!HEX.test(attrs.fill)) throw new Error("Not a plain colour");
         for (const [, x, y, width] of attrs.d.matchAll(/M(\d+) (\d+)h(\d+)/g))
           for (let i = 0; i < Number(width); i++)
             frame[Number(y) * size + Number(x) + i] = attrs.fill;
+      }
       return frame;
     });
   // The same frame twice in a row is one frame, held.
@@ -267,7 +291,11 @@ export function fromArt(art: Art): Drawing {
     size,
     frames: kept.slice(0, MAX_FRAMES),
     holds: holds.slice(0, MAX_FRAMES),
-    fps: Number(art.meta.fps ?? 4),
-    hotspot: art.hotspot,
+    fps: whole(art.meta.fps ?? 4, 1, MAX_FPS),
+    // A few sprites click between two cells. Here it has to be one of them.
+    hotspot: [
+      whole(art.hotspot[0], 0, size - 1),
+      whole(art.hotspot[1], 0, size - 1),
+    ],
   };
 }

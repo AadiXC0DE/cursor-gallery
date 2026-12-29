@@ -63,6 +63,36 @@ describe("pixel editor", () => {
   });
 });
 
+describe("pixel editor, files from anywhere", () => {
+  const pix = (box: number, head = "a: #ff0000") =>
+    `${head}\n---\n${Array(box).fill("a".repeat(box)).join("\n")}\n`;
+  const open = (text: string) => fromArt(parseSprite("x", text));
+  it("refuses what it can't hold", () => {
+    expect(() => open(pix(48))).toThrow();
+    expect(() => open(pix(16, 'a: red"/><script>'))).toThrow();
+  });
+  it("tames odd speeds and hotspots", () => {
+    const { fps, hotspot } = open(
+      pix(16, "a: #ff0000\nfps: 0\nhotspot: 99 foo")
+    );
+    expect(fps).toBe(1);
+    expect(hotspot).toEqual([15, 0]);
+    expect(open(pix(16, "a: #ff0000\nhotspot: 0.5 15.5")).hotspot).toEqual([
+      0, 15,
+    ]);
+  });
+  it("ignores or repairs a damaged save", () => {
+    const save = { ...empty(16), hotspot: [99, "x"], fps: 1e9, holds: [0] };
+    expect(restore(JSON.stringify(save))).toMatchObject({
+      hotspot: [15, 0],
+      fps: 15,
+      holds: [1],
+    });
+    const frames = [Array(256).fill({ a: 1 })];
+    expect(restore(JSON.stringify({ ...save, frames }))).toBeNull();
+  });
+});
+
 describe("pixel editor, wave two", () => {
   it("turns four times back to the start", () => {
     const frame = blank(16);

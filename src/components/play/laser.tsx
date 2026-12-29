@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { burst, play, shake } from "./feel";
 import { GameFrame, type Round } from "./frame";
 
 const CAT = 118;
@@ -8,12 +9,28 @@ const PAW = 60;
 const MINUTE = 60_000;
 const LIVES = 3;
 
+/** Things on the floor, for now: middle in percent, and size against the cat. */
+const THINGS: [art: string, x: number, y: number, size: number][] = [
+  ["extras~vase", 24, 36, 1],
+  ["cactus", 7, 62, 1],
+  ["lava-lamp", 92, 40, 1.1],
+  ["extras~yarn", 34, 84, 0.66],
+  ["snow-globe", 80, 88, 0.8],
+  ["rubber-duck", 58, 91, 0.6],
+  ["extras~vase", 93, 74, 1],
+  ["kettle", 11, 90, 0.85],
+  ["alarm-clock", 72, 37, 0.66],
+];
+
 export function Laser() {
   return <GameFrame id="laser">{(round) => <Room round={round} />}</GameFrame>;
 }
 
 function Room({ round: { field, setStatus, finish } }: { round: Round }) {
   const [catches, setCatches] = useState(0);
+  const [awake, setAwake] = useState(false);
+  const things = useRef<HTMLDivElement>(null);
+  const room = useRef<HTMLDivElement>(null);
   const end = useRef(finish);
   const cat = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLSpanElement>(null);
@@ -34,6 +51,69 @@ function Room({ round: { field, setStatus, finish } }: { round: Round }) {
       vy: 0,
     };
     const paws = [...cat.current!.children].slice(1) as HTMLElement[];
+    const props = [...things.current!.children].map((element, i) => {
+      const [art, x, y] = THINGS[i];
+      return {
+        element: element as HTMLImageElement,
+        art,
+        x: (x / 100) * box.clientWidth,
+        y: (y / 100) * box.clientHeight,
+        half: (element as HTMLElement).offsetWidth / 2,
+        vx: 0,
+        vy: 0,
+        turn: 0,
+        spin: 0,
+        fallen: false,
+      };
+    });
+    let broken = 0;
+    let frozen = 0;
+
+    /** Whatever the cat runs into goes where the cat was going. */
+    const tidy = (dt: number) => {
+      for (const thing of props) {
+        const dx = thing.x - me.x;
+        const dy = thing.y - me.y;
+        const gap = Math.hypot(dx, dy) || 1;
+        const speed = Math.hypot(me.vx, me.vy);
+        if (gap < CAT * 0.34 + thing.half * 0.6 && speed > 60) {
+          const push = Math.max(speed * 1.5, 260);
+          thing.vx = me.vx * 0.7 + (dx / gap) * push * 0.6;
+          thing.vy = me.vy * 0.7 + (dy / gap) * push * 0.6;
+          if (!thing.fallen) {
+            thing.fallen = true;
+            broken++;
+            thing.spin = (dx > 0 ? 1 : -1) * (320 + Math.random() * 260);
+            frozen = performance.now() + 45;
+            play("crash");
+            if (thing.art === "extras~vase") {
+              thing.element.src = "/art/extras~vase-broken.svg";
+              burst(box, thing.x, thing.y, ["extras~drop"], 5, 22);
+            }
+          }
+        }
+        if (!thing.fallen) continue;
+        const drag = Math.exp(-3.4 * dt);
+        thing.vx *= drag;
+        thing.vy *= drag;
+        thing.x += thing.vx * dt;
+        thing.y += thing.vy * dt;
+        // The walls hold.
+        const { clientWidth: w, clientHeight: h } = box;
+        if (thing.x < thing.half || thing.x > w - thing.half) thing.vx *= -0.6;
+        if (thing.y < h * 0.24 || thing.y > h - thing.half) thing.vy *= -0.6;
+        thing.x = Math.max(thing.half, Math.min(w - thing.half, thing.x));
+        thing.y = Math.max(h * 0.24, Math.min(h - thing.half, thing.y));
+        const flat = thing.art === "extras~vase";
+        if (flat) thing.spin = 0;
+        // It ends up on its side, not back on its feet.
+        const rest = thing.spin > 0 ? 100 : -100;
+        thing.turn += flat ? 0 : (rest - thing.turn) * Math.min(1, dt * 9);
+        thing.element.style.transform = `translate(${thing.x - thing.half}px, ${thing.y - thing.half}px) rotate(${thing.turn}deg)`;
+      }
+    };
+    for (const { element, x, y, half } of props)
+      element.style.transform = `translate(${x - half}px, ${y - half}px)`;
     let started = 0;
     let interest = 100;
     let caught = 0;
@@ -46,13 +126,16 @@ function Room({ round: { field, setStatus, finish } }: { round: Round }) {
     let last = performance.now();
 
     const step = (now: number) => {
+      if (!cat.current) return;
       frame = requestAnimationFrame(step);
       const dt = Math.min((now - last) / 1000, 1 / 30);
+      if (now < frozen) return;
       last = now;
       const { clientWidth: w, clientHeight: h } = box;
       const reach = Math.min(Math.max(Math.min(w, h) * 0.62, 260), 470);
 
       if (pointer.known && !over) {
+        if (!started) setAwake(true);
         started ||= now;
         const age = now - started;
         const dx = pointer.x - me.x;
@@ -79,6 +162,7 @@ function Room({ round: { field, setStatus, finish } }: { round: Round }) {
         me.vy += ((dy / gap) * top - me.vy) * pull;
         me.x += me.vx * dt;
         me.y += me.vy * dt;
+        tidy(dt);
 
         const bored = gap > reach || pace < 70;
         if (!resting)
@@ -88,6 +172,17 @@ function Room({ round: { field, setStatus, finish } }: { round: Round }) {
           smug = now + 1300;
           pounce = 0;
           interest = Math.max(interest, 60);
+          frozen = now + 130;
+          play("miss");
+          shake(room.current, 9);
+          burst(
+            box,
+            pointer.x,
+            pointer.y,
+            ["extras~laser-dot", "extras~paw"],
+            6,
+            34
+          );
           setCatches(caught);
         }
 
@@ -111,7 +206,10 @@ function Room({ round: { field, setStatus, finish } }: { round: Round }) {
         );
         if (caught >= LIVES || interest <= 0 || age >= MINUTE)
           over = window.setTimeout(
-            () => end.current(Math.min(age, MINUTE)),
+            () =>
+              end.current(Math.min(age, MINUTE), {
+                note: `${caught >= LIVES ? "Caught three times. " : interest <= 0 ? "It got bored and left. " : ""}${broken ? `It knocked over ${broken} of your ${THINGS.length} things.` : "It did not touch the furniture, which is worrying."}`,
+              }),
             650
           );
       }
@@ -141,9 +239,27 @@ function Room({ round: { field, setStatus, finish } }: { round: Round }) {
   }, [field, setStatus]);
 
   return (
-    <div className="nothing-to-point-with absolute inset-0">
+    <div ref={room} className="nothing-to-point-with absolute inset-0">
       <Furniture />
-      <div className="absolute right-5 top-5 flex w-44 flex-col items-end gap-2 text-lg font-bold md:right-8 md:top-7 md:w-64">
+      <div ref={things}>
+        {THINGS.map(([art, , , size], i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={i}
+            src={`/art/${art}.svg`}
+            alt=""
+            draggable={false}
+            className="pointer-events-none absolute left-0 top-0 max-w-none will-change-transform"
+            style={{ width: `clamp(46px, 9vw, ${Math.round(CAT * size)}px)` }}
+          />
+        ))}
+      </div>
+      {!awake && (
+        <p className="display absolute inset-x-5 top-[70%] z-20 text-center text-4xl md:text-7xl">
+          Move, and it wakes up
+        </p>
+      )}
+      <div className="absolute right-5 top-14 z-20 flex w-44 flex-col items-end gap-1 font-bold md:right-8 md:top-16 md:w-64 md:text-lg">
         <span className="flex w-full items-center gap-3">
           Interest
           <span className="h-4 flex-1 bg-white/25">
@@ -196,42 +312,55 @@ function Room({ round: { field, setStatus, finish } }: { round: Round }) {
   );
 }
 
-/** A rug and some things it will probably knock over later. */
+/** A wall to stop at, a rug to slide on, and a sofa it is not allowed on. */
 function Furniture() {
   return (
-    <>
+    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div className="absolute inset-x-0 top-0 h-[24%] border-b-[10px] border-[#24103c] bg-[#6a35a0]" />
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="absolute inset-x-0 bottom-0 h-[76%] w-full"
+      >
+        <path
+          d="M0 14 H100 M0 34 H100 M0 57 H100 M0 82 H100 M22 0 V14 M61 0 V14 M8 14 V34 M47 14 V34 M84 14 V34 M30 34 V57 M70 34 V57 M14 57 V82 M55 57 V82 M91 57 V82 M36 82 V100 M77 82 V100"
+          stroke="#3c185f"
+          strokeWidth="4"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
       <svg
         viewBox="0 0 400 200"
         preserveAspectRatio="none"
-        className="absolute left-[14%] top-[26%] h-[58%] w-[72%]"
-        aria-hidden="true"
+        className="absolute left-[16%] top-[46%] h-[42%] w-[68%]"
       >
-        <ellipse cx="200" cy="100" rx="196" ry="96" fill="#5f3190" />
-        <ellipse
-          cx="200"
-          cy="100"
-          rx="150"
-          ry="71"
-          fill="none"
-          stroke="#7d4bb4"
-          strokeWidth="7"
-        />
-        <ellipse cx="200" cy="100" rx="86" ry="39" fill="#7d4bb4" />
+        <path d="M44 6 H356 L396 194 H4 Z" fill="#ff5436" />
+        <path d="M62 28 H338 L366 172 H34 Z" fill="#ffb81f" />
+        <path d="M80 50 H320 L340 150 H60 Z" fill="#ff5436" />
+        <path d="M200 66 L262 100 L200 134 L138 100 Z" fill="#efe8da" />
       </svg>
+      <div className="absolute left-[8%] top-[4%] hidden h-[13%] w-[9%] border-[7px] border-[#24103c] bg-[#0f1a4a] md:block">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/moon.svg" alt="" className="mx-auto h-full" />
+      </div>
       {[
-        ["cactus", "left-[3%] bottom-[5%]"],
-        ["lava-lamp", "right-[3%] bottom-[6%]"],
-        ["yoyo", "left-[5%] top-[20%]"],
-      ].map(([art, spot]) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        ["koi", "left-[66%] bg-[#9bd6ff]"],
+        ["pigeon", "left-[55%] bg-[#f6e45a]"],
+      ].map(([art, look]) => (
+        <div
           key={art}
-          src={`/art/${art}.svg`}
-          alt=""
-          draggable={false}
-          className={`absolute w-20 md:w-36 ${spot}`}
-        />
+          className={`absolute top-[5%] hidden h-[12%] w-[7%] border-[7px] border-[#24103c] md:block ${look}`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/art/${art}.svg`} alt="" className="mx-auto h-full" />
+        </div>
       ))}
-    </>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/art/extras~sofa.svg"
+        alt=""
+        className="absolute left-[34%] top-[12%] w-[clamp(110px,17vw,250px)] max-md:left-[30%] max-md:top-[13%]"
+      />
+    </div>
   );
 }

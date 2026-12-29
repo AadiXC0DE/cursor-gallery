@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { burst, play, shake, squash } from "./feel";
 import { GameFrame, type Round } from "./frame";
 
 const CUPS = 3;
@@ -24,6 +25,8 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
   const mug = useRef<HTMLDivElement>(null);
   const liquid = useRef<SVGGElement>(null);
   const pack = useRef<HTMLDivElement>(null);
+  const room = useRef<HTMLDivElement>(null);
+  const [verdict, setVerdict] = useState("");
   /** Dogs to walk around. None for the first cup. */
   const dogs = cup;
 
@@ -59,6 +62,8 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
     let dripped = 0;
     let done = 0;
     let frame = 0;
+    /** The world stops for a moment when something hits. */
+    let frozen = 0;
     let last = performance.now();
 
     const drip = (now: number, size: number) => {
@@ -73,12 +78,16 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
     };
 
     const step = (now: number) => {
+      if (!mug.current) return;
       frame = requestAnimationFrame(step);
       const dt = Math.min((now - last) / 1000, 1 / 30);
       last = now;
-      if (done) return;
-      if (!picked && Math.hypot(pointer.x - fx, pointer.y - fy) < SIZE * 0.6)
+      if (done || now < frozen) return;
+      if (!picked && Math.hypot(pointer.x - fx, pointer.y - fy) < SIZE * 0.6) {
         picked = now;
+        play("tick");
+        squash(mug.current?.firstElementChild, 0.12);
+      }
 
       if (picked) {
         // The cup has some weight, so it comes along on a soft spring.
@@ -112,6 +121,11 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
         if (!picked || gap > (DOG + SIZE) * 0.4 || now - bumped < 900) return;
         bumped = now;
         full = Math.max(0, full - 14);
+        frozen = now + 90;
+        play("crash");
+        shake(room.current);
+        squash(dog.firstElementChild, 0.3);
+        burst(box, me.x, me.y, ["paperclip", "pencil", "donut"], 5, 40);
         slosh.vx += ((me.x - x) / (gap || 1)) * 420;
         slosh.vy += ((me.y - y) / (gap || 1)) * 420;
         for (let n = 0; n < 5; n++) {
@@ -138,15 +152,40 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
       const there = Math.hypot(me.x - tx, me.y - ty) < 62;
       if (!picked || (!there && age < COLD && full > 0)) return;
       results.current.push(there ? full : 0);
+      if (there) {
+        play("pop");
+        squash(mug.current?.firstElementChild, 0.25);
+        burst(
+          box,
+          tx,
+          ty,
+          full > 70 ? ["donut", "coffee"] : ["paperclip"],
+          6,
+          40
+        );
+      } else play("miss");
+      setVerdict(
+        !there
+          ? full > 0
+            ? "Cold"
+            : "Empty"
+          : full > 90
+            ? "Perfect"
+            : `${Math.round(full)}% there`
+      );
       done = window.setTimeout(() => {
         if (cup + 1 < CUPS) {
+          setVerdict("");
           setMarks(undefined);
           setCup(cup + 1);
         } else
           end.current(
-            results.current.reduce((sum, item) => sum + item, 0) / CUPS
+            results.current.reduce((sum, item) => sum + item, 0) / CUPS,
+            {
+              note: `Cup by cup: ${results.current.map((item) => `${Math.round(item)}%`).join(", ")}.`,
+            }
           );
-      }, 700);
+      }, 900);
     };
     frame = requestAnimationFrame(step);
 
@@ -166,8 +205,13 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
   }, [marks, cup, field, setStatus]);
 
   return (
-    <div className="absolute inset-0">
+    <div ref={room} className="absolute inset-0">
       <Furniture />
+      {verdict && (
+        <p className="display pointer-events-none absolute inset-x-0 top-[40%] z-20 text-center text-6xl motion-safe:animate-[pop_0.15s_ease-out] md:text-[8rem]">
+          {verdict}
+        </p>
+      )}
       {marks && (
         <>
           <Spot at={marks.from} art="extras~machine" label="Pick up here" />
@@ -177,16 +221,19 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
       <div ref={floor} />
       <div ref={pack} key={cup}>
         {Array.from({ length: dogs }, (_, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <div
             key={i}
-            src="/art/dog.svg"
-            alt=""
-            width={DOG}
-            height={DOG}
-            draggable={false}
             className="pointer-events-none absolute left-0 top-0 will-change-transform"
-          />
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/art/dog.svg"
+              alt=""
+              width={DOG}
+              height={DOG}
+              draggable={false}
+            />
+          </div>
         ))}
       </div>
       {marks && (

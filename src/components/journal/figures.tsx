@@ -28,7 +28,7 @@ export function Drawings({
 }) {
   const names = labels?.split(",").map((label) => label.trim());
   return (
-    <figure className="my-4 md:-mx-10">
+    <figure data-figure className="my-4 md:-mx-10">
       <div
         className={cn(
           "flex flex-wrap items-end justify-center gap-x-10 gap-y-8 px-6 py-12",
@@ -67,7 +67,7 @@ export function EffectFigure({
   const effect = getEffect(id);
   if (!effect) throw new Error(`No effect called ${id}`);
   return (
-    <figure className="my-4 md:-mx-10">
+    <figure data-figure className="my-4 md:-mx-10">
       <RunEffect
         id={effect.id}
         fn={effect.fn}
@@ -84,7 +84,7 @@ export function PackFigure({ id, caption }: { id: string; caption?: string }) {
   const pack = getPack(id);
   if (!pack) throw new Error(`No pack called ${id}`);
   return (
-    <figure className="my-4 md:-mx-10">
+    <figure data-figure className="my-4 md:-mx-10">
       <Specimen pack={summarizePack(pack)} />
       <Caption>{caption}</Caption>
     </figure>

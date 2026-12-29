@@ -19,7 +19,7 @@ const same = (a: unknown, b: Bitmap) => {
 };
 
 /** A hand-made .cur around any body, for the depths we don't write. */
-function wrap(body: Uint8Array, size: number, hotspot = [1, 2]) {
+function wrap(body: Uint8Array, size: number, hotspot = [1, 0]) {
   const out = new Uint8Array(22 + body.length);
   const view = new DataView(out.buffer);
   view.setUint16(2, 2, true);
@@ -84,7 +84,7 @@ describe("reading .cur", () => {
 
   it.each([4, 8, 24] as const)("reads %i-bit colour with a mask", (depth) => {
     const [entry] = readCur(tiny(depth)) as Bitmap[];
-    expect(entry.hotspot).toEqual([1, 2]);
+    expect(entry.hotspot).toEqual([1, 0]);
     expect([...entry.data]).toEqual([
       255, 0, 0, 255, 0, 255, 0, 255, 0, 0, 255, 255, 0, 0, 0, 0,
     ]);

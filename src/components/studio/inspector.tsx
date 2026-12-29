@@ -59,7 +59,7 @@ export function Inspector({
 
       {source.kind !== "image" && (
         <Section title="Colour">
-          <div className="grid grid-cols-8">
+          <div className="grid grid-cols-6 sm:grid-cols-8">
             {PALETTES.map(({ name, ground, fill, second, line, edge }) => (
               <button
                 key={name}
@@ -80,7 +80,7 @@ export function Inspector({
                     ]),
                   })
                 }
-                className="grid h-10 grid-rows-[2fr_1fr_1fr] transition-transform hover:-translate-y-1"
+                className="grid h-11 grid-rows-[2fr_1fr_1fr] transition-transform hover:-translate-y-1"
               >
                 {[fill, second, ground].map((color) => (
                   <span key={color} style={{ background: color }} />
@@ -103,7 +103,7 @@ export function Inspector({
               {swaps.length > 0 && (
                 <button
                   type="button"
-                  className="link text-sm"
+                  className="link min-h-11 text-sm"
                   onClick={() => change({ swaps: [], pattern: "solid" })}
                 >
                   As drawn
@@ -253,7 +253,7 @@ export function Inspector({
           {moved && (
             <button
               type="button"
-              className="link text-sm"
+              className="link min-h-11 text-sm"
               onClick={() =>
                 change({ turn: 0, scale: 1, x: 0, y: 0, flip: false })
               }

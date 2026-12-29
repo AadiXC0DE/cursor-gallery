@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Exhibit } from "@/components/museum/exhibit";
+import { Timeline } from "@/components/museum/timeline";
 import { PageTitle } from "@/components/site/page-title";
 import { EXHIBITS } from "@/content/museum";
 
@@ -18,28 +19,15 @@ export default function MuseumPage() {
         Nearly sixty years of pointing at things. Move into a year and your
         pointer goes with it. The drawings are ours, made after the originals.
       </PageTitle>
-      <nav
-        aria-label="Years"
-        className="sticky top-16 z-30 border-y border-border bg-background"
-      >
-        <ul className="shell no-scrollbar flex justify-between gap-5 overflow-x-auto text-sm font-semibold tabular-nums">
-          {EXHIBITS.map(({ year }) => (
-            <li key={year}>
-              <a
-                href={`#${year}`}
-                className="flex h-14 items-center text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {year}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      {EXHIBITS.map((exhibit) => (
+      <Timeline
+        stops={EXHIBITS.map(({ year, title, art }) => ({ year, title, art }))}
+      />
+      {EXHIBITS.map((exhibit, i) => (
         <Exhibit
           key={exhibit.year}
           exhibit={exhibit}
           name={`y${exhibit.year}`}
+          flip={i % 2 === 1}
         />
       ))}
       <div className="shell flex flex-col items-start gap-6 pt-20">

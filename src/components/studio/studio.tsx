@@ -3,14 +3,11 @@
 import { Dices, Redo2, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TileCursor } from "@/components/hand/tile";
-import { ani, cur } from "@/lib/art/windows";
-import { rasterize, save } from "@/lib/download";
 import { pngUrl } from "@/lib/recolor";
+import { FINE_POINTER, useMedia } from "@/lib/use-media";
 import {
   clean,
   draw,
-  GRID,
-  hotspot,
   hotspotOf,
   pack,
   pixelHotspot,
@@ -28,6 +25,9 @@ import { surprise, surpriseSource } from "./surprise";
 import { TryPage } from "./try-page";
 
 const KEY = "cursor-gallery:studio";
+
+/** Files are made when someone asks for one, so that code waits until then. */
+const files = () => import("@/lib/download");
 
 const readFile = (file: File) =>
   new Promise<string>((resolve, reject) => {
@@ -50,6 +50,7 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
   const [busy, setBusy] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const known = useRef<Arts>({});
+  const request = useRef(0);
 
   /** Fetches the drawings a design needs, once each. */
   const gather = useCallback(async (...sources: (Source | undefined)[]) => {
@@ -68,8 +69,10 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
 
   // A link wins over whatever was here last time.
   useEffect(() => {
-    const open = async () => {
+    const open = async (event?: Event) => {
       let saved = location.hash ? unpack(location.hash.slice(1)) : null;
+      // Any other # on the page, like the skip link, is not a design.
+      if (event && !saved) return;
       try {
         const stored = localStorage.getItem(KEY);
         if (!saved && stored) saved = clean(JSON.parse(stored));
@@ -84,7 +87,7 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
       }
       setReady(true);
     };
-    const timer = setTimeout(open);
+    const timer = setTimeout(() => void open());
     window.addEventListener("hashchange", open);
     return () => {
       clearTimeout(timer);
@@ -126,7 +129,10 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
   );
 
   // The page wears the real thing. CSS cursors can't move, so we change them.
+  // A finger can't wear a cursor, so a phone skips the work.
+  const fine = useMedia(FINE_POINTER);
   useEffect(() => {
+    if (!fine) return;
     let current = true;
     let ticker: ReturnType<typeof setInterval>;
     const wear = (value: string) =>
@@ -164,7 +170,7 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
       clearTimeout(timer);
       clearInterval(ticker);
     };
-  }, [design, arts]);
+  }, [fine, design, arts]);
 
   const attempt = async (work: () => Promise<string | void>) => {
     setBusy(true);
@@ -176,9 +182,12 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
     setBusy(false);
   };
 
-  const pick = (source: Source, onTop: boolean) =>
-    attempt(async () => {
+  const pick = (source: Source, onTop: boolean) => {
+    const mine = ++request.current;
+    return attempt(async () => {
       const found = await gather(source);
+      // Something chosen since then wins, even if it arrived first.
+      if (mine !== request.current) return;
       if (onTop)
         change({
           extra: {
@@ -201,6 +210,7 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
           aim: hotspotOf(source, found),
         });
     });
+  };
   const openFile = (file?: File) => {
     if (!file) return;
     if (!file.type.startsWith("image/"))
@@ -217,16 +227,19 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
   };
   const shuffle = () =>
     attempt(async () => {
+      const mine = ++request.current;
       const source = surpriseSource(cursors.map(({ id }) => id));
-      change(surprise(source, await gather(source), design));
+      const found = await gather(source);
+      if (mine === request.current) change(surprise(source, found, design));
     });
 
   const exportWindows = () =>
     attempt(async () => {
+      const { ani, cur } = await import("@/lib/art/windows");
+      const { rasterize, save } = await files();
       const count = frameCount(design.motion, design.speed);
       const scales = count > 1 ? [1, 1.5, 2] : [1, 1.5, 2, 3];
       const sizes = scales.map((scale) => Math.round(design.size * scale));
-      const [x, y] = hotspot(design);
       const steps = [];
       for (let i = 0; i < count; i++)
         steps.push(
@@ -238,7 +251,7 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
                   at: count > 1 ? i / count : undefined,
                 }),
                 size,
-                [Math.floor((x / GRID) * size), Math.floor((y / GRID) * size)]
+                pixelHotspot({ ...design, size })
               )
             )
           )
@@ -256,6 +269,7 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
       const size = design.size * scale;
       const url = await pngUrl(draw(design, arts, { size }), size);
       const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
+      const { save } = await files();
       save(`cursor${scale > 1 ? `@${scale}x` : ""}.png`, bytes, "image/png");
     });
   const copyCss = () =>
@@ -363,11 +377,14 @@ export function Studio({ cursors }: { cursors: TileCursor[] }) {
               type="button"
               className="btn-line"
               onClick={() =>
-                save(
-                  "cursor.svg",
-                  draw(design, arts, { moving: true }),
-                  "image/svg+xml"
-                )
+                attempt(async () => {
+                  const { save } = await files();
+                  save(
+                    "cursor.svg",
+                    draw(design, arts, { moving: true }),
+                    "image/svg+xml"
+                  );
+                })
               }
             >
               {moves ? "Moving SVG" : "SVG"}

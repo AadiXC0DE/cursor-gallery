@@ -1,7 +1,9 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState, type CSSProperties } from "react";
 import type { TileCursor } from "@/components/hand/tile";
+import { sheetCell, sheetUrl } from "@/lib/sheet";
+import { useSettled } from "@/lib/use-settled";
 import { cn } from "@/lib/utils";
 import { draw, START, type Source } from "./build";
 import { Choice } from "./fields";
@@ -16,6 +18,9 @@ const TABS = [
   { id: "text", name: "Letters" },
   { id: "image", name: "Yours" },
 ] as const;
+
+/** About a screenful, which is all the page needs to begin with. */
+const FIRST = 48;
 
 const LETTERS = [..."AGKQRSXZ&?!@#*+7"];
 
@@ -39,11 +44,14 @@ export function Library({
   const [target, setTarget] = useState<"main" | "extra">("main");
   const [query, setQuery] = useState("");
   const wanted = useDeferredValue(query.trim().toLowerCase());
+  const settled = useSettled();
   const found = useMemo(
     () =>
-      cursors.filter(({ id, name }) =>
-        `${id} ${name}`.toLowerCase().includes(wanted)
-      ),
+      cursors
+        .map((cursor, at) => ({ ...cursor, at }))
+        .filter(({ id, name }) =>
+          `${id} ${name}`.toLowerCase().includes(wanted)
+        ),
     [cursors, wanted]
   );
   const onTop = target === "extra";
@@ -57,7 +65,7 @@ export function Library({
   return (
     <section
       aria-label="Start from"
-      className="flex h-[26rem] min-h-0 min-w-0 flex-col gap-3 p-4 lg:h-auto"
+      className="flex h-[28rem] min-h-0 min-w-0 flex-col gap-3 p-4 lg:h-auto"
     >
       <Choice
         label="What you are choosing"
@@ -78,7 +86,7 @@ export function Library({
               aria-pressed={tab === id}
               onClick={() => setTab(id)}
               className={cn(
-                "h-9 border-b-2 font-semibold transition-colors",
+                "h-11 border-b-2 font-semibold lg:h-9 transition-colors",
                 tab === id
                   ? "border-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
@@ -100,27 +108,35 @@ export function Library({
             aria-label="Search the gallery"
             className="h-11 w-full shrink-0 border-2 border-foreground/25 bg-transparent px-3 text-sm outline-none focus:border-foreground"
           />
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <div
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+            style={
+              settled
+                ? ({
+                    "--sheet": `url("${sheetUrl("all")}")`,
+                  } as CSSProperties)
+                : undefined
+            }
+          >
             <div className="grid grid-cols-6 gap-px sm:grid-cols-10 lg:grid-cols-4">
-              {found.map(({ id, name }) => (
-                <button
-                  key={id}
-                  type="button"
-                  title={name}
-                  aria-label={name}
-                  aria-pressed={chosen?.kind === "art" && chosen.id === id}
-                  onClick={() => onPick({ kind: "art", id }, onTop)}
-                  className={cell(chosen?.kind === "art" && chosen.id === id)}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/art/${id}.svg`}
-                    alt=""
-                    loading="lazy"
-                    className="size-3/5"
-                  />
-                </button>
-              ))}
+              {(settled ? found : found.slice(0, FIRST)).map(
+                ({ id, name, at }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    title={name}
+                    aria-label={name}
+                    aria-pressed={chosen?.kind === "art" && chosen.id === id}
+                    onClick={() => onPick({ kind: "art", id }, onTop)}
+                    className={cell(chosen?.kind === "art" && chosen.id === id)}
+                  >
+                    <span
+                      className="size-3/5"
+                      style={sheetCell(at, cursors.length)}
+                    />
+                  </button>
+                )
+              )}
             </div>
             {!found.length && (
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -197,7 +213,11 @@ export function Library({
             type="file"
             accept="image/*"
             className="absolute inset-0 cursor-pointer opacity-0"
-            onChange={(event) => onFile(event.target.files?.[0])}
+            onChange={(event) => {
+              onFile(event.target.files?.[0]);
+              // So that the same file can be chosen again.
+              event.target.value = "";
+            }}
           />
         </label>
       )}

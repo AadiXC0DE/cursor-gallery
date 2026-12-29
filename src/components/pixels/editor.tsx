@@ -21,16 +21,17 @@ import {
   Undo2,
   type LucideIcon,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { TileCursor } from "@/components/hand/tile";
 import { Range, Section } from "@/components/studio/fields";
 import { GROUNDS, type Ground } from "@/lib/art/grounds";
 import { parseSprite } from "@/lib/art/parse";
-import { fetchArt, save } from "@/lib/download";
 import { pngUrl } from "@/lib/recolor";
+import { sheetCell, sheetUrl } from "@/lib/sheet";
+import { useSettled } from "@/lib/use-settled";
 import { cn } from "@/lib/utils";
 import { Board } from "./board";
-import { stillSvg, windowsFile } from "./export";
+import { frameSvg, windowsFile } from "./export";
 import { useHistory } from "./history";
 import {
   blank,
@@ -71,6 +72,9 @@ const STAGES: Ground[] = [
   "ink",
 ];
 
+/** Files are made when someone asks for one, so that code waits until then. */
+const files = () => import("@/lib/download");
+
 const fromText = (source: string) => fromArt(parseSprite("sprite", source));
 
 export function PixelEditor({
@@ -108,6 +112,7 @@ export function PixelEditor({
     kind: number;
   } | null>(null);
   const request = useRef(0);
+  const settled = useSettled();
 
   // Pick up where they left off, unless that was an empty page.
   useEffect(() => {
@@ -231,6 +236,7 @@ export function PixelEditor({
     const mine = ++request.current;
     setNote(`Opening ${name}.`);
     try {
+      const { fetchArt } = await files();
       const next = fromArt(await fetchArt(id));
       if (mine !== request.current) return;
       change(next, 0);
@@ -264,18 +270,21 @@ export function PixelEditor({
   const exportWindows = () =>
     attempt(async () => {
       const { type, bytes } = await windowsFile(drawing);
+      const { save } = await files();
       save(`my-cursor.${type}`, bytes, "application/octet-stream");
       return `Saved my-cursor.${type}. Browse to it in Mouse settings, under Pointers.`;
     });
   const exportPng = () =>
     attempt(async () => {
-      const url = await pngUrl(stillSvg(drawing, 32), 32);
+      const url = await pngUrl(frameSvg(frames[0], size), 32);
       const data = await (await fetch(url)).arrayBuffer();
+      const { save } = await files();
       save("my-cursor.png", new Uint8Array(data), "image/png");
       return "Saved the first frame as my-cursor.png.";
     });
   const exportPix = () =>
     attempt(async () => {
+      const { save } = await files();
       save("my-cursor.pix", toSprite(drawing), "text/plain");
       return "Saved my-cursor.pix, the text format this site draws from.";
     });
@@ -342,7 +351,7 @@ export function PixelEditor({
       aria-pressed={color === item}
       onClick={() => choose(item)}
       className={cn(
-        "h-8",
+        "h-11 lg:h-8",
         color === item &&
           "relative z-10 outline-[3px] outline-offset-[-3px] outline-foreground ring-2 ring-inset ring-background"
       )}
@@ -408,7 +417,16 @@ export function PixelEditor({
               Start from one of ours
             </h2>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              <div className="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-4">
+              <div
+                className="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-4"
+                style={
+                  settled
+                    ? ({
+                        "--sheet": `url("${sheetUrl("pixels")}")`,
+                      } as CSSProperties)
+                    : undefined
+                }
+              >
                 <button
                   type="button"
                   onClick={() => {
@@ -419,7 +437,7 @@ export function PixelEditor({
                 >
                   Blank
                 </button>
-                {sprites.map((item) => (
+                {sprites.map((item, i) => (
                   <button
                     key={item.id}
                     type="button"
@@ -429,17 +447,15 @@ export function PixelEditor({
                     className="group flex aspect-square items-center justify-center outline-offset-[-4px]"
                     style={{ background: GROUNDS[item.ground] }}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`/art/${item.id}.svg`}
-                      alt=""
+                    <span
                       className="size-9 transition-transform group-hover:scale-[1.34]"
+                      style={sheetCell(i, sprites.length)}
                     />
                   </button>
                 ))}
               </div>
             </div>
-            <label className="link relative shrink-0 self-start text-sm focus-within:decoration-foreground">
+            <label className="link relative shrink-0 max-lg:py-3 self-start text-sm focus-within:decoration-foreground">
               Open a .pix file
               <input
                 type="file"
@@ -567,7 +583,7 @@ export function PixelEditor({
                   aria-pressed={palette === id}
                   onClick={() => setPalette(id)}
                   className={cn(
-                    "h-8 flex-auto px-2 text-sm font-semibold transition-colors",
+                    "h-11 flex-auto px-2 lg:h-8 text-sm font-semibold transition-colors",
                     palette === id
                       ? "bg-foreground text-background"
                       : "bg-muted hover:bg-foreground/20"
@@ -577,7 +593,9 @@ export function PixelEditor({
                 </button>
               ))}
             </div>
-            <div className="grid grid-cols-8">{colors.map(swatch)}</div>
+            <div className="grid grid-cols-6 sm:grid-cols-8">
+              {colors.map(swatch)}
+            </div>
             <label className="flex items-center gap-3 text-sm">
               <input
                 type="color"
@@ -598,7 +616,9 @@ export function PixelEditor({
           </Section>
           <Section title="In this drawing">
             {used.length ? (
-              <div className="grid grid-cols-8">{used.map(swatch)}</div>
+              <div className="grid grid-cols-6 sm:grid-cols-8">
+                {used.map(swatch)}
+              </div>
             ) : (
               <p className="text-sm text-muted-foreground">
                 Nothing yet. Pick a colour and make a mark.
@@ -610,7 +630,7 @@ export function PixelEditor({
               aria-pressed={!!swapping}
               onClick={() => setSwapping(swapping ? null : color)}
               className={cn(
-                "flex min-h-10 items-center gap-3 px-3 py-2 text-left text-sm font-semibold transition-colors disabled:opacity-40",
+                "flex min-h-11 items-center gap-3 px-3 py-2 text-left text-sm font-semibold transition-colors disabled:opacity-40",
                 swapping
                   ? "bg-foreground text-background"
                   : "bg-muted hover:bg-foreground/20"
@@ -638,7 +658,7 @@ export function PixelEditor({
                   aria-pressed={size === value}
                   onClick={() => change(resize(drawing, value))}
                   className={cn(
-                    "h-10 text-sm font-semibold transition-colors",
+                    "h-11 text-sm font-semibold lg:h-10 transition-colors",
                     size === value
                       ? "bg-foreground text-background"
                       : "bg-muted hover:bg-foreground/20"
@@ -671,8 +691,8 @@ export function PixelEditor({
               ms.
             </p>
           </Section>
-          <details className="p-4 text-sm">
-            <summary className="cursor-pointer font-bold">
+          <details className="p-4 text-sm pointer-coarse:hidden">
+            <summary className="cursor-pointer font-bold max-lg:py-3">
               Keyboard shortcuts
             </summary>
             <dl className="mt-3 grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-2">

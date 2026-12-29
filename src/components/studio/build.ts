@@ -89,6 +89,10 @@ const round = (value: number) => Math.round(value * 1000) / 1000;
 const escape = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
+/** Half an emoji or a control character makes the whole SVG unreadable. */
+const readable = (text: string) =>
+  text.replace(/[\p{Cs}\p{Cc}\uFFFE\uFFFF]/gu, "");
+
 const HEX = /#[0-9a-f]{6}\b/gi;
 
 /** The colours worth offering for a drawing: its loudest few, then its ink. */
@@ -372,10 +376,17 @@ export function clean(input: unknown): Design {
     const s = (v ?? {}) as Record<string, unknown>;
     if (s.kind === "shape" && SHAPES.some(({ id }) => id === s.id))
       return { kind: "shape", id: String(s.id) };
-    if (s.kind === "art" && /^[a-z0-9-]{1,60}$/.test(String(s.id)))
+    if (
+      s.kind === "art" &&
+      /^[a-z0-9-]{1,60}$/.test(String(s.id)) &&
+      // "constructor" is not a drawing, though every object has one.
+      !(String(s.id) in {})
+    )
       return { kind: "art", id: String(s.id) };
-    if (s.kind === "text" && typeof s.text === "string" && s.text)
-      return { kind: "text", text: [...s.text].slice(0, 4).join("") };
+    if (s.kind === "text" && typeof s.text === "string") {
+      const text = [...readable(s.text)].slice(0, 4).join("");
+      return text ? { kind: "text", text } : null;
+    }
     if (s.kind === "image" && /^data:image\//.test(String(s.url)))
       return { kind: "image", url: String(s.url) };
     return null;

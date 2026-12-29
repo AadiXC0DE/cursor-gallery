@@ -69,7 +69,7 @@ export function Browser({ cursors, tag }: { cursors: Entry[]; tag?: string }) {
                 scroll={false}
                 aria-current={tag === name ? "page" : undefined}
                 className={cn(
-                  "flex h-9 shrink-0 items-center px-3.5 text-sm font-semibold capitalize",
+                  "flex h-11 shrink-0 items-center px-3.5 text-sm font-semibold capitalize",
                   tag === name
                     ? "bg-foreground text-background"
                     : "text-muted-foreground hover:text-foreground"

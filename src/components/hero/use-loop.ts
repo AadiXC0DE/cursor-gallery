@@ -2,34 +2,50 @@ import { useEffect, type RefObject } from "react";
 
 /**
  * Calls `step` every frame while the element is on screen and the tab is
- * visible. `setup` returns the step function and what to clean up.
+ * visible. `setup` returns the step function and what to clean up. A step that
+ * returns true has nothing left to do: the loop stops until `wake` is called.
  */
 export function useLoop(
   root: RefObject<HTMLElement | null>,
   setup: (
     element: HTMLElement,
-    still: boolean
-  ) => { step: (time: number, dt: number) => void; stop?: () => void }
+    still: boolean,
+    wake: () => void
+  ) => { step: (time: number, dt: number) => boolean | void; stop?: () => void }
 ) {
   useEffect(() => {
     const element = root.current!;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const { step, stop } = setup(element, still);
     let frame = 0;
     let last = 0;
-    const tick = (time: number) => {
+    let seen = false;
+    const wake = () => {
+      if (frame || !seen || document.hidden) return;
+      last = performance.now();
       frame = requestAnimationFrame(tick);
-      step(time, Math.min((time - last) / 1000, 1 / 30));
-      last = time;
     };
+    const rest = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const { step, stop } = setup(element, still, wake);
+    function tick(time: number) {
+      const dt = Math.min(Math.max(time - last, 0) / 1000, 1 / 30);
+      last = time;
+      frame = step(time, dt) ? 0 : requestAnimationFrame(tick);
+    }
     const observer = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      if (entry.isIntersecting) frame = requestAnimationFrame(tick);
+      seen = entry.isIntersecting;
+      if (seen) wake();
+      else rest();
     });
+    const turn = () => (document.hidden ? rest() : wake());
     observer.observe(element);
+    document.addEventListener("visibilitychange", turn);
     return () => {
-      cancelAnimationFrame(frame);
+      rest();
       observer.disconnect();
+      document.removeEventListener("visibilitychange", turn);
       stop?.();
     };
     // The scene is built once and reads everything else live.

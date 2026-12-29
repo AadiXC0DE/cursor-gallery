@@ -222,6 +222,14 @@ export function fan(arts: string[]): Actor[] {
   );
 }
 
+/** Moves whatever would reach up into a title above the scene, on the left. */
+export const below = (actors: Actor[]): Actor[] =>
+  actors.map((actor) =>
+    actor.x > 50 || actor.size > 60
+      ? actor
+      : { ...actor, y: Math.max(actor.y, round(actor.size * 0.74 - 3)) }
+  );
+
 /** A different arrangement for each block in a list. */
 export function arrange(arts: string[], index: number): Actor[] {
   const ways = [

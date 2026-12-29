@@ -93,7 +93,7 @@ export function Recolor({
         <DownloadPack
           {...packDownload(pack)}
           colors={changed ? swaps : []}
-          className="ml-auto"
+          className="sm:ml-auto"
         />
       </div>
     </div>

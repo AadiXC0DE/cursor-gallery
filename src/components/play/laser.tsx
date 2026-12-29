@@ -259,7 +259,7 @@ function Room({ round: { field, setStatus, finish } }: { round: Round }) {
           Move, and it wakes up
         </p>
       )}
-      <div className="absolute right-5 top-14 z-20 flex w-44 flex-col items-end gap-1 font-bold md:right-8 md:top-16 md:w-64 md:text-lg">
+      <div className="absolute right-5 top-14 z-20 flex w-48 flex-col items-end gap-1 bg-[#4b2173] px-3 py-2 font-bold md:right-8 md:top-16 md:w-72 md:text-lg">
         <span className="flex w-full items-center gap-3">
           Interest
           <span className="h-4 flex-1 bg-white/25">

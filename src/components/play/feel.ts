@@ -165,6 +165,19 @@ export function shake(element: Element | null | undefined, by = 7) {
   );
 }
 
+/** Tells a game that its field has another shape now, as when a phone turns. */
+export function onReshape(field: HTMLElement, tell: () => void) {
+  let { clientWidth: w, clientHeight: h } = field;
+  const watch = new ResizeObserver(() => {
+    if (field.clientWidth === w && field.clientHeight === h) return;
+    w = field.clientWidth;
+    h = field.clientHeight;
+    tell();
+  });
+  watch.observe(field);
+  return () => watch.disconnect();
+}
+
 /* Chance, and the daily round. */
 
 export const today = (at = Date.now()) =>
@@ -204,7 +217,13 @@ const dailyKey = (id: string) => `cursor-gallery:daily:${id}`;
 
 export function readDaily(id: string): Daily | null {
   try {
-    return JSON.parse(localStorage.getItem(dailyKey(id)) ?? "null");
+    const saved = JSON.parse(localStorage.getItem(dailyKey(id)) ?? "null");
+    // Anyone can write in here, and a broken note must not break the page.
+    return typeof saved?.day === "string" &&
+      Number.isFinite(saved.streak) &&
+      (saved.score === null || Number.isFinite(saved.score))
+      ? saved
+      : null;
   } catch {
     return null;
   }

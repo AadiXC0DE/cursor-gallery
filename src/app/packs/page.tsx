@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Crowd } from "@/components/packs/crowd";
 import { Faq } from "@/components/seo/faq";
-import { arrange } from "@/components/site/arrange";
+import { arrange, below } from "@/components/site/arrange";
 import { Scene } from "@/components/site/scene";
 import { DARK_GROUNDS, GROUNDS } from "@/lib/art/grounds";
 import { getPacks } from "@/lib/art/load";
@@ -30,8 +30,20 @@ const FACES: Role[] = [
   "up",
 ];
 
+/** By name, but nobody sits beside or under a pack on the same ground. */
+function apart<T extends { ground: string }>(packs: T[]) {
+  const left = [...packs];
+  const placed: T[] = [];
+  while (left.length) {
+    const near = placed.slice(-2).map(({ ground }) => ground);
+    const next = left.findIndex(({ ground }) => !near.includes(ground));
+    placed.push(...left.splice(Math.max(next, 0), 1));
+  }
+  return placed;
+}
+
 export default function PacksPage() {
-  const packs = getPacks();
+  const packs = apart(getPacks());
   return (
     <>
       <Crowd
@@ -73,11 +85,13 @@ export default function PacksPage() {
               {pack.name}
             </span>
             <Scene
-              actors={arrange(
-                FACES.filter((role) => role in pack.roles).map(
-                  (role) => `${pack.id}~${role}`
-                ),
-                i
+              actors={below(
+                arrange(
+                  FACES.filter((role) => role in pack.roles).map(
+                    (role) => `${pack.id}~${role}`
+                  ),
+                  i
+                )
               )}
               className="top-20 md:top-28"
             />

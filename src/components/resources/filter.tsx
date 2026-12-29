@@ -116,9 +116,24 @@ export function Filter({
       setQuery(next);
       setShown(sift(list.current!, next));
     };
+    // The links above the list lead to kinds that a filter may have hidden.
+    const jump = () => {
+      const { hash, pathname } = window.location;
+      const target = hash && document.getElementById(hash.slice(1));
+      if (!target || !target.hidden || !list.current!.contains(target)) return;
+      setQuery(EMPTY);
+      setShown(sift(list.current!, EMPTY));
+      window.history.replaceState(window.history.state, "", pathname + hash);
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    };
     read();
+    jump();
     window.addEventListener("popstate", read);
-    return () => window.removeEventListener("popstate", read);
+    window.addEventListener("hashchange", jump);
+    return () => {
+      window.removeEventListener("popstate", read);
+      window.removeEventListener("hashchange", jump);
+    };
   }, []);
 
   const change = (changes: Partial<Query>) => {
@@ -195,7 +210,7 @@ export function Filter({
           </div>
         </div>
       </form>
-      <div ref={list} className="group/list scroll-mt-36">
+      <div ref={list} className="group/list scroll-mt-12">
         {children}
         {!shown && (
           <div className="shell flex flex-col items-start gap-6 py-24">

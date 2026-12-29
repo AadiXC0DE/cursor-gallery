@@ -95,15 +95,19 @@ export function RunEffect({
       hurry = 1;
       if (wander) frame = requestAnimationFrame(drift);
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) void start();
-      else {
-        cancelAnimationFrame(frame);
-        stop?.();
-        stop = undefined;
-      }
-    });
+    // It starts a little before it is seen, so nobody meets an empty block.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) void start();
+        else {
+          cancelAnimationFrame(frame);
+          stop?.();
+          stop = undefined;
+        }
+      },
+      { rootMargin: "240px 0px" }
+    );
     observer.observe(target);
     target.addEventListener("pointermove", onReal, { passive: true });
     return () => {

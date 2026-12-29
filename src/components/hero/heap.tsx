@@ -169,6 +169,10 @@ export default function Heap({
       }
     };
 
+    const settle = () => {
+      for (let i = 0; i < 400; i++) solve(1 / 120);
+    };
+
     const at = (event: PointerEvent) => {
       const rect = box.getBoundingClientRect();
       mouse.x = event.clientX - rect.left;
@@ -201,7 +205,10 @@ export default function Heap({
       held = -1;
     };
     const resize = new ResizeObserver(() => {
+      const was = width;
       measure();
+      // Without motion nothing falls back into view by itself.
+      if (still && width !== was) settle();
       stir();
     });
     resize.observe(box);
@@ -211,7 +218,7 @@ export default function Heap({
     window.addEventListener("pointercancel", leave);
     box.addEventListener("pointerleave", leave);
 
-    if (still) for (let i = 0; i < 400; i++) solve(1 / 120);
+    if (still) settle();
 
     return {
       step: (_, dt) => {

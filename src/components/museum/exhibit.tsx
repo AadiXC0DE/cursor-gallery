@@ -47,7 +47,7 @@ export function Exhibit({
       onPointerLeave={letGo}
       onPointerMove={exhibit.shake ? shaking : undefined}
       className={cn(
-        "relative flex scroll-mt-32 flex-col overflow-hidden md:min-h-[calc(100svh-8rem)]",
+        "relative flex scroll-mt-8 flex-col overflow-hidden md:min-h-[calc(100svh-8rem)]",
         DARK_GROUNDS.includes(exhibit.ground) ? "text-white" : "text-black"
       )}
       style={{ background: GROUNDS[exhibit.ground] }}

@@ -1,4 +1,5 @@
 import { COLLECTIONS } from "@/content/collections";
+import { GAMES } from "@/content/games";
 import { PLATFORMS } from "@/content/platforms";
 import { getCursors, getPacks } from "@/lib/art/load";
 import { getPosts } from "@/lib/journal";
@@ -35,7 +36,7 @@ export function GET() {
       name: pack.name,
       href: `/packs/${pack.id}`,
       image: `/art/${pack.id}~arrow.svg`,
-      words: `${pack.about} ${pack.tags.join(" ")} pointer pack windows`,
+      words: `${pack.about} ${pack.tags.join(" ")} pointer pack windows mac linux css`,
     })),
     ...EFFECTS.map((effect) => ({
       group: "Effects" as const,
@@ -54,13 +55,20 @@ export function GET() {
       group: "Guides" as const,
       name: platform.title,
       href: `/use/${platform.id}`,
-      words: `${platform.name} install add how to`,
+      words: `${platform.name} install add change how to custom cursor`,
     })),
     ...getPosts().map((post) => ({
       group: "Journal" as const,
       name: post.title,
       href: `/journal/${post.slug}`,
       words: post.summary,
+    })),
+    ...GAMES.map((game) => ({
+      group: "Pages" as const,
+      name: game.name,
+      href: `/play/${game.id}`,
+      image: `/art/${game.art[0]}.svg`,
+      words: `${game.about} game play`,
     })),
     ...[
       ["Studio", "/studio", "make your own custom editor cur svg upload"],
@@ -86,7 +94,7 @@ export function GET() {
       ["Museum", "/museum", "history timeline hourglass beach ball engelbart"],
       ["CSS cursors", "/css-cursors", "keywords reference property values"],
       ["Resources", "/resources", "links libraries tools themes"],
-      ["Docs", "/docs", "install react html windows shadcn api"],
+      ["Docs", "/docs", "install react html windows mac linux shadcn api"],
       ["Sponsor", "/sponsor", "support donate coffee"],
     ].map(([name, href, words]) => ({
       group: "Pages" as const,

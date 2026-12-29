@@ -168,11 +168,11 @@ export default function ResourcesPage() {
                 id={id}
                 data-kind={id}
                 aria-labelledby={`${id}-title`}
-                className="scroll-mt-16 md:scroll-mt-36 lg:grid lg:grid-cols-[minmax(20rem,32%)_1fr] [&[hidden]]:hidden"
+                className="-scroll-mt-8 md:scroll-mt-12 lg:grid lg:grid-cols-[minmax(20rem,32%)_1fr] [&[hidden]]:hidden"
               >
                 <div
                   className={cn(
-                    "relative h-80 overflow-hidden p-6 group-data-[filtered]/list:h-56 md:p-8 lg:sticky lg:top-36 lg:h-[min(calc(100dvh-9rem),44rem)] lg:self-start lg:group-data-[filtered]/list:h-72",
+                    "relative flex h-80 flex-col overflow-hidden p-6 group-data-[filtered]/list:h-56 md:p-8 lg:sticky lg:top-36 lg:h-[min(calc(100dvh-9rem),44rem)] lg:self-start lg:group-data-[filtered]/list:h-72",
                     DARK_GROUNDS.includes(ground) ? "text-white" : "text-black"
                   )}
                   style={{ background: GROUNDS[ground] }}
@@ -186,7 +186,10 @@ export default function ResourcesPage() {
                   <p className="relative z-10 max-w-xs pt-3 leading-relaxed">
                     {about}
                   </p>
-                  <Scene actors={actors(arrows)} className="top-32 md:top-36" />
+                  <Scene
+                    actors={actors(arrows)}
+                    className="relative inset-auto -mx-6 -mb-6 mt-6 min-h-0 flex-1 md:-mx-8 md:-mb-8"
+                  />
                 </div>
                 <ul className="grid content-start xl:grid-cols-2">
                   {entries.map((entry) => (

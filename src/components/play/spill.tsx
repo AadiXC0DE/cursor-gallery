@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { burst, play, shake, squash } from "./feel";
+import { burst, onReshape, play, shake, squash } from "./feel";
 import { GameFrame, type Round } from "./frame";
 
 const CUPS = 3;
@@ -36,14 +36,22 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
 
   // The machine and the desk swap sides, and move up and down.
   useEffect(() => {
-    const { clientWidth: w, clientHeight: h } = field.current!;
-    const inset = Math.max(74, w * 0.09);
-    const left = [inset, h * [0.7, 0.3, 0.76][cup]];
-    const right = [w - inset, h * [0.34, 0.74, 0.3][cup]];
-    const timer = setTimeout(() =>
-      setMarks(cup % 2 ? { from: right, to: left } : { from: left, to: right })
-    );
-    return () => clearTimeout(timer);
+    const box = field.current!;
+    const furnish = () => {
+      const { clientWidth: w, clientHeight: h } = box;
+      const inset = Math.max(74, w * 0.09);
+      const left = [inset, h * [0.7, 0.3, 0.76][cup]];
+      const right = [w - inset, h * [0.34, 0.74, 0.3][cup]];
+      setVerdict("");
+      setMarks(cup % 2 ? { from: right, to: left } : { from: left, to: right });
+    };
+    const timer = setTimeout(furnish);
+    // Another shape of room, so this cup starts over.
+    const stop = onReshape(box, furnish);
+    return () => {
+      clearTimeout(timer);
+      stop();
+    };
   }, [cup, field]);
 
   useEffect(() => {
@@ -151,7 +159,7 @@ function Office({ round: { field, setStatus, finish } }: { round: Round }) {
       );
       const there = Math.hypot(me.x - tx, me.y - ty) < 62;
       if (!picked || (!there && age < COLD && full > 0)) return;
-      results.current.push(there ? full : 0);
+      results.current[cup] = there ? full : 0;
       if (there) {
         play("pop");
         squash(mug.current?.firstElementChild, 0.25);

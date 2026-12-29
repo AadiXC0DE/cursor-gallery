@@ -92,7 +92,7 @@ Same penguin on a bare test page, with the production build of React 19. We move
 | Whole main thread per move   | 3.6 to 6.9 ms | 2.1 to 3.5 ms   |
 | Added to the bundle, gzipped | 40.3 KB       | 1.9 KB          |
 
-Script is what we controlled, and it fell to about a tenth. The rest is the browser working out styles and hit testing, which happens however you write it. A frame on a 120Hz screen is 8.3 ms, so on a slow laptop the old version could spend most of one on the pointer.
+Script is what we controlled, and it fell to about a tenth. The rest is the browser working out styles and hit testing, which happens however you write it. A frame on a 120Hz screen is 8.3 ms, so on a slow laptop the old version could spend most of one on the pointer. We later [measured CSS cursors and canvas effects](/journal/do-custom-cursors-slow-a-site-down) the same way, on a fuller page.
 
 ## When you do need the position
 

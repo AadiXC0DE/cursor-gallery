@@ -1,0 +1,104 @@
+export const meta = {
+  title: "Can everyone see your cursor?",
+  summary:
+    "A cursor needs a light part and a dark part, or it vanishes on some background. We measured our own twenty packs, and six of them fall short.",
+  date: "2026-12-29",
+  order: 22,
+  cover: ["magnifier", "onebit~arrow", "lighthouse"],
+  ground: "mint",
+};
+
+Give your cursor a dark outline and a light fill, or the other way round. Then it shows up on every background. One colour alone will always have a background it disappears into.
+
+That is the biggest thing you control. The others are motion and forced colours, and there is one, size, that you can't control at all. Here is each of them, with something to test.
+
+## Contrast
+
+Contrast is a ratio. Black on white is 21 to 1, and a colour on itself is 1 to 1. The web's accessibility guidelines, WCAG, ask for [at least 3 to 1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) for the parts of a control you need to see. We couldn't find a rule in them for the mouse pointer itself, but 3 to 1 is a sensible bar to borrow.
+
+A white cursor scores 1 to 1 on a white page. A cursor in black and white is different: wherever one half fades, the other stands out. The worst it can meet is a middle grey, `#757575`, and it still gets 4.6 to 1 there.
+
+So we tested our own. For each pack we took the arrow, found its darkest and lightest areas, and tried it on all 256 greys from black to white. The score is the worst one it got.
+
+| Pack     | Worst contrast | Pack       | Worst contrast |
+| -------- | -------------- | ---------- | -------------- |
+| One Bit  | 4.6            | Stitch     | 3.4            |
+| Gallery  | 4.4            | Matchstick | 3.4            |
+| Chrome   | 4.2            | Deli       | 3.3            |
+| Arcade   | 4.2            | Tentacle   | 3.3            |
+| Orbit    | 4.1            | Crayon     | 2.9            |
+| Tube     | 4.1            | Garden     | 2.9            |
+| Whiskers | 3.8            | Paper Cut  | 2.9            |
+| Bones    | 3.8            | Blueprint  | 2.7            |
+| Statue   | 3.6            | Bubblegum  | 2.2            |
+| Signal   | 3.5            | Blocks     | 2.0            |
+
+Fourteen pass and six don't. The six are the soft and colourful ones, with no real black or no real white in them. They are fine on a page whose background you chose, and a poor choice for a whole computer if you ever lose your pointer.
+
+<Drawings
+  art="onebit~arrow gallery~arrow bubblegum~arrow blocks~arrow"
+  ground="slate"
+  labels="4.6, 4.4, 2.2, 2.0"
+  caption="The two best and the two worst. Each pack’s page lets you change its colours."
+/>
+
+This is a rough test. It looks at brightness on flat greys and says nothing about photographs, thin lines or colour blindness. To try your own, put it on `#757575`, then on black, then on white.
+
+## Size
+
+Windows, macOS and ChromeOS all let people make the pointer bigger. A custom cursor can throw that away. A [Firefox bug opened in January 2020](https://bugzilla.mozilla.org/show_bug.cgi?id=1609827) reports that CSS cursors on Windows stay at their original size whatever the person chose, and says Chrome does the same.
+
+Your page can't find out, because no media query reports pointer size. A bigger image isn't the answer either, since browsers [take back anything over 32 pixels](/journal/how-big-should-a-cursor-be) near the edge of the page. What you can do is use it in fewer places, and give people a button to turn it off.
+
+## Motion
+
+Two WCAG rules come close to cursors.
+
+[Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) says movement set off by what someone does must be possible to turn off, unless it is essential. A mouse trail is exactly that. It is a level AAA rule, the strictest level, but the reason behind it is plain: for people with vestibular disorders, extra movement can bring on dizziness, nausea and headaches.
+
+[Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) is level A, the lowest and most basic. It covers movement that starts by itself, goes on for more than five seconds and sits beside other content. A cursor that wiggles for ever while nobody touches it is close enough to that to worry about.
+
+Following the system setting deals with a good part of both:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .cursor-trail {
+    display: none;
+  }
+}
+```
+
+If a script draws the trail, check in the script as well. Hiding a canvas doesn't stop the work:
+
+```js
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+if (!still.matches) startTrail();
+```
+
+## Forced colours
+
+Windows has contrast themes, which replace a page's colours with a small set the person picked. Browsers call this [forced colours](https://drafts.csswg.org/css-color-adjust-1/#forced). It changes text, backgrounds and borders. It doesn't touch your cursor, because a cursor is a picture.
+
+We checked in Chrome 159. With forced colours on, red text turned black and the custom cursor stayed exactly as it was. So someone who picked their own colours still gets yours on the pointer, unless you step aside:
+
+```css
+@media (forced-colors: none) {
+  .hero {
+    cursor:
+      url("/wand.png") 4 3,
+      auto;
+  }
+}
+```
+
+The CSS file for each of our [packs](/packs) is wrapped in that query, so it steps aside.
+
+## Five minutes of testing
+
+1. Put the cursor on white, on black and on `#757575`.
+2. Turn your own pointer up to its largest size, then open the page.
+3. Turn on reduced motion and move the mouse. Then leave it alone and watch.
+4. Turn on a contrast theme and see whose pointer you get.
+5. Use the page with the keyboard only. Nothing should depend on the cursor at all.
+
+If it fails one of those and you still want it, put it on a smaller part of the page. [Before you replace the pointer](/journal/before-you-replace-the-pointer) is about choosing which part.

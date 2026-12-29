@@ -16,6 +16,7 @@ import { getCursor, getCursors, type Cursor } from "@/lib/art/load";
 import { componentName, reactSource } from "@/lib/art/react";
 import { motions, svgFile } from "@/lib/art/render";
 import { SITE } from "@/lib/site";
+import { spread } from "@/lib/spread";
 import { summarizeCursor } from "@/lib/summary";
 
 export const dynamicParams = false;
@@ -223,14 +224,14 @@ import ${component} from "@/components/cursor/${id}";
           </h2>
           <Link
             href="/cursors"
-            className="link pb-1 text-sm font-semibold pointer-coarse:py-3"
+            className="link shrink-0 pb-1 text-sm font-semibold pointer-coarse:py-3"
           >
             All cursors
           </Link>
         </div>
         <div className="grid grid-cols-3 lg:grid-cols-6">
-          {related(cursor, 6).map((other) => (
-            <Tile key={other.id} cursor={summarizeCursor(other)} />
+          {spread(related(cursor, 6).map(summarizeCursor)).map((other) => (
+            <Tile key={other.id} cursor={other} />
           ))}
         </div>
       </section>

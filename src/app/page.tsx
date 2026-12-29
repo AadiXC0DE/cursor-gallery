@@ -114,7 +114,7 @@ export default function Home() {
       />
 
       <section aria-labelledby="wall" className="pt-20 md:pt-28">
-        <div className="shell flex flex-col justify-between gap-6 pb-10 md:flex-row md:items-end">
+        <div className="shell flex flex-col items-start justify-between gap-6 pb-10 md:flex-row md:items-end">
           <h2 id="wall" className="display text-5xl md:text-7xl">
             Pick one up
           </h2>
@@ -162,7 +162,7 @@ export default function Home() {
 
       {!!effects.length && (
         <section aria-labelledby="effects" className="pt-28 md:pt-44">
-          <div className="shell flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
+          <div className="shell flex flex-col items-start justify-between gap-6 pb-12 md:flex-row md:items-end">
             <h2 id="effects" className="display text-5xl md:text-7xl">
               Leave a trail
             </h2>
@@ -203,7 +203,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="tools" className="pt-28 md:pt-44">
-        <div className="shell flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
+        <div className="shell flex flex-col items-start justify-between gap-6 pb-12 md:flex-row md:items-end">
           <h2 id="tools" className="display text-5xl md:text-7xl">
             Fix the one you have
           </h2>
@@ -234,7 +234,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="play" className="pt-28 md:pt-44">
-        <div className="shell flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
+        <div className="shell flex flex-col items-start justify-between gap-6 pb-12 md:flex-row md:items-end">
           <h2 id="play" className="display text-5xl md:text-7xl">
             Waste some time
           </h2>
@@ -277,7 +277,7 @@ export default function Home() {
         className="mt-28 bg-[#efe8da] text-black md:mt-44"
       >
         <div className="shell flex flex-col gap-14 py-16 md:py-24">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <h2 id="museum" className="display text-5xl md:text-7xl">
               Since 1968
             </h2>
@@ -404,7 +404,7 @@ import PenguinCursor from "@/components/cursor/penguin";
       </section>
 
       <section aria-labelledby="journal" className="shell pt-28 md:pt-44">
-        <div className="flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end">
+        <div className="flex flex-col items-start justify-between gap-6 pb-12 md:flex-row md:items-end">
           <h2 id="journal" className="display text-5xl md:text-7xl">
             Read up
           </h2>

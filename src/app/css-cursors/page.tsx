@@ -92,7 +92,7 @@ export default function CssCursorsPage() {
             >
               <div
                 className={cn(
-                  "relative h-72 overflow-hidden p-6 md:p-8 lg:h-auto lg:min-h-80",
+                  "relative flex h-72 flex-col overflow-hidden p-6 md:p-8 lg:h-auto lg:min-h-80",
                   DARK_GROUNDS.includes(ground) ? "text-white" : "text-black"
                 )}
                 style={{ background: GROUNDS[ground] }}
@@ -100,7 +100,10 @@ export default function CssCursorsPage() {
                 <h2 className="display relative z-10 text-4xl md:text-5xl">
                   {group}
                 </h2>
-                <Scene actors={actors} className="top-24 md:top-36" />
+                <Scene
+                  actors={actors}
+                  className="relative inset-auto -mx-6 -mb-6 mt-6 min-h-0 flex-1 md:-mx-8 md:-mb-8"
+                />
               </div>
               <div className="grid gap-px bg-border sm:grid-cols-2 xl:grid-cols-3">
                 {items.map((item) => (

@@ -16,6 +16,8 @@ export interface Platform {
   code?: { title: string; language: string; code: string }[];
   notes?: string[];
   source?: { label: string; url: string };
+  /** Where to go next on this site. */
+  links?: { label: string; href: string }[];
 }
 
 const add = (name: string) =>
@@ -100,6 +102,67 @@ a, button {
       label: "MDN: cursor",
       url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/cursor",
     },
+  },
+  {
+    id: "tailwind",
+    name: "Tailwind CSS",
+    title: "How to use a custom cursor in Tailwind CSS",
+    answer:
+      "Put the whole cursor value in square brackets, with an underscore wherever CSS wants a space. End it with a keyword such as auto or pointer, because browsers ignore the rule without one. For a cursor you use often, keep it in a CSS variable and write cursor-(--my-cursor).",
+    ground: "sky",
+    art: ["paper-plane", "quiet-wedge", "gallery~hand"],
+    snippet: false,
+    steps: [
+      {
+        title: "Put a 32 by 32 image in your public folder",
+        text: "Any PNG with a transparent background will do. The converter makes one from a picture, and tells you where the hotspot is.",
+      },
+      {
+        title: "Write it as an arbitrary value",
+        text: "The two numbers are the pixel that clicks. Underscores become spaces when Tailwind builds the CSS, except inside the url.",
+      },
+      {
+        title: "Move it to a variable once you use it twice",
+        text: "The round brackets are short for var(), so the class stays readable and the image is named in one place.",
+      },
+    ],
+    code: [
+      {
+        title: "One element",
+        language: "html",
+        code: `<button class="cursor-[url(/hand.png)_12_3,_pointer]">
+  Press me
+</button>`,
+      },
+      {
+        title: "app.css",
+        language: "css",
+        code: `@import "tailwindcss";
+
+:root {
+  --cursor-wand: url("/wand.png") 4 3, auto;
+}`,
+      },
+      {
+        title: "Anywhere",
+        language: "html",
+        code: `<section class="cursor-(--cursor-wand)">…</section>`,
+      },
+    ],
+    notes: [
+      "The round brackets are Tailwind 4. In version 3, write cursor-[var(--cursor-wand)].",
+      "Don’t build the class name from pieces in JavaScript. Tailwind reads your files as plain text and only makes classes it can find whole.",
+      "Every pack here has a CSS file full of variables like --gallery-grab, which work in the same brackets.",
+    ],
+    source: {
+      label: "Tailwind CSS: cursor",
+      url: "https://tailwindcss.com/docs/cursor",
+    },
+    links: [
+      { label: "Check your cursor CSS", href: "/tools/css" },
+      { label: "Turn a picture into a cursor", href: "/tools/convert" },
+      { label: "Packs with CSS variables", href: "/packs" },
+    ],
   },
   {
     id: "react",
@@ -357,7 +420,7 @@ import Cursor from "../components/Cursor.astro";
       },
     ],
     notes: [
-      "Framer has cursors of its own for simple shapes. This is for when you want one of these.",
+      "Framer can also use one of your own components as the cursor: select the page’s breakpoint and choose it under the cursor property. That needs no code. This is for when you want one of these.",
       "Custom code needs a paid site plan.",
     ],
     source: {
@@ -479,6 +542,192 @@ import Cursor from "../components/Cursor.astro";
     },
   },
   {
+    id: "roblox",
+    name: "Roblox",
+    title: "How to change the mouse cursor in a Roblox game",
+    answer:
+      "In Roblox Studio, import your picture and set the MouseIcon property of UserInputService to its asset ID from a LocalScript. That changes the cursor inside your own game only. Players can’t use it to change the cursor in someone else’s.",
+    ground: "tomato",
+    art: ["pixel-sword", "pixel-coin", "gamepad"],
+    snippet: false,
+    steps: [
+      {
+        title: "Make a PNG with the tip in the middle",
+        text: "Roblox clicks at the centre of the picture, not at a hotspot you choose. On a 64 by 64 canvas, draw an arrow so that its tip sits at the centre and leave the rest empty.",
+      },
+      {
+        title: "Import it in Studio",
+        text: "Use the import button in the Asset Manager. New images go through moderation first. Then right-click the image and copy its asset ID.",
+      },
+      {
+        title: "Set MouseIcon in a LocalScript",
+        text: "Put the script in StarterPlayerScripts, and swap the number for your own ID.",
+      },
+    ],
+    code: [
+      {
+        title: "LocalScript",
+        language: "lua",
+        code: `local UserInputService = game:GetService("UserInputService")
+
+UserInputService.MouseIcon = "rbxassetid://YOUR_ASSET_ID"`,
+      },
+      {
+        title: "To hide it instead",
+        language: "lua",
+        code: `UserInputService.MouseIconEnabled = false`,
+      },
+    ],
+    notes: [
+      "Over buttons, text boxes and proximity prompts, Roblox shows its own cursor and ignores yours.",
+      "Older tutorials use Mouse.Icon. It is still in the reference, which sends new work to UserInputService. That page is also where the 256 pixel limit and the centred click are written down.",
+      "To hide the cursor, use MouseIconEnabled. Roblox asks you not to use an invisible picture.",
+    ],
+    source: {
+      label: "Roblox: mouse and keyboard input",
+      url: "https://create.roblox.com/docs/input/mouse-and-keyboard",
+    },
+    links: [
+      { label: "Draw one in the pixel editor", href: "/studio/pixels" },
+      { label: "Pixel cursors", href: "/cursors/tag/pixel" },
+    ],
+  },
+  {
+    id: "minecraft",
+    name: "Minecraft",
+    title: "How to get a custom cursor in Minecraft Java Edition",
+    answer:
+      "You need a mod, because the cursor textures in a resource pack are read by the mod and not by the game. Cursors Extended does it for Fabric, Forge, NeoForge and Quilt. Install it, then add a resource pack with your PNG in its cursors folder.",
+    ground: "grass",
+    art: ["pixel-minecart", "pixel-chest", "pixel-slime"],
+    snippet: false,
+    steps: [
+      {
+        title: "Install Cursors Extended",
+        text: "Get the file for your loader and your version of the game from Modrinth. On Fabric it needs Fabric API too.",
+      },
+      {
+        title: "Name your PNG after the cursor it replaces",
+        text: "default.png is the arrow, pointing_hand.png shows over buttons and ibeam.png over text fields. The smallest size allowed is 8 by 8, and 16, 32 or 64 look best.",
+      },
+      {
+        title: "Put it in a resource pack",
+        text: "Use the folder below. The mod’s guide has an example pack to start from.",
+      },
+      {
+        title: "Set the hotspot, if it isn’t the top left corner",
+        text: "Add a second file with the same name plus .json. xhot and yhot are counted in pixels from the top left.",
+      },
+    ],
+    code: [
+      {
+        title: "Where the picture goes",
+        language: "txt",
+        code: `my-pack/
+  pack.mcmeta
+  assets/cursors_extended/textures/gui/sprites/cursors/
+    default.png
+    default.png.json`,
+      },
+      {
+        title: "default.png.json",
+        language: "json",
+        code: `{
+  "cursor": { "scale": 1, "xhot": 4, "yhot": 3 }
+}`,
+      },
+    ],
+    notes: [
+      "Packs made for 1.21.8 and older don’t work on 1.21.9 and newer, or the other way round. The mod’s site has a converter.",
+      "For an animated cursor, stack the frames from top to bottom in one PNG and add an animation entry to the JSON.",
+      "The mod isn’t made by Mojang, or by us. We read its documentation and haven’t tested our drawings in the game.",
+    ],
+    source: {
+      label: "Cursors Extended: making a resource pack",
+      url: "https://fishstiz.github.io/cursors_extended-wiki/resource-pack/getting-started",
+    },
+    links: [
+      { label: "Draw one in the pixel editor", href: "/studio/pixels" },
+      { label: "Pixel cursors", href: "/cursors/tag/pixel" },
+    ],
+  },
+  {
+    id: "obs",
+    name: "OBS",
+    title: "How to show a custom cursor in OBS",
+    answer:
+      "Change the pointer on your computer, not in OBS. OBS has no cursor setting beyond showing it or hiding it, so it records the pointer your system is using. Install a pack, add a Display Capture source and leave its cursor option on.",
+    ground: "plum",
+    art: ["camera", "arcade~arrow", "signal~hand"],
+    snippet: false,
+    steps: [
+      {
+        title: "Install a pointer pack",
+        text: "The Windows, Mac and Linux guides here each take a few minutes. A big pack with a thick outline is easier to follow on a small video.",
+      },
+      {
+        title: "Add a Display Capture source",
+        text: "It records the whole screen. In its properties, check that Capture Cursor is ticked. On a Mac it is called Show Cursor. Both are on to begin with.",
+      },
+      {
+        title: "Record ten seconds and watch it back",
+        text: "Do it before you go live, with the pointer over the things you plan to show.",
+      },
+    ],
+    notes: [
+      "In Game Capture, the option doesn’t apply to a cursor the game draws itself. That one is always recorded.",
+      "People on the OBS forum have reported Window Capture showing a small default arrow where Display Capture showed their own. If that happens to you, switch sources.",
+      "A cursor pasted into a Browser Source won’t follow your mouse around the screen. It is a separate web page, and it can’t see where your pointer is.",
+    ],
+    source: {
+      label: "OBS: display capture sources",
+      url: "https://obsproject.com/kb/display-capture-sources",
+    },
+    links: [
+      { label: "Pointer packs", href: "/packs" },
+      { label: "Install on Windows", href: "/use/windows" },
+      { label: "Install on a Mac", href: "/use/mac" },
+      { label: "Install on Linux", href: "/use/linux" },
+    ],
+  },
+  {
+    id: "notion",
+    name: "Notion",
+    title: "Can you use a custom cursor in Notion?",
+    answer:
+      "No, not on the page itself. Notion has no place for your own CSS or scripts, and the settings for a published Notion Site stop at the theme, icon, navigation, previews and analytics. You can change the pointer on your own computer, or embed a page of your own that has one.",
+    ground: "bone",
+    art: ["quiet-square", "fountain-pen", "paperclip"],
+    snippet: true,
+    steps: [
+      {
+        title: "If it is only for you, change your computer’s pointer",
+        text: "A pack changes the arrow in every app, Notion included. Nobody else will see it.",
+      },
+      {
+        title: "If it is for visitors, embed a page you host",
+        text: "Paste a cursor’s snippet into that page, then type /embed in Notion and give it the address. The cursor works inside the frame and stops at its edge.",
+      },
+      {
+        title: "If the whole site needs one, build it somewhere else",
+        text: "Webflow, Framer and WordPress all have a box for custom code. The guides are below.",
+      },
+    ],
+    notes: [
+      "A site on its own domain can be sent through Cloudflare, which can add code on the way past. People do it. Notion doesn’t document it, so expect to look after it yourself.",
+      "Notion’s custom blocks, on Business and Enterprise plans, do run code. They run in a sandbox of their own, separate from the page around them.",
+    ],
+    source: {
+      label: "Notion: what you can customise on a Site",
+      url: "https://www.notion.com/help/edit-and-customize-your-notion-sites",
+    },
+    links: [
+      { label: "Pointer packs for your computer", href: "/packs" },
+      { label: "Webflow guide", href: "/use/webflow" },
+      { label: "Framer guide", href: "/use/framer" },
+    ],
+  },
+  {
     id: "windows",
     name: "Windows",
     title: "How to change your mouse cursor on Windows 11 and 10",
@@ -594,5 +843,42 @@ gsettings set org.gnome.desktop.interface cursor-theme 'Arcade'`,
       label: "ArchWiki: cursor themes",
       url: "https://wiki.archlinux.org/title/Cursor_themes",
     },
+  },
+  {
+    id: "chromebook",
+    name: "Chromebook",
+    title: "How to change your cursor on a Chromebook",
+    answer:
+      "You can change its size and its colour, but not its shape. Open Settings, then Accessibility, then Cursor and touchpad. ChromeOS has no setting that takes a cursor file, so the packs here won’t install on one.",
+    ground: "mint",
+    art: ["quiet-arrow", "gallery~arrow", "browser"],
+    snippet: false,
+    steps: [
+      {
+        title: "Open Settings, then Accessibility",
+        text: "Choose Cursor and touchpad.",
+      },
+      {
+        title: "Pick a size and a colour",
+        text: "Both apply everywhere, in every app and on every page that doesn’t bring its own cursor.",
+      },
+      {
+        title: "Turn on the highlight, if you keep losing it",
+        text: "The same settings can highlight the mouse cursor, so it is easier to find.",
+      },
+    ],
+    notes: [
+      "A browser extension can change the shape, but only on web pages. The desktop, the shelf and Settings keep the normal arrow.",
+      "An extension like that has to read and change every page you open. Check who made it first.",
+      "On a site of your own, a CSS cursor works on a Chromebook the way it does in Chrome anywhere else.",
+    ],
+    source: {
+      label: "Google: Chromebook accessibility features",
+      url: "https://support.google.com/chromebook/answer/177893",
+    },
+    links: [
+      { label: "Put one on your website", href: "/use/css" },
+      { label: "Every CSS cursor", href: "/css-cursors" },
+    ],
   },
 ];

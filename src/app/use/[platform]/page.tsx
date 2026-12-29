@@ -3,10 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Code } from "@/components/code/code";
 import { Breadcrumbs, JsonLd } from "@/components/seo/json-ld";
-import { arrange } from "@/components/site/arrange";
+import { arrange, wall } from "@/components/site/arrange";
+import { Scene } from "@/components/site/scene";
 import { SceneHeader } from "@/components/site/scene-header";
 import { SnippetPicker } from "@/components/site/snippet-picker";
 import { PLATFORMS } from "@/content/platforms";
+import { GROUNDS, type Ground } from "@/lib/art/grounds";
+import { getPacks } from "@/lib/art/load";
 import { tilesFor } from "@/lib/summary";
 
 export const dynamicParams = false;
@@ -18,6 +21,22 @@ const PICKS =
   "quiet-arrow pencil quiet-petals pixel-arrow penguin hand-point quiet-stack rocket cat pixel-ghost match rubber-duck".split(
     " "
   );
+
+/** For the guides that end at a download: what to say, and on which ground. */
+const DESKTOPS: Record<string, { ground: Ground; text: string } | undefined> = {
+  windows: {
+    ground: "sky",
+    text: "Choose a pack, or build one from several.",
+  },
+  mac: {
+    ground: "marigold",
+    text: "The same packs work once they are imported.",
+  },
+  linux: {
+    ground: "lilac",
+    text: "Every pack has a Linux download, and so does one you mix yourself.",
+  },
+};
 
 type Props = { params: Promise<{ platform: string }> };
 
@@ -45,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PlatformPage({ params }: Props) {
   const platform = await find(params);
   if (!platform) notFound();
-  const desktop = platform.id === "windows" || platform.id === "mac";
+  const desktop = DESKTOPS[platform.id];
 
   return (
     <>
@@ -126,17 +145,28 @@ export default async function PlatformPage({ params }: Props) {
             <Code key={block.title} {...block} />
           ))}
           {desktop && (
-            <div className="flex flex-col items-start gap-6 bg-muted p-7">
-              <p className="text-lg leading-relaxed">
-                {platform.id === "windows"
-                  ? "Choose a pack, or build one from several."
-                  : "The same packs work once they are imported."}
+            <div
+              className="relative flex min-h-[26rem] flex-col items-start justify-end gap-5 overflow-hidden p-6 text-black md:p-8"
+              style={{ background: GROUNDS[desktop.ground] }}
+            >
+              <Scene
+                actors={wall(
+                  getPacks().map(({ id }) => `${id}~arrow`),
+                  { cols: 7, rows: 3, size: 17 }
+                )}
+                className="bottom-48"
+              />
+              <p className="relative z-10 max-w-md text-lg leading-relaxed">
+                {desktop.text}
               </p>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/packs" className="btn">
+              <div className="relative z-10 flex flex-wrap gap-3">
+                <Link href="/packs" className="btn-ink">
                   Pointer packs
                 </Link>
-                <Link href="/mix" className="btn-line">
+                <Link
+                  href="/mix"
+                  className="btn-line border-black/40 hover:border-black"
+                >
                   Mix your own
                 </Link>
               </div>

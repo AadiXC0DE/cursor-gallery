@@ -1,3 +1,6 @@
+import { COLLECTIONS } from "@/content/collections";
+import { FAQ } from "@/content/faq";
+import { GAMES } from "@/content/games";
 import { PLATFORMS } from "@/content/platforms";
 import { getCursors, getPacks } from "@/lib/art/load";
 import { getPosts } from "@/lib/journal";
@@ -22,9 +25,19 @@ npx shadcn@latest add ${SITE.url}/registry/<name>
 
 Namespace for components.json: \`"@cursor-gallery": "${SITE.url}/r/{name}.json"\`
 
-Without React: every cursor and effect page has a dependency-free HTML snippet.
+Without React: every cursor and effect page has a dependency-free HTML snippet. A cursor's snippet on its own: ${SITE.url}/snippet/<id>.txt
 
-Drawings: ${SITE.url}/art/<id>.svg (still) and ${SITE.url}/art/<id>.live.svg (animated).
+As a computer's own pointer, every pack, mix, collection and cursor downloads for three systems. The files are made in the browser and there is never an installer program:
+
+- Windows: a pack is a zip with \`install.inf\`; right-click it and choose Install. A single cursor is a .cur or .ani file. ${SITE.url}/use/windows
+- Linux: a .tar.gz with an Xcursor theme for \`~/.icons\`. ${SITE.url}/use/linux
+- macOS: a .cape file for the free app Mousecape, because macOS can't change the pointer's shape by itself. ${SITE.url}/use/mac
+
+The Linux and macOS files are checked against the published formats, and have not been tried on a full Linux desktop or a real Mac yet.
+
+Drawings: ${SITE.url}/art/<id>.svg (still) and ${SITE.url}/art/<id>.live.svg (animated). A pack's pointers: ${SITE.url}/art/<pack>~<role>.svg
+
+As data: ${SITE.url}/cursors.json lists every cursor, pack and effect. ${SITE.url}/llms-full.txt has every install command, guide and answer in one file.
 
 Accessibility: custom cursors override the visitor's pointer size and contrast settings. Prefer them on expressive pages, not on forms or tools.
 `;
@@ -47,6 +60,16 @@ ${getPacks()
 
 ${EFFECTS.map((e) => `- [${e.name}](${SITE.url}/effects/${e.id}): ${e.about}`).join("\n")}
 
+## Collections
+
+${COLLECTIONS.map((c) => `- [${c.name}](${SITE.url}/collections/${c.id}): ${c.about}`).join("\n")}
+
+## Games
+
+Played with the pointer, in the browser.
+
+${GAMES.map((g) => `- [${g.name}](${SITE.url}/play/${g.id}): ${g.about}`).join("\n")}
+
 ## Tools
 
 All free, all in the browser. Files are never uploaded.
@@ -64,6 +87,10 @@ ${PLATFORMS.map((p) => `- [${p.title}](${SITE.url}/use/${p.id}): ${p.answer}`).j
 - [CSS cursors](${SITE.url}/css-cursors): every value of the cursor property
 - [Mix](${SITE.url}/mix): combine pointers from different packs
 - [Museum](${SITE.url}/museum): history of the pointer from 1968
+- [Resources](${SITE.url}/resources): other people's cursor libraries, themes and tools
+
+## Journal
+
 ${getPosts()
   .map((p) => `- [${p.title}](${SITE.url}/journal/${p.slug}): ${p.summary}`)
   .join("\n")}
@@ -103,5 +130,30 @@ ${e.about} Kind: ${e.kind}. Function: \`${e.fn}\`.
 Options: ${e.options.map((o) => `${o.key} (default ${JSON.stringify(o.value)})`).join(", ")}
 \`${add(`effect-${e.id}`)}\``
 ).join("\n\n")}
+
+## Every guide
+
+${PLATFORMS.map((p) =>
+  [
+    `### ${p.title}`,
+    `${SITE.url}/use/${p.id}`,
+    p.answer,
+    p.steps.map((s, i) => `${i + 1}. ${s.title}. ${s.text}`).join("\n"),
+    ...(p.code ?? []).map(
+      (c) => `${c.title}:\n\n\`\`\`${c.language}\n${c.code}\n\`\`\``
+    ),
+    (p.notes ?? []).map((note) => `- ${note}`).join("\n"),
+    p.source ? `Source: [${p.source.label}](${p.source.url})` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n")
+).join("\n\n")}
+
+## Questions and answers
+
+${Object.values(FAQ)
+  .flat()
+  .map(({ q, a }) => `### ${q}\n\n${a}`)
+  .join("\n\n")}
 `;
 }

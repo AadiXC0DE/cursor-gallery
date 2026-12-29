@@ -18,7 +18,7 @@ export function PackShowcase({ packs }: { packs: PackSummary[] }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[17rem_1fr] lg:gap-12">
       <div className="flex min-w-0 flex-col gap-8">
-        <ul className="-mx-4 flex gap-5 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0">
+        <ul className="-mx-4 no-scrollbar flex gap-5 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0">
           {packs.map((item) => (
             <li key={item.id}>
               <button
@@ -45,7 +45,7 @@ export function PackShowcase({ packs }: { packs: PackSummary[] }) {
           <p className="max-w-sm leading-relaxed text-muted-foreground">
             {pack.about}
           </p>
-          <div className="flex shrink-0 flex-wrap items-start gap-2 [&>a]:px-5 [&>button]:px-5">
+          <div className="flex flex-wrap items-start gap-2 max-sm:[&>:nth-child(2)]:order-first md:shrink-0 [&>a]:px-5 [&>button]:px-5">
             <WearButton
               item={{ kind: "pack", id: pack.id, name: pack.name }}
               className="btn-line bg-transparent text-foreground hover:bg-transparent"

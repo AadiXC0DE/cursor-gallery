@@ -34,7 +34,7 @@ function Section({
   return (
     <section
       id={id}
-      className="flex scroll-mt-28 flex-col gap-7 border-b border-border py-14 first:pt-10 last:border-0 lg:scroll-mt-16 lg:first:pt-0"
+      className="flex scroll-mt-4 flex-col gap-7 border-b border-border py-14 first:pt-10 last:border-0 lg:-scroll-mt-8 lg:first:pt-0"
     >
       <h2 className="display text-4xl md:text-6xl">{title}</h2>
       <div className="flex min-w-0 flex-col gap-5 [&>p]:max-w-2xl leading-relaxed text-muted-foreground [&_a]:text-foreground [&_p>code]:font-mono [&_p>code]:text-[0.9em] [&_p>code]:text-foreground">

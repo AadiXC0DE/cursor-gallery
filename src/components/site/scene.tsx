@@ -202,7 +202,8 @@ export function Scene({
     let last = 0;
 
     const step = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 1 / 30);
+      // A frame can be stamped a moment before the event that woke it.
+      const dt = Math.min(Math.max(now - last, 0) / 1000, 1 / 30);
       last = now;
       let target = pointer;
       if (!target && wander && now > realUntil) {
@@ -217,7 +218,12 @@ export function Scene({
         const me = states[i];
         const element = elements[i];
         if (!actor.does || !me || !element) return;
-        const [x, y, wanted] = wish(actor, target, w, h);
+        const [x, wished, wanted] = wish(actor, target, w, h);
+        // Words sit below the scene, so nothing that roams may cross into them.
+        const roams = actor.does === "lie" || actor.does === "flee";
+        const lowest =
+          h - (actor.y / 100) * h - ((actor.size / 100) * (w + h)) / 4;
+        const y = roams ? Math.min(wished, Math.max(0, lowest)) : wished;
         // The short way round.
         const turn = me.turn + ((((wanted - me.turn) % 360) + 540) % 360) - 180;
         const pull = 110 / (actor.lag ?? 1) ** 2;
@@ -262,8 +268,9 @@ export function Scene({
       wake();
     };
     const seen = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
+      (entries) => {
+        // A busy page hands over several at once, and the last one is true.
+        visible = entries.at(-1)!.isIntersecting;
         if (visible) wake();
         else {
           cancelAnimationFrame(frame);

@@ -21,13 +21,13 @@ export default function CollectionsPage() {
         Cursors that belong together, picked by hand. Download a whole set or
         steal one.
       </PageTitle>
-      <div className="grid sm:grid-cols-2">
+      <div className="grid sm:grid-cols-2 sm:[&>:last-child:nth-child(odd)]:col-span-2">
         {COLLECTIONS.map((collection) => (
           <Link
             key={collection.id}
             href={`/collections/${collection.id}`}
             className={cn(
-              "relative flex min-h-[27rem] flex-col justify-end overflow-hidden p-6 md:min-h-[34rem] md:p-10",
+              "relative flex min-h-[27rem] flex-col justify-end overflow-hidden md:min-h-[34rem]",
               DARK_GROUNDS.includes(collection.ground)
                 ? "text-white"
                 : "text-black"
@@ -36,9 +36,10 @@ export default function CollectionsPage() {
           >
             <Scene
               actors={sceneFor(collection)}
-              className="bottom-44 md:bottom-48"
+              className="bottom-40 md:bottom-44"
             />
-            <span className="relative z-10 flex min-h-32 flex-col gap-3">
+            {/* On the ground's own colour, so nothing stands in front of it. */}
+            <span className="relative z-10 flex min-h-40 flex-col gap-3 bg-inherit p-6 pt-3 md:min-h-44 md:px-10 md:pt-4">
               <span className="display text-4xl md:text-5xl">
                 {collection.name}
               </span>

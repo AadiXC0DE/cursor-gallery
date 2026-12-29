@@ -1,5 +1,7 @@
 <a href="https://cursor-gallery.vercel.app"><img src="docs/banner.png" alt="Cursor Gallery: cursors, pointer packs and effects" /></a>
 
+![Cursors being thrown about, a crowd of arrows that follows the pointer, effects, the pixel editor and a cat breaking a vase](docs/demo.webp)
+
 # Cursor Gallery
 
 **[cursor-gallery.vercel.app](https://cursor-gallery.vercel.app)**

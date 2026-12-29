@@ -197,6 +197,153 @@ html.has-hand * {
       scrollbar-color: var(--scrollbar) var(--background);
     }
   }
+  /* No single word left over on the last line. */
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  /*
+   * Form controls, drawn from squares of the text colour so they sit on any
+   * ground. Utilities still win over all of this.
+   */
+  select {
+    appearance: none;
+    cursor: pointer;
+    border-radius: 0;
+    padding-inline-end: 2.25rem !important;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(-45deg, transparent 50%, currentColor 50%);
+    background-position:
+      right 1.25rem center,
+      right 0.875rem center;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+  input[type="checkbox"] {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-content: center;
+    appearance: none;
+    cursor: pointer;
+    border: 2px solid currentColor;
+    border-radius: 0;
+  }
+  input[type="checkbox"]::before {
+    content: "";
+    width: 0.75rem;
+    height: 0.75rem;
+    background: currentColor;
+    clip-path: polygon(12% 42%, 0 58%, 42% 96%, 100% 20%, 86% 6%, 40% 66%);
+    transform: scale(0);
+    transition: transform 0.12s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  input[type="checkbox"]:checked::before {
+    transform: none;
+  }
+  input[type="range"] {
+    appearance: none;
+    cursor: pointer;
+    border-radius: 0;
+    background: transparent;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    background: color-mix(in srgb, currentColor 28%, transparent);
+  }
+  input[type="range"]::-moz-range-track {
+    height: 4px;
+    background: color-mix(in srgb, currentColor 28%, transparent);
+  }
+  input[type="range"]::-moz-range-progress {
+    height: 4px;
+    background: currentColor;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    width: 12px;
+    height: 22px;
+    margin-top: -9px;
+    appearance: none;
+    border-radius: 0;
+    background: currentColor;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 22px;
+    border: 0;
+    border-radius: 0;
+    background: currentColor;
+  }
+  input[type="range"]:hover::-webkit-slider-thumb,
+  input[type="range"]:active::-webkit-slider-thumb {
+    background: #ff5436;
+  }
+  input[type="range"]:hover::-moz-range-thumb,
+  input[type="range"]:active::-moz-range-thumb {
+    background: #ff5436;
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    width: 0.75rem;
+    height: 0.75rem;
+    appearance: none;
+    cursor: pointer;
+    background: currentColor;
+    clip-path: polygon(
+      0 14%,
+      14% 0,
+      50% 36%,
+      86% 0,
+      100% 14%,
+      64% 50%,
+      100% 86%,
+      86% 100%,
+      50% 64%,
+      14% 100%,
+      0 86%,
+      36% 50%
+    );
+  }
+  /* The open list too, where the browser lets us. Phones keep their own. */
+  @supports (appearance: base-select) {
+    @media (hover: hover) and (pointer: fine) {
+      select,
+      ::picker(select) {
+        appearance: base-select;
+      }
+      select {
+        align-items: center;
+      }
+      select::picker-icon {
+        display: none;
+      }
+      ::picker(select) {
+        margin-block: 4px;
+        border: 2px solid var(--foreground);
+        border-radius: 0;
+        padding: 0;
+        background: var(--background);
+        color: var(--foreground);
+      }
+      option {
+        min-height: 2.75rem;
+        padding: 0 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        outline-offset: -4px;
+      }
+      option:hover,
+      option:focus-visible {
+        background: var(--muted);
+      }
+      option:checked {
+        background: var(--foreground);
+        color: var(--background);
+      }
+      option::checkmark {
+        display: none;
+      }
+    }
+  }
   ::selection {
     background: #ff5436;
     color: #000;

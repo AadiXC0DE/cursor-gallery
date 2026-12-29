@@ -50,13 +50,16 @@ export function Tile({
         decoding="async"
         width={96}
         height={96}
-        className="tile-art"
+        className={cn(
+          "tile-art",
+          cursor.name.length > 13 && label && "max-sm:!mb-[24%]"
+        )}
       />
       <span
         className={cn(
           "display absolute bottom-3 left-3 right-3 text-base leading-none md:text-lg",
           // A long name takes two lines, and they mustn't reach the drawing.
-          cursor.name.length > 13 && "max-sm:text-sm max-sm:leading-none",
+          cursor.name.length > 11 && "max-sm:text-sm max-sm:leading-none",
           !label && "sr-only"
         )}
       >

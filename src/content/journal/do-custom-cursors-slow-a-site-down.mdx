@@ -1,0 +1,72 @@
+export const meta = {
+  title: "Do custom cursors slow a site down?",
+  summary:
+    "A CSS cursor doesn’t. One that follows the mouse costs a little on every move, and some effects cost a lot. We measured four of ours on a slowed-down processor.",
+  date: "2026-12-29",
+  order: 21,
+  cover: ["snail", "rocket", "metronome"],
+  ground: "tomato",
+};
+
+A cursor set in CSS costs nothing we could measure. The browser hands the picture to the system, and your page runs no code when the mouse moves. An element that follows the mouse costs a little on each move. A canvas effect can cost a little or a lot, depending on what it draws.
+
+Here are the numbers, from our own cursors, including the one that did badly.
+
+## The numbers
+
+Milliseconds of work per mouse move, in Chrome with the processor slowed down four times. Each range is the lowest and highest of three runs.
+
+|                                      | Script       | All main-thread work | Size, gzipped |
+| ------------------------------------ | ------------ | -------------------- | ------------- |
+| Normal pointer                       | 0            | 1.8 to 2.2           | 0             |
+| [Gallery](/packs/gallery), CSS only  | 0            | 1.2 to 2.7           | 25 KB         |
+| [Penguin](/cursors/penguin), element | 0.2 to 0.4   | 7.1 to 15.7          | 2.0 KB        |
+| [Silk](/effects/silk), canvas        | 3.5 to 5.0   | 7.3 to 12.5          | 2.8 KB        |
+| [Bead curtain](/effects/curtain)     | 10.4 to 17.2 | 24.3 to 38.3         | 3.3 KB        |
+
+A screen that refreshes 60 times a second gives a page 16.7 ms for each frame. On this slow setting the CSS pack is lost in the noise, the penguin and the ribbon fit, and the bead curtain doesn't. On a processor running at full speed all of them should take roughly a quarter as long.
+
+The penguin is the surprise. Its script does almost nothing: it moves a box and checks whether you are over a link. Most of its time goes to the browser, which has to work out styles and paint a drawing that has moved. That is the price of any element that follows the mouse, however well it is written.
+
+## What happens when you stop
+
+We waited five seconds and measured again. The CSS pack, the penguin and the ribbon ran no script at all. The bead curtain was still going, with between 5 and 69 ms of script per second, because its beads were still swinging.
+
+A cursor should go quiet when nobody is touching it. A loop that never ends uses the battery of someone who is only reading. To check your own, open the Performance panel, press record, take your hand off the mouse and look for work that shouldn't be there.
+
+## Does it hurt your Core Web Vitals?
+
+Probably not directly. Interaction to Next Paint, the one about responsiveness, [measures clicks, taps and key presses](https://web.dev/articles/inp). Moving the mouse isn't counted.
+
+It can still get in the way. If someone clicks while an effect is halfway through a 30 ms frame, the click waits for it. The more your page already does, the more that matters.
+
+## Where the size comes from
+
+The CSS pack is the largest download here and the cheapest to run. It holds seventeen pointers, each drawn at two sizes, inside one file. If you use only the arrow and the hand, save those two as PNGs and it shrinks to very little. [Why 32 pixels](/journal/how-big-should-a-cursor-be) explains the two sizes.
+
+## How we measured
+
+We built a page with 60 short sections, each with two links and a button, and added one cursor at a time. A script moved the mouse 400 times along a curve that crossed text, links and buttons, then read Chrome's own counters:
+
+```js
+await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+
+const before = await cdp.send("Performance.getMetrics");
+for (let i = 0; i < 400; i++)
+  await page.mouse.move(
+    640 + 500 * Math.sin(i / 23),
+    400 + 300 * Math.sin(i / 31)
+  );
+const after = await cdp.send("Performance.getMetrics");
+```
+
+Script is the change in `ScriptDuration` divided by 400, and all work is the change in `TaskDuration`. We changed the order each time, so that no cursor always went first.
+
+Some cautions. It was Chrome 159 without a visible window, on one Windows computer that was busy with other work, which is why the ranges are wide. In a second, calmer session the penguin took 3.5 to 5.2 ms and the normal pointer 1.0 to 1.1. The mouse was a script too, and it moved faster than a hand would. Trust the order of the rows more than the decimals, and measure your own page.
+
+## What to do with this
+
+- If a still picture is enough, use CSS. It is the only kind that can't lag.
+- If it has to move, use one element and change only its `transform`. [Stop rendering when the mouse moves](/journal/stop-rendering-when-the-mouse-moves) has the code.
+- If you want an [effect](/effects), keep the heavy ones to one section, on a page that isn't busy with something else.
+- Try it on the slowest laptop you can borrow.

@@ -17,7 +17,8 @@ export default function EffectsPage() {
         Trails, fields and stranger things that happen around the pointer. Open
         one to tune it, then copy the code with your settings in it.
       </PageTitle>
-      <div className="grid md:grid-cols-2 xl:grid-cols-3">
+      {/* Whoever comes last takes what is left of the row. */}
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 md:max-xl:[&>:last-child:nth-child(odd)]:col-span-2 xl:[&>:last-child:nth-child(3n+1)]:col-span-3 xl:[&>:last-child:nth-child(3n+2)]:col-span-2">
         {EFFECTS.map((effect) => (
           <EffectCard key={effect.id} effect={effect} className="h-96" />
         ))}

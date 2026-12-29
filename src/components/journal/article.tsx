@@ -22,7 +22,7 @@ export const articleParts: MDXComponents = {
   h2: ({ children }) => {
     const id = slug(words(children));
     return (
-      <h2 id={id} className="display mt-10 scroll-mt-24 text-3xl md:text-4xl">
+      <h2 id={id} className="display mt-10 text-3xl md:text-4xl">
         <a
           href={`#${id}`}
           className="group/link hover:underline hover:decoration-4 hover:underline-offset-4"

@@ -60,6 +60,14 @@ export const FAQ: Record<FaqPage, { q: string; a: string }[]> = {
       q: "Do packs work on a Mac or on Linux?",
       a: "Yes, both have their own download. Linux gets an Xcursor theme to unpack into ~/.icons. A Mac gets a .cape file, which opens in the free app Mousecape, because macOS can’t change the pointer’s shape by itself. We check both files against the published formats, but haven’t tried them on a real Linux desktop or a real Mac yet.",
     },
+    {
+      q: "Can I use a pack on a Chromebook?",
+      a: "No. ChromeOS lets you change the pointer’s size and colour, under Settings, Accessibility, Cursor and touchpad, but it has no setting for a cursor file. A pack’s CSS still works on websites you open there.",
+    },
+    {
+      q: "Which pack is easiest to see?",
+      a: "One Bit. Its arrow is pure black and white, so it keeps a contrast of at least 4.6 to 1 on any grey background. Gallery, Chrome and Arcade come next. Blocks and Bubblegum are the hardest to see on mid greys.",
+    },
   ],
   effects: [
     {

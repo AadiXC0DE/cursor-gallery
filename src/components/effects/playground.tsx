@@ -67,9 +67,9 @@ export function Playground({
           dark ? "text-white" : "text-black"
         )}
       >
-        <div className="shell relative z-10 flex flex-col gap-5 pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="shell relative z-10 flex flex-col items-start gap-5 pb-8 md:flex-row md:items-end md:justify-between">
           <div
-            className="flex flex-col gap-4 pr-6 pt-6"
+            className="-ml-4 flex flex-col gap-4 pl-4 pr-6 pt-6 md:-mb-6 md:-ml-6 md:pb-6 md:pl-6"
             style={{ background: GROUNDS[ground] }}
           >
             <h1 className="display text-6xl md:text-8xl">{effect.name}</h1>

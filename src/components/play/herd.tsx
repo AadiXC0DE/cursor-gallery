@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { burst, play } from "./feel";
+import { burst, onReshape, play } from "./feel";
 import { GameFrame, useCoarse, type Round } from "./frame";
 
 const FLOCKS = [5, 9, 14];
@@ -64,14 +64,22 @@ function Meadow({ round: { field, setStatus, finish } }: { round: Round }) {
 
   // The pond moves: right, left, then the middle.
   useEffect(() => {
-    const { clientWidth: w, clientHeight: h } = field.current!;
-    const next = {
-      x: [w * 0.8, w * 0.2, w * 0.5][level],
-      y: [h * 0.58, h * 0.4, h * 0.54][level],
-      r: Math.max(Math.min(w, h) * PONDS[level], 74),
+    const box = field.current!;
+    const dig = () => {
+      const { clientWidth: w, clientHeight: h } = box;
+      setPond({
+        x: [w * 0.8, w * 0.2, w * 0.5][level],
+        y: [h * 0.58, h * 0.4, h * 0.54][level],
+        r: Math.max(Math.min(w, h) * PONDS[level], 74),
+      });
     };
-    const timer = setTimeout(() => setPond(next));
-    return () => clearTimeout(timer);
+    const timer = setTimeout(dig);
+    // A turned phone would leave the pond off the screen.
+    const stop = onReshape(box, dig);
+    return () => {
+      clearTimeout(timer);
+      stop();
+    };
   }, [level, field]);
 
   useEffect(() => {

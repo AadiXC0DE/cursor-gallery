@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { burst, play, squash } from "./feel";
+import { burst, onReshape, play, squash } from "./feel";
 import { GameFrame, type Round } from "./frame";
 
 const SIZE = 34;
@@ -43,19 +43,28 @@ function Crowd({ round: { field, setStatus, finish } }: { round: Round }) {
   // A new flag, well away from where the pointer really is.
   useEffect(() => {
     setStatus(`Flag ${level + 1} of ${CROWDS.length}, ${crowd + 1} arrows`);
-    const { clientWidth: w, clientHeight: h } = field.current!;
-    const from = pointer.current.known
-      ? pointer.current
-      : { x: w / 2, y: h / 2 };
-    let x = 0;
-    let y = 0;
-    do {
-      x = 60 + Math.random() * (w - 120);
-      y = 110 + Math.random() * (h - 190);
-    } while (Math.hypot(x - from.x, y - from.y) < Math.min(w, h) * 0.38);
+    const box = field.current!;
+    const plant = () => {
+      const { clientWidth: w, clientHeight: h } = box;
+      const from = pointer.current.known
+        ? pointer.current
+        : { x: w / 2, y: h / 2 };
+      let x = 0;
+      let y = 0;
+      do {
+        x = 60 + Math.random() * (w - 120);
+        y = 110 + Math.random() * (h - 190);
+      } while (Math.hypot(x - from.x, y - from.y) < Math.min(w, h) * 0.38);
+      setFlag({ x, y });
+    };
     // A breath between two flags, to see which one you were.
-    const timer = setTimeout(() => setFlag({ x, y }), level ? 260 : 0);
-    return () => clearTimeout(timer);
+    const timer = setTimeout(plant, level ? 260 : 0);
+    // A turned phone would leave the flag off the screen.
+    const stop = onReshape(box, plant);
+    return () => {
+      clearTimeout(timer);
+      stop();
+    };
   }, [level, crowd, field, setStatus]);
 
   useEffect(() => {

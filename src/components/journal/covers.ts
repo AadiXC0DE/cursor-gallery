@@ -24,6 +24,20 @@ const COVERS: Record<string, (cover: string[]) => Actor[]> = {
       ROLE_IDS.map((role) => `blueprint~${role}`),
       { cols: 5, rows: 4, size: 19, does: "hop" }
     ),
+  // The same arrow, from too small to too big.
+  "how-big-should-a-cursor-be": ([, arrow]) =>
+    [9, 14, 21, 32, 50].map(
+      (size, i): Actor => ({
+        art: arrow,
+        x: [6, 17, 32, 53, 84][i],
+        y: 50,
+        size,
+        does: "hop",
+        by: 1.4 - i * 0.2,
+      })
+    ),
+  "do-custom-cursors-slow-a-site-down": (cover) => set.lanes(cover, 26),
+  "can-everyone-see-your-cursor": (cover) => set.giant(cover),
   "stop-rendering-when-the-mouse-moves": (cover) => set.crowd(cover),
   "the-cursor-that-phoned-home": (cover) => set.ring(cover, 11),
   // One in front, the rest trying to keep up.

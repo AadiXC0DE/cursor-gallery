@@ -42,7 +42,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...page(`/cursors/${id}`, added),
       images: [`${SITE.url}/art/${id}.svg`],
     })),
-    ...getPacks().map(({ id, added }) => page(`/packs/${id}`, added)),
+    ...getPacks().map(({ id, added }) => ({
+      ...page(`/packs/${id}`, added),
+      images: [`${SITE.url}/art/${id}~arrow.svg`],
+    })),
     ...EFFECTS.map(({ id, added }) => page(`/effects/${id}`, added)),
     ...COLLECTIONS.map(({ id }) => page(`/collections/${id}`)),
     ...GAMES.map(({ id }) => page(`/play/${id}`)),

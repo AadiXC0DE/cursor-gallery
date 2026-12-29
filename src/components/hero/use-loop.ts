@@ -34,8 +34,9 @@ export function useLoop(
       last = time;
       frame = step(time, dt) ? 0 : requestAnimationFrame(tick);
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      seen = entry.isIntersecting;
+    const observer = new IntersectionObserver((entries) => {
+      // A busy page hands over several at once, and the last one is true.
+      seen = entries.at(-1)!.isIntersecting;
       if (seen) wake();
       else rest();
     });

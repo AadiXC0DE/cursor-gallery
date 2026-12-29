@@ -41,6 +41,7 @@ function Questions({
   round: Round;
 }) {
   const [arts, setArts] = useState<LiveArt[]>([]);
+  const [lost, setLost] = useState(false);
   const [guesses, setGuesses] = useState<Guess[]>([]);
   const [shown, setShown] = useState(false);
   const [aim, setAim] = useState<{ x: number; y: number }>();
@@ -56,6 +57,7 @@ function Questions({
     void Promise.allSettled(picks.slice(0, TOTAL + 4).map(loadArt)).then(
       (results) => {
         if (!current) return;
+        setLost(results.every(({ status }) => status === "rejected"));
         setArts(
           results
             .flatMap((r) => (r.status === "fulfilled" ? [r.value] : []))
@@ -77,7 +79,9 @@ function Questions({
   if (!art)
     return (
       <p className="absolute inset-0 flex items-center justify-center text-xl font-bold">
-        Fetching ten cursors.
+        {lost
+          ? "The cursors did not arrive. Quit and try again."
+          : "Fetching ten cursors."}
       </p>
     );
 

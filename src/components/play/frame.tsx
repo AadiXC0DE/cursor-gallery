@@ -106,12 +106,15 @@ export function GameFrame({
   const field = useRef<HTMLDivElement>(null);
   const first = useRef<HTMLButtonElement>(null);
   const day = useRef<string | null>(null);
+  /** A round ends once, though a game may say so again before it is gone. */
+  const open = useRef(false);
   const dark = DARK_GROUNDS.includes(game.ground);
   const playing = phase.name === "playing" || phase.name === "count";
 
   const start = (daily: boolean) => {
     const date = daily ? today() : null;
     day.current = date;
+    open.current = true;
     setStatus("");
     window.scrollTo({ top: 0, behavior: "instant" });
     setPhase({
@@ -123,6 +126,8 @@ export function GameFrame({
 
   const finish = useCallback(
     (score: number, more: Finish = {}) => {
+      if (!open.current) return;
+      open.current = false;
       const { higherWins } = GAMES.find((item) => item.id === id)!;
       const before = readBest(id);
       const record =
